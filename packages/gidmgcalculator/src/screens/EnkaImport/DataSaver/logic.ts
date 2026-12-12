@@ -6,7 +6,7 @@ import type { RawArtifact, RawCharacter, RawWeapon } from "@/types";
 export const isExactCharacter = (character1: RawCharacter, character2: RawCharacter) => {
   return isEqual(
     Object_.extract(character1, ["level", "NAs", "ES", "EB", "cons"]),
-    Object_.extract(character2, ["level", "NAs", "ES", "EB", "cons"])
+    Object_.extract(character2, ["level", "NAs", "ES", "EB", "cons"]),
   );
 };
 
@@ -17,7 +17,7 @@ export const isSameWeapon = (weapon1: RawWeapon, weapon2: RawWeapon) => {
 export const isExactWeapon = (weapon1: RawWeapon, weapon2: RawWeapon) => {
   return isEqual(
     Object_.extract(weapon1, ["level", "refi"]),
-    Object_.extract(weapon2, ["level", "refi"])
+    Object_.extract(weapon2, ["level", "refi"]),
   );
 };
 
@@ -43,6 +43,6 @@ export const isSameArtifact = (artifact1: RawArtifact, artifact2: RawArtifact) =
 export const isExactArtifact = (artifact1: RawArtifact, artifact2: RawArtifact) => {
   return isEqual(
     Object_.extract(artifact1, ["level", "subStats"]),
-    Object_.extract(artifact2, ["level", "subStats"])
+    Object_.extract(artifact2, ["level", "subStats"]),
   );
 };

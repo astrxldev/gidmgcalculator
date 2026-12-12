@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button, PouchSvg, VersatileSelect } from "rond";
+import { Badge, Button, PouchSvg, VersatileSelect } from "@/components/domain";
 
 import type { CalcSetupActions } from "@/logic/calculator";
 
@@ -38,7 +38,7 @@ export function SectionWeapon() {
 
   return (
     <Section
-      className="px-2 py-3 bg-dark-1 flex items-start relative"
+      className="flex items-start relative"
       onDoubleClick={() => console.info(weapon)}
     >
       <div
@@ -51,8 +51,8 @@ export function SectionWeapon() {
         </Badge>
       </div>
 
-      <div className="ml-2 overflow-hidden space-y-1">
-        <p className={`text-lg text-rarity-${rarity} font-bold text-ellipsis`}>{name}</p>
+      <div className="ml-2 overflow-hidden flex flex-col gap-1">
+        <p className="truncate font-medium">{name}</p>
 
         <div className="pl-1 flex items-center flex-wrap">
           <p className="mr-1">Level</p>
@@ -69,7 +69,7 @@ export function SectionWeapon() {
             <p className="mr-1">Refinement</p>
             <VersatileSelect
               title="Select Refinement"
-              className={`w-10 text-rarity-${rarity} font-medium`}
+              className={`w-10 text-rarity-${rarity} `}
               transparent
               align="right"
               disabled={name === ""}

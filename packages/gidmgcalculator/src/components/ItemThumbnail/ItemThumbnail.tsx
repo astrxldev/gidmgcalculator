@@ -1,4 +1,4 @@
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 import { getAppCharacter } from "@/services/app-data";
 import type { Level } from "@/types";
@@ -36,7 +36,7 @@ export function ItemThumbnail(props: ItemThumbProps) {
     return (
       <div
         className={clsx(
-          "absolute -top-1 -right-1 z-10 w-7 h-7 bg-black/60 border-2 border-light-1 rounded-circle",
+          "absolute -top-1 -right-1 z-10 w-7 h-7 bg-black/60 border-2 border-border rounded-full",
           !sideIcon && "overflow-hidden",
         )}
       >
@@ -55,7 +55,7 @@ export function ItemThumbnail(props: ItemThumbProps) {
   return (
     <div
       className={clsx(
-        "bg-light-1 rounded flex flex-col relative",
+        "bg-secondary rounded flex flex-col relative",
         compact && "overflow-hidden",
         !props.muted && "cursor-pointer",
         props.className,
@@ -68,7 +68,7 @@ export function ItemThumbnail(props: ItemThumbProps) {
         <p
           className={
             "absolute top-1 left-1 rounded px-1 text-sm font-bold " +
-            (item.refi === 5 ? "bg-black text-heading" : "bg-black/60 text-light-1")
+            (item.refi === 5 ? "bg-black text-foreground" : "bg-black/60 text-foreground")
           }
         >
           {item.refi}
@@ -95,11 +95,11 @@ export function ItemThumbnail(props: ItemThumbProps) {
       {lvText &&
         (compact ? (
           <div className="flex-center bg-black/60 w-full absolute bottom-0">
-            <p className="font-bold text-light-1 text-sm">{lvText}</p>
+            <p className="font-bold text-foreground text-sm">{lvText}</p>
           </div>
         ) : (
-          <div className="flex-center bg-light-1 rounded-b">
-            <p className="font-bold text-black">{lvText}</p>
+          <div className="flex-center bg-secondary rounded-b">
+            <p className="font-bold text-foreground">{lvText}</p>
           </div>
         ))}
     </div>

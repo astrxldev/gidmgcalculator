@@ -1,5 +1,5 @@
 import { ReactNode, useRef } from "react";
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 import { LayoutContext } from "./context";
 import { EnkaImportSection } from "../types";
 
@@ -33,8 +33,8 @@ export function Layout({ isMobile, children }: LayoutProps) {
       <div
         ref={containerRef}
         className={clsx(
-          "h-full flex bg-dark-2",
-          isMobile && "hide-scrollbar snap-x snap-mandatory"
+          "h-full flex bg-popover",
+          isMobile && "hide-scrollbar snap-x snap-mandatory",
         )}
       >
         {children}

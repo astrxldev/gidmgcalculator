@@ -1,5 +1,5 @@
 import type { SearchParams } from "@/lib/router";
-import type { PartiallyOptional } from "rond";
+import type { PartiallyOptional } from "@/components/domain";
 import type { SetupImportMeta, SetupImportParams, TourType, UIState } from "./types";
 
 import { useUIStore } from "./uiStore";

@@ -1,6 +1,7 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaMinus } from "react-icons/fa";
-import { cn, ItemCase, useIntersectionObserver } from "rond";
+import { cn, ItemCase, useIntersectionObserver } from "@/components/domain";
 
 import type { AppArtifact, AppWeapon, RawItem, RawWeapon } from "@/types";
 
@@ -46,7 +47,7 @@ export function InventoryRack<
   pageSize = 60,
   onUnselectItem,
   onChangeItem,
-}: InventoryRackProps<T, U>): JSX.Element {
+}: InventoryRackProps<T, U>): React.JSX.Element {
   const [pageIndex, setPageIndex] = useState(0);
 
   const { container } = useIntersectionObserver({
@@ -100,12 +101,13 @@ export function InventoryRack<
     return (
       <>
         {selectedIds?.has(item.ID) && (
-          <button
-            className="absolute z-10 top-1 left-1 w-8 h-8 flex-center bg-danger-1 rounded-md"
+          <UiButton
+            variant="ghost"
+            className="absolute z-10 top-1 left-1 w-8 h-8 flex-center"
             onClick={() => onUnselectItem?.(option)}
           >
             <FaMinus />
-          </button>
+          </UiButton>
         )}
         <ItemCase selected={item.ID === activeId} onClick={() => onChangeItem?.(option)}>
           {(className, imgCls) => (
@@ -142,7 +144,7 @@ export function InventoryRack<
           })}
         </div>
 
-        <p className="py-4 text-light-hint text-lg text-center peer-has-[>:not([hidden])]:hidden">
+        <p className="py-4 text-muted-foreground text-lg text-center peer-has-[>:not([hidden])]:hidden">
           {emptyText}
         </p>
       </div>

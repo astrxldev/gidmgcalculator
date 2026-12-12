@@ -1,6 +1,14 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { FaUndoAlt } from "react-icons/fa";
-import { Button, CheckboxGroup, CheckboxGroupProps, clsx, CollapseSpace, TrashCanSvg } from "rond";
+import {
+  Button,
+  CheckboxGroup,
+  CheckboxGroupProps,
+  clsx,
+  CollapseSpace,
+  TrashCanSvg,
+} from "@/components/domain";
 
 import type { ArtifactType, AttributeStat } from "@/types";
 
@@ -32,15 +40,16 @@ export function MainStatsConfiger() {
 
     const renderLabel: CheckboxGroupProps<AttributeStat>["renderLabel"] = (props, option) => {
       return (
-        <button
+        <UiButton
+          variant="ghost"
           className={clsx(
-            "px-2 h-6 flex-center rounded-full text-sm font-medium border border-dark-line",
-            props.checked ? "bg-light-4 text-black" : "",
+            "h-6 flex-center",
+            props.checked ? "" : "",
           )}
           onClick={props.onClick}
         >
           {t(option.value)}
-        </button>
+        </UiButton>
       );
     };
 
@@ -67,9 +76,9 @@ export function MainStatsConfiger() {
 
   return (
     <div>
-      <p className="mb-2 text-xs font-medium uppercase text-light-hint">Main Stats</p>
+      <p className="mb-2 text-xs font-medium uppercase text-muted-foreground">Main Stats</p>
 
-      <div className="space-y-3">
+      <div className="flex flex-col gap-3">
         {optionGroups.map((group) => {
           const active = activeKeys.includes(group.key);
 
@@ -77,20 +86,21 @@ export function MainStatsConfiger() {
             <div key={group.key}>
               <div
                 className={clsx(
-                  "rounded-sm bg-gradient-to-r to-transparent grow flex items-center glow-on-hover",
+                  "rounded-sm bg-gradient-to-r to-transparent grow flex items-center ",
                   active
-                    ? "text-black font-medium from-primary-2 via-primary-2"
-                    : "text-light-1 from-dark-2 via-dark-2",
+                    ? "text-foreground font-medium from-primary-2 via-primary-2"
+                    : "text-foreground from-dark-2 via-dark-2",
                 )}
               >
-                <button
-                  className="px-2 py-1 h-8 grow text-left"
+                <UiButton
+                  variant="ghost"
+                  className="h-8 grow text-left"
                   onClick={() => handleToggleGroup(group.key, !active)}
                 >
                   <span className="text-base leading-5">
                     {t(group.key)} ({mainStatTypes[group.key].length || group.options.length})
                   </span>
-                </button>
+                </UiButton>
 
                 <div className="pr-2 flex gap-1">
                   <Button boneOnly icon={<FaUndoAlt />} />

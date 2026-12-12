@@ -1,0 +1,151 @@
+import { useLayoutEffect, useState } from "react";
+import { CollapseList, CollapseListProps } from "@/components/domain";
+
+import type { CalcSetup } from "@/logic/calculator";
+import type { TrackerState } from "@Store/ui";
+
+import { useShallowCalcStore } from "@Store/calculator";
+import { selectSetup } from "@Store/calculator/selectors";
+
+// Component
+import { AttributeTracker } from "./AttributeTracker";
+import { BonusTracker } from "./BonusTracker";
+import { CalcListTracker } from "./CalcListTracker";
+import { DebuffTracker } from "./DebuffTracker";
+import { DefMultFormula } from "./DefMultFormula";
+
+type TrackerCoreProps = {
+  trackerState: TrackerState;
+};
+
+export function TrackerCore({ trackerState }: TrackerCoreProps) {
+  const activeSetup = useShallowCalcStore(selectSetup);
+  const [state, setState] = useState<CalcSetup>();
+
+  useLayoutEffect(() => {
+    if (trackerState === "open") {
+      const state = activeSetup.calculate({
+        shouldLog: true,
+      });
+
+      setState(state);
+    }
+  }, [trackerState]);
+
+  if (!state) {
+    return null;
+  }
+
+  const { main, result, target } = state;
+  const { attkBonusCtrl, attrCtrl } = main;
+  const charLv = activeSetup.main.bareLv;
+  const defIgnoreAll = attkBonusCtrl.get("defIgn_", ["all"]);
+  const totalDefReduct = target.resistReduction("def").value;
+
+  const listClassName = "columns-1 md:columns-2 flex flex-col gap-1";
+
+  const collapseItems: CollapseListProps["items"] = [
+    {
+      heading: "Attributes",
+      body: <AttributeTracker listClassName={listClassName} attrCtrl={attrCtrl} />,
+    },
+    {
+      heading: "Bonuses",
+      body: <BonusTracker listClassName={listClassName} attkBonusCtrl={attkBonusCtrl} />,
+    },
+    {
+      heading: "Debuffs on Target",
+      body: <DebuffTracker listClassName={listClassName} target={target} />,
+    },
+    {
+      heading: "Normal Attacks",
+      body: (
+        <div>
+          <DefMultFormula
+            defIgnore={attkBonusCtrl.get("defIgn_", ["all", "NA"])}
+            charLv={charLv}
+            targetLv={target.level}
+            totalDefReduct={totalDefReduct}
+          />
+          <CalcListTracker className="mt-1 flex flex-col gap-1" data={result.NAs} main={main} />
+        </div>
+      ),
+    },
+    {
+      heading: "Elemental Skill",
+      body: (
+        <div>
+          <DefMultFormula
+            defIgnore={attkBonusCtrl.get("defIgn_", ["all", "ES"])}
+            charLv={charLv}
+            targetLv={target.level}
+            totalDefReduct={totalDefReduct}
+          />
+          <CalcListTracker className="mt-1 flex flex-col gap-1" data={result.ES} main={main} />
+        </div>
+      ),
+    },
+    {
+      heading: "Elemental Burst",
+      body: (
+        <div>
+          <DefMultFormula
+            defIgnore={attkBonusCtrl.get("defIgn_", ["all", "EB"])}
+            charLv={charLv}
+            targetLv={target.level}
+            totalDefReduct={totalDefReduct}
+          />
+          <CalcListTracker className="mt-1 flex flex-col gap-1" data={result.EB} main={main} />
+        </div>
+      ),
+    },
+  ];
+
+  if (result.EXTRA.size) {
+    collapseItems.push({
+      heading: "Extra",
+      body: (
+        <div>
+          <DefMultFormula
+            defIgnore={defIgnoreAll}
+            charLv={charLv}
+            targetLv={target.level}
+            totalDefReduct={totalDefReduct}
+          />
+          <CalcListTracker className="mt-1 flex flex-col gap-1" data={result.EXTRA} main={main} />
+        </div>
+      ),
+    });
+  }
+
+  collapseItems.push({
+    heading: "Reactions",
+    body: <CalcListTracker className="flex flex-col gap-1" data={result.RXN} main={main} />,
+  });
+
+  if (result.WP.size) {
+    collapseItems.push({
+      heading: "Weapon",
+      body: (
+        <div>
+          <DefMultFormula
+            defIgnore={defIgnoreAll}
+            charLv={charLv}
+            targetLv={target.level}
+            totalDefReduct={totalDefReduct}
+          />
+          <CalcListTracker className="mt-1 flex flex-col gap-1" data={result.WP} main={main} />
+        </div>
+      ),
+    });
+  }
+
+  return (
+    <div
+      className="h-full custom-scrollbar cursor-default"
+      onDoubleClick={() => console.info(state)}
+    >
+      <CollapseList items={collapseItems} />
+    </div>
+  );
+}

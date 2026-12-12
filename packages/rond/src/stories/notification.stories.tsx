@@ -8,7 +8,7 @@ type NotificationDemoProps = Pick<NotificatioProps, "content" | "duration"> & {
 };
 
 const NotificationDemo = ({ notiType, ...notiProps }: NotificationDemoProps) => {
-  const notiId = useRef<number>();
+  const notiId = useRef<number | undefined>(undefined);
 
   return (
     <div>

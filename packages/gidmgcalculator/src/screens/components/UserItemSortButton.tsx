@@ -1,5 +1,5 @@
 import { FaSortAmountUpAlt } from "react-icons/fa";
-import { Button } from "rond";
+import { Button } from "@/components/domain";
 
 import type { DbItemSortPayload } from "@Store/userdbSlice/types";
 
@@ -52,7 +52,7 @@ export function UserItemSortButton({ onSelectSort }: UserItemSortButtonProps) {
       className="z-50 left-0 pt-2"
       origin="top left"
       content={({ handleClose }) => (
-        <div className="p-2 rounded-md bg-light-1 text-black space-y-2 shadow-common">
+        <div className="p-2 rounded-md bg-secondary text-foreground flex flex-col gap-2 ">
           {OPTION_GROUPS.map((group) => (
             <OptionGroup
               key={group.value}
@@ -89,7 +89,7 @@ function OptionGroup({ title, value, options, onSelectSort }: OptionGroupProps) 
         {options.map((option) => (
           <div
             key={option.value}
-            className="px-2 py-1 whitespace-nowrap font-medium hover:bg-dark-1 hover:text-light-2 rounded-md"
+            className="px-2 py-1 whitespace-nowrap font-medium hover:bg-card hover:text-foreground rounded-md"
             onClick={() => onSelectSort?.(value, option.value)}
           >
             <span className="whitespace-nowrap">{option.label}</span>

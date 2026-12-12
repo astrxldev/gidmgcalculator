@@ -1,4 +1,4 @@
-import { cn, type ClassValue } from "rond";
+import { cn, type ClassValue } from "@/components/domain";
 
 export type ComparedEntity = {
   label: string;
@@ -12,10 +12,10 @@ type EntityComparerProps = {
 
 export function EntityComparer({ className, items }: EntityComparerProps) {
   return (
-    <div data-slot="entity-comparer" className={cn("space-y-3", className)}>
+    <div data-slot="entity-comparer" className={cn("flex flex-col gap-3", className)}>
       {items.map((item, index) => (
-        <div key={index} className="space-y-2">
-          <p className="mb-1 text-light-2 font-medium">{item.label}</p>
+        <div key={index} className="flex flex-col gap-2">
+          <p className="mb-1 text-foreground font-medium">{item.label}</p>
           {item.children}
         </div>
       ))}

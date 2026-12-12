@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CarouselSpace, Tabs } from "rond";
+import { CarouselSpace, Tabs } from "@/components/domain";
 
 import type { CalcSetupActions } from "@/logic/calculator";
 

@@ -20,7 +20,7 @@ function hasAnyHandler(configs: ShortcutConfigs) {
 
 export function KeyboardShortcutsProvider(props: { children: React.ReactNode }) {
   const shortcutConfigs = useRef<ShortcutConfigs>({});
-  const keydownHandler = useRef<(e: KeyboardEvent) => void>();
+  const keydownHandler = useRef<(e: KeyboardEvent) => void | undefined>(undefined);
 
   const control = useMemo<KeyboardShortcutsControl>(() => {
     const addHandler = (key: string, handler: Handler) => {

@@ -1,0 +1,165 @@
+[
+  {
+    "patch": "3.71.2",
+    "date": "December 7th, 2026",
+    "content": [
+      "Corrected the bonus type of {Anastasya}#[e]'s C2 buff from Stellar Glimmer DMG to Stellar\n\t\t\tGlimmer Crit DMG. Thank you {NecessaryOwn8628}#[u]! "
+    ]
+  },
+  {
+    "patch": "3.71.1",
+    "date": "December 3rd, 2026",
+    "content": [
+      "Corrected the bonus value of {Anastasya}#[e]'s A4 buff. Thank you {culturedoperative}#[u]! "
+    ]
+  },
+  {
+    "patch": "3.71.0",
+    "date": "November 27th, 2026",
+    "content": [
+      "Updated {Anastasya}#[e] (v5).",
+      "Fixed {Anastasya}#[e]'s stellar-conduct/stellar-swirl hits by normal attacks under Honor\n\t\t\tblessing did not benefit from her C2 buff. Thank you {h_k4}#[u]!",
+      "Corrected the bonus type of {Anastasya}#[e]'s A4 buff. Thank you {culturedoperative}#[u]! ",
+      "Fixed {Valeriy}#[e]'s C6 Crit DMG bonus was incorrectly applied to Cryo Stellar-conduct DMG.\n\t\t\tThank you {llllll5433}#[u]! ",
+      "Corrected the description of {Danica}#[e]'s C2 self bonus. Thank you {h_k4}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.70.4",
+    "date": "November 24th, 2026",
+    "content": [
+      "Updated {Anastasya}#[e], {Danica}#[e] (v4)."
+    ]
+  },
+  {
+    "patch": "3.70.3",
+    "date": "November 20th, 2026",
+    "content": [
+      "Fixed input On-field (C1) of {Mitya}#[e]'s Detection Core did not work for Mitya himself.\n\t\t\tThank you {az.imae}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.70.2",
+    "date": "November 19th, 2026",
+    "content": [
+      "Fixed {Danica}#[e]'s C1 did not increase EB bonus max value. Thank you {l3mn1sc4t3}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.70.1",
+    "date": "November 16th, 2026",
+    "content": [
+      "Merged {Danica}#[e]'s C2 buff control into Anchor control.",
+      "Updated {Anastasya}#[e], {Danica}#[e] (v3).",
+      "Added \"On-field\" input to {Mitya}#[e]'s Detection Core control for C1 effect.\n\t\t\tThank you {az.imae}#[u]!",
+      "Fixed artifact {Epochal Advent}#[e]'s 4-set bonus missing cryo stellar swirl crit rate.\n\t\t\tThank you {subject_817}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.70.0",
+    "date": "November 16th, 2026",
+    "content": [
+      "Updated the attack formula so that all Base DMG Multipliers are multicative. This corrected\n\t\t\tcalculations of {Varka}#[e]'s special CA and {Wriothesley}#[e]'s NAs when they're affected by\n\t\t\t2 different Base DMG Multipliers. Thank you {sinbad_dev}#[u], {sam31}#[u], and {dynamicghost_}#[u]!",
+      "Updated some wordings for character modifiers and items.",
+      "Fixed {Anastasya}#[e]'s C6 buff under Honor Blessing was not applied. Thank you {kaelios}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.69.1",
+    "date": "November 13th, 2026",
+    "content": [
+      "Added Stellar-Conduct state control to {Wriothesley}#[e].",
+      "Corrected calculations on {Wriothesley}#[e]'s Stellar-Conduct DMG. Thank you {sinbad_dev}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.69.0",
+    "date": "November 11th, 2026",
+    "content": [
+      "Fixed {Mavuika}#[e]'s C2 Base ATK bonus was applied after ATK% bonuses. Thank you {t0kich0}#[u]!",
+      "Merged 2 debuff controls of {Odette}#[e]'s C2 into 1."
+    ]
+  },
+  {
+    "patch": "3.68.0",
+    "date": "November 9th, 2026",
+    "content": [
+      "Updated {Anastasya}#[e] (v2), added C6 calculations and effects.",
+      "Fixed State controls lost inputs when saved or share the setup. Re-save/re-share it to include\n\t\t\tthem again. Thank you {xna0241}#[u]!",
+      "Corrected the bonus type of {Anastasya}#[e]'s Palestar Crown [~EB]. Thank you {hyrouzen}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.67.0",
+    "date": "November 8th, 2026",
+    "content": [
+      "Added character {Anastasya}#[e].",
+      "Added artifact sets {Epochal Advent}#[e], {Empyrean Sojourn}#[e]."
+    ]
+  },
+  {
+    "patch": "3.66.0",
+    "date": "November 7th, 2026",
+    "content": [
+      "Added a way to reference a character's buff control from other modifier controls.",
+      "Added character {Danica}#[e].",
+      "Added weapons {Torrents of Spring}#[e] (claymore), {Silverdawn}#[e] (bow),\n\t\t\t{Blazing Lionfang}#[e] (claymore)."
+    ]
+  },
+  {
+    "patch": "3.65.3",
+    "date": "November 2nd, 2026",
+    "content": [
+      "Corrected {Winter's Heavy Heart}#[e]'s (catalyst) Stellar Glimmer DMG bonus when in R:SG.\n\t\t\tAlso updated its description. Thank you {dosquet1108}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.65.2",
+    "date": "October 28th, 2026",
+    "content": [
+      "Fixed teammate innate self buffs were applied to the main character. Thank you {fooflie}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.65.1",
+    "date": "October 27th, 2026",
+    "content": [
+      "Fixed inputs on weapon buff controls did not work. Thank you {as_2024}#[u]!",
+      "Fixed inputs on Stellar Vortex did not work. Thank you {diordean_74942}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.65.0",
+    "date": "October 26th, 2026",
+    "content": [
+      "Added a feature where teammates can buff the main character via team-wide innate buffs\n\t\t\t(buffs that do not need activating).",
+      "Stopped custom handling talent level bonuses from {Tartaglia}#[e] and {Skirk}#[e] passives.\n\t\t\tTurned them into team-wide innate buffs instead.",
+      "Fixed Cryo resonance's Crit Rate bonus was not applied to nature reaction DMG that can crit.\n\t\t\tThank you {diordean_74942}#[u]!",
+      "Corrected the buff type of {Vodyanitsa}#[e]'s Song of Ages Past [~ES] towards her EB DMG.\n\t\t\tThank you {jno4869}#[u]!",
+      "Fixed {Vodyanitsa}#[e]'s Solo & Concerto stacks were not applied to nature Stellar Swirl &\n\t\t\tStellar Vortex DMG. Thank you {diordean_74942}#[u]!",
+      "Minor UI updates."
+    ]
+  },
+  {
+    "patch": "3.64.4",
+    "date": "October 15th, 2026",
+    "content": [
+      "Updated {Mitya}#[e].",
+      "Fixed {New Bough}#[e]'s EM buff was merged with R:SC buff. Thank you {diordean_74942}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.64.3",
+    "date": "October 14th, 2026",
+    "content": [
+      "Fixed {Breezeborne Refrain}#[e]'s buff could stack. Thank you {culturedoperative}#[u]!"
+    ]
+  },
+  {
+    "patch": "3.64.2",
+    "date": "October 12th, 2026",
+    "content": [
+      "Updated characters: {Mitya}#[e], {Valeriy}#[e]."
+    ]
+  }
+]

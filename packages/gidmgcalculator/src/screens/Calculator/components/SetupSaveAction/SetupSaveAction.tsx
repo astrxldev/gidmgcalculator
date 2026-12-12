@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Array_ } from "ron-utils";
-import { ExactOmit, ExclamationCircleSvg, Modal } from "rond";
+import { ExactOmit, ExclamationCircleSvg, Modal } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 
@@ -29,7 +29,7 @@ export function SetupSaveAction({ setupId, ...props }: SetupSaveActionProps) {
     <ModalAction
       title="Save setup"
       preset="small"
-      className="bg-dark-1"
+      className="bg-card"
       content={(_, setOpen) => <SetupSave setupId={setupId} onCancel={() => setOpen(false)} />}
       {...props}
     />
@@ -64,11 +64,11 @@ function SetupSave({ setupId, onCancel }: SetupSaveProps) {
   if (snapshot.isError) {
     return (
       <div>
-        <div className="text-lg text-danger-2 flex items-center gap-2">
+        <div className="text-lg text-destructive flex items-center gap-2">
           <ExclamationCircleSvg />
           <span className="font-semibold">Cannot save setup.</span>
         </div>
-        <ul className="mt-2 pl-4 text-sm list-disc space-y-1">
+        <ul className="mt-2 pl-4 text-sm list-disc flex flex-col gap-1">
           {snapshot.errors.map((error) => (
             <li key={error.code}>{error.message}</li>
           ))}

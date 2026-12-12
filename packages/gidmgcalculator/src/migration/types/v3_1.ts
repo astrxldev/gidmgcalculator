@@ -1,4 +1,4 @@
-import type { ExactOmit } from "rond";
+import type { ExactOmit } from "@/components/domain";
 
 import type {
   AttackElement,

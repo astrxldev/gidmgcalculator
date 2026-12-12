@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useElementSize } from "rond";
+import { useElementSize } from "@/components/domain";
 
 import type { Artifact } from "@/models/Artifact";
 import type { ArtifactGear } from "@/models/ArtifactGear";
@@ -44,10 +44,10 @@ export function SelectArtifactView({ artifact, currentAtfGear, actions }: Select
             right: "calc(100% - 1rem)",
           }}
         >
-          <div className="w-64 pr-2 pb-2 h-full flex flex-col bg-dark-1 rounded-l-lg">
+          <div className="w-64 pr-2 pb-2 h-full flex flex-col bg-card rounded-l-lg">
             <ArtifactCard mutable={false} artifact={currentPiece} />
 
-            <p className="mt-4 text-center text-heading">Current equipment</p>
+            <p className="mt-4 text-center text-foreground">Current equipment</p>
           </div>
         </div>
       )}

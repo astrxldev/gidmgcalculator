@@ -5,10 +5,10 @@ import { HighlightText } from "@/components/Text";
 
 export function Tips() {
   return (
-    <ul className="pl-4 pr-2 list-disc space-y-1 contains-inline-svg">
+    <ul className="pl-4 pr-2 list-disc flex flex-col gap-1 contains-inline-svg">
       <li>
         <HighlightText>Update setups</HighlightText>: When you press <FaWrench /> on a saved setup,
-        you're pushing a <span className="text-danger-2">copy</span> of it to the Calculator, so
+        you're pushing a <span className="text-destructive">copy</span> of it to the Calculator, so
         don't forget to save the modified copy if you want to apply the changes to that setup.
       </li>
       <li>

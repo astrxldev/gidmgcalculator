@@ -12,7 +12,7 @@ type GearsDetailState = {
 };
 
 type RenderGearsOverview = (
-  options?: Pick<GearsOverviewProps, "className" | "style">
+  options?: Pick<GearsOverviewProps, "className" | "style">,
 ) => React.ReactNode;
 
 type RenderGearsDetail = (options?: Pick<GearsDetailProps, "showCloseBtn">) => React.ReactNode;

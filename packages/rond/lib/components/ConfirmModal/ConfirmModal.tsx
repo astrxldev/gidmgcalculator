@@ -4,7 +4,7 @@ import type { ModalActionsProps } from "../Modal/modal-components";
 
 export type ConfirmModalBodyProps = Omit<ModalActionsProps, "className" | "justify" | "formId"> & {
   danger?: boolean;
-  message: string | JSX.Element;
+  message: string | React.JSX.Element;
 };
 
 const ConfirmModalBody = ({ message, ...actionsProps }: ConfirmModalBodyProps) => {

@@ -1,6 +1,6 @@
 import { ReactElement } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { LoadingPlate, WarehouseLayout } from "rond";
+import { LoadingPlate, WarehouseLayout } from "@/components/domain";
 
 import { selectAppReady, useUIStore } from "@Store/ui";
 import { WarehouseError } from "./WarehouseError";

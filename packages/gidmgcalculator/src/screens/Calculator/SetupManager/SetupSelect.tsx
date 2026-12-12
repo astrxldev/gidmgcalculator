@@ -1,8 +1,9 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { ComponentProps, useId, useState } from "react";
 import { FaBalanceScaleLeft, FaCopy, FaSave, FaShareAlt } from "react-icons/fa";
 import { SiTarget } from "react-icons/si";
 import { Array_, Object_ } from "ron-utils";
-import { ClassValue, clsx, ConfirmModal, TrashCanSvg } from "rond";
+import { ClassValue, clsx, ConfirmModal, TrashCanSvg } from "@/components/domain";
 
 import { SETUP_PORTER_MODAL_PROPS } from "@/components/SetupPorters";
 import { MAX_CALC_SETUPS } from "@/constants/config";
@@ -109,7 +110,7 @@ export function SetupSelect() {
           </Action>
 
           <Action
-            className="text-xlp"
+            className="text-xl"
             active={comparedIds.includes(setup.ID)}
             disabled={setupManagers.length < 2}
             onClick={handleToggleCompared(setup.ID)}
@@ -118,7 +119,7 @@ export function SetupSelect() {
           </Action>
 
           <Action
-            className="text-xlp"
+            className="text-xl"
             active={setup.ID === standardId}
             disabled={comparedIds.length < 2 || !comparedIds.includes(setup.ID)}
             onClick={handleSelectStandard(setup.ID)}
@@ -163,15 +164,11 @@ type ActionProps = Omit<ComponentProps<"button">, "className"> & {
 
 function Action({ className, danger, active, ...rest }: ActionProps) {
   return (
-    <button
+    <UiButton
+      variant={danger ? "destructive" : active ? "secondary" : "ghost"}
       type="button"
       className={clsx(
-        "size-9 border-l border-b border-white flex-center shrink-0 disabled:bg-light-4 disabled:text-black",
-        {
-          "bg-active": active,
-          "hover:bg-primary-1": !active && !danger,
-          "hover:bg-danger-1 hover:text-light-1": danger,
-        },
+        "size-9 flex-center shrink-0",
         className,
       )}
       {...rest}

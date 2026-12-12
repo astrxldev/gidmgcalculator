@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from "react";
-import { ButtonGroup, clsx, type ButtonGroupItem, type ClassValue } from "rond";
+import { ButtonGroup, clsx, type ButtonGroupItem, type ClassValue } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import { OwnerLabel } from "../OwnerLabel";
@@ -37,9 +37,9 @@ export function WeaponCard<T extends Weapon>({
       <div
         data-slot="weapon-card"
         className={clsx(
-          "grow hide-scrollbar bg-dark-1 flex flex-col",
+          "grow hide-scrollbar bg-card flex flex-col",
           withGutter && "p-4 rounded-lg",
-          className
+          className,
         )}
         style={style}
       >

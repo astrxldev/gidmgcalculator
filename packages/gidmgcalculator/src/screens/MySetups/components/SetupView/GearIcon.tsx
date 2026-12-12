@@ -1,4 +1,5 @@
-import { clsx } from "rond";
+import { Button as UiButton } from "@/components/ui/button";
+import { clsx } from "@/components/domain";
 
 import { GenshinImage } from "@/components/GenshinImage";
 
@@ -10,15 +11,16 @@ type GearIconProps = {
 
 export function GearIcon({ item, disabled, onClick }: GearIconProps) {
   return (
-    <button
+    <UiButton
+      variant="ghost"
       className={clsx(
         `w-16 h-16 p-1 rounded flex bg-gradient-${item.rarity}`,
-        onClick && !disabled ? "glow-on-hover" : "cursor-default opacity-50",
+        onClick && !disabled ? "" : "cursor-default",
       )}
       disabled={disabled}
       onClick={onClick}
     >
       <GenshinImage className="size-full" src={item.icon} fallbackCls="p-3" />
-    </button>
+    </UiButton>
   );
 }

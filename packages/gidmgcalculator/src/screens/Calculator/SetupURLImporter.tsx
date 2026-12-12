@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { message } from "rond";
+import { message } from "@/components/domain";
 
 import { useSearchParams } from "@/lib/router";
 import { decodeSetup } from "@/logic/setupCodec";

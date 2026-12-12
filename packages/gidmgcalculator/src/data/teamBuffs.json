@@ -1,0 +1,131 @@
+[
+  {
+    "id": 1,
+    "src": "Moonsign Ascendant Gleam",
+    "description": "For 20s after a non-Moonsign member casts an ES or EB, increases all members'\n\t\t{Lunar Reaction DMG}#[k] based on the caster's Elemental Type and Stat, up to {36%}#[m], cannot stack.\n    <br>• Pyro / Electro / Cryo: 0.9% for every 100 ATK\n    <br>• Hydro: 0.6% for every 1,000 Max HP\n    <br>• Geo: 1% for every 100 DEF\n    <br>• Anemo / Dendro: 2.25% for every 100 EM",
+    "inputConfigs": [
+      {
+        "type": "ELEMENTAL",
+        "label": "Caster's Element"
+      },
+      {
+        "type": "TEXT",
+        "label": "Caster's Stat",
+        "max": 99999
+      }
+    ],
+    "effects": [
+      {
+        "checkAny": [
+          {
+            "checkInput": 0
+          },
+          {
+            "checkInput": 2
+          },
+          {
+            "checkInput": 3
+          }
+        ],
+        "value": 0.009,
+        "stacks": {
+          "type": "INPUT",
+          "index": 1
+        },
+        "max": 36,
+        "target": {
+          "module": [
+            "lunarCharged",
+            "lunarBloom",
+            "lunarCryst"
+          ],
+          "path": "pct_"
+        }
+      },
+      {
+        "checkInput": 1,
+        "value": 0.0006,
+        "stacks": {
+          "type": "INPUT",
+          "index": 1
+        },
+        "max": 36,
+        "target": {
+          "module": [
+            "lunarCharged",
+            "lunarBloom",
+            "lunarCryst"
+          ],
+          "path": "pct_"
+        }
+      },
+      {
+        "checkInput": 4,
+        "value": 0.01,
+        "stacks": {
+          "type": "INPUT",
+          "index": 1
+        },
+        "max": 36,
+        "target": {
+          "module": [
+            "lunarCharged",
+            "lunarBloom",
+            "lunarCryst"
+          ],
+          "path": "pct_"
+        }
+      },
+      {
+        "checkAny": [
+          {
+            "checkInput": 5
+          },
+          {
+            "checkInput": 6
+          }
+        ],
+        "value": 0.0225,
+        "stacks": {
+          "type": "INPUT",
+          "index": 1
+        },
+        "max": 36,
+        "target": {
+          "module": [
+            "lunarCharged",
+            "lunarBloom",
+            "lunarCryst"
+          ],
+          "path": "pct_"
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "src": "Gleaming Moon",
+    "description": "All members' {Lunar reaction DMG}#[k] is increased by {10%}#[v] for each different Gleaming Moon\n    effect the party has.",
+    "inputConfigs": [
+      {
+        "type": "STACKS",
+        "label": "Gleaming Moon effects",
+        "max": 2
+      }
+    ],
+    "effects": {
+      "value": 10,
+      "stacks": {
+        "type": "INPUT"
+      },
+      "target": {
+        "module": [
+          "lunarCharged",
+          "lunarBloom",
+          "lunarCryst"
+        ],
+        "path": "pct_"
+      }
+    }
+  }
+]

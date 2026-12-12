@@ -7,10 +7,11 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
+import { fileURLToPath } from "node:url";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["**/dist/**", "**/.next/**", "**/.cache/**", "**/playwright-report/**", "**/test-results/**", "**/next-env.d.ts"]),
   storybook.configs["flat/recommended"],
   {
     files: ["packages/**/*.{ts,tsx}"],
@@ -45,6 +46,16 @@ export default defineConfig([
       "prefer-const": "warn",
       "react-hooks/exhaustive-deps": "off",
       "react-refresh/only-export-components": "warn",
+    },
+  },
+  {
+    files: ["packages/gidmgcalculator/e2e/**/*.ts", "packages/gidmgcalculator/unit-test/**/*.ts", "packages/gidmgcalculator/*.config.ts"],
+    languageOptions: {
+      parserOptions: {
+        projectService: false,
+        project: ["./packages/gidmgcalculator/tsconfig.test.json"],
+        tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)),
+      },
     },
   },
 ]);

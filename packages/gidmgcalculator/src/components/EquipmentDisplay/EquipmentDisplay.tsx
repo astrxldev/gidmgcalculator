@@ -1,4 +1,4 @@
-import { clsx, ItemCase, type ClassValue } from "rond";
+import { clsx, ItemCase, type ClassValue } from "@/components/domain";
 
 import type { ArtifactType } from "@/types";
 
@@ -24,7 +24,7 @@ export type EquipmentDisplayProps = Pick<ItemThumbProps, "muted" | "compact" | "
 
 export function EquipmentDisplay(props: EquipmentDisplayProps) {
   const { weapon, atfGear, selectedType, muted, showOwner, fillable, compact } = props;
-  const EmptyWrap: keyof JSX.IntrinsicElements = fillable ? "button" : "div";
+  const EmptyWrap: keyof React.JSX.IntrinsicElements = fillable ? "button" : "div";
 
   return (
     <div className={clsx("flex flex-wrap", props.className)} style={props.style}>
@@ -88,8 +88,8 @@ export function EquipmentDisplay(props: EquipmentDisplayProps) {
           <div key={slot.type} className="p-1.5 w-1/3" style={{ minHeight: compact ? 84 : 124 }}>
             <EmptyWrap
               className={clsx(
-                "p-4 w-full h-full flex-center rounded bg-dark-3",
-                fillable && "glow-on-hover",
+                "p-4 w-full h-full flex-center rounded bg-secondary",
+                fillable && "",
               )}
               onClick={fillable ? () => props.onFillAtfSlot?.(slot.type) : undefined}
             >

@@ -21,14 +21,12 @@ export function BuffElement() {
       polestarProc={elmtEvent.polestarProc}
       polestarCount={elmtEvent.polestarCount}
     />,
-    <StellarVortexCtrl
-      vortexLv={elmtEvent.vortexLv}
-    />,
+    <StellarVortexCtrl vortexLv={elmtEvent.vortexLv} />,
   ];
 
   if (["pyro", "cryo", "hydro", "electro", "dendro"].includes(vision)) {
     nodes.push(
-      <div className="space-y-3">
+      <div className="flex flex-col gap-3">
         <AttackReactionCtrl
           configType="reaction"
           attackElmt={vision}
@@ -51,7 +49,7 @@ export function BuffElement() {
     <div className="pt-2">
       {nodes.map((node, index) => (
         <Fragment key={index}>
-          {index ? <div className="mx-auto my-3 w-1/2 h-px bg-dark-3" /> : null}
+          {index ? <div className="mx-auto my-3 w-1/2 h-px bg-secondary" /> : null}
           {node}
         </Fragment>
       ))}

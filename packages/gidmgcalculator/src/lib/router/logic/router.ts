@@ -10,8 +10,18 @@ import {
   toPathSegments,
 } from "../utils";
 
-let pathname = window.location.pathname;
-let searchParams = getSearchParams();
+let pathname = "/";
+let searchParams: SearchParams = {};
+let navigateNext: ((url: string, replace: boolean) => void) | undefined;
+export function bindNavigation(navigate: typeof navigateNext) {
+  navigateNext = navigate;
+  return () => {
+    navigateNext = undefined;
+  };
+}
+export function syncLocation(path: string, search: SearchParams) {
+  handleNewLocation(path, search);
+}
 
 const pathnameSubject = new Subject<string>();
 const searchParamsSubject = new Subject<SearchParams>();
@@ -64,7 +74,6 @@ type NavigateParams = {
 export function navigate(params: NavigateParams) {
   const { search = {}, replaceHistory = false } = params;
   const replaceSearch = params.to ? true : params.replaceSearch;
-  const { origin } = window.location;
 
   const newSearchParams = replaceSearch
     ? search
@@ -73,17 +82,13 @@ export function navigate(params: NavigateParams) {
         ...search,
       };
 
-  const isNewLocation = handleNewLocation(params.to || window.location.pathname, newSearchParams);
+  const targetPath = params.to || pathname;
+  const isNewLocation = targetPath !== pathname || !isEqual(searchParams, newSearchParams);
 
   if (isNewLocation) {
-    const searchString = objectToSearchString(searchParams);
-    const newFullpath = pathname + (searchString ? `?${searchString}` : "");
-
-    if (replaceHistory) {
-      window.history.replaceState(null, "", origin + newFullpath);
-    } else {
-      window.history.pushState(null, "", origin + newFullpath);
-    }
+    const searchString = objectToSearchString(newSearchParams);
+    const newFullpath = targetPath + (searchString ? `?${searchString}` : "");
+    navigateNext?.(newFullpath, replaceHistory);
 
     return true;
   }
@@ -104,7 +109,7 @@ type SetSearchParamsOptions = {
 
 export function setSearchParams<T extends SearchParams = SearchParams>(
   params: T | null,
-  options: SetSearchParamsOptions = {}
+  options: SetSearchParamsOptions = {},
 ) {
   return navigate({
     search: params || {},

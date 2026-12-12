@@ -52,7 +52,7 @@ export function useLayoutProps(comparedIds: number[]): UseLayoutPropsReturn {
           return (
             <div className="flex flex-col items-center">
               <span>{text}</span>
-              <span className="px-1 rounded-sm text-xs font-bold text-secondary-1">
+              <span className="px-1 rounded-sm text-xs font-bold text-muted-foreground">
                 Lv.{talentLevel}
               </span>
             </div>

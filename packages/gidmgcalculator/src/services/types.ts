@@ -1,5 +1,5 @@
-export type StandardResponse<T> = Promise<{
+export type StandardResponse<T> = {
   code: number;
   message?: string;
   data: T | null;
-}>;
+};

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Modal } from "rond";
+import { Modal } from "@/components/domain";
 
 import type { AppCharacter, DbCharacter } from "@/types";
 

@@ -1,5 +1,5 @@
 import { RefCallback, useRef, useState } from "react";
-import { CarouselSpace, notification } from "rond";
+import { CarouselSpace, notification } from "@/components/domain";
 
 import type { SaveOutput, SavingSteps } from "./types";
 

@@ -40,7 +40,7 @@ export function ActiveCharProvider(props: { children: React.ReactNode }) {
 
   return (
     <div className="pt-8">
-      <p className="text-center text-lg text-light-hint">No characters found</p>
+      <p className="text-center text-lg text-muted-foreground">No characters found</p>
     </div>
   );
 }

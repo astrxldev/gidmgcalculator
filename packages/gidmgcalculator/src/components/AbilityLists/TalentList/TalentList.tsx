@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaInfo } from "react-icons/fa";
-import { Button, CarouselSpace, type ClassValue, VersatileSelect } from "rond";
+import { Button, CarouselSpace, type ClassValue, VersatileSelect } from "@/components/domain";
 
 import type { Character } from "@/models";
 import type { ElementType, LevelableTalentType } from "@/types";
@@ -46,7 +46,7 @@ export function TalentList({
 
   return (
     <CarouselSpace current={atDetail ? 1 : 0} className={className}>
-      <div className="h-full hide-scrollbar flex flex-col space-y-3">
+      <div className="h-full hide-scrollbar flex flex-col flex flex-col gap-3">
         {LEVELABLE_TALENT_TYPES.map((talentType, index) => {
           const talent = activeTalents[talentType];
           if (!talent) return null;
@@ -58,7 +58,7 @@ export function TalentList({
           const levelNode = mutable ? (
             <VersatileSelect
               title="Select Level"
-              className={`w-12 ${elmtText} font-bold`}
+              className={"w-12 "}
               value={character[talentType]}
               transparent
               options={genSequentialOptions(10)}
@@ -156,7 +156,7 @@ function TalentItem({
         </div>
 
         <Button
-          className="ml-auto shrink-0 hover:bg-primary-1"
+          className="ml-auto shrink-0"
           size="small"
           icon={<FaInfo />}
           onClick={onSeeDetail}

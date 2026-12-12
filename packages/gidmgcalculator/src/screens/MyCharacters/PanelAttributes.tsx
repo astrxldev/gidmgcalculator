@@ -1,4 +1,4 @@
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 import { AttributeTable } from "@/components/AttributeTable";
 import { CharacterIntro } from "@/components/CharacterIntro";

@@ -1,0 +1,917 @@
+{
+  "version": "7.2.54",
+  "characters": {
+    "1": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "2": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qin.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qin.webp",
+      "gameId": "10000003"
+    },
+    "3": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sucrose.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sucrose.webp",
+      "gameId": "10000043"
+    },
+    "4": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chongyun.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chongyun.webp",
+      "gameId": "10000036"
+    },
+    "5": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kaeya.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kaeya.webp",
+      "gameId": "10000015"
+    },
+    "6": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Beidou.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Beidou.webp",
+      "gameId": "10000024"
+    },
+    "7": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qiqi.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qiqi.webp",
+      "gameId": "10000035"
+    },
+    "8": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Fischl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Fischl.webp",
+      "gameId": "10000031"
+    },
+    "9": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Keqing.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Keqing.webp",
+      "gameId": "10000042"
+    },
+    "10": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lisa.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lisa.webp",
+      "gameId": "10000006"
+    },
+    "11": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Razor.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Razor.webp",
+      "gameId": "10000020"
+    },
+    "12": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "13": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ningguang.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ningguang.webp",
+      "gameId": "10000027"
+    },
+    "14": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Noel.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Noel.webp",
+      "gameId": "10000034"
+    },
+    "15": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Barbara.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Barbara.webp",
+      "gameId": "10000014"
+    },
+    "16": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mona.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mona.webp",
+      "gameId": "10000041"
+    },
+    "17": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xingqiu.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xingqiu.webp",
+      "gameId": "10000025"
+    },
+    "18": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ambor.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ambor.webp",
+      "gameId": "10000021"
+    },
+    "19": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Bennett.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Bennett.webp",
+      "gameId": "10000032"
+    },
+    "20": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Diluc.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Diluc.webp",
+      "gameId": "10000016"
+    },
+    "21": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xiangling.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xiangling.webp",
+      "gameId": "10000023"
+    },
+    "22": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Venti.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Venti.webp",
+      "gameId": "10000022"
+    },
+    "23": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Klee.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Klee.webp",
+      "gameId": "10000029"
+    },
+    "24": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Diona.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Diona.webp",
+      "gameId": "10000039"
+    },
+    "25": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Zhongli.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Zhongli.webp",
+      "gameId": "10000030"
+    },
+    "26": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Tartaglia.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Tartaglia.webp",
+      "gameId": "10000033"
+    },
+    "27": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xinyan.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xinyan.webp",
+      "gameId": "10000044"
+    },
+    "28": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ganyu.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ganyu.webp",
+      "gameId": "10000037"
+    },
+    "29": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Albedo.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Albedo.webp",
+      "gameId": "10000038"
+    },
+    "30": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xiao.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xiao.webp",
+      "gameId": "10000026"
+    },
+    "31": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Hutao.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Hutao.webp",
+      "gameId": "10000046"
+    },
+    "32": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Rosaria.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Rosaria.webp",
+      "gameId": "10000045"
+    },
+    "33": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Eula.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Eula.webp",
+      "gameId": "10000051"
+    },
+    "34": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Feiyan.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Feiyan.webp",
+      "gameId": "10000048"
+    },
+    "35": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kazuha.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kazuha.webp",
+      "gameId": "10000047"
+    },
+    "36": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sayu.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sayu.webp",
+      "gameId": "10000053"
+    },
+    "37": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ayaka.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ayaka.webp",
+      "gameId": "10000002"
+    },
+    "38": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yoimiya.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yoimiya.webp",
+      "gameId": "10000049"
+    },
+    "39": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Aloy.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Aloy.webp",
+      "gameId": "10000062"
+    },
+    "40": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Shougun.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Shougun.webp",
+      "gameId": "10000052"
+    },
+    "41": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sara.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sara.webp",
+      "gameId": "10000056"
+    },
+    "42": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kokomi.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kokomi.webp",
+      "gameId": "10000054"
+    },
+    "43": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Tohma.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Tohma.webp",
+      "gameId": "10000050"
+    },
+    "44": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Gorou.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Gorou.webp",
+      "gameId": "10000055"
+    },
+    "45": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Itto.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Itto.webp",
+      "gameId": "10000057"
+    },
+    "46": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "47": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Shenhe.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Shenhe.webp",
+      "gameId": "10000063"
+    },
+    "48": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yunjin.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yunjin.webp",
+      "gameId": "10000064"
+    },
+    "49": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yae.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yae.webp",
+      "gameId": "10000058"
+    },
+    "50": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ayato.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ayato.webp",
+      "gameId": "10000066"
+    },
+    "51": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yelan.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yelan.webp",
+      "gameId": "10000060"
+    },
+    "52": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Shinobu.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Shinobu.webp",
+      "gameId": "10000065"
+    },
+    "53": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Heizo.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Heizo.webp",
+      "gameId": "10000059"
+    },
+    "54": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Tighnari.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Tighnari.webp",
+      "gameId": "10000069"
+    },
+    "55": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Collei.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Collei.webp",
+      "gameId": "10000067"
+    },
+    "56": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Dori.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Dori.webp",
+      "gameId": "10000068"
+    },
+    "57": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "58": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Candace.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Candace.webp",
+      "gameId": "10000072"
+    },
+    "59": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Cyno.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Cyno.webp",
+      "gameId": "10000071"
+    },
+    "60": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nilou.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nilou.webp",
+      "gameId": "10000070"
+    },
+    "61": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Layla.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Layla.webp",
+      "gameId": "10000074"
+    },
+    "62": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nahida.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nahida.webp",
+      "gameId": "10000073"
+    },
+    "63": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Wanderer.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Wanderer.webp",
+      "gameId": "10000075"
+    },
+    "64": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Faruzan.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Faruzan.webp",
+      "gameId": "10000076"
+    },
+    "65": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Alhatham.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Alhatham.webp",
+      "gameId": "10000078"
+    },
+    "66": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yaoyao.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yaoyao.webp",
+      "gameId": "10000077"
+    },
+    "67": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mika.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mika.webp",
+      "gameId": "10000080"
+    },
+    "68": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Dehya.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Dehya.webp",
+      "gameId": "10000079"
+    },
+    "69": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kaveh.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kaveh.webp",
+      "gameId": "10000081"
+    },
+    "70": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Baizhuer.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Baizhuer.webp",
+      "gameId": "10000082"
+    },
+    "71": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Momoka.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Momoka.webp",
+      "gameId": "10000061"
+    },
+    "72": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Linette.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Linette.webp",
+      "gameId": "10000083"
+    },
+    "73": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Liney.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Liney.webp",
+      "gameId": "10000084"
+    },
+    "74": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Freminet.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Freminet.webp",
+      "gameId": "10000085"
+    },
+    "75": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "76": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Wriothesley.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Wriothesley.webp",
+      "gameId": "10000086"
+    },
+    "77": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Neuvillette.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Neuvillette.webp",
+      "gameId": "10000087"
+    },
+    "78": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Furina.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Furina.webp",
+      "gameId": "10000089"
+    },
+    "79": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Charlotte.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Charlotte.webp",
+      "gameId": "10000088"
+    },
+    "80": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Navia.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Navia.webp",
+      "gameId": "10000091"
+    },
+    "81": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chevreuse.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chevreuse.webp",
+      "gameId": "10000090"
+    },
+    "82": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Liuyun.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Liuyun.webp",
+      "gameId": "10000093"
+    },
+    "83": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Gaming.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Gaming.webp",
+      "gameId": "10000092"
+    },
+    "84": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chiori.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chiori.webp",
+      "gameId": "10000094"
+    },
+    "85": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Arlecchino.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Arlecchino.webp",
+      "gameId": "10000096"
+    },
+    "86": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Clorinde.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Clorinde.webp",
+      "gameId": "10000098"
+    },
+    "87": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sigewinne.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sigewinne.webp",
+      "gameId": "10000095"
+    },
+    "88": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sethos.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sethos.webp",
+      "gameId": "10000097"
+    },
+    "89": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Emilie.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Emilie.webp",
+      "gameId": "10000099"
+    },
+    "90": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kachina.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kachina.webp",
+      "gameId": "10000100"
+    },
+    "91": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mualani.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mualani.webp",
+      "gameId": "10000102"
+    },
+    "92": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kinich.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kinich.webp",
+      "gameId": "10000101"
+    },
+    "93": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xilonen.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xilonen.webp",
+      "gameId": "10000103"
+    },
+    "94": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chasca.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chasca.webp",
+      "gameId": "10000104"
+    },
+    "95": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Olorun.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Olorun.webp",
+      "gameId": "10000105"
+    },
+    "96": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lanyan.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lanyan.webp",
+      "gameId": "10000108"
+    },
+    "97": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Citlali.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Citlali.webp",
+      "gameId": "10000107"
+    },
+    "98": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mavuika.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mavuika.webp",
+      "gameId": "10000106"
+    },
+    "99": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "100": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mizuki.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mizuki.webp",
+      "gameId": "10000109"
+    },
+    "101": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Iansan.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Iansan.webp",
+      "gameId": "10000110"
+    },
+    "102": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Varesa.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Varesa.webp",
+      "gameId": "10000111"
+    },
+    "103": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Escoffier.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Escoffier.webp",
+      "gameId": "10000112"
+    },
+    "104": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ifa.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ifa.webp",
+      "gameId": "10000113"
+    },
+    "105": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_SkirkNew.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_SkirkNew.webp",
+      "gameId": "10000114"
+    },
+    "106": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Dahlia.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Dahlia.webp",
+      "gameId": "10000115"
+    },
+    "107": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ineffa.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ineffa.webp",
+      "gameId": "10000116"
+    },
+    "108": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lauma.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lauma.webp",
+      "gameId": "10000119"
+    },
+    "109": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Flins.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Flins.webp",
+      "gameId": "10000120"
+    },
+    "110": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Aino.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Aino.webp",
+      "gameId": "10000121"
+    },
+    "111": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nefer.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nefer.webp",
+      "gameId": "10000122"
+    },
+    "112": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Jahoda.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Jahoda.webp",
+      "gameId": "10000124"
+    },
+    "113": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Columbina.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Columbina.webp",
+      "gameId": "10000125"
+    },
+    "114": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Zibai.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Zibai.webp",
+      "gameId": "10000126"
+    },
+    "115": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Illuga.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Illuga.webp",
+      "gameId": "10000127"
+    },
+    "116": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Durin.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Durin.webp",
+      "gameId": "10000123"
+    },
+    "117": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Varka.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Varka.webp",
+      "gameId": "10000128"
+    },
+    "118": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Linnea.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Linnea.webp",
+      "gameId": "10000130"
+    },
+    "119": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Prune.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Prune.webp",
+      "gameId": "10000132"
+    },
+    "120": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lohen.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lohen.webp",
+      "gameId": "10000129"
+    },
+    "121": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nicole.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nicole.webp",
+      "gameId": "10000131"
+    },
+    "122": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_MarionetteNew.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_MarionetteNew.webp",
+      "gameId": "10000133"
+    },
+    "123": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Odette.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Odette.webp",
+      "gameId": "10000150"
+    },
+    "124": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Alyosha.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Alyosha.webp",
+      "gameId": "10000148"
+    },
+    "125": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    },
+    "126": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Vodyanitsa.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Vodyanitsa.webp",
+      "gameId": "10000140"
+    },
+    "127": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Vesna.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Vesna.webp",
+      "gameId": "10000143"
+    },
+    "128": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Valeriy.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Valeriy.webp",
+      "gameId": "10000137"
+    },
+    "129": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mitya.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mitya.webp",
+      "gameId": "10000136"
+    },
+    "130": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Danica.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Danica.webp",
+      "gameId": "10000147"
+    },
+    "131": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Anastasya.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Anastasya.webp",
+      "gameId": "10000149"
+    }
+  },
+  "sources": {
+    "a/a5/Aether_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerBoy.webp",
+    "0/05/Aether_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerBoy.webp",
+    "9/9c/Lumine_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+    "9/9a/Lumine_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp",
+    "3/30/Albedo_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Albedo.webp",
+    "3/34/Albedo_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Albedo.webp",
+    "e/e5/Aloy_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Aloy.webp",
+    "4/46/Aloy_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Aloy.webp",
+    "5/59/Traveler_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+    "7/75/Amber_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ambor.webp",
+    "0/07/Amber_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ambor.webp",
+    "1/1d/Alyosha_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Alyosha.webp",
+    "f/fb/Alyosha_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Alyosha.webp",
+    "2/2c/Alhaitham_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Alhatham.webp",
+    "c/cb/Alhaitham_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Alhatham.webp",
+    "a/a3/Aino_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Aino.webp",
+    "c/c4/Aino_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Aino.webp",
+    "https://gi.cdn.ronqueroc.com/characters/131.png": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Anastasya.webp",
+    "6/6a/Barbara_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Barbara.webp",
+    "3/39/Barbara_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Barbara.webp",
+    "9/9a/Arlecchino_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Arlecchino.webp",
+    "2/2b/Arlecchino_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Arlecchino.webp",
+    "2/27/Kamisato_Ayato_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ayato.webp",
+    "2/2c/Kamisato_Ayato_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ayato.webp",
+    "5/51/Kamisato_Ayaka_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ayaka.webp",
+    "2/2b/Kamisato_Ayaka_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ayaka.webp",
+    "c/cb/Baizhu_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Baizhuer.webp",
+    "f/f9/Baizhu_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Baizhuer.webp",
+    "d/dd/Candace_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Candace.webp",
+    "7/7f/Candace_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Candace.webp",
+    "d/d2/Charlotte_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Charlotte.webp",
+    "8/81/Charlotte_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Charlotte.webp",
+    "e/e1/Beidou_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Beidou.webp",
+    "8/84/Beidou_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Beidou.webp",
+    "8/8a/Chevreuse_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chevreuse.webp",
+    "5/50/Chevreuse_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chevreuse.webp",
+    "7/79/Bennett_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Bennett.webp",
+    "0/01/Bennett_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Bennett.webp",
+    "8/88/Chiori_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chiori.webp",
+    "8/80/Chiori_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chiori.webp",
+    "d/dd/Citlali_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Citlali.webp",
+    "a/ae/Citlali_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Citlali.webp",
+    "3/35/Columbina_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Columbina.webp",
+    "a/a3/Columbina_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Columbina.webp",
+    "0/03/Chasca_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chasca.webp",
+    "5/51/Chasca_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chasca.webp",
+    "3/35/Chongyun_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Chongyun.webp",
+    "2/20/Chongyun_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Chongyun.webp",
+    "5/5b/Clorinde_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Clorinde.webp",
+    "9/97/Clorinde_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Clorinde.webp",
+    "a/a2/Collei_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Collei.webp",
+    "0/04/Collei_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Collei.webp",
+    "3/31/Cyno_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Cyno.webp",
+    "b/b1/Cyno_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Cyno.webp",
+    "https://gi.cdn.ronqueroc.com/characters/130.png": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Danica.webp",
+    "4/40/Diona_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Diona.webp",
+    "e/e1/Diona_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Diona.webp",
+    "5/54/Dori_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Dori.webp",
+    "6/6d/Dori_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Dori.webp",
+    "3/3f/Dehya_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Dehya.webp",
+    "a/af/Dehya_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Dehya.webp",
+    "a/aa/Emilie_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Emilie.webp",
+    "b/b8/Emilie_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Emilie.webp",
+    "3/3d/Diluc_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Diluc.webp",
+    "6/67/Diluc_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Diluc.webp",
+    "6/6d/Dahlia_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Dahlia.webp",
+    "3/3f/Dahlia_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Dahlia.webp",
+    "2/2a/Escoffier_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Escoffier.webp",
+    "7/7e/Escoffier_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Escoffier.webp",
+    "b/ba/Durin_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Durin.webp",
+    "f/f2/Durin_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Durin.webp",
+    "a/af/Eula_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Eula.webp",
+    "8/8d/Eula_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Eula.webp",
+    "e/ee/Freminet_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Freminet.webp",
+    "2/21/Freminet_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Freminet.webp",
+    "a/af/Flins_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Flins.webp",
+    "5/5c/Flins_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Flins.webp",
+    "e/e6/Furina_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Furina.webp",
+    "0/0d/Furina_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Furina.webp",
+    "7/77/Gaming_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Gaming.webp",
+    "d/d2/Gaming_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Gaming.webp",
+    "9/9a/Fischl_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Fischl.webp",
+    "b/b8/Fischl_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Fischl.webp",
+    "b/b2/Faruzan_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Faruzan.webp",
+    "c/c1/Faruzan_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Faruzan.webp",
+    "7/79/Ganyu_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ganyu.webp",
+    "3/3a/Ganyu_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ganyu.webp",
+    "3/38/Iansan_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Iansan.webp",
+    "7/76/Iansan_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Iansan.webp",
+    "2/20/Shikanoin_Heizou_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Heizo.webp",
+    "c/ca/Shikanoin_Heizou_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Heizo.webp",
+    "e/e9/Hu_Tao_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Hutao.webp",
+    "8/8c/Hu_Tao_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Hutao.webp",
+    "f/fe/Gorou_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Gorou.webp",
+    "7/7e/Gorou_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Gorou.webp",
+    "9/96/Illuga_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Illuga.webp",
+    "a/a9/Illuga_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Illuga.webp",
+    "7/7b/Arataki_Itto_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Itto.webp",
+    "c/c8/Arataki_Itto_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Itto.webp",
+    "1/1a/Kachina_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kachina.webp",
+    "c/c3/Kachina_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kachina.webp",
+    "0/0b/Ineffa_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ineffa.webp",
+    "6/67/Ineffa_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ineffa.webp",
+    "b/b6/Kaeya_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kaeya.webp",
+    "b/b5/Kaeya_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kaeya.webp",
+    "6/64/Jean_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qin.webp",
+    "b/b2/Jean_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qin.webp",
+    "e/e3/Kaedehara_Kazuha_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kazuha.webp",
+    "c/cc/Kaedehara_Kazuha_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kazuha.webp",
+    "1/1f/Kaveh_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kaveh.webp",
+    "5/5e/Kaveh_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kaveh.webp",
+    "b/bf/Jahoda_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Jahoda.webp",
+    "c/ce/Jahoda_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Jahoda.webp",
+    "5/5f/Ifa_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ifa.webp",
+    "8/85/Ifa_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ifa.webp",
+    "f/ff/Sangonomiya_Kokomi_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kokomi.webp",
+    "c/c1/Sangonomiya_Kokomi_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kokomi.webp",
+    "9/9a/Kinich_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Kinich.webp",
+    "5/5b/Kinich_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Kinich.webp",
+    "5/52/Keqing_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Keqing.webp",
+    "6/60/Keqing_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Keqing.webp",
+    "d/df/Kujou_Sara_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sara.webp",
+    "0/00/Kujou_Sara_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sara.webp",
+    "e/e6/Lan_Yan_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lanyan.webp",
+    "f/f0/Lan_Yan_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lanyan.webp",
+    "2/27/Lauma_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lauma.webp",
+    "e/e9/Lauma_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lauma.webp",
+    "a/a9/Linnea_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Linnea.webp",
+    "c/c1/Linnea_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Linnea.webp",
+    "a/ad/Lynette_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Linette.webp",
+    "1/16/Lynette_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Linette.webp",
+    "6/65/Lisa_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lisa.webp",
+    "2/26/Lisa_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lisa.webp",
+    "8/86/Lohen_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Lohen.webp",
+    "6/63/Lohen_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Lohen.webp",
+    "b/b6/Kirara_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Momoka.webp",
+    "1/1b/Kirara_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Momoka.webp",
+    "d/dd/Mika_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mika.webp",
+    "8/84/Mika_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mika.webp",
+    "1/1a/Layla_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Layla.webp",
+    "2/23/Layla_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Layla.webp",
+    "b/b2/Lyney_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Liney.webp",
+    "6/6a/Lyney_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Liney.webp",
+    "f/fd/Mitya_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mitya.webp",
+    "b/bf/Mitya_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mitya.webp",
+    "f/f6/Yumemizuki_Mizuki_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mizuki.webp",
+    "2/23/Yumemizuki_Mizuki_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mizuki.webp",
+    "f/f9/Nahida_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nahida.webp",
+    "2/22/Nahida_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nahida.webp",
+    "0/0b/Mualani_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mualani.webp",
+    "8/80/Mualani_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mualani.webp",
+    "4/41/Mona_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mona.webp",
+    "6/61/Mona_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mona.webp",
+    "c/c0/Navia_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Navia.webp",
+    "b/b2/Navia_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Navia.webp",
+    "9/9c/Klee_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Klee.webp",
+    "b/ba/Klee_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Klee.webp",
+    "2/21/Neuvillette_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Neuvillette.webp",
+    "2/26/Neuvillette_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Neuvillette.webp",
+    "d/da/Mavuika_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Mavuika.webp",
+    "6/6c/Mavuika_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Mavuika.webp",
+    "a/a0/Nicole_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nicole.webp",
+    "0/01/Nicole_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nicole.webp",
+    "5/58/Nilou_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nilou.webp",
+    "c/c3/Nilou_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nilou.webp",
+    "5/5e/Ororon_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Olorun.webp",
+    "0/04/Ororon_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Olorun.webp",
+    "b/b3/Qiqi_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qiqi.webp",
+    "e/ef/Qiqi_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qiqi.webp",
+    "8/87/Odette_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Odette.webp",
+    "9/9b/Odette_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Odette.webp",
+    "5/5b/Nefer_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Nefer.webp",
+    "7/73/Nefer_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Nefer.webp",
+    "e/e0/Ningguang_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Ningguang.webp",
+    "2/25/Ningguang_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Ningguang.webp",
+    "8/8e/Noelle_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Noel.webp",
+    "1/15/Noelle_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Noel.webp",
+    "2/24/Raiden_Shogun_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Shougun.webp",
+    "c/c7/Raiden_Shogun_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Shougun.webp",
+    "3/35/Rosaria_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Rosaria.webp",
+    "0/0e/Rosaria_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Rosaria.webp",
+    "b/b8/Razor_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Razor.webp",
+    "4/4d/Razor_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Razor.webp",
+    "2/22/Sayu_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sayu.webp",
+    "7/7d/Sayu_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sayu.webp",
+    "9/90/Sethos_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sethos.webp",
+    "5/5a/Sethos_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sethos.webp",
+    "a/af/Shenhe_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Shenhe.webp",
+    "3/31/Shenhe_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Shenhe.webp",
+    "b/b3/Kuki_Shinobu_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Shinobu.webp",
+    "7/7d/Kuki_Shinobu_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Shinobu.webp",
+    "0/03/Skirk_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_SkirkNew.webp",
+    "d/dd/Skirk_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_SkirkNew.webp",
+    "https://gi.cdn.ronqueroc.com/characters/122.png": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_MarionetteNew.webp",
+    "8/8f/Sandrone_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_MarionetteNew.webp",
+    "0/0e/Sucrose_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sucrose.webp",
+    "9/98/Sucrose_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sucrose.webp",
+    "8/85/Tartaglia_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Tartaglia.webp",
+    "2/2f/Tartaglia_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Tartaglia.webp",
+    "3/37/Sigewinne_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Sigewinne.webp",
+    "c/ce/Sigewinne_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Sigewinne.webp",
+    "d/dd/Varesa_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Varesa.webp",
+    "9/90/Varesa_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Varesa.webp",
+    "9/98/Varka_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Varka.webp",
+    "9/9f/Varka_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Varka.webp",
+    "9/99/Prune_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Prune.webp",
+    "0/07/Prune_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Prune.webp",
+    "9/97/Vodyanitsa_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Vodyanitsa.webp",
+    "9/98/Vodyanitsa_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Vodyanitsa.webp",
+    "5/5b/Thoma_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Tohma.webp",
+    "e/e9/Thoma_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Tohma.webp",
+    "9/95/Vesna_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Vesna.webp",
+    "c/c1/Vesna_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Vesna.webp",
+    "3/32/Valeriy_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Valeriy.webp",
+    "0/0a/Valeriy_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Valeriy.webp",
+    "b/bb/Wriothesley_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Wriothesley.webp",
+    "d/d0/Wriothesley_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Wriothesley.webp",
+    "f/f8/Wanderer_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Wanderer.webp",
+    "6/67/Wanderer_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Wanderer.webp",
+    "3/39/Xiangling_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xiangling.webp",
+    "b/b0/Xiangling_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xiangling.webp",
+    "8/87/Tighnari_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Tighnari.webp",
+    "1/15/Tighnari_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Tighnari.webp",
+    "f/fd/Xiao_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xiao.webp",
+    "4/49/Xiao_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xiao.webp",
+    "d/d3/Xianyun_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Liuyun.webp",
+    "0/01/Xianyun_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Liuyun.webp",
+    "d/d4/Xingqiu_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xingqiu.webp",
+    "f/fc/Xingqiu_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xingqiu.webp",
+    "2/24/Xinyan_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xinyan.webp",
+    "e/ec/Xinyan_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xinyan.webp",
+    "a/ab/Xilonen_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Xilonen.webp",
+    "9/98/Xilonen_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Xilonen.webp",
+    "8/83/Yaoyao_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yaoyao.webp",
+    "3/39/Yaoyao_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yaoyao.webp",
+    "d/d3/Yelan_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yelan.webp",
+    "9/9f/Yelan_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yelan.webp",
+    "9/9c/Yun_Jin_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yunjin.webp",
+    "f/fb/Yun_Jin_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yunjin.webp",
+    "f/f1/Venti_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Venti.webp",
+    "0/00/Venti_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Venti.webp",
+    "b/ba/Yae_Miko_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yae.webp",
+    "9/97/Yae_Miko_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yae.webp",
+    "8/88/Yoimiya_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Yoimiya.webp",
+    "2/2a/Yoimiya_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Yoimiya.webp",
+    "a/a6/Zhongli_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Zhongli.webp",
+    "6/68/Zhongli_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Zhongli.webp",
+    "2/22/Zibai_Icon.png?v=1": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Zibai.webp",
+    "1/12/Zibai_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Zibai.webp",
+    "5/54/Yanfei_Icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Feiyan.webp",
+    "b/b3/Yanfei_Side_Icon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Feiyan.webp"
+  },
+  "travelers": {
+    "AETHER": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerBoy.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerBoy.webp"
+    },
+    "LUMINE": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_PlayerGirl.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_PlayerGirl.webp"
+    }
+  },
+  "missing": []
+}

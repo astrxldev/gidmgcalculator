@@ -13,7 +13,7 @@ export function useIntersectionObserver<
 >(options: UseIntersectionObserverOptions = {}) {
   const { deps = [], ready = true, resetOnDepsChange = false } = options;
 
-  const observerRef = useRef<IntersectionObserver>();
+  const observerRef = useRef<IntersectionObserver | undefined>(undefined);
   const [container, setContainer] = useState(() => new Container<ObservedArea, ObservedElement>());
 
   const observe = (element: Element) => {

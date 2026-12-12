@@ -5,7 +5,7 @@ import { parseArtifactDesc } from "./parseArtifactDesc";
 
 export function getArtifactDesc(
   data: AppArtifact,
-  modifier: { description: ArtifactModDescription }
+  modifier: { description: ArtifactModDescription },
 ) {
   return parseArtifactDesc(
     Array_.toArray(modifier.description).reduce<string>((acc, description) => {
@@ -13,6 +13,6 @@ export function getArtifactDesc(
         typeof description === "string" ? description : data.descriptions[description] || "";
 
       return `${acc} ${desc}`;
-    }, "")
+    }, ""),
   );
 }

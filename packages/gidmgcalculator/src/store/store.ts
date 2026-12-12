@@ -30,7 +30,7 @@ export function setupStore(options?: SetupStoreOptions) {
       blacklist: options?.persistUserData ? [] : Object.keys(initialState),
       migrate: createMigrate(migrates, { debug: false }),
     },
-    userdbSliceReducers
+    userdbSliceReducers,
   );
 
   const rootReducer = combineReducers({

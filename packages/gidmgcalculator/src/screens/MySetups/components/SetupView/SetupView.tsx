@@ -1,7 +1,7 @@
 import { memo, useId, useState } from "react";
 import isEqual from "react-fast-compare";
 import { FaPlus, FaShareAlt, FaUnlink, FaWrench } from "react-icons/fa";
-import { Button, ButtonGroup, CloseButton, Modal, TrashCanSvg } from "rond";
+import { Button, ButtonGroup, CloseButton, Modal, TrashCanSvg } from "@/components/domain";
 
 import type { Teammate } from "@/models";
 import type { SetupOverviewInfo } from "../../types";
@@ -87,18 +87,18 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
           {!isOriginalSetup && (
             <Button
               variant="custom"
-              className="text-danger-2"
+              className=""
               boneOnly
               icon={<FaUnlink />}
               onClick={uncombine}
             />
           )}
-          <p className="px-1 text-xl text-heading font-semibold truncate">
+          <p className="px-1 text-xl text-foreground font-semibold truncate">
             {complexSetup?.name || setup.name}
           </p>
         </div>
 
-        <div className="mt-2 lg:mt-0 pb-2 flex space-x-3 justify-end">
+        <div className="mt-2 lg:mt-0 pb-2 flex gap-3 justify-end">
           <Button icon={<FaWrench />} onClick={onEditSetup} />
 
           <Button icon={<FaShareAlt />} onClick={() => openSetupModal("SHARE")} />
@@ -108,7 +108,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
           ) : (
             <ModalAction
               title="Add setups to the complex"
-              className="min-w-75 h-[90vh] max-h-256 bg-dark-2"
+              className="min-w-75 h-[90vh] max-h-256 bg-popover"
               bodyCls="grow hide-scrollbar"
               withActions
               formId={combineFormId}
@@ -122,7 +122,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
         </div>
       </div>
 
-      <div className="px-4 pt-4 pb-3 rounded-lg bg-dark-1 flex flex-col lg:flex-row gap-4">
+      <div className="px-4 pt-4 pb-3 rounded-lg bg-card flex flex-col lg:flex-row gap-4">
         <div className="flex flex-col gap-4">
           <div className="flex">
             <GenshinImage className="size-18" src={mainData.icon} imgType="character" />
@@ -132,7 +132,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
                 <p>
                   Level <span className={mainColorText}>{main.level}</span>
                 </p>
-                <div className="ml-auto mr-2 w-px h-4 bg-dark-line" />
+                <div className="ml-auto mr-2 w-px h-4 bg-border" />
                 <p className={mainColorText}>C{main.cons}</p>
               </div>
 
@@ -146,7 +146,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
             </div>
           </div>
 
-          <div className="mt-1 flex space-x-4">
+          <div className="mt-1 flex gap-4">
             {[0, 1, 2].map((teammateIndex) => {
               const teammate = teammates[teammateIndex];
 
@@ -177,7 +177,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
           </div>
         </div>
 
-        <div className="hidden lg:block w-0.5 bg-dark-3" />
+        <div className="hidden lg:block w-0.5 bg-secondary" />
 
         <div className="flex flex-col gap-4">
           <ButtonGroup
@@ -186,13 +186,13 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
               {
                 children: "Stats",
                 variant: "custom",
-                className: "bg-dark-3",
+                className: "bg-secondary",
                 onClick: () => openSetupModal("STATS"),
               },
               {
                 children: "Modifiers",
                 variant: "custom",
-                className: "bg-dark-3",
+                className: "bg-secondary",
                 onClick: () => openSetupModal("MODIFIERS"),
               },
             ]}
@@ -227,7 +227,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
 
       <Modal.Core
         active={teammateDetail.open}
-        className="rounded-lg shadow-popup"
+        className="rounded-lg "
         onClose={closeTeammateDetail}
       >
         <CloseButton className={Modal.CLOSE_BTN_CLS} boneOnly onClick={closeTeammateDetail} />

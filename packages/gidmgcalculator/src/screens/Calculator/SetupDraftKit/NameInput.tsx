@@ -1,4 +1,4 @@
-import { Input, InputProps } from "rond";
+import { Input, InputProps } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
 

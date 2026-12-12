@@ -19,7 +19,7 @@ export function QuickenBuffItem({ reaction, element, character, ...rest }: Quick
       heading={
         <>
           <span className="capitalize">{reaction}</span>{" "}
-          <span className="text-light-hint font-normal">
+          <span className="text-muted-foreground font-normal">
             ({element === "electro" ? "Electro" : "Dendro"} on Quicken)
           </span>
         </>

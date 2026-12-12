@@ -1,6 +1,6 @@
 import { FaCheck } from "react-icons/fa";
 import { MdDownload } from "react-icons/md";
-import { Button, FancyBackSvg } from "rond";
+import { Button, FancyBackSvg } from "@/components/domain";
 
 import { useCalcStore } from "@Store/calculator";
 import { updateCalculator } from "@Store/calculator/actions";
@@ -33,11 +33,11 @@ export function SetupManagerSmall({ onClose }: SetupManagerSmallProps) {
 
   return (
     <div className="flex flex-col">
-      <div className="h-102 px-4 pt-4 space-y-4 custom-scrollbar">
+      <div className="h-102 px-4 pt-4 flex flex-col gap-4 custom-scrollbar">
         {setups.map((setup) => (
           <SetupControl
             key={setup.ID}
-            className="border-b border-dark-line"
+            className="border-b border-border"
             setup={setup}
             active={setup.ID === activeId}
             onSelect={() => handleSelectSetup(setup.ID)}
@@ -48,7 +48,7 @@ export function SetupManagerSmall({ onClose }: SetupManagerSmallProps) {
       <div className="mt-auto p-4 flex gap-4">
         <SetupImportAction onImportStart={onClose}>
           <Button
-            className="w-full text-black"
+            className="w-full"
             icon={<MdDownload className="text-xl" />}
             disabled={!canAddMoreSetup}
           >
@@ -59,7 +59,7 @@ export function SetupManagerSmall({ onClose }: SetupManagerSmallProps) {
         <AddButton variant="custom" className="w-full" />
       </div>
 
-      <div className="p-4 button-group justify-end bg-dark-3">
+      <div className="p-4 button-group justify-end bg-secondary">
         <Button icon={<FancyBackSvg />} onClick={onClose} />
         <Button variant="primary" icon={<FaCheck />} onClick={handleApply}>
           Apply

@@ -1,4 +1,4 @@
-import { Badge, clsx, VersatileSelect } from "rond";
+import { Badge, clsx, VersatileSelect } from "@/components/domain";
 
 import type { ArtifactSubStat, AttributeStat } from "@/types";
 
@@ -44,7 +44,7 @@ export function ArtifactView<T extends Artifact>({
     <div className={className}>
       <div className={`bg-rarity-${rarity} flex items-center`}>
         <p
-          className="mr-auto pl-4 pr-2 py-0.5 text-lg font-semibold text-black truncate"
+          className="mr-auto pl-4 pr-2 py-0.5 text-lg font-semibold text-foreground truncate"
           onDoubleClick={() => console.info(artifact)}
         >
           {name}
@@ -83,7 +83,7 @@ export function ArtifactView<T extends Artifact>({
         ) : (
           <VersatileSelect
             title="Select Main-stat"
-            className="w-48 h-9 text-lg"
+            className="w-48 h-9"
             transparent
             arrowAt="start"
             options={mainStatTypeOptions}

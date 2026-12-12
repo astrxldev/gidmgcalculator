@@ -1,4 +1,4 @@
-import { ItemCase } from "rond";
+import { ItemCase } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { ElementType } from "@/types";
@@ -31,15 +31,15 @@ export function EquippedSet({
   const opacityCls = "transition-opacity duration-400 " + (viewed ? "opacity-100" : "opacity-0");
 
   return (
-    <div className="p-3 rounded-lg bg-dark-1">
-      <div className="flex items-start space-x-3">
+    <div className="p-3 rounded-lg bg-card">
+      <div className="flex items-start gap-3">
         <div className={opacityCls}>
           {viewed && <CharacterPortrait size="small" info={owner} />}
         </div>
         <p className={`text-lg text-${owner.elementType} font-bold`}>{owner.name}</p>
       </div>
 
-      <div className="mt-3 h-12 flex space-x-2">
+      <div className="mt-3 h-12 flex gap-2">
         {artifacts.map((artifact) => {
           return (
             <ItemCase
@@ -51,7 +51,7 @@ export function EquippedSet({
               {(className, imgCls) => {
                 return viewed ? (
                   <GenshinImage
-                    className={`p-1 rounded-circle ${className}`}
+                    className={`p-1 rounded-full ${className}`}
                     imgCls={imgCls}
                     src={artifact.icon}
                     imgType="artifact"

@@ -1,5 +1,5 @@
 import { FaEraser } from "react-icons/fa";
-import { clsx, Button, type ClassValue } from "rond";
+import { clsx, Button, type ClassValue } from "@/components/domain";
 
 type MessageType = "hint" | "error";
 
@@ -9,8 +9,8 @@ type Message = {
 };
 
 const messageClsByType: Record<MessageType, string> = {
-  hint: "text-light-hint",
-  error: "text-danger-2",
+  hint: "text-muted-foreground",
+  error: "text-destructive",
 };
 
 export type FilterTemplateProps = {
@@ -30,7 +30,7 @@ export function FilterTemplate(props: FilterTemplateProps) {
       : props.message;
 
   return (
-    <div className={clsx("space-y-4", props.className)}>
+    <div className={clsx("flex flex-col gap-4", props.className)}>
       <div className="flex justify-between items-center">
         <div className="whitespace-nowrap">{props.title}</div>
         <Button

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Button, FancyBackSvg } from "rond";
+import { Button, FancyBackSvg } from "@/components/domain";
 
 import type { ArtifactType } from "@/types";
 import type { GearsDetailType } from "./types";

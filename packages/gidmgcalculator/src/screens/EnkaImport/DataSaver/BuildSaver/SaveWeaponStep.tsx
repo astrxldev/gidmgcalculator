@@ -1,7 +1,7 @@
 import { RefCallback, useState } from "react";
 import { FaAngleDoubleRight, FaPlus } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
-import { ButtonProps, Checkbox, notification } from "rond";
+import { ButtonProps, Checkbox, notification } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import type { RawWeapon } from "@/types";
@@ -90,7 +90,7 @@ export function SaveWeaponStep({ className, step, ctaRef, onAction }: SaveWeapon
             icon: <EquipmentIcon className="text-xl" />,
             hidden: !selectedWeapon,
             onClick: handleUpdate,
-          }
+          },
     );
 
     // We already Update button, do not need checkbox for this case
@@ -120,7 +120,7 @@ export function SaveWeaponStep({ className, step, ctaRef, onAction }: SaveWeapon
           icon: <FaAngleDoubleRight />,
           hidden: !currentWeapon,
           onClick: handleSkip,
-        }
+        },
       )}
     >
       <div className="h-full flex flex-col">

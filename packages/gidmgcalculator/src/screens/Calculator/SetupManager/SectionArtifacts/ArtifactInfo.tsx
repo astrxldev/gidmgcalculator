@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaSave, FaSyncAlt, FaToolbox } from "react-icons/fa";
-import { Button, PouchSvg, TrashCanSvg, VersatileSelect } from "rond";
+import { Button, PouchSvg, TrashCanSvg, VersatileSelect } from "@/components/domain";
 
 import { useTranslation } from "@/hooks";
 import { Artifact } from "@/models";
@@ -60,7 +60,7 @@ export function ArtifactInfo({ artifact, onRemove, onRequestChange }: ArtifactIn
   };
 
   return (
-    <div className="pt-4 px-2 space-y-2" onDoubleClick={() => console.info(artifact)}>
+    <div className="pt-4 px-2 flex flex-col gap-2" onDoubleClick={() => console.info(artifact)}>
       <div className="pl-1 flex items-start gap-4">
         <ArtifactLevelSelect
           mutable
@@ -76,7 +76,7 @@ export function ArtifactInfo({ artifact, onRemove, onRequestChange }: ArtifactIn
           ) : (
             <VersatileSelect
               title="Select Main-stat"
-              className="h-9 text-lg"
+              className="h-9"
               transparent
               arrowAt="start"
               options={mainStatOptions}
@@ -84,7 +84,7 @@ export function ArtifactInfo({ artifact, onRemove, onRequestChange }: ArtifactIn
               onChange={(mainStatType) => updateArtifactPiece(artifact.type, { mainStatType })}
             />
           )}
-          <p className={`pl-6 text-xlp leading-7 text-rarity-${rarity} font-bold`}>
+          <p className={`pl-6 text-xl leading-7 text-rarity-${rarity} font-bold`}>
             {artifact.mainStatValue}
             {suffixOf(mainStatType)}
           </p>

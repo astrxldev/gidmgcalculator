@@ -1,5 +1,5 @@
 import { ReactNode, useCallback, useState } from "react";
-import { CloseButton, Modal, notification } from "rond";
+import { CloseButton, Modal, notification } from "@/components/domain";
 
 import type { ItemSavingStep } from "./types";
 
@@ -109,7 +109,7 @@ export function ItemSaver({ children }: { children: ReactNode }) {
 
       <Modal.Core
         active={saveModalOpen}
-        className="w-88 h-[90vh] max-h-[736px] rounded-lg shadow-popup"
+        className="w-88 h-[90vh] max-h-[736px] rounded-lg "
         onClose={closeSaveModal}
       >
         <CloseButton className={Modal.CLOSE_BTN_CLS} boneOnly onClick={closeSaveModal} />

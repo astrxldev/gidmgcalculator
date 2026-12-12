@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CollapseSpace, message } from "rond";
+import { CollapseSpace, message } from "@/components/domain";
 
 import { useShallowCalcStore } from "@Store/calculator";
 import { updateSetup } from "@Store/calculator/actions";
@@ -98,7 +98,7 @@ export function SectionTeammates() {
   };
 
   return (
-    <Section className="pb-3 bg-dark-2">
+    <Section className="pb-3">
       {!teammates.length && <CopySelect />}
 
       <div className="grid grid-cols-3">

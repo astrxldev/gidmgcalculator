@@ -1,4 +1,4 @@
-import type { PartiallyRequiredOnly } from "rond";
+import type { PartiallyRequiredOnly } from "@/components/domain";
 
 import type {
   AbilityBuffCtrl,

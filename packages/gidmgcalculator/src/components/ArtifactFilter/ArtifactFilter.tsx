@@ -1,7 +1,15 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaCaretRight, FaEraser } from "react-icons/fa";
 import { TbRectangleVerticalFilled } from "react-icons/tb";
-import { Button, clsx, Modal, useScreenWatcher, useValues, type ClassValue } from "rond";
+import {
+  Button,
+  clsx,
+  Modal,
+  useScreenWatcher,
+  useValues,
+  type ClassValue,
+} from "@/components/domain";
 
 import type { ArtifactType, RawArtifact } from "@/types";
 import type { ArtifactFilterCondition } from "./types";
@@ -85,7 +93,7 @@ export const ArtifactFilter = <T extends RawArtifact = RawArtifact>({
 
   return (
     <div className="h-full flex flex-col">
-      <div className={clsx("grow overflow-hidden", !isSmallScreen && "xm:px-2 flex space-x-4")}>
+      <div className={clsx("grow overflow-hidden", !isSmallScreen && "xm:px-2 flex gap-4")}>
         {!forcedType ? (
           isSmallScreen ? (
             <FilterTemplate
@@ -106,12 +114,12 @@ export const ArtifactFilter = <T extends RawArtifact = RawArtifact>({
               />
             </FilterTemplate>
           ) : (
-            <div className="flex flex-col items-center shrink-0 space-y-4">
+            <div className="flex flex-col items-center shrink-0 flex flex-col gap-4">
               <p>Type</p>
 
               <Button
                 size="custom"
-                className="p-1"
+                className=""
                 icon={<FaEraser className="text-lg" />}
                 disabled={!artifactTypes.length}
                 onClick={() => updateArtifactTypes([])}
@@ -127,7 +135,7 @@ export const ArtifactFilter = <T extends RawArtifact = RawArtifact>({
           )
         ) : null}
 
-        {!forcedType && <div className="h-full w-px bg-dark-line hidden md:block" />}
+        {!forcedType && <div className="h-full w-px bg-border hidden md:block" />}
 
         <div className={clsx(wrapperCls(activeIndex !== 1), "shrink-0", !isSmallScreen && "w-56")}>
           <ArtifactStatFilter
@@ -145,7 +153,7 @@ export const ArtifactFilter = <T extends RawArtifact = RawArtifact>({
           />
         </div>
 
-        <div className="h-full w-px bg-dark-line hidden md:block" />
+        <div className="h-full w-px bg-border hidden md:block" />
 
         <div className={clsx([wrapperCls(activeIndex !== 2), "grow custom-scrollbar"])}>
           <ArtifactSetFilter
@@ -186,7 +194,8 @@ function Title({
 }) {
   return (
     <div className="flex items-centers gap-2">
-      <button
+      <UiButton
+        variant="ghost"
         type="button"
         className="w-6 h-6 flex-center md:hidden"
         disabled={index <= min}
@@ -197,9 +206,10 @@ function Title({
         ) : (
           <TbRectangleVerticalFilled className="opacity-50" />
         )}
-      </button>
+      </UiButton>
       <p className="w-25">{children}</p>
-      <button
+      <UiButton
+        variant="ghost"
         type="button"
         className="w-6 h-6 flex-center md:hidden"
         disabled={index >= max}
@@ -210,7 +220,7 @@ function Title({
         ) : (
           <TbRectangleVerticalFilled className="opacity-50" />
         )}
-      </button>
+      </UiButton>
     </div>
   );
 }

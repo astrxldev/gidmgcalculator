@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Button, cn, FancyBackSvg } from "rond";
+import { Button, cn, FancyBackSvg } from "@/components/domain";
 
 import type { EnkaImportSection } from "../types";
 
@@ -24,7 +24,7 @@ export function TabHeader({ className, children, sub, prevSection }: TabHeaderPr
       {isMobile && prevSection !== undefined && (
         <div>
           <Button
-            icon={<FancyBackSvg className="text-light-hint" />}
+            icon={<FancyBackSvg className="text-muted-foreground" />}
             boneOnly
             onClick={() => handleBack(prevSection)}
           />
@@ -33,7 +33,7 @@ export function TabHeader({ className, children, sub, prevSection }: TabHeaderPr
 
       <div className={cn("min-h-12 grow", className)}>
         <div className="text-lg font-semibold">{children}</div>
-        {sub && <div className="text-sm text-light-hint">{sub}</div>}
+        {sub && <div className="text-sm text-muted-foreground">{sub}</div>}
       </div>
     </div>
   );

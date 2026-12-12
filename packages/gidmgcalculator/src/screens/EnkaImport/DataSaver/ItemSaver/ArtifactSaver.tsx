@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaSave } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
-import { notification } from "rond";
+import { notification } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { RawArtifact } from "@/types";
@@ -42,7 +42,7 @@ export function ArtifactSaver({ artifact, sameArtifacts, onComplete }: ArtifactS
       addDbArtifact({
         ...artifactToSave,
         ID: Date.now(),
-      })
+      }),
     );
 
     notification.success({
@@ -61,7 +61,7 @@ export function ArtifactSaver({ artifact, sameArtifacts, onComplete }: ArtifactS
         ID: selectedArtifact?.ID,
         level: artifact.level,
         subStats: artifact.subStats,
-      })
+      }),
     );
 
     notification.success({

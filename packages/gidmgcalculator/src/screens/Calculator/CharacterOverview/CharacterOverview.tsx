@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Button, Match, type MatchCase } from "rond";
+import { Button, Match, type MatchCase } from "@/components/domain";
 
 import { ENHANCE_TOUR_SITE_ID } from "@/constants/ui";
 import { useCalcStore } from "@Store/calculator";
@@ -85,7 +85,7 @@ export function CharacterOverview({ touched }: CharacterOverviewProps) {
       {touched ? (
         <CharacterOverviewCore onSwitchCharacter={handleSwitchCharacter} />
       ) : (
-        <div className="w-full flex flex-col items-center space-y-2">
+        <div className="w-full flex flex-col items-center flex flex-col gap-2">
           <Button variant="primary" disabled={!appReady} onClick={handleSwitchCharacter}>
             Select a character
           </Button>

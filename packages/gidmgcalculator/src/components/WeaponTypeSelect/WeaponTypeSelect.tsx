@@ -1,4 +1,4 @@
-import { IconSelect, IconSelectProps } from "rond";
+import { IconSelect, IconSelectProps } from "@/components/domain";
 
 import { Weapon } from "@/models";
 import type { WeaponType } from "@/types";

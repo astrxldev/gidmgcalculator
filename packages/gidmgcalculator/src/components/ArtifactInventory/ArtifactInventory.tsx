@@ -1,5 +1,10 @@
 import { useRef, useState } from "react";
-import { EntitySelectTemplate, type EntitySelectTemplateProps, FancyBackSvg, Modal } from "rond";
+import {
+  EntitySelectTemplate,
+  type EntitySelectTemplateProps,
+  FancyBackSvg,
+  Modal,
+} from "@/components/domain";
 
 import type { Artifact, ArtifactGear } from "@/models";
 import type { ArtifactType, RawArtifact } from "@/types";
@@ -73,7 +78,7 @@ const ArtifactInventoryCore = ({
       filterWrapWidth="100%"
       renderFilter={(setFilterOn) => {
         return (
-          <div className="h-full p-4 bg-dark-1">
+          <div className="h-full p-4 bg-card">
             <ArtifactFilter
               forcedType={forcedType}
               artifacts={artifacts}

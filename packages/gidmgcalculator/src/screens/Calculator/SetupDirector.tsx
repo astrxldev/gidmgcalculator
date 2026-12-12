@@ -1,4 +1,4 @@
-import { Button, CloseButton, CollapseSpace, Modal } from "rond";
+import { Button, CloseButton, CollapseSpace, Modal } from "@/components/domain";
 
 import { updateUI, useUIStore } from "@Store/ui";
 
@@ -32,12 +32,12 @@ function SetupDirectorCore() {
 
   return (
     <Card className="h-full flex flex-col">
-      <p className="mb-2 text-xlp text-center text-heading font-bold">Setups Management</p>
+      <p className="mb-2 text-xl text-center text-foreground font-bold">Setups Management</p>
 
       <div className="mb-4 button-group justify-end">
         <SetupImportAction onImportStart={handleImportStart}>
           <Button
-            className="text-black"
+            className=""
             icon={<MdDownload className="text-xl" />}
             disabled={!canAddMoreSetup}
           >
@@ -48,11 +48,11 @@ function SetupDirectorCore() {
         <AddButton />
       </div>
 
-      <div className="space-y-3">
+      <div className="flex flex-col gap-3">
         {setups.map((setup) => (
           <div
             key={setup.ID}
-            className="px-2 py-3 rounded-lg bg-dark-1"
+            className="px-2 py-3 rounded-lg bg-card"
             onDoubleClick={() => console.info(setup)}
           >
             <NameInput className="w-full" size="medium" setupId={setup.ID} value={setup.name} />
@@ -65,7 +65,7 @@ function SetupDirectorCore() {
                 setupId={setup.ID}
               />
               <SelectStandardButton
-                className="text-xlp data-[active=true]:bg-bonus"
+                className="text-xl data-[active=true]:bg-bonus"
                 setup={setup}
               />
             </div>
@@ -86,7 +86,7 @@ export function SetupDirector() {
   return (
     <CollapseSpace
       active={setupDirectorActive}
-      className="absolute bottom-0 left-0 right-0 bg-dark-3 z-30 rounded-[inherit]"
+      className="absolute bottom-0 left-0 right-0 bg-secondary z-30 rounded-[inherit]"
       activeHeight="100%"
       moveDuration={200}
       destroyOnClose

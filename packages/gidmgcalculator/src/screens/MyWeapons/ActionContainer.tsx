@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CollapseSpace } from "rond";
+import { CollapseSpace } from "@/components/domain";
 
 type RenderProps = {
   extraExpanded: boolean;
@@ -24,11 +24,11 @@ export function ActionContainer({ children, extra }: ActionContainerProps) {
   const extraContent = typeof extra === "function" ? extra(renderProps) : extra;
 
   return (
-    <div className="flex items-center space-x-4">
+    <div className="flex items-center gap-4">
       {children(renderProps)}
 
       <CollapseSpace className="w-full absolute top-full left-0 z-20" active={extraExpanded}>
-        <div className="p-4 pb-6 shadow-common bg-dark-2">{extraContent}</div>
+        <div className="p-4 pb-6  bg-popover">{extraContent}</div>
       </CollapseSpace>
     </div>
   );

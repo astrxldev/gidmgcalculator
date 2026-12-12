@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { clsx, VersatileSelect, VersatileSelectProps } from "rond";
+import { clsx, VersatileSelect, VersatileSelectProps } from "@/components/domain";
 
 type StatSelectProps = VersatileSelectProps<string> & {
   prefix?: ReactNode;
@@ -8,16 +8,16 @@ type StatSelectProps = VersatileSelectProps<string> & {
 
 export function StatSelect({ prefix, visible = true, ...rest }: StatSelectProps) {
   return (
-    <div className="px-4 w-56 h-8 bg-dark-3 flex items-center">
-      <div className="mr-1 pt-0.5 w-2.5 text-base text-light-1 shrink-0">{prefix}</div>
+    <div className="px-4 w-56 h-8 bg-secondary flex items-center">
+      <div className="mr-1 pt-0.5 w-2.5 text-base text-foreground shrink-0">{prefix}</div>
       {visible ? (
         <VersatileSelect
           {...rest}
           title="Select Stat"
           className={clsx(
             "w-full",
-            rest.value === "All" ? "text-light-1" : "text-bonus",
-            rest.className
+            rest.value === "All" ? "" : "",
+            rest.className,
           )}
           transparent
         />

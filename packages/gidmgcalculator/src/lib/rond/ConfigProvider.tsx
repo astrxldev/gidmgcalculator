@@ -1,7 +1,10 @@
 import type { IconType } from "react-icons";
 import { FaQuestion, FaUser } from "react-icons/fa";
 import { RiSwordFill } from "react-icons/ri";
-import { ConfigProvider as RondConfigProvider, type DefaultImageFallbackProps } from "rond";
+import {
+  ConfigProvider as RondConfigProvider,
+  type DefaultImageFallbackProps,
+} from "@/components/domain";
 
 const ICONS_BY_TYPE: Record<string, IconType> = {
   character: FaUser,

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type{ ArtifactType } from "@/types";
+import type { ArtifactType } from "@/types";
 import { useTranslation } from "@/hooks/useTranslation";
 
 type SaverLayoutProps = {
@@ -14,12 +14,12 @@ export function SaverLayout({ type, atfType, children }: SaverLayoutProps) {
   const extraTitle = type === "ARTIFACT" && atfType ? t(atfType) : "";
 
   return (
-    <div data-slot="saver-layout" className="h-full bg-dark-2 flex flex-col">
+    <div data-slot="saver-layout" className="h-full bg-popover flex flex-col">
       <div className="px-4 pt-4">
-        <p className="pb-1 border-dark-line border-b text-lg text-heading font-bold capitalize">
+        <p className="pb-1 border-border border-b text-lg text-foreground font-bold capitalize">
           Save {type?.toLowerCase()}
           {extraTitle && (
-            <span className="text-base text-light-3 font-medium"> / {extraTitle}</span>
+            <span className="text-base text-muted-foreground font-medium"> / {extraTitle}</span>
           )}
         </p>
       </div>

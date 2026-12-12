@@ -1,4 +1,4 @@
-import { Button, TrashCanSvg } from "rond";
+import { Button, TrashCanSvg } from "@/components/domain";
 
 import { useDispatch } from "@Store/hooks";
 import { removeDbSetup } from "@Store/userdbSlice";
@@ -17,10 +17,10 @@ export function RemoveSetupButton({ setupID, setupName }: RemoveSetupButtonProps
   return (
     <ModalAction
       title="Remove setup"
-      className="bg-dark-2"
+      className="bg-popover"
       preset="small"
       content={
-        <div className="text-base space-y-2">
+        <div className="text-base flex flex-col gap-2">
           <p>
             Are you sure you want to remove "<b>{setupName}</b>"?
           </p>

@@ -1,4 +1,4 @@
-import { cn, VersatileSelect } from "rond";
+import { cn, VersatileSelect } from "@/components/domain";
 
 type ArtifactLevelSelectProps = {
   className?: string;
@@ -21,7 +21,7 @@ export function ArtifactLevelSelect({
     return (
       <p
         className={cn(
-          "px-2 pt-2 pb-1.5 text-lg text-rarity-${rarity} leading-none font-bold rounded bg-dark-3",
+          "px-2 pt-2 pb-1.5 text-lg text-rarity-${rarity} leading-none font-bold rounded bg-secondary",
           className,
         )}
       >
@@ -41,7 +41,7 @@ export function ArtifactLevelSelect({
   return (
     <VersatileSelect
       title="Select Level"
-      className={[`bg-dark-2 text-rarity-${rarity} font-bold`, className]}
+      className={[` text-rarity-${rarity} `, className]}
       style={{ width: "4.125rem" }}
       size="medium"
       align="right"

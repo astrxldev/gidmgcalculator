@@ -1,4 +1,4 @@
-import { ClassValue, clsx } from "rond";
+import { ClassValue, clsx } from "@/components/domain";
 
 import { createCharacter } from "@/logic/entity.logic";
 import { GenshinUserBuild } from "@/services/enka";
@@ -52,7 +52,9 @@ export function SectionResults({ className }: SectionResultsProps) {
         Results
       </TabHeader>
 
-      <div className={clsx("mt-2 grow space-y-2 custom-scrollbar", !isMobile && "w-[410px]")}>
+      <div
+        className={clsx("mt-2 grow flex flex-col gap-2 custom-scrollbar", !isMobile && "w-[410px]")}
+      >
         <BuildOverviews
           builds={genshinUser?.builds}
           isLoading={isLoading}

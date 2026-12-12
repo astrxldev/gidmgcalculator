@@ -1,6 +1,6 @@
 import { LevelableTalentType } from "@/types";
 import { ReactNode } from "react";
-import { TableTdProps, TableThProps } from "rond";
+import { TableTdProps, TableThProps } from "@/components/domain";
 import { TableKey } from "./utils";
 
 export type HeaderConfig = Pick<TableThProps, "className" | "style"> & {

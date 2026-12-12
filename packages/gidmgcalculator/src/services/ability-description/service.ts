@@ -1,12 +1,10 @@
-import { getAppCharacter } from "../app-data";
 import { ServiceError } from "../ServiceError";
 import type { CharacterResponseData } from "./types";
 
-const baseUrl = "https://genshin.jmp.blue";
+const baseUrl = "/api";
 
 export async function getCharacter(code: number): Promise<CharacterResponseData> {
-  const character = getAppCharacter(code);
-  const response = await fetch(`${baseUrl}/characters/${character.name}`);
+  const response = await fetch(`${baseUrl}/characters/${code}/descriptions`);
 
   if (response.ok) {
     return (await response.json()) as CharacterResponseData;

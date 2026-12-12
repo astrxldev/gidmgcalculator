@@ -1,4 +1,4 @@
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 import type { CustomBuffCtrl } from "@/types";
 

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button } from "rond";
+import { Button } from "@/components/domain";
 
 import { CalcSetup } from "@/logic/calculator";
 import { encodeSetup } from "@/logic/setupCodec";
@@ -51,7 +51,7 @@ export function SetupExporter({ setup, onCancel }: SetupExporterProps) {
   return (
     <SetupPorter
       note={
-        <p className="text-danger-2">
+        <p className="text-destructive">
           Please do NOT save this code/link for long-term use. It will be outdated when new format
           is released.
         </p>

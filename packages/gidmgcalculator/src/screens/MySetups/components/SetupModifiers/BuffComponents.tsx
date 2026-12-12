@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { EmptyFallback } from "rond";
+import { EmptyFallback } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 import type { Character } from "@/models/Character";
@@ -20,11 +20,11 @@ type TeamBuffsProps = {
 
 export function TeamBuffs({ setup }: TeamBuffsProps) {
   const { team, rsnBuffCtrls, teamBuffCtrls } = setup;
-  const content: JSX.Element[] = [];
+  const content: React.JSX.Element[] = [];
 
   if (team.resonances.length || rsnBuffCtrls.length) {
     content.push(
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2">
         <AutoResonanceBuffs resonances={team.resonances} />
 
         {rsnBuffCtrls.map((ctrl) => {
@@ -43,7 +43,7 @@ export function TeamBuffs({ setup }: TeamBuffsProps) {
 
   if (teamBuffCtrls.length) {
     content.push(
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2">
         {teamBuffCtrls.map((ctrl) => {
           const data = ctrl.data;
 
@@ -68,7 +68,7 @@ export function TeamBuffs({ setup }: TeamBuffsProps) {
       {content.map((item, index) => {
         return (
           <Fragment key={index}>
-            {index ? <div className="mx-auto my-3 w-1/2 h-px bg-dark-3" /> : null}
+            {index ? <div className="mx-auto my-3 w-1/2 h-px bg-secondary" /> : null}
             {item}
           </Fragment>
         );
@@ -92,7 +92,7 @@ function ElementBuff({
   character,
   showElement = true,
 }: ElementBuffProps) {
-  let reactionRender: JSX.Element | null = null;
+  let reactionRender: React.JSX.Element | null = null;
 
   if (reaction === "melt" || reaction === "vaporize") {
     reactionRender = (
@@ -119,7 +119,7 @@ function ElementBuff({
   return (
     <div>
       <div className="mb-2">
-        <p className="text-sm text-heading">{heading}</p>
+        <p className="text-sm text-foreground">{heading}</p>
         {showElement && <p className={`capitalize text-${element}`}>{element}</p>}
       </div>
       {reactionRender}
@@ -134,7 +134,7 @@ type ElementBuffsProps = {
 
 export function ElementBuffs({ character, elmtEvent }: ElementBuffsProps) {
   const { absorption, absorbReaction, reaction, infusion, infuseReaction } = elmtEvent;
-  const content: JSX.Element[] = [];
+  const content: React.JSX.Element[] = [];
 
   if (absorption) {
     content.push(
@@ -171,11 +171,11 @@ export function ElementBuffs({ character, elmtEvent }: ElementBuffsProps) {
   }
 
   return (
-    <EmptyFallback className="space-y-2" message="No buffs found">
+    <EmptyFallback className="flex flex-col gap-2" message="No buffs found">
       {content.map((item, index) => {
         return (
           <Fragment key={index}>
-            {index ? <div className="mx-auto my-3 w-1/2 h-px bg-dark-3" /> : null}
+            {index ? <div className="mx-auto my-3 w-1/2 h-px bg-secondary" /> : null}
             {item}
           </Fragment>
         );
@@ -196,7 +196,7 @@ export function CustomBuffs({ customBuffCtrls }: CustomBuffsProps) {
       {customBuffCtrls.map(({ category, type, subType, value }, index) => (
         <div key={index} className="flex justify-end">
           <p className="mr-4">{toCustomBuffLabel(category, type, t)}</p>
-          <p className="w-12 shrink-0 text-secondary-1 text-right">
+          <p className="w-12 shrink-0 text-muted-foreground text-right">
             {value}
             {suffixOf(subType || type)}
           </p>

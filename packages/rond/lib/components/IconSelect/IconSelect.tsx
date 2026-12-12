@@ -4,7 +4,7 @@ import { cn } from "@lib/utils";
 export type IconSelectOption<T> = {
   title?: string;
   value: T;
-  icon: JSX.Element;
+  icon: React.JSX.Element;
 };
 
 type IconSelectSize = "medium" | "large";

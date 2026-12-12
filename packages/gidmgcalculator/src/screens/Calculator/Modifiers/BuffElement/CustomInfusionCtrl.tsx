@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { VersatileSelect } from "rond";
+import { VersatileSelect } from "@/components/domain";
 
 import type { Character } from "@/models";
 import type { ElementalEvent, ElementType } from "@/types";
@@ -51,7 +51,7 @@ export function CustomInfusionCtrl({ elmtEvent, character }: CustomInfusionCtrlP
           <>
             This infusion overwrites self infusion but does not overwrite elemental nature of
             attacks{" "}
-            <span className="text-light-hint">
+            <span className="text-muted-foreground">
               (Catalyst's attacks, Bow's fully-charge aim shot)
             </span>
             .
@@ -66,7 +66,7 @@ export function CustomInfusionCtrl({ elmtEvent, character }: CustomInfusionCtrlP
 
         <VersatileSelect
           title="Select Element"
-          className="w-24 h-8 font-bold capitalize"
+          className="w-24 h-8 capitalize"
           options={elmtOptions}
           disabled={!isInfused}
           value={infusedValue}
@@ -79,7 +79,7 @@ export function CustomInfusionCtrl({ elmtEvent, character }: CustomInfusionCtrlP
         If they are different, need to check infusedElement !== self infusion
       */}
       {isInfused && elmtEvent.infusion !== character.data.vision ? (
-        <div className="mt-3 space-y-3">
+        <div className="mt-3 flex flex-col gap-3">
           <AttackReactionCtrl
             configType="infuseReaction"
             attackElmt={elmtEvent.infusion}

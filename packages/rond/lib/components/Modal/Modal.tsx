@@ -102,12 +102,12 @@ type WithModalProps = Pick<
 >;
 
 function withModal<T>(
-  Component: (props: T) => JSX.Element | null,
+  Component: (props: T) => React.JSX.Element | null,
   modalProps?: Partial<WithModalProps>
 ) {
   return (
     props: Pick<ModalProps, "active" | "closable" | "closeOnMaskClick" | "onClose"> & T
-  ): JSX.Element => {
+  ): React.JSX.Element => {
     return (
       <Modal active={props.active} onClose={props.onClose} {...modalProps}>
         <Component {...props} />
@@ -117,12 +117,12 @@ function withModal<T>(
 }
 
 function withCoreModal<T>(
-  Component: (props: T) => JSX.Element | null,
+  Component: (props: T) => React.JSX.Element | null,
   modalProps?: Partial<Pick<ModalCoreProps, "preset" | "className" | "style">>
 ) {
   return (
     props: Pick<ModalProps, "active" | "closable" | "closeOnMaskClick" | "onClose"> & T
-  ): JSX.Element => {
+  ): React.JSX.Element => {
     return (
       <ModalCore active={props.active} onClose={props.onClose} {...modalProps}>
         <Component {...props} />

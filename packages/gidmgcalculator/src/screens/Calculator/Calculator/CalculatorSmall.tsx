@@ -48,7 +48,7 @@ export function CalculatorSmall() {
   return (
     <>
       {isTabLayout ? (
-        <div className="h-full flex flex-col border-t border-dark-line">
+        <div className="h-full flex flex-col border-t border-border">
           <div className="grow overflow-hidden relative">
             <div
               className="h-full overflow-auto flex absolute left-0 top-0"
@@ -72,7 +72,7 @@ export function CalculatorSmall() {
       ) : (
         <div
           id={TOUR_STEP_ID.scrollCalculator}
-          className="h-full flex hide-scrollbar border-t border-dark-line relative snap-x snap-mandatory"
+          className="h-full flex hide-scrollbar border-t border-border relative snap-x snap-mandatory"
         >
           <OverviewCard touched={touched} />
           <ModifiersCard touched={touched} />

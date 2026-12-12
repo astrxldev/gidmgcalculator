@@ -3,7 +3,11 @@ import { Array_ } from "ron-utils";
 import type { AppWeapon, WeaponBuff } from "@/types";
 import { parseWeaponDesc } from "./parseWeaponDesc";
 
-export const getWeaponBuffDesc = (descriptions: AppWeapon["descriptions"], buff: WeaponBuff, refi: number) => {
+export const getWeaponBuffDesc = (
+  descriptions: AppWeapon["descriptions"],
+  buff: WeaponBuff,
+  refi: number,
+) => {
   if (descriptions?.length) {
     const parsedFrags: string[] = [];
 

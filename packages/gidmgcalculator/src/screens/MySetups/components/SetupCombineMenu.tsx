@@ -1,4 +1,4 @@
-import { clsx, EmptyFallback } from "rond";
+import { clsx, EmptyFallback } from "@/components/domain";
 
 import type { DbSetup } from "@/types";
 
@@ -36,7 +36,7 @@ export function SetupCombineMenu({
   return (
     <EmptyFallback
       containerCls={className}
-      className="space-y-3"
+      className="flex flex-col gap-3"
       messageCls="text-lg leading-40"
       message="No setups available for choosing..."
     >
@@ -48,14 +48,16 @@ export function SetupCombineMenu({
           <div
             key={ID}
             className={clsx(
-              "p-4 rounded-lg bg-dark-1 flex flex-col md:flex-row inset-shadow-hightlight-1",
+              "p-4 rounded-lg bg-card flex flex-col md:flex-row inset-shadow-hightlight-1",
               !picked && isEnough && "opacity-50",
               picked && "shadow-bonus",
             )}
             onClick={() => onClickOption(ID, picked)}
           >
             <div className="md:w-40 md:mr-4">
-              <p className="text-lg font-semibold text-secondary-1 cursor-default">{setup.name}</p>
+              <p className="text-lg font-semibold text-muted-foreground cursor-default">
+                {setup.name}
+              </p>
             </div>
 
             <div className="mt-2 md:mt-0 flex gap-4">

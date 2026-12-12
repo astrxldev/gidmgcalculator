@@ -22,7 +22,7 @@ export function useDataImportState() {
 
 export type SelectedBuildContextState = [
   SelectedBuild | undefined,
-  Dispatch<SetStateAction<SelectedBuild | undefined>>
+  Dispatch<SetStateAction<SelectedBuild | undefined>>,
 ];
 
 export const SelectedBuildContext = createContext<SelectedBuildContextState>([

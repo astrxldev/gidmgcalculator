@@ -1,5 +1,5 @@
 import { MouseEvent } from "react";
-import { clsx, Radio } from "rond";
+import { clsx, Radio } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 
@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { suffixOf } from "@/utils/ui.utils";
 
 const SLOT_NAME = "artifact-summary";
-const STAT_CLS = "text-light-2 font-medium";
+const STAT_CLS = "text-foreground font-medium";
 
 type ArtifactSummaryProps = {
   className?: string;
@@ -35,18 +35,18 @@ export function ArtifactSummary(props: ArtifactSummaryProps) {
   return (
     <div
       data-slot={SLOT_NAME}
-      className={clsx("px-3 py-2 rounded-md bg-dark-1 relative", props.className)}
+      className={clsx("px-3 py-2 rounded-md bg-card relative", props.className)}
     >
       <p
         className={
-          variant === "primary" ? "text-primary-1 font-semibold" : "text-light-1 font-medium"
+          variant === "primary" ? "text-primary font-semibold" : "text-foreground font-medium"
         }
       >
         {props.label}
       </p>
 
       <div>
-        <p className="text-sm text-light-4">
+        <p className="text-sm text-muted-foreground">
           Lv. <span className={STAT_CLS}>{artifact.level}</span> {divider}{" "}
           {t(artifact.mainStatType)} +
           <span className={STAT_CLS}>
@@ -57,7 +57,7 @@ export function ArtifactSummary(props: ArtifactSummaryProps) {
         </p>
 
         <div
-          className="mt-1 text-xs text-light-4 grid gap-1"
+          className="mt-1 text-xs text-muted-foreground grid gap-1"
           style={{ gridTemplateColumns: "min-content min-content" }}
         >
           {artifact.subStats.map((subStat, index) => (
@@ -84,7 +84,7 @@ export function ArtifactSummary(props: ArtifactSummaryProps) {
 
 function SubStat({ type, value }: { type: string; value: number }) {
   return (
-    <span className="px-2 pt-2 pb-1 leading-none bg-dark-2 rounded whitespace-nowrap">
+    <span className="px-2 pt-2 pb-1 leading-none bg-popover rounded whitespace-nowrap">
       {type} +
       <span className={STAT_CLS}>
         {value}

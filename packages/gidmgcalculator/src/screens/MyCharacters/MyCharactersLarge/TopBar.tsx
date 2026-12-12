@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { FaPlus, FaSortAmountUpAlt } from "react-icons/fa";
-import { Button, clsx, useChildListObserver, useIntersectionObserver } from "rond";
+import { Button, clsx, useChildListObserver, useIntersectionObserver } from "@/components/domain";
 
 import { getAppCharacter } from "@/services/app-data";
 import { useDispatch, useSelector } from "@Store/hooks";
@@ -55,7 +55,7 @@ export function TopBar() {
   }, [activeChar]);
 
   return (
-    <div className="w-full flex justify-center bg-dark-2">
+    <div className="w-full flex justify-center bg-popover">
       <div className="relative w-full max-w-60/100 xm:max-w-70/100">
         {characters.length ? (
           <div className="absolute top-8 right-full flex">
@@ -85,7 +85,7 @@ export function TopBar() {
                 >
                   <div
                     className={clsx(
-                      "size-15 min-w-15 rounded-circle border-3 border-light-1/30 bg-black/30",
+                      "size-15 min-w-15 rounded-full border-3 border-border/30 bg-black/30",
                       "group-data-[selected=true]/cell:border-link group-data-[selected=true]/cell:bg-link",
                       appCharacter.sideIcon ? "m-2" : "m-1 overflow-hidden",
                     )}
@@ -118,7 +118,7 @@ export function TopBar() {
           <Button
             variant="custom"
             size="custom"
-            className="size-15 bg-dark-3"
+            className="size-15"
             icon={<FaPlus className="text-2xl" />}
             onClick={modalCtrl.requestAddCharacter}
           />

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Badge, clsx } from "rond";
+import { Badge, clsx } from "@/components/domain";
 
 import type { AppEntityOptionModel } from "./types";
 
@@ -44,17 +44,17 @@ const AppEntityOptionCore = ({
         </div>
 
         {selectedAmount ? (
-          <p className="absolute bottom-0 right-1 text-black font-bold">{selectedAmount}</p>
+          <p className="absolute bottom-0 right-1 text-foreground font-bold">{selectedAmount}</p>
         ) : null}
       </div>
-      <p className="px-2 pt-1 rounded-b-lg text-sm truncate bg-light-1 text-black font-bold text-center">
+      <p className="px-2 pt-1 rounded-b-lg text-sm truncate bg-secondary text-foreground font-bold text-center">
         {item.name}
       </p>
 
       {item.vision && viewed && (
         <div
           className={clsx(
-            "absolute -top-1 -right-1 p-1 flex-center rounded-full bg-black shadow-popup",
+            "absolute -top-1 -right-1 p-1 flex-center rounded-full bg-black ",
             item.cons !== undefined && "flex rounded-2xl pl-1.5",
           )}
         >

@@ -1,6 +1,6 @@
 import isEqual from "react-fast-compare";
 import { Array_, Object_ } from "ron-utils";
-import { ExactOmit } from "rond";
+import { ExactOmit } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 import type { AppThunk } from "./store";

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Object_ } from "ron-utils";
-import { Rarity } from "rond";
+import { Rarity } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { RawArtifactState } from "@/types";
@@ -71,9 +71,9 @@ export function ArtifactConfig({
   };
 
   return (
-    <div className="h-full flex flex-col custom-scrollbar space-y-3">
+    <div className="h-full flex flex-col custom-scrollbar flex flex-col gap-3">
       {config ? (
-        <div className="px-2 space-y-4">
+        <div className="px-2 flex flex-col gap-4">
           <div className="flex items-start justify-between">
             <label className="h-8 flex items-center text-sm">Rarity</label>
             <Rarity

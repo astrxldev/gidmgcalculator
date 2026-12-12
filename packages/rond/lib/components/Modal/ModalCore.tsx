@@ -28,7 +28,7 @@ export type ModalCoreProps = ModalControl &
     id?: string;
     className?: ClassValue;
     style?: React.CSSProperties;
-    children: React.ReactNode | (() => JSX.Element | null);
+    children: React.ReactNode | (() => React.JSX.Element | null);
   };
 
 export const ModalCore = ({

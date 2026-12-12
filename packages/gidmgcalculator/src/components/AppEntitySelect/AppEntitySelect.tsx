@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { EntitySelectTemplate, type DrawerProps } from "rond";
+import { EntitySelectTemplate, type DrawerProps } from "@/components/domain";
 
 import type { AppEntityOptionModel } from "./types";
 import { AppEntityOptions, type AppEntityOptionsProps } from "./AppEntityOptions";

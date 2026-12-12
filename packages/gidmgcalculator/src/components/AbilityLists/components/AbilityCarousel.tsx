@@ -1,9 +1,10 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { FaCaretRight } from "react-icons/fa";
 import { TbRectangleVerticalFilled } from "react-icons/tb";
 
 import type { ElementType } from "@/types";
 import { ABILITY_ICON_SIZE, AbilityIcon } from "./AbilityIcon";
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 type AbilityCarouselProps = {
   className?: string;
@@ -69,10 +70,11 @@ const MoveButton = ({
   const isLeft = direction === "left";
 
   return (
-    <button
+    <UiButton
+      variant="ghost"
       className={clsx(
-        "absolute top-2 size-10 text-dark-line flex-center",
-        disabled ? "opacity-50" : "hover:text-secondary-1",
+        "absolute top-2 size-10 flex-center",
+        disabled ? "" : "",
         isLeft ? "right-full mr-4" : "left-full ml-4",
       )}
       disabled={disabled}
@@ -83,6 +85,6 @@ const MoveButton = ({
       ) : (
         <FaCaretRight className={clsx("text-4xl", isLeft && "rotate-180")} />
       )}
-    </button>
+    </UiButton>
   );
 };

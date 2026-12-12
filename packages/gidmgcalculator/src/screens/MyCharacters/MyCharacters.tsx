@@ -1,5 +1,5 @@
 import { ErrorBoundary } from "react-error-boundary";
-import { LoadingPlate, useScreenWatcher } from "rond";
+import { LoadingPlate, useScreenWatcher } from "@/components/domain";
 
 import { selectAppReady, useUIStore } from "@Store/ui";
 
@@ -14,7 +14,7 @@ export function MyCharacters() {
 
   if (!appReady) {
     return (
-      <div className="h-full bg-dark-3 flex-center">
+      <div className="h-full bg-secondary flex-center">
         <LoadingPlate />
       </div>
     );

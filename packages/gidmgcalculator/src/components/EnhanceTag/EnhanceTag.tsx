@@ -1,39 +1,39 @@
 import type { AppCharacter } from "@/types";
-import { cn, type ClassValue } from "rond";
+import type { ClassValue } from "clsx";
+import { Badge } from "@/components/ui/badge";
+import { Toggle } from "@/components/ui/toggle";
+import { cn } from "@/lib/utils";
 
 type EnhanceTagProps = {
   id?: string;
   className?: ClassValue;
-  character: {
-    enhanced: boolean;
-    data: AppCharacter;
-  };
+  character: { enhanced: boolean; data: AppCharacter };
   mutable?: boolean;
   onToggle?: () => void;
 };
-
-export function EnhanceTag(props: EnhanceTagProps) {
-  const { enhanced, data } = props.character;
-
-  return (
-    <div
-      id={props.id}
-      className={cn(
-        "text-base font-semibold leading-none",
-        props.mutable && "cursor-pointer",
-        props.className
-      )}
-      hidden={!data.enhanceType}
-      onClick={props.mutable ? props.onToggle : undefined}
+export function EnhanceTag({
+  id,
+  className,
+  character: { enhanced, data },
+  mutable,
+  onToggle,
+}: EnhanceTagProps) {
+  if (!data.enhanceType) return null;
+  const label = data.enhanceType.toLowerCase();
+  return mutable ? (
+    <Toggle
+      id={id}
+      size="sm"
+      pressed={enhanced}
+      onPressedChange={onToggle}
+      className={cn(className)}
+      aria-label={`Enable ${label}`}
     >
-      <p
-        className={cn(
-          "capitalize",
-          enhanced ? `text-${data.vision}` : ["text-light-hint", props.mutable && "glow-on-hover"]
-        )}
-      >
-        {data.enhanceType?.toLowerCase()}
-      </p>
-    </div>
+      {label}
+    </Toggle>
+  ) : (
+    <Badge id={id} variant={enhanced ? "default" : "secondary"} className={cn(className)}>
+      {label}
+    </Badge>
   );
 }

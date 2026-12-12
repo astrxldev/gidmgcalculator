@@ -2,12 +2,11 @@ import { delay } from "ron-utils";
 
 import type { EnkaUserResponse, GenshinUserResponse } from "./types";
 
-import { IS_DEV_ENV } from "@/constants/config";
 // import { mock } from "./mock";
 import { IdStore } from "@/utils/IdStore";
 import { transformGenshinUserResponse } from "./transform";
 
-const baseUrl = IS_DEV_ENV ? "http://localhost:3001" : "https://gicalculator.ronqueroc.com";
+const baseUrl = "/api";
 
 export async function getGenshinUser(uid: string) {
   // const timeStart = Date.now();
@@ -50,19 +49,7 @@ export async function getGenshinUser(uid: string) {
 }
 
 export async function getEnkaUser(profile: string): Promise<EnkaUserResponse> {
-  const response = await fetch(`${baseUrl}/enka/profile/${profile}`);
-
+  const response = await fetch(`${baseUrl}/enka/profile/${encodeURIComponent(profile)}`);
+  if (!response.ok) throw await response.json();
   return (await response.json()) as EnkaUserResponse;
-}
-
-export async function updateCache() {
-  const response = await fetch(`${baseUrl}/cache/update`, {
-    method: "POST",
-  });
-
-  if (response.ok) {
-    return await response.json();
-  }
-
-  throw await response.json();
 }

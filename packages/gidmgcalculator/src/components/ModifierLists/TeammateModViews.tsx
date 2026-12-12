@@ -33,7 +33,7 @@ function getTeammateModifierElmts<TModCtrl extends AbilityBuffCtrl | AbilityDebu
       <p className={`text-lg text-${vision} font-bold text-center uppercase`}>
         {teammate.data.name}
       </p>
-      <div className="space-y-3 peer">
+      <div className="flex flex-col gap-3 peer">
         {availableCtrls.map((ctrl) => {
           const { data } = ctrl;
 

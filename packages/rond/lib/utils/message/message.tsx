@@ -2,7 +2,7 @@ import { Modal } from "../../components/Modal";
 import { ConfirmModal } from "../../components/ConfirmModal";
 import { overlayRoot } from "../common/overlay-root";
 
-const show = (type: "info" | "error") => (message: string | JSX.Element) => {
+const show = (type: "info" | "error") => (message: string | React.JSX.Element) => {
   const updateMessage = (active: boolean) => {
     const closeMsg = () => {
       if (active) updateMessage(false);

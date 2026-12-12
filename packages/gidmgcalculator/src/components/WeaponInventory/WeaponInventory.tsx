@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { EntitySelectTemplate, FancyBackSvg, Modal } from "rond";
+import { EntitySelectTemplate, FancyBackSvg, Modal } from "@/components/domain";
 
 import type { RawWeapon, WeaponType } from "@/types";
 
@@ -28,7 +28,7 @@ const WeaponInventoryCore = ({
   onClose,
 }: WeaponInventoryProps) => {
   const items = useStoreSnapshot((state) =>
-    selectDbWeapons(state).filter((weapon) => weapon.type === weaponType)
+    selectDbWeapons(state).filter((weapon) => weapon.type === weaponType),
   );
 
   const bodyRef = useRef<HTMLDivElement>(null);

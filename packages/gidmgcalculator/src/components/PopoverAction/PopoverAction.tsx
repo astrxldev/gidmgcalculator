@@ -1,31 +1,28 @@
 import { useState } from "react";
-import { Popover, PopoverProps, useClickOutside } from "rond";
-
-type PopoverActionProps = Omit<PopoverProps, "children" | "active" | "content"> & {
+import type { PopoverProps } from "@/components/domain";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+type Props = Omit<PopoverProps, "children" | "active" | "content"> & {
   content: React.ReactNode | ((props: { handleClose: () => void }) => React.ReactNode);
-  children: (props: { onClick: (e: React.MouseEvent<HTMLElement>) => void }) => React.ReactElement;
+  children: (props: {
+    onClick: (event: React.MouseEvent<HTMLElement>) => void;
+  }) => React.ReactElement;
 };
-
-export function PopoverAction({ content, children, ...popoverProps }: PopoverActionProps) {
-  const [active, setActive] = useState(false);
-  const popoverRef = useClickOutside<HTMLDivElement>(() => setActive(false));
-
-  const handleClick = (e: React.MouseEvent<HTMLElement>) => {
-    e.stopPropagation();
-    setActive(!active);
-  };
-
+export function PopoverAction({
+  content,
+  children,
+  className,
+  origin,
+  withTooltipStyle,
+  ...rest
+}: Props) {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="relative">
-      {children({ onClick: handleClick })}
-
-      <Popover ref={popoverRef} active={active} {...popoverProps}>
-        {typeof content === "function"
-          ? content({
-              handleClose: () => setActive(false),
-            })
-          : content}
-      </Popover>
-    </div>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>{children({ onClick: () => {} })}</PopoverTrigger>
+      <PopoverContent align="end" className={cn("w-auto p-2", className)} {...rest}>
+        {typeof content === "function" ? content({ handleClose: () => setOpen(false) }) : content}
+      </PopoverContent>
+    </Popover>
   );
 }

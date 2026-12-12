@@ -18,7 +18,7 @@ export function objectToSearchString(params: Partial<SearchParams>) {
       //   valueString = value.map((v) => `${v}`).join(",");
       // }
 
-      return `${key}=${value?.toString()}`;
+      return `${encodeURIComponent(key)}=${encodeURIComponent(value?.toString() || "")}`;
     })
     .join("&");
 }
@@ -40,6 +40,7 @@ export function searchStringToObject(search: string): SearchParams {
 }
 
 export function getSearchParams(): SearchParams {
-  const params = window.location.search.replace("?", "");
-  return searchStringToObject(params);
+  return typeof window === "undefined"
+    ? {}
+    : Object.fromEntries(new URLSearchParams(window.location.search));
 }

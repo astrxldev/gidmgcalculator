@@ -1,5 +1,5 @@
 import { ReactNode, useState } from "react";
-import { Modal } from "rond";
+import { Modal } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 
@@ -49,8 +49,8 @@ export function ActiveSetupModalProvider({
 
       <Modal
         title="Remove setup"
-        className="bg-dark-2"
-        bodyCls="text-base space-y-2"
+        className="bg-popover"
+        bodyCls="text-base flex flex-col gap-2"
         preset="small"
         withActions
         withFooterDivider={false}
@@ -78,7 +78,7 @@ export function ActiveSetupModalProvider({
 
       <Modal
         title="Weapon"
-        className="bg-dark-1"
+        className="bg-card"
         active={modalType === "WEAPON"}
         onClose={closeModal}
       >
@@ -92,11 +92,11 @@ export function ActiveSetupModalProvider({
 
       <Modal
         title="Artifacts"
-        className="bg-dark-1"
+        className="bg-card"
         active={modalType === "ARTIFACTS"}
         onClose={closeModal}
       >
-        <div className="flex space-x-1 hide-scrollbar">
+        <div className="flex gap-1 hide-scrollbar">
           {main.atfGear.slots((slot) => {
             if (!slot.isFilled) {
               return null;
@@ -118,7 +118,7 @@ export function ActiveSetupModalProvider({
 
       <Modal
         title="Stats"
-        className={[Modal.LARGE_HEIGHT_CLS, "bg-dark-1"]}
+        className={[Modal.LARGE_HEIGHT_CLS, "bg-card"]}
         bodyCls="grow overflow-auto"
         active={modalType === "STATS"}
         onClose={closeModal}
@@ -128,7 +128,7 @@ export function ActiveSetupModalProvider({
 
       <Modal
         title="Modifiers"
-        className={[Modal.LARGE_HEIGHT_CLS, "bg-dark-1"]}
+        className={[Modal.LARGE_HEIGHT_CLS, "bg-card"]}
         bodyCls="grow hide-scrollbar"
         active={modalType === "MODIFIERS"}
         onClose={closeModal}

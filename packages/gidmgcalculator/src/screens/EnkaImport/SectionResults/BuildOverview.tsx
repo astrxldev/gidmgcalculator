@@ -1,5 +1,5 @@
 import { FaCalculator, FaSave } from "react-icons/fa";
-import { Button } from "rond";
+import { Button } from "@/components/domain";
 
 import type { GenshinUserBuild } from "@/services/enka";
 
@@ -19,15 +19,15 @@ export function BuildOverview({ build, onSave, onCalculate }: BuildOverviewProps
   const buildName = name || data.name;
 
   return (
-    <div className="px-3 py-4 bg-dark-1 rounded-lg overflow-hidden">
+    <div className="px-3 py-4 bg-card rounded-lg overflow-hidden">
       <div className="flex">
         <BuildCharacter build={build} />
 
         <div className="ml-3 text-sm">
           <p className={`text-lg font-bold text-${data.vision}`}>{buildName}</p>
           <p>
-            {basic.level} <span className="text-light-hint opacity-50">|</span> C{basic.cons}{" "}
-            <span className="text-light-hint opacity-50">|</span> {basic.NAs} - {basic.ES} -{" "}
+            {basic.level} <span className="text-muted-foreground opacity-50">|</span> C{basic.cons}{" "}
+            <span className="text-muted-foreground opacity-50">|</span> {basic.NAs} - {basic.ES} -{" "}
             {basic.EB}
           </p>
         </div>
@@ -53,14 +53,15 @@ export function BuildOverviewMobile({ build, onSave, onCalculate }: BuildOvervie
 
   return (
     <div className="rounded-lg overflow-hidden">
-      <div className="px-3 py-4 bg-dark-1 rounded-lg rounded-tr-none">
+      <div className="px-3 py-4 bg-card rounded-lg rounded-tr-none">
         <div className="flex">
           <BuildCharacter build={build} />
 
           <div className="ml-3 text-sm">
             <p className={`text-lg font-bold text-${data.vision}`}>{buildName}</p>
             <p>
-              {basic.level} <span className="text-light-hint opacity-50">|</span> C{basic.cons}
+              {basic.level} <span className="text-muted-foreground opacity-50">|</span> C
+              {basic.cons}
             </p>
             <p>
               {basic.NAs} - {basic.ES} - {basic.EB}
@@ -77,18 +78,18 @@ export function BuildOverviewMobile({ build, onSave, onCalculate }: BuildOvervie
 
       <div className="flex">
         <div className="grow flex relative">
-          <div className="ml-auto w-1/2 bg-dark-1" />
-          <div className="absolute inset-0 z-1 bg-dark-2 rounded-tr-lg" />
+          <div className="ml-auto w-1/2 bg-card" />
+          <div className="absolute inset-0 z-1 bg-popover rounded-tr-lg" />
         </div>
 
-        <div className="pt-2 pb-3 px-3 bg-dark-1 rounded-b-lg flex gap-2">
+        <div className="pt-2 pb-3 px-3 bg-card rounded-b-lg flex gap-2">
           <Button icon={<FaSave />} onClick={onSave} />
           <Button icon={<FaCalculator />} onClick={onCalculate} />
         </div>
 
         <div className="grow flex relative">
-          <div className="mr-auto w-1/2 bg-dark-1" />
-          <div className="absolute inset-0 z-1 bg-dark-2 rounded-tl-lg" />
+          <div className="mr-auto w-1/2 bg-card" />
+          <div className="absolute inset-0 z-1 bg-popover rounded-tl-lg" />
         </div>
       </div>
     </div>

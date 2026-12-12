@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { FaArrowUp, FaSave, FaShareAlt } from "react-icons/fa";
-import { Button, type ButtonProps } from "rond";
+import { Button, type ButtonProps } from "@/components/domain";
 
 import { SETUP_PORTER_MODAL_PROPS } from "@/components/SetupPorters";
 import { MultiSetupChange } from "@Store/calculator/actions";
@@ -52,7 +52,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
         >
           <Button
             {...ACTION_PROPS}
-            className={[ACTION_PROPS.className, "text-lg"]}
+            className={[ACTION_PROPS.className, ""]}
             icon={<FaShareAlt />}
             disabled={setup.status !== "OLD"}
           />
@@ -61,7 +61,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
         <SetupSaveAction setupId={setup.ID}>
           <Button
             {...ACTION_PROPS}
-            className={[ACTION_PROPS.className, "text-lg"]}
+            className={[ACTION_PROPS.className, ""]}
             icon={<FaSave />}
             disabled={setup.status !== "OLD"}
           />
@@ -77,7 +77,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
           {...ACTION_PROPS}
           className={[
             ACTION_PROPS.className,
-            "text-xlp text-light-1 data-[active=true]:text-bonus",
+            "text-xl text-foreground data-[active=true]:text-bonus",
           ]}
           setupId={setup.ID}
         />
@@ -86,7 +86,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
           {...ACTION_PROPS}
           className={[
             ACTION_PROPS.className,
-            "text-xlp text-light-1 data-[active=true]:text-bonus",
+            "text-xl text-foreground data-[active=true]:text-bonus",
           ]}
           setup={setup}
         />

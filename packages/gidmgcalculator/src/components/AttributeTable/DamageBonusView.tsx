@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { round } from "ron-utils";
-import { Match, StatsTable, Tabs } from "rond";
+import { Match, StatsTable, Tabs } from "@/components/domain";
 
 import type { AttackBonusControl } from "@/models/Character";
 import type { AllAttributes, LunarReaction, StellarReaction } from "@/types";
@@ -44,11 +44,12 @@ export function DamageBonusView({ attributes, attkBonusCtrl }: DamageBonusViewPr
   const bonusFromEm = getRxnBonusesFromEM(attributes.get("em")).lunar;
 
   return (
-    <div className="pt-2">
+    <>
+      <Row><Cell colSpan={2}>
       <Tabs<DamageBonusType>
         variant="secondary"
         size="sm"
-        prefix={<span className="text-light-hint">DMG Bonus:</span>}
+        prefix={<span className="text-muted-foreground">DMG Bonus:</span>}
         items={[
           {
             label: "Elemental",
@@ -62,18 +63,18 @@ export function DamageBonusView({ attributes, attkBonusCtrl }: DamageBonusViewPr
         value={activeTab}
         onChange={setActiveTab}
       />
-
+      </Cell></Row>
       <Match
         value={activeTab}
         cases={[
           {
             value: "elemental",
-            render: <div>{elementalRows}</div>,
+            render: <>{elementalRows}</>,
           },
           {
             value: "lunar-stellar",
             render: (
-              <div className="min-h-64">
+              <>
                 {lunarStellarTypes.map((type) => {
                   const label = t(type) + " DMG Bonus";
                   const value = attkBonusCtrl.get("pct_", [type]) - bonusFromEm;
@@ -85,13 +86,12 @@ export function DamageBonusView({ attributes, attkBonusCtrl }: DamageBonusViewPr
                     </Row>
                   );
                 })}
-              </div>
+              </>
             ),
           },
         ]}
       />
 
-      <div className="h-px bg-dark-line" />
-    </div>
+    </>
   );
 }

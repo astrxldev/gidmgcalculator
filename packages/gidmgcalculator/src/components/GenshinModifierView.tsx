@@ -1,7 +1,7 @@
-import { ModifierView } from "rond";
+import { ModifierView } from "@/components/domain";
 
 import type { ModInputSpec } from "@/types";
-import type { ModifierViewInputConfig, ModifierViewProps } from "rond";
+import type { ModifierViewInputConfig, ModifierViewProps } from "@/components/domain";
 
 import { genSequentialOptions } from "@/utils/ui.utils";
 

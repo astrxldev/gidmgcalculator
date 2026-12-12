@@ -1,6 +1,6 @@
 import { FallbackProps } from "react-error-boundary";
 import { FaDownload } from "react-icons/fa";
-import { Button, WarehouseLayout } from "rond";
+import { Button, WarehouseLayout } from "@/components/domain";
 
 import { SystemError } from "@/logic/SystemError";
 import { useDispatch } from "@Store/hooks";
@@ -23,14 +23,14 @@ export function WarehouseError({ error, resetErrorBoundary }: FallbackProps) {
     <WarehouseLayout className="h-full">
       {fixable ? (
         <div className="size-full flex flex-col items-center gap-3">
-          <p className="text-lg text-danger-2">There was an error loading your data.</p>
+          <p className="text-lg text-destructive">There was an error loading your data.</p>
           <Button variant="primary" onClick={handleFix}>
             Let's fix it!
           </Button>
         </div>
       ) : (
         <div className="size-full">
-          <p className="text-lg text-center text-danger-2">
+          <p className="text-lg text-center text-destructive">
             There was an error loading your data. You can download and send me your data for
             troubleshooting.
           </p>

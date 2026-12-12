@@ -1,5 +1,5 @@
 import { getImgSrc } from "@/utils/getImgSrc";
-import { Image, type DefaultImageFallbackProps, type ImageProps } from "rond";
+import { Image, type DefaultImageFallbackProps, type ImageProps } from "@/components/domain";
 
 type GenshinImageProps = Omit<ImageProps, "fallback" | "defaultFallbackProps"> & {
   /** Default 'unknown' */

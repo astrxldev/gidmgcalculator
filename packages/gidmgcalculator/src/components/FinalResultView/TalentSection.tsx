@@ -1,4 +1,4 @@
-import { Button, CollapseSpace } from "rond";
+import { Button, CollapseSpace } from "@/components/domain";
 import { SectionHeader } from "./SectionHeader";
 import { SectionTable, SectionTableProps } from "./SectionTable";
 import { TableCalcItemKey } from "./utils";
@@ -62,7 +62,7 @@ export function TalentSection({
             <Button
               boneOnly
               size="custom"
-              className={`w-7 h-7 text-lg ${isLvling ? "text-active" : "text-light-4"}`}
+              className={`w-7 h-7  ${isLvling ? "" : ""}`}
               icon={<MdEdit />}
               onClick={() => onRequestChangeLevel()}
             />
@@ -82,7 +82,7 @@ export function TalentSection({
       <CollapseSpace active={open}>
         {tableKey.subs.length === 0 ? (
           <div className="pt-2">
-            <p className="pt-2 pb-1 bg-dark-2 text-center text-light-hint">
+            <p className="pt-2 pb-1 bg-popover text-center text-muted-foreground">
               This talent does not deal damage.
             </p>
           </div>

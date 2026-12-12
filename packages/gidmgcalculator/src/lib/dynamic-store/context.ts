@@ -4,7 +4,7 @@ import type { AppStore, RootState } from "@/store";
 import type { Persistor } from "redux-persist";
 
 export const DynamicStoreContext = createContext<{ store: AppStore; persistor: Persistor } | null>(
-  null
+  null,
 );
 
 const useStoreContext = (): AppStore => {
@@ -40,7 +40,7 @@ export type DynamicStore = ReturnType<typeof useStore>;
 
 export function useStoreSnapshot<T>(
   selector: (state: RootState) => T,
-  deps: React.DependencyList = []
+  deps: React.DependencyList = [],
 ): T {
   const storeContext = useStoreContext();
   return useMemo(() => selector(storeContext.getState()), deps);

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Array_ } from "ron-utils";
-import { Button, useIntersectionObserver } from "rond";
+import { Button, useIntersectionObserver } from "@/components/domain";
 
 import { createArtifact } from "@/logic/entity.logic";
 import { Artifact } from "@/models";
@@ -132,7 +132,7 @@ export function EquippedSetStash({
         })}
       </div>
 
-      <p className="py-4 text-light-hint text-lg text-center peer-has-[>:not([hidden])]:hidden">
+      <p className="py-4 text-muted-foreground text-lg text-center peer-has-[>:not([hidden])]:hidden">
         No Loadouts found
       </p>
     </div>

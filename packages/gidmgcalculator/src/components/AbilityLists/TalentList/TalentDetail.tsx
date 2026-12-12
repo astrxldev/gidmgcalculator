@@ -1,7 +1,8 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useLayoutEffect, useRef, useState } from "react";
 import { FaCaretDown } from "react-icons/fa";
-import { CloseButton, clsx, LoadingSpin, StatsTable, VersatileSelect } from "rond";
+import { CloseButton, clsx, LoadingSpin, StatsTable, VersatileSelect } from "@/components/domain";
 
 import type { AppCharacter } from "@/types";
 
@@ -38,7 +39,7 @@ export function TalentDetail({
 
   const [talentLevel, setTalentLevel] = useState(1);
   const [tab, setTab] = useState<TabType>("attributes");
-  const intervalRef = useRef<NodeJS.Timeout>();
+  const intervalRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const {
     isLoading,
@@ -94,10 +95,11 @@ export function TalentDetail({
 
   const renderLevelButton = (isLevelUp: boolean, disabled: boolean) => {
     return (
-      <button
+      <UiButton
+        variant="ghost"
         className={
-          "w-7 h-7 flex-center rounded border-2 border-dark-line text-dark-line text-xlp " +
-          (disabled ? "opacity-50" : "hover:border-secondary-1 hover:text-secondary-1")
+          "w-7 h-7 flex-center " +
+          (disabled ? "" : "")
         }
         disabled={disabled}
         onMouseDown={() => onMouseDownLevelButton(isLevelUp)}
@@ -105,7 +107,7 @@ export function TalentDetail({
         onMouseLeave={() => clearInterval(intervalRef.current)}
       >
         <FaCaretDown className={isLevelUp ? "rotate-180" : ""} />
-      </button>
+      </UiButton>
     );
   };
 
@@ -145,15 +147,15 @@ export function TalentDetail({
 
         {tab === "attributes" ? (
           <div>
-            <div className="py-2 flex-center bg-dark-1 sticky -top-1">
+            <div className="py-2 flex-center bg-card sticky -top-1">
               {levelable ? (
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center gap-4">
                   {renderLevelButton(false, talentLevel <= 1)}
                   <div className="flex items-center text-lg">
                     <p>Lv.</p>
                     <VersatileSelect
                       title="Select Level"
-                      className="w-12 font-bold text-lg"
+                      className="w-12"
                       align="right"
                       transparent
                       value={talentLevel}
@@ -203,11 +205,12 @@ function Tab({
   ...restProps
 }: React.ComponentProps<"button"> & { active: boolean }) {
   return (
-    <button
+    <UiButton
+      variant="ghost"
       type="button"
       className={clsx(
-        "w-1/2 py-0.5 text-black font-bold flex-center disabled:opacity-disabled",
-        active ? "bg-heading" : "bg-light-1 glow-on-hover",
+        "w-1/2 flex-center",
+        active ? "" : "",
       )}
       {...restProps}
     />

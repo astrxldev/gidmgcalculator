@@ -17,8 +17,8 @@ export const useToursStore = create<ToursState>()(
     immer(() => initialState),
     {
       name: "storage:tours",
-    }
-  )
+    },
+  ),
 );
 
 export const isTourFinished = (tourKey: TourKey): boolean => {

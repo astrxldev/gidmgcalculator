@@ -1,0 +1,3872 @@
+[
+  {
+    "code": 58,
+    "beta": true,
+    "name": "Epochal Advent",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Flower",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-flower.png"
+    },
+    "plume": {
+      "name": "Plume",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-plume.png"
+    },
+    "sands": {
+      "name": "Sands",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-sands.png"
+    },
+    "goblet": {
+      "name": "Goblet",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-goblet.png"
+    },
+    "circlet": {
+      "name": "Circlet",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-circlet.png"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v]",
+      "After using NA, ES, or EB, gains 1 Starspark, up to 2, loses 1 every 3s while on-field.\n\t\t\tWith atleast 1 Starspark, inceases {Cryo Crit Rate}#[k] by {20%}#[v],\n\t\t\t{Stellar Glimmer Cryo Crit Rate}#[k] by {40%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 1,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 20,
+            "target": {
+              "module": "cryo",
+              "path": "cRate_"
+            }
+          },
+          {
+            "value": 20,
+            "target": {
+              "module": [
+                "stellarConduct.cryo",
+                "stellarSwirl.cryo"
+              ],
+              "path": "cRate_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 57,
+    "beta": true,
+    "name": "Empyrean Sojourn",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Flower",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-flower.png"
+    },
+    "plume": {
+      "name": "Plume",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-plume.png"
+    },
+    "sands": {
+      "name": "Sands",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-sands.png"
+    },
+    "goblet": {
+      "name": "Goblet",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-goblet.png"
+    },
+    "circlet": {
+      "name": "Circlet",
+      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-circlet.png"
+    },
+    "descriptions": [
+      "{Energy Recharge}#[k] +{20%}#[v]",
+      "Increases {ES and EB DMG}#[k] by {25%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "er_"
+          }
+        }
+      },
+      {
+        "effects": {
+          "value": 25,
+          "target": {
+            "module": [
+              "ES",
+              "EB"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 56,
+    "name": "Heart of the Furnace",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Foundryman's Conjecture",
+      "icon": "e/ef/Item_Foundryman%27s_Conjecture"
+    },
+    "plume": {
+      "name": "Foundryman's Observation",
+      "icon": "3/3f/Item_Foundryman%27s_Observation"
+    },
+    "sands": {
+      "name": "Foundryman's Calculus",
+      "icon": "8/86/Item_Foundryman%27s_Calculus"
+    },
+    "goblet": {
+      "name": "Foundryman's Magnanimity",
+      "icon": "f/f5/Item_Foundryman%27s_Magnanimity"
+    },
+    "circlet": {
+      "name": "Foundryman's Legacy",
+      "icon": "4/45/Item_Foundryman%27s_Legacy"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v]",
+      "When the wielder triggers Stellar-Conduct/Stellar-Swirl, or deals DMG of those types, increases\n      their {ATK}#[k] by {12%}#[v], and increases all members' {Stellar-Conduct/Stellar-Swirl DMG}#[k]\n      by {50%}#[v] for 12s. Cannot stack. Can be triggered off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 1,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 12,
+            "target": {
+              "module": "ATTR",
+              "path": "atk_"
+            }
+          },
+          {
+            "monoId": "art56",
+            "value": 50,
+            "target": {
+              "module": [
+                "stellarConduct",
+                "stellarSwirl"
+              ],
+              "path": "pct_"
+            }
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "affect": "TEAMMATE",
+        "description": 1,
+        "effects": {
+          "monoId": "art56",
+          "value": 50,
+          "target": {
+            "module": [
+              "stellarConduct",
+              "stellarSwirl"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 55,
+    "name": "Scarlet Proof",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Honor to Your Devotion",
+      "icon": "e/ec/Item_Honor_to_Your_Devotion"
+    },
+    "plume": {
+      "name": "Glory to Your Legacy",
+      "icon": "3/31/Item_Glory_to_Your_Legacy"
+    },
+    "sands": {
+      "name": "Time Gifted Unto You",
+      "icon": "5/5c/Item_Time_Gifted_Unto_You"
+    },
+    "goblet": {
+      "name": "Chalice of Your Blood and Sorrow",
+      "icon": "b/b1/Item_Chalice_of_Your_Blood_and_Sorrow"
+    },
+    "circlet": {
+      "name": "Testament to Your Faith",
+      "icon": "a/ae/Item_Testament_to_Your_Faith"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v]",
+      "Triggering Stellar-Swirl increases the wielder's {Crit Rate}#[k] by {16%}#[v]\n      and {Stellar-Swirl DMG}#[k] by {40%}#[v] for 10s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 1,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 16,
+            "target": {
+              "module": "ATTR",
+              "path": "cRate_"
+            }
+          },
+          {
+            "value": 40,
+            "target": {
+              "module": "stellarSwirl",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 54,
+    "name": "Disenchantment in Deep Shadow",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Iridescence That Ceased Amidst Glory",
+      "icon": "5/5c/Item_Iridescence_That_Ceased_Amidst_Glory"
+    },
+    "plume": {
+      "name": "Sharpness That Ceased Upon Wondrous Creation",
+      "icon": "a/a1/Item_Sharpness_That_Ceased_Upon_Wondrous_Creation"
+    },
+    "sands": {
+      "name": "Moment That Ceased Upon Waking From Grand Dreams",
+      "icon": "a/a9/Item_Moment_That_Ceased_Upon_Waking_From_Grand_Dreams"
+    },
+    "goblet": {
+      "name": "Ovations That Ceased Upon Festivity",
+      "icon": "9/97/Item_Ovations_That_Ceased_Upon_Festivity"
+    },
+    "circlet": {
+      "name": "Pendulum That Ceased Amidst a Great Fall",
+      "icon": "b/b6/Item_Pendulum_That_Ceased_Amidst_a_Great_Fall"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "Increases {Superconduct DMG}#[k] by {80%}#[v] and {Stellar-Conduct DMG}#[k] by {40%}#[v].",
+      "When the wielder attacks an opponent affected by Superconduct or Stellar-Conduct, this attack's\n      {Crit Rate}#[k] is increased by {16%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2
+        ],
+        "effects": [
+          {
+            "value": 80,
+            "target": {
+              "module": "superconduct",
+              "path": "pct_"
+            }
+          },
+          {
+            "value": 40,
+            "target": {
+              "module": "stellarConduct",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 1,
+        "description": 2,
+        "affect": "SELF",
+        "effects": {
+          "value": 16,
+          "target": {
+            "module": "all",
+            "path": "cRate_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 53,
+    "name": "Celestial Gift",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Heavensent Fragrance",
+      "icon": "d/dc/Item_Heavensent_Fragrance"
+    },
+    "plume": {
+      "name": "Heavensent Demise",
+      "icon": "8/8a/Item_Heavensent_Demise"
+    },
+    "sands": {
+      "name": "Heavensent Decree",
+      "icon": "0/05/Item_Heavensent_Decree"
+    },
+    "goblet": {
+      "name": "Heavensent Reward",
+      "icon": "e/ea/Item_Heavensent_Reward"
+    },
+    "circlet": {
+      "name": "Heavensent Crown",
+      "icon": "7/78/Item_Heavensent_Crown"
+    },
+    "descriptions": [
+      "{Energy Recharge}#[k] +{20%}#[v].",
+      "If the wielder is a Hexerei character, after they use an ES, grants all members {20%}#[v]\n      {Elemental DMG Bonus}#[k] corresponding to the wielder's Element for 20s. Can be triggered\n      off-field. Bonuses to the same element do not stack.\n      <br>Hexerei: Secret Rite upgrade: grants {40%}#[v] Elemental DMG Bonus corresponding to both\n      the wielder and the active member's Element."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "er_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 1,
+        "description": 1,
+        "affect": "PARTY",
+        "inputConfigs": [
+          {
+            "type": "ELEMENTAL",
+            "label": "Wielder's Element"
+          },
+          {
+            "type": "ELEMENTAL",
+            "label": "Active Member's Element"
+          }
+        ],
+        "effects": [
+          {
+            "monoId": "art53",
+            "value": 20,
+            "preExtra": {
+              "checkTeamMs": "WITCH_RITE",
+              "value": 20
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "INP_ELMT"
+            }
+          },
+          {
+            "monoId": "art53",
+            "checkTeamMs": "WITCH_RITE",
+            "value": 40,
+            "target": {
+              "module": "ATTR",
+              "path": "INP_ELMT",
+              "inpIndex": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 52,
+    "name": "A Day Carved From Rising Winds",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Windborne Flower's Spruchdichtung",
+      "icon": "f/fd/Item_Windborne_Flower%27s_Spruchdichtung"
+    },
+    "plume": {
+      "name": "Dawn's Brilliant Oath",
+      "icon": "4/4c/Item_Dawn%27s_Brilliant_Oath"
+    },
+    "sands": {
+      "name": "A Note in Spring's Leich",
+      "icon": "b/bd/Item_A_Note_in_Spring%27s_Leich"
+    },
+    "goblet": {
+      "name": "Heldenepos's Unspoken Tale",
+      "icon": "9/98/Item_Heldenepos%27s_Unspoken_Tale"
+    },
+    "circlet": {
+      "name": "Minnesang of Love and Lament",
+      "icon": "4/4f/Item_Minnesang_of_Love_and_Lament"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "When the wielder's NA, CA, ES, or EB hits an opponent, increases {ATK}#[k] by {25%}#[v],\n\t\t\tcan be triggered off-field. If the wielder has completed Witch's Homework, increases {Crit Rate}#[k] by {20%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "CHECK",
+            "label": "Witch's Homework"
+          }
+        ],
+        "effects": [
+          {
+            "value": 25,
+            "target": {
+              "module": "ATTR",
+              "path": "atk_"
+            }
+          },
+          {
+            "checkInput": 1,
+            "value": 20,
+            "target": {
+              "module": "ATTR",
+              "path": "cRate_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 51,
+    "name": "Aubade of Morningstar and Moon",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Moonlit Offering's Opulent Dream",
+      "icon": "e/ee/Item_Moonlit_Offering%27s_Opulent_Dream"
+    },
+    "plume": {
+      "name": "Moonlit Offering's Parting Light",
+      "icon": "b/bc/Item_Moonlit_Offering%27s_Parting_Light"
+    },
+    "sands": {
+      "name": "Moonlit Offering's Final Hour",
+      "icon": "3/39/Item_Moonlit_Offering%27s_Final_Hour"
+    },
+    "goblet": {
+      "name": "Moonlit Offering's Libation",
+      "icon": "6/63/Item_Moonlit_Offering%27s_Libation"
+    },
+    "circlet": {
+      "name": "Moonlit Offering's Silver Crown",
+      "icon": "5/54/Item_Moonlit_Offering%27s_Silver_Crown"
+    },
+    "descriptions": [
+      "Increases {Elemental Mastery}#[k] by {80}#[v].",
+      "When the wielder is off-field, {Lunar Reaction DMG}#[k] is increased by {20%}#[v]. At Moonsign Lv2,\n      the DMG is further increased by {40%}#[v].",
+      "This effect lingers for 3s after the wielder is active."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 80,
+          "target": {
+            "module": "ATTR",
+            "path": "em"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 20,
+          "extras": {
+            "checkTeamMs": "MOONSIGN",
+            "value": 40
+          },
+          "target": {
+            "module": [
+              "lunarCharged",
+              "lunarBloom",
+              "lunarCryst"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 50,
+    "name": "Silken Moon's Serenade",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Crystal Tear of the Wanderer",
+      "icon": "7/71/Item_Crystal_Tear_of_the_Wanderer"
+    },
+    "plume": {
+      "name": "Pristine Plume of the Blessed",
+      "icon": "5/57/Item_Pristine_Plume_of_the_Blessed"
+    },
+    "sands": {
+      "name": "Frost Devotee's Delirium",
+      "icon": "c/c3/Item_Frost_Devotee%27s_Delirium"
+    },
+    "goblet": {
+      "name": "Joyous Glory of the Pure",
+      "icon": "5/51/Item_Joyous_Glory_of_the_Pure"
+    },
+    "circlet": {
+      "name": "Holy Crown of the Believer",
+      "icon": "c/ca/Item_Holy_Crown_of_the_Believer"
+    },
+    "descriptions": [
+      "{Energy Recharge}#[k] +{20%}#[v].",
+      "When dealing Elemental DMG, gain Gleaming Moon: Devotion for 8s: Increases all members' {Elemental Mastery}#[k]\n      by {60}#[v]/{120}#[v] at Moonsign level 1/2.",
+      "All members' {Lunar reaction DMG}#[k] is increased by {10%}#[v] for each different Gleaming Moon effect\n      the party has.",
+      "The wielder can trigger this effect while off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "er_"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "PARTY",
+        "effects": [
+          {
+            "monoId": "art50",
+            "checkTeamMs": {
+              "type": "MOONSIGN",
+              "value": 1
+            },
+            "value": 60,
+            "target": {
+              "module": "ATTR",
+              "path": "em"
+            }
+          },
+          {
+            "monoId": "art50",
+            "checkTeamMs": "MOONSIGN",
+            "value": 120,
+            "target": {
+              "module": "ATTR",
+              "path": "em"
+            }
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "description": "See Team Bonus: Gleaming Moon",
+        "affect": "PARTY",
+        "teamBuffId": 2
+      }
+    ]
+  },
+  {
+    "code": 49,
+    "name": "Night of the Sky's Unveiling",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Bloom of the Mind's Desire",
+      "icon": "1/1b/Item_Bloom_of_the_Mind%27s_Desire"
+    },
+    "plume": {
+      "name": "Feather of Indelible Sin",
+      "icon": "7/7a/Item_Feather_of_Indelible_Sin"
+    },
+    "sands": {
+      "name": "Revelation's Toll",
+      "icon": "1/15/Item_Revelation%27s_Toll"
+    },
+    "goblet": {
+      "name": "Vessel of Plenty",
+      "icon": "c/c8/Item_Vessel_of_Plenty"
+    },
+    "circlet": {
+      "name": "Crown of the Befallen",
+      "icon": "0/02/Item_Crown_of_the_Befallen"
+    },
+    "descriptions": [
+      "Increases {Elemental Mastery}#[k] by {80}#[v].",
+      "When members trigger Lunar reactions, if the wielder is on the field, gain Gleaming Moon: Intent for 4s:\n      Increases {CRIT Rate}#[k] by {15%}#[v]/{30%}#[v] at Moonsign level 1/2.",
+      "All members' {Lunar reaction DMG}#[k] is increased by {10%}#[v] for each different Gleaming Moon effect\n      the party has.",
+      "The wielder can trigger this effect while off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 80,
+          "target": {
+            "module": "ATTR",
+            "path": "em"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": [
+          {
+            "checkTeamMs": {
+              "type": "MOONSIGN",
+              "value": 1
+            },
+            "value": 15,
+            "target": {
+              "module": "ATTR",
+              "path": "cRate_"
+            }
+          },
+          {
+            "checkTeamMs": "MOONSIGN",
+            "value": 30,
+            "target": {
+              "module": "ATTR",
+              "path": "cRate_"
+            }
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "description": "See Team Bonus: Gleaming Moon",
+        "affect": "PARTY",
+        "teamBuffId": 2
+      }
+    ]
+  },
+  {
+    "code": 48,
+    "name": "Finale of the Deep Galleries",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Deep Gallery's Echoing Song",
+      "icon": "5/51/Item_Deep_Gallery%27s_Echoing_Song"
+    },
+    "plume": {
+      "name": "Deep Gallery's Distant Pact",
+      "icon": "7/75/Item_Deep_Gallery%27s_Distant_Pact"
+    },
+    "sands": {
+      "name": "Deep Gallery's Moment of Oblivion",
+      "icon": "6/62/Item_Deep_Gallery%27s_Moment_of_Oblivion"
+    },
+    "goblet": {
+      "name": "Deep Gallery's Bestowed Banquet",
+      "icon": "c/c8/Item_Deep_Gallery%27s_Bestowed_Banquet"
+    },
+    "circlet": {
+      "name": "Deep Gallery's Lost Crown",
+      "icon": "f/f6/Item_Deep_Gallery%27s_Lost_Crown"
+    },
+    "descriptions": [
+      "{Cryo DMG Bonus}#[k] +{15%}#[v]",
+      "When this character has 0 Energy, {Normal Attack DMG}#[k] and {Elemental Burst DMG}#[k] is increased by {60%}#[v].\n      After this character deals Normal Attack DMG or Elemental Burst DMG, the bonus for the other DMG type will be\n      cancelled for 6s. Can trigger off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "cryo"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "CHECK",
+            "label": "6s after dealing EB DMG"
+          },
+          {
+            "type": "CHECK",
+            "label": "6s after dealing NA DMG"
+          }
+        ],
+        "effects": [
+          {
+            "checkInput": {
+              "index": 0,
+              "value": 0
+            },
+            "value": 60,
+            "target": {
+              "module": "NA",
+              "path": "pct_"
+            }
+          },
+          {
+            "checkInput": {
+              "index": 1,
+              "value": 0
+            },
+            "value": 60,
+            "target": {
+              "module": "EB",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 47,
+    "name": "Long Night's Oath",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Lightkeeper's Pledge",
+      "icon": "f/f4/Item_Lightkeeper%27s_Pledge"
+    },
+    "plume": {
+      "name": "Nightingale's Tail Feather",
+      "icon": "4/41/Item_Nightingale%27s_Tail_Feather"
+    },
+    "sands": {
+      "name": "Undying One's Mourning Bell",
+      "icon": "b/bc/Item_Undying_One%27s_Mourning_Bell"
+    },
+    "goblet": {
+      "name": "A Horn Unwinded",
+      "icon": "3/31/Item_A_Horn_Unwinded"
+    },
+    "circlet": {
+      "name": "Dyed Tassel",
+      "icon": "2/27/Item_Dyed_Tassel"
+    },
+    "descriptions": [
+      "{Plunging Attack DMG}#[k] +{25%}#[v]",
+      "After this character's Plunging Attack/Charged Attack/Elemental Skill hits an opponent, they gain 1/2/2 stack(s).\n      Each attack can trigger this effect once every 1s. Each stack increases {Plunging Attacks DMG}#[k] by {15%}#[v]\n      for 6s independently. Max {5}#[m] stacks."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 25,
+          "target": {
+            "module": "PA",
+            "path": "pct_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 5
+          }
+        ],
+        "effects": {
+          "value": 15,
+          "stacks": {
+            "type": "INPUT"
+          },
+          "target": {
+            "module": "PA",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 46,
+    "name": "Scroll of the Hero of Cinder City",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Beast Tamer's Talisman",
+      "icon": "9/91/Item_Beast_Tamer%27s_Talisman"
+    },
+    "plume": {
+      "name": "Mountain Ranger's Marker",
+      "icon": "a/a6/Item_Mountain_Ranger%27s_Marker"
+    },
+    "sands": {
+      "name": "Mystic's Gold Dial",
+      "icon": "3/3e/Item_Mystic%27s_Gold_Dial"
+    },
+    "goblet": {
+      "name": "Wandering Scholar's Claw Cup",
+      "icon": "b/b8/Item_Wandering_Scholar%27s_Claw_Cup"
+    },
+    "circlet": {
+      "name": "Magical Warrior's Feather Mask",
+      "icon": "5/57/Item_Demon-Warrior%27s_Feather_Mask"
+    },
+    "descriptions": [
+      "When a member triggers a Nightsoul Burst, the wielder regenerates 6 Energy.",
+      "When the wielder triggers an Elemental Reaction involving their Elemental Type, all members\n\t\t\tgain {12%}#[v] {DMG Bonus}#[k] of the reaction-involved Elemental Types for 15s. If the wielder\n\t\t\tis in Nightsoul's Blessing when triggering this, grants an extra {28%}#[v] DMG Bonus of\n\t\t\tthe reaction-involved Elemental Types to all members for 20s.",
+      "Can be triggered off-field. DMG Bonuses provided by Artifact Sets with the same name will not stack."
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "PARTY",
+        "inputConfigs": [
+          {
+            "type": "ELEMENTAL",
+            "label": "Element involved"
+          },
+          {
+            "type": "ELEMENTAL",
+            "label": "Element involved"
+          },
+          {
+            "type": "CHECK",
+            "label": "Nightsoul's Blessing"
+          }
+        ],
+        "effects": [
+          {
+            "monoId": "art46",
+            "value": 12,
+            "extras": {
+              "checkInput": {
+                "index": 2,
+                "value": 1
+              },
+              "value": 28
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "INP_ELMT"
+            }
+          },
+          {
+            "monoId": "art46",
+            "value": 12,
+            "extras": {
+              "checkInput": {
+                "index": 2,
+                "value": 1
+              },
+              "value": 28
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "INP_ELMT",
+              "inpIndex": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 45,
+    "name": "Obsidian Codex",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Reckoning of the Xenogenic",
+      "icon": "8/86/Item_Reckoning_of_the_Xenogenic"
+    },
+    "plume": {
+      "name": "Root of the Spirit-Marrow",
+      "icon": "c/c9/Item_Root_of_the_Spirit-Marrow"
+    },
+    "sands": {
+      "name": "Myths of the Night Realm",
+      "icon": "a/a6/Item_Myths_of_the_Night_Realm"
+    },
+    "goblet": {
+      "name": "Pre-Banquet of the Contenders",
+      "icon": "9/99/Item_Pre-Banquet_of_the_Contenders"
+    },
+    "circlet": {
+      "name": "Crown of the Saints",
+      "icon": "4/4d/Item_Crown_of_the_Saints"
+    },
+    "descriptions": [
+      "While the wielder is in Nightsoul's Blessing and is on the field, their {DMG}#[k] is increased by\n      {15%}#[v].",
+      "After the wielder consumes 1 Nightsoul points while on the field, {CRIT Rate}#[k] increases by\n      {40%}#[v] for 6s."
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 0,
+        "bonusLv": 0,
+        "affect": "SELF",
+        "effects": [
+          {
+            "value": 15,
+            "target": {
+              "module": "all",
+              "path": "pct_"
+            }
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "description": 1,
+        "affect": "SELF",
+        "effects": [
+          {
+            "value": 40,
+            "target": {
+              "module": "ATTR",
+              "path": "cRate_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 44,
+    "name": "Fragment of Harmonic Whimsy",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Harmonious Symphony Prelude",
+      "icon": "f/ff/Item_Harmonious_Symphony_Prelude"
+    },
+    "plume": {
+      "name": "Ancient Sea's Nocturnal Musing",
+      "icon": "c/c9/Item_Ancient_Sea%27s_Nocturnal_Musing"
+    },
+    "sands": {
+      "name": "The Grand Jape of the Turning of Fate",
+      "icon": "8/8e/Item_The_Grand_Jape_of_the_Turning_of_Fate"
+    },
+    "goblet": {
+      "name": "Ichor Shower Rhapsody",
+      "icon": "5/50/Item_Ichor_Shower_Rhapsody"
+    },
+    "circlet": {
+      "name": "Whimsical Dance of the Withered",
+      "icon": "b/ba/Item_Whimsical_Dance_of_the_Withered"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "When the value of a Bond of Life increases or decreases, this character gains {18%}#[v] {DMG Bonus}#[k] for 6s.\n      Max {3}#[m] stacks."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 3
+          }
+        ],
+        "effects": [
+          {
+            "value": 18,
+            "stacks": {
+              "type": "INPUT"
+            },
+            "target": {
+              "module": "all",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 43,
+    "name": "Unfinished Reverie",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Dark Fruit of Bright Flowers",
+      "icon": "f/f5/Item_Dark_Fruit_of_Bright_Flowers"
+    },
+    "plume": {
+      "name": "Faded Emerald Tail",
+      "icon": "f/f3/Item_Faded_Emerald_Tail"
+    },
+    "sands": {
+      "name": "Moment of Attainment",
+      "icon": "7/76/Item_Moment_of_Attainment"
+    },
+    "goblet": {
+      "name": "The Wine-Flask Over Which the Plan Was Hatched",
+      "icon": "d/d8/Item_The_Wine-Flask_Over_Which_the_Plan_Was_Hatched"
+    },
+    "circlet": {
+      "name": "Crownless Crown",
+      "icon": "5/5f/Item_Crownless_Crown"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "After leaving combat for 3s, {DMG}#[k] dealt increased by {50%}#[v]. In combat, if no Burning opponents are\n      nearby for more than 6s, this DMG Bonus will decrease by 10% per second until it reaches 0%. When a Burning\n      opponent exists, it will increase by {10%}#[v] instead until it reaches 50%. This effect still triggers if the\n      wielder is off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 5
+          }
+        ],
+        "effects": [
+          {
+            "value": 10,
+            "stacks": {
+              "type": "INPUT"
+            },
+            "target": {
+              "module": "all",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 42,
+    "name": "Song of Days Past",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Forgotten Oath of Days Past",
+      "icon": "4/4b/Item_Forgotten_Oath_of_Days_Past"
+    },
+    "plume": {
+      "name": "Recollection of Days Past",
+      "icon": "f/fc/Item_Recollection_of_Days_Past"
+    },
+    "sands": {
+      "name": "Echoing Sound from Days Past",
+      "icon": "6/62/Item_Echoing_Sound_From_Days_Past"
+    },
+    "goblet": {
+      "name": "Promised Dream of Days Past",
+      "icon": "1/16/Item_Promised_Dream_of_Days_Past"
+    },
+    "circlet": {
+      "name": "Poem Passed Down from Days Past",
+      "icon": "d/db/Item_Poetry_of_Days_Past"
+    },
+    "descriptions": [
+      "{Healing Bonus}#[k] +{15%}#[v].",
+      "When the wielder heals a member, the Yearning effect will be created for 6s, which records\n      the total amount of healing provided (including overflow healing). When the duration expires, the Yearning effect\n      will be transformed into the \"Waves from That Day\" effect: When the active character hits an opponent with a\n      Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, or Elemental Burst, the DMG dealt will be\n      increased by 8% of the total healing amount recorded by the Yearning effect. The \"Waves from That Day\" effect is\n      removed after it has taken effect 5 times or after 10s. A single instance of the Yearning effect can record up\n      to 15,000 healing, and only a single instance can exist at once, but it can record the healing from multiple\n      wielders. Wielders on standby can still trigger this effect."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "healB_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": "When the wielder trigger healing, healing (including overflow) from all members\n        will be recorded for 6s up to {15,000}#[m]. After that the active character's {DMG}#[k] on\n        {Normal, Charged, Plunging Attacks, Elemental Skill, and Elemental Burst}#[k] will be increased by {8%}#[v] of\n        total recorded healing. This effect lasts for {5}#[m] hits or 10s.",
+        "affect": "PARTY",
+        "inputConfigs": [
+          {
+            "type": "TEXT",
+            "label": "Recorded healing",
+            "max": 15000
+          }
+        ],
+        "effects": [
+          {
+            "value": 0.08,
+            "stacks": {
+              "type": "INPUT"
+            },
+            "target": {
+              "module": "all",
+              "path": "flat"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 41,
+    "name": "Nighttime Whispers in the Echoing Woods",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Selfless Floral Accessory",
+      "icon": "9/9f/Item_Selfless_Floral_Accessory"
+    },
+    "plume": {
+      "name": "Honest Quill",
+      "icon": "4/4e/Item_Honest_Quill"
+    },
+    "sands": {
+      "name": "Faithful Hourglass",
+      "icon": "a/a8/Item_Faithful_Hourglass"
+    },
+    "goblet": {
+      "name": "Magnanimous Ink Bottle",
+      "icon": "2/24/Item_Magnanimous_Ink_Bottle"
+    },
+    "circlet": {
+      "name": "Compassionate Ladies' Hat",
+      "icon": "d/d3/Item_Compassionate_Ladies%27_Hat"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "After using an ES, gain a {20%}#[v] {Geo DMG Bonus}#[k] for 10s. While under a Crystallize shield,\n      or Moondrifts are nearby, increases the bonus to {50%}#[v]. This additional increaselingers for 1s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": "Increases {Geo DMG Bonus}#[k] by {20%}#[v] for 10s after using an Elemental Skill. If under\n        a Crystallize shield, or Moondrifts are nearby, the bonus is increased to {50%}#[v].",
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "CHECK",
+            "label": "Crystallize shield"
+          }
+        ],
+        "effects": [
+          {
+            "value": 20,
+            "extras": {
+              "checkInput": 1,
+              "value": 30
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "geo"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 40,
+    "name": "Golden Troupe",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Golden Song's Variation",
+      "icon": "4/4d/Item_Golden_Song%27s_Variation"
+    },
+    "plume": {
+      "name": "Golden Bird's Shedding",
+      "icon": "8/83/Item_Golden_Bird%27s_Shedding"
+    },
+    "sands": {
+      "name": "Golden Era's Prelude",
+      "icon": "b/b3/Item_Golden_Era%27s_Prelude"
+    },
+    "goblet": {
+      "name": "Golden Night's Bustle",
+      "icon": "0/0b/Item_Golden_Night%27s_Bustle"
+    },
+    "circlet": {
+      "name": "Golden Troupe's Reward",
+      "icon": "f/f6/Item_Golden_Troupe%27s_Reward"
+    },
+    "descriptions": [
+      "Increases {Elemental Skill DMG}#[k] by {20%}#[v].",
+      "Increases {Elemental Skill DMG}#[k] by {25%}#[v].",
+      "When not on the field, {Elemental Skill DMG}#[k] will be further increased by {25%}#[v]. This effect will be\n      cleared 2s after taking the field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ES",
+            "path": "pct_"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2
+        ],
+        "effects": {
+          "value": 25,
+          "target": {
+            "module": "ES",
+            "path": "pct_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 2,
+        "affect": "SELF",
+        "effects": {
+          "value": 25,
+          "target": {
+            "module": "ES",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 39,
+    "name": "Marechaussee Hunter",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Hunter's Brooch",
+      "icon": "8/8d/Item_Hunter%27s_Brooch"
+    },
+    "plume": {
+      "name": "Masterpiece's Overture",
+      "icon": "1/1b/Item_Masterpiece%27s_Overture"
+    },
+    "sands": {
+      "name": "Moment of Judgment",
+      "icon": "2/25/Item_Moment_of_Judgment"
+    },
+    "goblet": {
+      "name": "Forgotten Vessel",
+      "icon": "3/3b/Item_Forgotten_Vessel"
+    },
+    "circlet": {
+      "name": "Veteran's Visage",
+      "icon": "c/c3/Item_Veteran%27s_Visage"
+    },
+    "descriptions": [
+      "Increases {Normal and Charged Attack DMG}#[k] by {15%}#[v].",
+      "When current HP changes, {CRIT Rate}#[k] will be increased by {12%}#[v] for 5s. Max {3}#[m] stacks."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": [
+              "NA",
+              "CA"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 3
+          }
+        ],
+        "effects": {
+          "value": 12,
+          "stacks": {
+            "type": "INPUT"
+          },
+          "target": {
+            "module": "ATTR",
+            "path": "cRate_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 38,
+    "name": "Nymph's Dream",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Odyssean Flower",
+      "icon": "7/7b/Item_Odyssean_Flower"
+    },
+    "plume": {
+      "name": "Wicked Mage's Plumule",
+      "icon": "e/ea/Item_Wicked_Mage%27s_Plumule"
+    },
+    "sands": {
+      "name": "Nymph's Constancy",
+      "icon": "6/66/Item_Nymph%27s_Constancy"
+    },
+    "goblet": {
+      "name": "Heroes' Tea Party",
+      "icon": "e/e7/Item_Heroes%27_Tea_Party"
+    },
+    "circlet": {
+      "name": "Fell Dragon's Monocle",
+      "icon": "f/ff/Item_Fell_Dragon%27s_Monocle"
+    },
+    "descriptions": [
+      "Increase {Hydro DMG Bonus}#[k] by {15%}#[v].",
+      "When Normal, Charged, or Plunging Attacks, Elemental Skills or Elemental Bursts hit an opponent, each attack\n      type can provide 1 stack of Nymph's Croix for 8s. Max 5 stacks. Each stack's duration is counted independently.",
+      "While 1, 2, or 3 or more Nymph's Croix stacks are in effect, {ATK}#[k] is increased by\n      {7%}#[v]/{16%}#[v]/{25%}#[v], and {Hydro DMG}#[k] is increased by {4%}#[v]/{9%}#[v]/{15%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "hydro"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 2,
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 3
+          }
+        ],
+        "effects": [
+          {
+            "value": {
+              "options": [
+                7,
+                16,
+                25
+              ]
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "atk_"
+            }
+          },
+          {
+            "value": {
+              "options": [
+                4,
+                9,
+                15
+              ]
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "hydro"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 37,
+    "name": "Vourukasha's Glow",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Stamen of Khvarena's Origin",
+      "icon": "c/c5/Item_Stamen_of_Khvarena%27s_Origin"
+    },
+    "plume": {
+      "name": "Vibrant Pinion",
+      "icon": "0/09/Item_Vibrant_Pinion"
+    },
+    "sands": {
+      "name": "Ancient Abscission",
+      "icon": "d/d4/Item_Ancient_Abscission"
+    },
+    "goblet": {
+      "name": "Feast of Boundless Joy",
+      "icon": "9/99/Item_Feast_of_Boundless_Joy"
+    },
+    "circlet": {
+      "name": "Heart of Khvarena's Brilliance",
+      "icon": "f/fa/Item_Heart_of_Khvarena%27s_Brilliance"
+    },
+    "descriptions": [
+      "Increases {HP}#[k] by {20%}#[v].",
+      "Increases {Elemental Skill and Elemental Burst DMG}#[k] by {10%}#[v].",
+      "When the wielder takes DMG, Increases {Elemental Skill and Elemental Burst DMG}#[k] by {8%}#[v] for\n      5s. Max {5}#[m] stacks.",
+      "The duration of each stack is counted independently. These stacks will continue to take effect even when the\n      wielder is not on the field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "hp_"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3
+        ],
+        "effects": {
+          "value": 10,
+          "target": {
+            "module": [
+              "ES",
+              "EB"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 2,
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 5
+          }
+        ],
+        "effects": {
+          "value": 8,
+          "stacks": {
+            "type": "INPUT"
+          },
+          "target": {
+            "module": [
+              "ES",
+              "EB"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 36,
+    "name": "Desert Pavilion Chronicle",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "The First Days of the City of Kings",
+      "icon": "0/01/Item_The_First_Days_of_the_City_of_Kings"
+    },
+    "plume": {
+      "name": "End of the Golden Realm",
+      "icon": "4/49/Item_End_of_the_Golden_Realm"
+    },
+    "sands": {
+      "name": "Timepiece of the Lost Path",
+      "icon": "4/45/Item_Timepiece_of_the_Lost_Path"
+    },
+    "goblet": {
+      "name": "Defender of the Enchanting Dream",
+      "icon": "5/57/Item_Defender_of_the_Enchanting_Dream"
+    },
+    "circlet": {
+      "name": "Legacy of the Desert High-Born",
+      "icon": "0/0c/Item_Legacy_of_the_Desert_High-Born"
+    },
+    "descriptions": [
+      "Increases {Anemo DMG Bonus}#[k] by {15%}#[v].",
+      "When Charged Attacks hit opponents, the wielder's {Normal Attack SPD}#[k] will increase by\n      {10%}#[v] while {Normal, Charged, and Plunging Attack DMG}#[k] will increase by {40%}#[v] for 15s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "anemo"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 10,
+            "target": {
+              "module": "ATTR",
+              "path": "naAtkSpd_"
+            }
+          },
+          {
+            "value": 40,
+            "target": {
+              "module": [
+                "NA",
+                "CA",
+                "PA"
+              ],
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 35,
+    "name": "Flower of Paradise Lost",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Moon Maiden's Myriad",
+      "icon": "8/8f/Item_Ay-Khanoum%27s_Myriad"
+    },
+    "plume": {
+      "name": "Wilting Feast",
+      "icon": "f/f1/Item_Wilting_Feast"
+    },
+    "sands": {
+      "name": "A Moment Congealed",
+      "icon": "3/33/Item_A_Moment_Congealed"
+    },
+    "goblet": {
+      "name": "Secret-Keeper's Magic Bottle",
+      "icon": "6/6f/Item_Secret-Keeper%27s_Magic_Bottle"
+    },
+    "circlet": {
+      "name": "Amethyst Crown",
+      "icon": "0/09/Item_Amethyst_Crown"
+    },
+    "descriptions": [
+      "Increases {Elemental Mastery}#[k] by {80}#[v].",
+      "The wielder's {Bloom, Hyperbloom, and Burgeon reaction DMG}#[k] are increased by {40%}#[v],\n      {Lunar-Bloom DMG}#[k] is increased by {10%}#[v].",
+      "When the wielder triggers Bloom, Hyperbloom, Lunar-Bloom, or Burgeon, they will gain another {10%}#[v]\n      {DMG bonus}#[k] to those reations for 10s. Max {4}#[m] stacks.",
+      "Trigger CD is 1s. Can be triggered off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 80,
+          "target": {
+            "module": "ATTR",
+            "path": "em"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3
+        ],
+        "effects": [
+          {
+            "value": 40,
+            "target": {
+              "module": [
+                "bloom",
+                "hyperbloom",
+                "burgeon"
+              ],
+              "path": "pct_"
+            }
+          },
+          {
+            "value": 10,
+            "target": {
+              "module": "lunarBloom",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 2,
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 4
+          }
+        ],
+        "effects": [
+          {
+            "value": 10,
+            "stacks": {
+              "type": "INPUT"
+            },
+            "target": {
+              "module": [
+                "bloom",
+                "hyperbloom",
+                "burgeon"
+              ],
+              "path": "pct_"
+            }
+          },
+          {
+            "value": 2.5,
+            "stacks": {
+              "type": "INPUT"
+            },
+            "target": {
+              "module": "lunarBloom",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 33,
+    "name": "Deepwood Memories",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Labyrinth Wayfarer",
+      "icon": "a/ab/Item_Labyrinth_Wayfarer"
+    },
+    "plume": {
+      "name": "Scholar of Vines",
+      "icon": "0/0f/Item_Scholar_of_Vines"
+    },
+    "sands": {
+      "name": "A Time of Insight",
+      "icon": "7/7c/Item_A_Time_of_Insight"
+    },
+    "goblet": {
+      "name": "Lamp of the Lost",
+      "icon": "c/cd/Item_Lamp_of_the_Lost"
+    },
+    "circlet": {
+      "name": "Laurel Coronet",
+      "icon": "b/b8/Item_Laurel_Coronet"
+    },
+    "descriptions": [
+      "Increases {Dendro DMG Bonus}#[k] by {15%}#[v].",
+      "After Elemental Skills or Bursts hit opponents, the target' {Dendro RES}#[k] will be decreased\n\t\t\tby {30%}#[v] for 8s. Can be triggered off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "dendro"
+          }
+        }
+      }
+    ],
+    "debuffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "effects": {
+          "value": 30,
+          "targets": "dendro"
+        }
+      }
+    ]
+  },
+  {
+    "code": 34,
+    "name": "Gilded Dreams",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Dreaming Steelbloom",
+      "icon": "0/0c/Item_Dreaming_Steelbloom"
+    },
+    "plume": {
+      "name": "Feather of Judgment",
+      "icon": "1/1b/Item_Feather_of_Judgment"
+    },
+    "sands": {
+      "name": "The Sunken Years",
+      "icon": "9/92/Item_The_Sunken_Years"
+    },
+    "goblet": {
+      "name": "Honeyed Final Feast",
+      "icon": "f/fa/Item_Honeyed_Final_Feast"
+    },
+    "circlet": {
+      "name": "Shadow of the Sand King",
+      "icon": "2/2b/Item_Shadow_of_the_Sand_King"
+    },
+    "descriptions": [
+      "{Elemental Mastery}#[k] +{80}#[v].",
+      "For 8s of triggering an Elemental Reaction,",
+      "grants the wielder buffs based on Elemental Type of other members:",
+      "increases {ATK}#[k] by {14%}#[v] for each member whose Elemental Type is the same as the wielder,\n\t\t\tincreases {Elemental Mastery}#[k] by {50}#[v] for every member with a different Elemental Type.",
+      "Each buff has up to 3 stacks. Trigger CD is 8s. Can be triggered off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 80,
+          "target": {
+            "module": "ATTR",
+            "path": "em"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": [
+          1,
+          3
+        ],
+        "effects": [
+          {
+            "value": 14,
+            "stacks": {
+              "type": "MEMBER",
+              "element": "SAME_EXCLUDED"
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "atk_"
+            }
+          },
+          {
+            "value": 50,
+            "stacks": {
+              "type": "MEMBER",
+              "element": "DIFFERENT"
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "em"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 32,
+    "name": "Echoes of an Offering",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Soulscent Bloom",
+      "icon": "6/64/Item_Soulscent_Bloom"
+    },
+    "plume": {
+      "name": "Jade Leaf",
+      "icon": "9/97/Item_Jade_Leaf"
+    },
+    "sands": {
+      "name": "Symbol of Felicitation",
+      "icon": "0/03/Item_Symbol_of_Felicitation"
+    },
+    "goblet": {
+      "name": "Chalice of the Font",
+      "icon": "8/89/Item_Chalice_of_the_Font"
+    },
+    "circlet": {
+      "name": "Flowing Rings",
+      "icon": "5/53/Item_Flowing_Rings"
+    },
+    "descriptions": [
+      "Increases {ATK}#[k] by {18%}#[v].",
+      "When Normal Attacks hit opponents, there is a 36% chance that it will trigger Valley Rite, which will increase\n      {Normal Attack DMG}#[k] by {70%}#[v] {ATK}#[k].",
+      "This effect will be dispelled 0.05s after a Normal Attack deals DMG.",
+      "If a Normal Attack fails to trigger Valley Rite, the odds of it triggering the next time will increase by 20%.",
+      "This trigger can occur once every 0.2s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": [
+          1,
+          3
+        ],
+        "affect": "SELF",
+        "effects": {
+          "value": 0.7,
+          "basedOn": "atk",
+          "target": {
+            "module": "NA",
+            "path": "flat"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 31,
+    "name": "Vermillion Hereafter",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Flowering Life",
+      "icon": "1/11/Item_Flowering_Life"
+    },
+    "plume": {
+      "name": "Feather of Nascent Light",
+      "icon": "a/a7/Item_Feather_of_Nascent_Light"
+    },
+    "sands": {
+      "name": "Solar Relic",
+      "icon": "1/12/Item_Solar_Relic"
+    },
+    "goblet": {
+      "name": "Moment of the Pact",
+      "icon": "7/77/Item_Moment_of_the_Pact"
+    },
+    "circlet": {
+      "name": "Thundering Poise",
+      "icon": "0/0e/Item_Thundering_Poise"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "After using an EB, the wielder gains Nascent Light: increases their {ATK}#[k] by {8%}#[v]\n\t\t\tfor 16s; When the wielder's HP decreases, increases their {ATK}#[k] further by {10%}#[v],\n\t\t\tup to {4}#[m] times.",
+      "Trigger CD is 0.8s. The effect is dispelled when the wielder is off-field. If an EB is used\n\t\t\tagain during the effect, it is reset."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "init": 0,
+            "max": 4
+          }
+        ],
+        "effects": {
+          "value": 10,
+          "stacks": {
+            "type": "INPUT"
+          },
+          "extras": 8,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 1,
+    "name": "Emblem of Severed Fate",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Magnificent Tsuba",
+      "icon": "5/53/Item_Magnificent_Tsuba"
+    },
+    "plume": {
+      "name": "Sundered Feather",
+      "icon": "d/d6/Item_Sundered_Feather"
+    },
+    "sands": {
+      "name": "Storm Cage",
+      "icon": "e/e5/Item_Storm_Cage"
+    },
+    "goblet": {
+      "name": "Scarlet Vessel",
+      "icon": "0/00/Item_Scarlet_Vessel"
+    },
+    "circlet": {
+      "name": "Ornate Kabuto",
+      "icon": "0/04/Item_Ornate_Kabuto"
+    },
+    "descriptions": [
+      "Increases {Energy Recharge}#[k] by {20%}#[v].",
+      "Increases {Elemental Burst DMG}#[k] by {25%}#[v] of {Energy Recharge}#[k]. A maximum of {75%}#[m] bonus DMG can\n      be obtained in this way."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "er_"
+          }
+        }
+      },
+      {
+        "effects": {
+          "value": 0.25,
+          "basedOn": "er_",
+          "max": 75,
+          "target": {
+            "module": "EB",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 2,
+    "name": "Shimenawa's Reminiscence",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Entangling Bloom",
+      "icon": "c/c2/Item_Entangling_Bloom"
+    },
+    "plume": {
+      "name": "Shaft of Remembrance",
+      "icon": "4/41/Item_Shaft_of_Remembrance"
+    },
+    "sands": {
+      "name": "Morning Dew's Moment",
+      "icon": "9/92/Item_Morning_Dew%27s_Moment"
+    },
+    "goblet": {
+      "name": "Hopeful Heart",
+      "icon": "8/86/Item_Hopeful_Heart"
+    },
+    "circlet": {
+      "name": "Capricious Visage",
+      "icon": "8/8f/Item_Capricious_Visage"
+    },
+    "descriptions": [
+      "Increases {ATK}#[k] by {18%}#[v].",
+      "When casting an Elemental Skill, if the character has 15 or more Energy, they lose 15 Energy and\n      {Normal, Charged, and Plunging Attack DMG}#[k] is increased by {50%}#[v] for 10s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 50,
+          "target": {
+            "module": [
+              "NA",
+              "CA",
+              "PA"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 3,
+    "name": "Husk of Opulent Dreams",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Bloom Times",
+      "icon": "2/2b/Item_Bloom_Times"
+    },
+    "plume": {
+      "name": "Plume of Luxury",
+      "icon": "2/2d/Item_Plume_of_Luxury"
+    },
+    "sands": {
+      "name": "Song of Life",
+      "icon": "4/4f/Item_Song_of_Life"
+    },
+    "goblet": {
+      "name": "Calabash of Awakening",
+      "icon": "6/63/Item_Calabash_of_Awakening"
+    },
+    "circlet": {
+      "name": "Skeletal Hat",
+      "icon": "8/84/Item_Skeletal_Hat"
+    },
+    "descriptions": [
+      "{DEF}#[k] +{30%}#[v].",
+      "Grants the wielder Curiosity in the following conditions: When on-field, the wielder gains\n\t\t\t1 stack after hitting an opponent with a Geo attack, trigger CD is 0.3s. When off-field, the\n\t\t\twielder gains 1 stack every 3s.",
+      "Curiosity stacks up to {4}#[m] times, each providing {6%}#[v] {DEF}#[k] and {6%}#[v] {Geo DMG Bonus}#[k].",
+      "After 6s pass without gaining a stack, 1 stack is lost."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 30,
+          "target": {
+            "module": "ATTR",
+            "path": "def_"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 2,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 4
+          }
+        ],
+        "effects": {
+          "value": 6,
+          "stacks": {
+            "type": "INPUT"
+          },
+          "target": {
+            "module": "ATTR",
+            "path": [
+              "def_",
+              "geo"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 4,
+    "name": "Ocean-Hued Clam",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Sea-Dyed Blossom",
+      "icon": "5/58/Item_Sea-Dyed_Blossom"
+    },
+    "plume": {
+      "name": "Deep Palace's Plume",
+      "icon": "3/33/Item_Deep_Palace%27s_Plume"
+    },
+    "sands": {
+      "name": "Cowry of Parting",
+      "icon": "e/ed/Item_Cowry_of_Parting"
+    },
+    "goblet": {
+      "name": "Pearl Cage",
+      "icon": "f/fc/Item_Pearl_Cage"
+    },
+    "circlet": {
+      "name": "Crown of Watatsumi",
+      "icon": "6/60/Item_Crown_of_Watatsumi"
+    },
+    "descriptions": [
+      "Increases {Healing Bonus}#[k] by {15%}#[v].",
+      "When the wielder heals a member, a Sea-Dyed Foam will appear for 3 seconds, accumulating\n\t\t\tthe HP recovered from healing (including overflow healing). At the end of the duration,\n\t\t\tthe Sea-Dyed Foam will explode, dealing DMG to nearby opponents based on 90% of the accumulated healing.\n\t\t\t(This DMG is calculated similarly to Reactions such as Electro-Charged, and Superconduct, but\n\t\t\tit is not affected by Elemental Mastery, Character Levels, or Reaction DMG Bonuses). Only\n      one Sea-Dyed Foam can be produced every 3.5 seconds. Each Sea-Dyed Foam can accumulate up to 30,000 HP.\n\t\t\tThere can be no more than one Sea-Dyed Foam active at any given time. This\n      effect can be triggered off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "healB_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 5,
+    "name": "Noblesse Oblige",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Royal Flora",
+      "icon": "7/71/Item_Royal_Flora"
+    },
+    "plume": {
+      "name": "Royal Plume",
+      "icon": "e/ee/Item_Royal_Plume"
+    },
+    "sands": {
+      "name": "Royal Pocket Watch",
+      "icon": "1/1a/Item_Royal_Pocket_Watch"
+    },
+    "goblet": {
+      "name": "Royal Silver Urn",
+      "icon": "9/9c/Item_Royal_Silver_Urn"
+    },
+    "circlet": {
+      "name": "Royal Masque",
+      "icon": "e/eb/Item_Royal_Masque"
+    },
+    "descriptions": [
+      "Increases {Elemental Burst DMG}#[k] by {20%}#[v].",
+      "Using an EB increases all members' {ATK}#[k] by {20%}#[v] for 12s, cannot stack."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "EB",
+            "path": "pct_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "PARTY",
+        "effects": {
+          "monoId": "art5",
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 6,
+    "name": "Bloodstained Chivalry",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Bloodstained Flower of Iron",
+      "icon": "5/5b/Item_Bloodstained_Flower_of_Iron"
+    },
+    "plume": {
+      "name": "Bloodstained Black Plume",
+      "icon": "5/5c/Item_Bloodstained_Black_Plume"
+    },
+    "sands": {
+      "name": "Bloodstained Final Hour",
+      "icon": "8/8c/Item_Bloodstained_Final_Hour"
+    },
+    "goblet": {
+      "name": "Bloodstained Chevalier's Goblet",
+      "icon": "4/4f/Item_Bloodstained_Chevalier%27s_Goblet"
+    },
+    "circlet": {
+      "name": "Bloodstained Iron Mask",
+      "icon": "0/0c/Item_Bloodstained_Iron_Mask"
+    },
+    "descriptions": [
+      "Increase {Physical DMG}#[k] by {25%}#[v].",
+      "After defeating an opponent, increases {Charged Attack DMG}#[k] by {50%}#[v], and reduces its Stamina cost to 0 for 10s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 25,
+          "target": {
+            "module": "ATTR",
+            "path": "phys"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 50,
+          "target": {
+            "module": "CA",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 7,
+    "name": "Crimson Witch of Flames",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Witch's Flower of Blaze",
+      "icon": "0/0f/Item_Witch%27s_Flower_of_Blaze"
+    },
+    "plume": {
+      "name": "Witch's Ever-Burning Plume",
+      "icon": "b/b3/Item_Witch%27s_Ever-Burning_Plume"
+    },
+    "sands": {
+      "name": "Witch's End Time",
+      "icon": "1/14/Item_Witch%27s_End_Time"
+    },
+    "goblet": {
+      "name": "Witch's Heart Flames",
+      "icon": "b/ba/Item_Witch%27s_Heart_Flames"
+    },
+    "circlet": {
+      "name": "Witch's Scorching Hat",
+      "icon": "e/ea/Item_Witch%27s_Scorching_Hat"
+    },
+    "descriptions": [
+      "Increase {Pyro DMG Bonus}#[k] by {15%}#[v].",
+      "Increases {Overloaded, Burning, and Burngeon DMG}#[k] by {40%}#[v]. Increases {Vaporize and Melt DMG}#[k] by\n      {15%}#[v].",
+      "Using an Elemental Skill increases the {2-Piece Set Bonus}#[k] by {50%}#[v] of its starting value for 10s. Max\n      {3}#[m] stacks."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "pyro"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2
+        ],
+        "effects": [
+          {
+            "value": 40,
+            "target": {
+              "module": [
+                "overloaded",
+                "burning",
+                "burgeon"
+              ],
+              "path": "pct_"
+            }
+          },
+          {
+            "value": 15,
+            "target": {
+              "module": [
+                "melt",
+                "vaporize"
+              ],
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 2,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 3
+          }
+        ],
+        "effects": {
+          "value": 7.5,
+          "stacks": {
+            "type": "INPUT"
+          },
+          "target": {
+            "module": "ATTR",
+            "path": "pyro"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 8,
+    "name": "Lavawalker",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Lavawalker's Resolution",
+      "icon": "b/b5/Item_Lavawalker%27s_Resolution"
+    },
+    "plume": {
+      "name": "Lavawalker's Salvation",
+      "icon": "0/0a/Item_Lavawalker%27s_Salvation"
+    },
+    "sands": {
+      "name": "Lavawalker's Torment",
+      "icon": "3/3f/Item_Lavawalker%27s_Torment"
+    },
+    "goblet": {
+      "name": "Lavawalker's Epiphany",
+      "icon": "1/1b/Item_Lavawalker%27s_Epiphany"
+    },
+    "circlet": {
+      "name": "Lavawalker's Wisdom",
+      "icon": "6/63/Item_Lavawalker%27s_Wisdom"
+    },
+    "descriptions": [
+      "Pyro RES increased by 40%.",
+      "Increases {DMG}#[k] against opponents affected by Pyro by {35%}#[v]."
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 35,
+          "target": {
+            "module": "all",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 9,
+    "name": "Archaic Petra",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Flower of Creviced Cliff",
+      "icon": "9/9f/Item_Flower_of_Creviced_Cliff"
+    },
+    "plume": {
+      "name": "Feather of Jagged Peaks",
+      "icon": "a/a5/Item_Feather_of_Jagged_Peaks"
+    },
+    "sands": {
+      "name": "Sundial of Enduring Jade",
+      "icon": "1/1d/Item_Sundial_of_Enduring_Jade"
+    },
+    "goblet": {
+      "name": "Goblet of Chiseled Crag",
+      "icon": "0/02/Item_Goblet_of_Chiseled_Crag"
+    },
+    "circlet": {
+      "name": "Mask of Solitude Basalt",
+      "icon": "0/09/Item_Mask_of_Solitude_Basalt"
+    },
+    "descriptions": [
+      "Increases {Geo DMG Bonus}#[k] by {15%}#[v]",
+      "Upon obtaining a Crystallize Shard or triggering a Lunar-Crystallize reaction, all members gain\n      {35%}#[v] {DMG Bonus}#[k] for {that particular element}#[k] for 10s. Only one form of this Elemental\n      DMG Bonus can be gained at any one time."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "geo"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "PARTY",
+        "inputConfigs": [
+          {
+            "label": "Element",
+            "type": "ANEMOABLE"
+          }
+        ],
+        "effects": {
+          "monoId": "art9",
+          "value": 35,
+          "target": {
+            "module": "ATTR",
+            "path": "INP_ELMT"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 10,
+    "name": "Retracing Bolide",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Summer Night's Bloom",
+      "icon": "a/a6/Item_Summer_Night%27s_Bloom"
+    },
+    "plume": {
+      "name": "Summer Night's Finale",
+      "icon": "e/ec/Item_Summer_Night%27s_Finale"
+    },
+    "sands": {
+      "name": "Summer Night's Moment",
+      "icon": "3/34/Item_Summer_Night%27s_Moment"
+    },
+    "goblet": {
+      "name": "Summer Night's Waterballoon",
+      "icon": "1/10/Item_Summer_Night%27s_Waterballoon"
+    },
+    "circlet": {
+      "name": "Summer Night's Mask",
+      "icon": "8/8a/Item_Summer_Night%27s_Mask"
+    },
+    "descriptions": [
+      "Increases {Shield Strength}#[k] by {35%}#[v].",
+      "While protected by a shield, gain an additional {40%}#[v] {Normal and Charged Attack DMG}#[k]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 35,
+          "target": {
+            "module": "ATTR",
+            "path": "shieldS_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 40,
+          "target": {
+            "module": [
+              "NA",
+              "CA"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 11,
+    "name": "Pale Flame",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Stainless Bloom",
+      "icon": "e/e7/Item_Stainless_Bloom"
+    },
+    "plume": {
+      "name": "Wise Doctor's Pinion",
+      "icon": "e/e8/Item_Wise_Doctor%27s_Pinion"
+    },
+    "sands": {
+      "name": "Moment of Cessation",
+      "icon": "8/85/Item_Moment_of_Cessation"
+    },
+    "goblet": {
+      "name": "Surpassing Cup",
+      "icon": "4/4b/Item_Surpassing_Cup"
+    },
+    "circlet": {
+      "name": "Mocking Mask",
+      "icon": "2/23/Item_Mocking_Mask"
+    },
+    "descriptions": [
+      "{Physical DMG Bonus}#[k] +{25%}#[v].",
+      "When an ES hits an opponent, increases {ATK}#[k] by {9%}#[k] for 7s, up to 2 stacks, trigger\n\t\t\tCD is 0.3s. Once 2 stacks are reached, increases the {2-set effect}#[k] to {50%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 25,
+          "target": {
+            "module": "ATTR",
+            "path": "phys"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "inputConfigs": [
+          {
+            "type": "STACKS",
+            "max": 2
+          }
+        ],
+        "effects": [
+          {
+            "value": 9,
+            "stacks": {
+              "type": "INPUT"
+            },
+            "target": {
+              "module": "ATTR",
+              "path": "atk_"
+            }
+          },
+          {
+            "checkInput": 2,
+            "value": 25,
+            "target": {
+              "module": "ATTR",
+              "path": "phys"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 12,
+    "name": "Tenacity of the Millelith",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Flower of Accolades",
+      "icon": "5/51/Item_Flower_of_Accolades"
+    },
+    "plume": {
+      "name": "Ceremonial War-Plume",
+      "icon": "8/86/Item_Ceremonial_War-Plume"
+    },
+    "sands": {
+      "name": "Orichalceous Time-Dial",
+      "icon": "9/92/Item_Orichalceous_Time-Dial"
+    },
+    "goblet": {
+      "name": "Noble's Pledging Vessel",
+      "icon": "f/f4/Item_Noble%27s_Pledging_Vessel"
+    },
+    "circlet": {
+      "name": "General's Ancient Helm",
+      "icon": "b/b9/Item_General%27s_Ancient_Helm"
+    },
+    "descriptions": [
+      "Increases {HP}#[k] by {20%}#[v].",
+      "When an ES hits an opponent, increases all members' {ATK}#[k] by {20%}#[v] and\n\t\t\t{Shield Strength}#[k] by {30%}#[v] for 3s. Trigger CD is 0.5s, can be triggered off-field."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "hp_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "PARTY",
+        "effects": [
+          {
+            "monoId": "art12",
+            "value": 20,
+            "target": {
+              "module": "ATTR",
+              "path": "atk_"
+            }
+          },
+          {
+            "monoId": "art12",
+            "value": 30,
+            "target": {
+              "module": "ATTR",
+              "path": "shieldS_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 13,
+    "name": "Gladiator's Finale",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Gladiator's Nostalgia",
+      "icon": "b/b1/Item_Gladiator%27s_Nostalgia"
+    },
+    "plume": {
+      "name": "Gladiator's Destiny",
+      "icon": "9/94/Item_Gladiator%27s_Destiny"
+    },
+    "sands": {
+      "name": "Gladiator's Longing",
+      "icon": "0/0c/Item_Gladiator%27s_Longing"
+    },
+    "goblet": {
+      "name": "Gladiator's Intoxication",
+      "icon": "6/6d/Item_Gladiator%27s_Intoxication"
+    },
+    "circlet": {
+      "name": "Gladiator's Triumphus",
+      "icon": "9/9b/Item_Gladiator%27s_Triumphus"
+    },
+    "descriptions": [
+      "Increases {ATK}#[k] by {18%}#[v].",
+      "If the wielder of this artifact set uses a Sword, Claymore or Polearm, increases their {Normal Attack DMG}#[k] by {35%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      },
+      {
+        "effects": {
+          "forWeapons": [
+            "sword",
+            "claymore",
+            "polearm"
+          ],
+          "value": 35,
+          "target": {
+            "module": "NA",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 14,
+    "name": "Wanderer's Troupe",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Troupe's Dawnlight",
+      "icon": "a/ad/Item_Troupe%27s_Dawnlight"
+    },
+    "plume": {
+      "name": "Bard's Arrow Feather",
+      "icon": "4/4e/Item_Bard%27s_Arrow_Feather"
+    },
+    "sands": {
+      "name": "Concert's Final Hour",
+      "icon": "9/9e/Item_Concert%27s_Final_Hour"
+    },
+    "goblet": {
+      "name": "Wanderer's String Kettle",
+      "icon": "0/06/Item_Wanderer%27s_String-Kettle"
+    },
+    "circlet": {
+      "name": "Conductor's Top Hat",
+      "icon": "8/81/Item_Conductor%27s_Top_Hat"
+    },
+    "descriptions": [
+      "Increases {Elemental Mastery}#[k] by {80}#[v].",
+      "Increases {Charged Attack DMG}#[k] by {35%}#[v] if the character uses a Catalyst or Bow."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 80,
+          "target": {
+            "module": "ATTR",
+            "path": "em"
+          }
+        }
+      },
+      {
+        "effects": {
+          "forWeapons": [
+            "catalyst",
+            "bow"
+          ],
+          "value": 35,
+          "target": {
+            "module": "CA",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 15,
+    "name": "Viridescent Venerer",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "In Remembrance of Viridescent Fields",
+      "icon": "9/90/Item_In_Remembrance_of_Viridescent_Fields"
+    },
+    "plume": {
+      "name": "Viridescent Arrow Feather",
+      "icon": "4/41/Item_Viridescent_Arrow_Feather"
+    },
+    "sands": {
+      "name": "Viridescent Venerer's Determination",
+      "icon": "8/8f/Item_Viridescent_Venerer%27s_Determination"
+    },
+    "goblet": {
+      "name": "Viridescent Venerer's Vessel",
+      "icon": "f/ff/Item_Viridescent_Venerer%27s_Vessel"
+    },
+    "circlet": {
+      "name": "Viridescent Venerer's Diadem",
+      "icon": "8/8b/Item_Viridescent_Venerer%27s_Diadem"
+    },
+    "descriptions": [
+      "Increases {Anemo DMG Bonus}#[k] by {15%}#[v].",
+      "Increases {Swirl DMG}#[k] by {60%}#[v], and {Stellar-Swirl DMG}#[k] by {20%}#[v].",
+      "Decreases opponent's {Elemental RES}#[k] to the element infused in the Swirl by {40%}#[v] for 10s.\n      Upon triggering Stellar-Swirl, also decreases Cryo RES."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "anemo"
+          }
+        }
+      },
+      {
+        "effects": [
+          {
+            "value": 60,
+            "target": {
+              "module": "swirl",
+              "path": "pct_"
+            }
+          },
+          {
+            "value": 20,
+            "target": {
+              "module": "stellarSwirl",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ],
+    "debuffs": [
+      {
+        "id": 0,
+        "description": 2,
+        "inputConfigs": [
+          {
+            "label": "Reduced Element RES",
+            "type": "ANEMOABLE"
+          }
+        ],
+        "effects": {
+          "value": 40,
+          "targets": {
+            "type": "INP_ELMT"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 16,
+    "name": "Maiden Beloved",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Maiden's Distant Love",
+      "icon": "d/dc/Item_Maiden%27s_Distant_Love"
+    },
+    "plume": {
+      "name": "Maiden's Heart-stricken Infatuation",
+      "icon": "7/7b/Item_Maiden%27s_Heart-Stricken_Infatuation"
+    },
+    "sands": {
+      "name": "Maiden's Passing Youth",
+      "icon": "9/93/Item_Maiden%27s_Passing_Youth"
+    },
+    "goblet": {
+      "name": "Maiden's Fleeting Leisure",
+      "icon": "2/23/Item_Maiden%27s_Fleeting_Leisure"
+    },
+    "circlet": {
+      "name": "Maiden's Fading Beauty",
+      "icon": "8/82/Item_Maiden%27s_Fading_Beauty"
+    },
+    "descriptions": [
+      "Increases {Healing Bonus}#[k] by {15%}#[v].",
+      "Using an ES or EB increases {Incoming Healing Bonus}#[k] of all members by {20%}#[v]\n      for 10s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "healB_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "PARTY",
+        "effects": {
+          "monoId": "art16",
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "inHealB_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 17,
+    "name": "Thundering Fury",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Thunderbird's Mercy",
+      "icon": "5/57/Item_Thunderbird%27s_Mercy"
+    },
+    "plume": {
+      "name": "Survivor of Catastrophe",
+      "icon": "e/e9/Item_Survivor_of_Catastrophe"
+    },
+    "sands": {
+      "name": "Hourglass of Thunder",
+      "icon": "9/94/Item_Hourglass_of_Thunder"
+    },
+    "goblet": {
+      "name": "Omen of Thunderstorm",
+      "icon": "c/cd/Item_Omen_of_Thunderstorm"
+    },
+    "circlet": {
+      "name": "Thunder Summoner's Crown",
+      "icon": "a/a5/Item_Thunder_Summoner%27s_Crown"
+    },
+    "descriptions": [
+      "Increases {Electro DMG Bonus}#[k] by {15%}#[v].",
+      "Increases {Overloaded, Electro-Charged, Superconduct and Hyperbloom DMG}#[k] by {40%}#[v],\n      {Aggravate DMG Bonus}#[k] by {20%}#[v], and {Lunar-Charged, Stellar-Conduct DMG}#[k] by {20%}#[v].\n      When Quicken or the aforementioned reactions are triggered, Elemental Skill CD is decreased by 1s.\n      Trigger CD is 0.8s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "electro"
+          }
+        }
+      },
+      {
+        "effects": [
+          {
+            "value": 40,
+            "target": {
+              "module": [
+                "overloaded",
+                "electroCharged",
+                "superconduct",
+                "hyperbloom"
+              ],
+              "path": "pct_"
+            }
+          },
+          {
+            "value": 20,
+            "target": {
+              "module": [
+                "aggravate",
+                "lunarCharged",
+                "stellarConduct"
+              ],
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 18,
+    "name": "Thundersoother",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Thundersoother's Heart",
+      "icon": "e/ef/Item_Thundersoother%27s_Heart"
+    },
+    "plume": {
+      "name": "Thundersoother's Plume",
+      "icon": "c/cb/Item_Thundersoother%27s_Plume"
+    },
+    "sands": {
+      "name": "Hour of Soothing Thunder",
+      "icon": "b/b7/Item_Hour_of_Soothing_Thunder"
+    },
+    "goblet": {
+      "name": "Thundersoother's Goblet",
+      "icon": "8/87/Item_Thundersoother%27s_Goblet"
+    },
+    "circlet": {
+      "name": "Thundersoother's Diadem",
+      "icon": "1/14/Item_Thundersoother%27s_Diadem"
+    },
+    "descriptions": [
+      "Electro RES increased by 40%.",
+      "Increases {DMG}#[k] against opponents affected by Electro by {35%}#[v]."
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 35,
+          "target": {
+            "module": "all",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 19,
+    "name": "Blizzard Strayer",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Snowswept Memory",
+      "icon": "6/69/Item_Snowswept_Memory"
+    },
+    "plume": {
+      "name": "Icebreaker's Resolve",
+      "icon": "d/d6/Item_Icebreaker%27s_Resolve"
+    },
+    "sands": {
+      "name": "Frozen Homeland's Demise",
+      "icon": "5/58/Item_Frozen_Homeland%27s_Demise"
+    },
+    "goblet": {
+      "name": "Frost-Weaved Dignity",
+      "icon": "6/6a/Item_Frost-Weaved_Dignity"
+    },
+    "circlet": {
+      "name": "Broken Rime's Echo",
+      "icon": "d/df/Item_Broken_Rime%27s_Echo"
+    },
+    "descriptions": [
+      "Increases {Cryo DMG Bonus}#[k] by {15%}#[v].",
+      "When a character attacks an opponent affected by Cryo, their {CRIT Rate}#[k] is increased by {20%}#[v].",
+      "If the opponent is Frozen, {CRIT Rate}#[k] is increased by an additional {20%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "cryo"
+          }
+        }
+      },
+      {
+        "description": [
+          1,
+          2
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "all",
+            "path": "cRate_"
+          }
+        }
+      },
+      {
+        "id": 1,
+        "description": 2,
+        "affect": "SELF",
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "all",
+            "path": "cRate_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 20,
+    "name": "Heart of Depth",
+    "variants": [
+      4,
+      5
+    ],
+    "flower": {
+      "name": "Gilded Corsage",
+      "icon": "4/40/Item_Gilded_Corsage"
+    },
+    "plume": {
+      "name": "Gust of Nostalgia",
+      "icon": "9/92/Item_Gust_of_Nostalgia"
+    },
+    "sands": {
+      "name": "Copper Compass",
+      "icon": "8/83/Item_Copper_Compass"
+    },
+    "goblet": {
+      "name": "Goblet of Thundering Deep",
+      "icon": "9/9c/Item_Goblet_of_Thundering_Deep"
+    },
+    "circlet": {
+      "name": "Wine-Stained Tricorne",
+      "icon": "a/a6/Item_Wine-Stained_Tricorne"
+    },
+    "descriptions": [
+      "Increases {Hydro DMG Bonus}#[k] by {15%}#[v]",
+      "After using an Elemental Skill, increases {Normal Attack and Charged Attack DMG}#[k] {30%}#[v] for 15s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": "ATTR",
+            "path": "hydro"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "description": 1,
+        "affect": "SELF",
+        "effects": {
+          "value": 30,
+          "target": {
+            "module": [
+              "NA",
+              "CA"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 21,
+    "name": "Resolution of Sojourner",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Heart of Comradeship",
+      "icon": "f/fc/Item_Heart_of_Comradeship"
+    },
+    "plume": {
+      "name": "Feather of Homecoming",
+      "icon": "f/f0/Item_Feather_of_Homecoming"
+    },
+    "sands": {
+      "name": "Sundial of the Sojourner",
+      "icon": "9/93/Item_Sundial_of_the_Sojourner"
+    },
+    "goblet": {
+      "name": "Goblet of the Sojourner",
+      "icon": "0/06/Item_Goblet_of_the_Sojourner"
+    },
+    "circlet": {
+      "name": "Crown of Parting",
+      "icon": "2/25/Item_Crown_of_Parting"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "Increases {Charged Attack CRIT Rate}#[k] by {30%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      },
+      {
+        "effects": {
+          "value": 30,
+          "target": {
+            "module": "CA",
+            "path": "cRate_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 22,
+    "name": "Tiny Miracle",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Tiny Miracle's Flower",
+      "icon": "6/68/Item_Tiny_Miracle%27s_Flower"
+    },
+    "plume": {
+      "name": "Tiny Miracle's Feather",
+      "icon": "8/89/Item_Tiny_Miracle%27s_Feather"
+    },
+    "sands": {
+      "name": "Tiny Miracle's Hourglass",
+      "icon": "1/14/Item_Tiny_Miracle%27s_Hourglass"
+    },
+    "goblet": {
+      "name": "Tiny Miracle's Goblet",
+      "icon": "5/52/Item_Tiny_Miracle%27s_Goblet"
+    },
+    "circlet": {
+      "name": "Tiny Miracle's Earrings",
+      "icon": "7/73/Item_Tiny_Miracle%27s_Earrings"
+    },
+    "descriptions": [
+      "All Elemental RES increased by 20%.",
+      "Incoming Elemental DMG increases corresponding Elemental RES by 30% for 10s. Can only occur once every 10s."
+    ]
+  },
+  {
+    "code": 23,
+    "name": "Berserker",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Berserker's Rose",
+      "icon": "c/c1/Item_Berserker%27s_Rose"
+    },
+    "plume": {
+      "name": "Berserker's Indigo Feather",
+      "icon": "1/10/Item_Berserker%27s_Indigo_Feather"
+    },
+    "sands": {
+      "name": "Berserker's Timepiece",
+      "icon": "5/5c/Item_Berserker%27s_Timepiece"
+    },
+    "goblet": {
+      "name": "Berserker's Bone Goblet",
+      "icon": "d/da/Item_Berserker%27s_Bone_Goblet"
+    },
+    "circlet": {
+      "name": "Berserker's Battle Mask",
+      "icon": "5/5e/Item_Berserker%27s_Battle_Mask"
+    },
+    "descriptions": [
+      "{CRIT Rate}#[k] +{12%}#[v]",
+      "When HP is below 70%, {CRIT Rate}#[k] increases by an additional {24%}#[v]."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 12,
+          "target": {
+            "module": "ATTR",
+            "path": "cRate_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 24,
+            "target": {
+              "module": "ATTR",
+              "path": "cRate_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 24,
+    "name": "Instructor",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Instructor's Brooch",
+      "icon": "3/35/Item_Instructor%27s_Brooch"
+    },
+    "plume": {
+      "name": "Instructor's Feather Accessory",
+      "icon": "a/af/Item_Instructor%27s_Feather_Accessory"
+    },
+    "sands": {
+      "name": "Instructor's Pocket Watch",
+      "icon": "4/41/Item_Instructor%27s_Pocket_Watch"
+    },
+    "goblet": {
+      "name": "Instructor's Tea Cup",
+      "icon": "a/ad/Item_Instructor%27s_Tea_Cup"
+    },
+    "circlet": {
+      "name": "Instructor's Cap",
+      "icon": "d/da/Item_Instructor%27s_Cap"
+    },
+    "descriptions": [
+      "Increases {Elemental Mastery}#[k] by {80}#[v].",
+      "Upon triggering an Elemental Reaction, increases all members' {Elemental Mastery}#[k] by {120}#[v] for 8s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 80,
+          "target": {
+            "module": "ATTR",
+            "path": "em"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "PARTY",
+        "description": 1,
+        "effects": [
+          {
+            "monoId": "art24",
+            "value": 120,
+            "target": {
+              "module": "ATTR",
+              "path": "em"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 25,
+    "name": "The Exile",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Exile's Flower",
+      "icon": "f/f9/Item_Exile%27s_Flower"
+    },
+    "plume": {
+      "name": "Exile's Feather",
+      "icon": "4/4d/Item_Exile%27s_Feather"
+    },
+    "sands": {
+      "name": "Exile's Pocket Watch",
+      "icon": "e/e4/Item_Exile%27s_Pocket_Watch"
+    },
+    "goblet": {
+      "name": "Exile's Goblet",
+      "icon": "6/6a/Item_Exile%27s_Goblet"
+    },
+    "circlet": {
+      "name": "Exile's Circlet",
+      "icon": "b/b3/Item_Exile%27s_Circlet"
+    },
+    "descriptions": [
+      "{Energy Recharge}#[k] +{20%}#[v].",
+      "Using an Elemental Burst regenerates 2 Energy for all members (excluding the wearer) every 2s for 6s. This effect cannot stack."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "er_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 26,
+    "name": "Defender's Will",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Guardian's Flower",
+      "icon": "6/63/Item_Guardian%27s_Flower"
+    },
+    "plume": {
+      "name": "Guardian's Sigil",
+      "icon": "f/ff/Item_Guardian%27s_Sigil"
+    },
+    "sands": {
+      "name": "Guardian's Clock",
+      "icon": "5/51/Item_Guardian%27s_Clock"
+    },
+    "goblet": {
+      "name": "Guardian's Vessel",
+      "icon": "2/2b/Item_Guardian%27s_Vessel"
+    },
+    "circlet": {
+      "name": "Guardian's Band",
+      "icon": "c/c4/Item_Guardian%27s_Band"
+    },
+    "descriptions": [
+      "{DEF}#[k] +{30%}#[v].",
+      "For each different element present in your own party, the wearer's Elemental RES to that corresponding element is increased by 30%."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 30,
+          "target": {
+            "module": "ATTR",
+            "path": "def_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 27,
+    "name": "Brave Heart",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Medal of the Brave",
+      "icon": "9/9e/Item_Medal_of_the_Brave"
+    },
+    "plume": {
+      "name": "Prospect of the Brave",
+      "icon": "2/2f/Item_Prospect_of_the_Brave"
+    },
+    "sands": {
+      "name": "Fortitude of the Brave",
+      "icon": "e/ed/Item_Fortitude_of_the_Brave"
+    },
+    "goblet": {
+      "name": "Outset of the Brave",
+      "icon": "4/49/Item_Outset_of_the_Brave"
+    },
+    "circlet": {
+      "name": "Crown of the Brave",
+      "icon": "b/b3/Item_Crown_of_the_Brave"
+    },
+    "descriptions": [
+      "{ATK}#[k] +{18%}#[v].",
+      "Increases {DMG}#[k] by {30%}#[v] against opponents with more than 50% HP."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 18,
+          "target": {
+            "module": "ATTR",
+            "path": "atk_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 30,
+            "target": {
+              "module": "all",
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 28,
+    "name": "Martial Artist",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Martial Artist's Red Flower",
+      "icon": "a/a7/Item_Martial_Artist%27s_Red_Flower"
+    },
+    "plume": {
+      "name": "Martial Artist's Feather Accessory",
+      "icon": "6/6e/Item_Martial_Artist%27s_Feather_Accessory"
+    },
+    "sands": {
+      "name": "Martial Artist's Water Hourglass",
+      "icon": "0/06/Item_Martial_Artist%27s_Water_Hourglass"
+    },
+    "goblet": {
+      "name": "Martial Artist's Wine Cup",
+      "icon": "8/8d/Item_Martial_Artist%27s_Wine_Cup"
+    },
+    "circlet": {
+      "name": "Martial Artist's Bandana",
+      "icon": "4/4c/Item_Martial_Artist%27s_Bandana"
+    },
+    "descriptions": [
+      "Increases {Normal Attack and Charged Attack DMG}#[k] by {15%}#[v].",
+      "After using Elemental Skill, increases {Normal Attack and Charged Attack DMG}#[k] by {25%}#[v] for 8s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 15,
+          "target": {
+            "module": [
+              "NA",
+              "CA"
+            ],
+            "path": "pct_"
+          }
+        }
+      }
+    ],
+    "buffs": [
+      {
+        "id": 0,
+        "affect": "SELF",
+        "description": 1,
+        "effects": [
+          {
+            "value": 25,
+            "target": {
+              "module": [
+                "NA",
+                "CA"
+              ],
+              "path": "pct_"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": 29,
+    "name": "Gambler",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Gambler's Brooch",
+      "icon": "3/39/Item_Gambler%27s_Brooch"
+    },
+    "plume": {
+      "name": "Gambler's Feather Accessory",
+      "icon": "b/bf/Item_Gambler%27s_Feather_Accessory"
+    },
+    "sands": {
+      "name": "Gambler's Pocket Watch",
+      "icon": "f/f7/Item_Gambler%27s_Pocket_Watch"
+    },
+    "goblet": {
+      "name": "Gambler's Dice Cup",
+      "icon": "f/fd/Item_Gambler%27s_Dice_Cup"
+    },
+    "circlet": {
+      "name": "Gambler's Earrings",
+      "icon": "4/43/Item_Gambler%27s_Earrings"
+    },
+    "descriptions": [
+      "Increases {Elemental Skill DMG}#[k] by {20%}#[v].",
+      "Defeating an opponent has 100% chance to remove Elemental Skill CD. Can only occur once every 15s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ES",
+            "path": "pct_"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": 30,
+    "name": "Scholar",
+    "variants": [
+      4
+    ],
+    "flower": {
+      "name": "Scholar's Bookmark",
+      "icon": "e/e5/Item_Scholar%27s_Bookmark"
+    },
+    "plume": {
+      "name": "Scholar's Quill Pen",
+      "icon": "5/52/Item_Scholar%27s_Quill_Pen"
+    },
+    "sands": {
+      "name": "Scholar's Clock",
+      "icon": "0/01/Item_Scholar%27s_Clock"
+    },
+    "goblet": {
+      "name": "Scholar's Ink Cup",
+      "icon": "6/66/Item_Scholar%27s_Ink_Cup"
+    },
+    "circlet": {
+      "name": "Scholar's Lens",
+      "icon": "9/93/Item_Scholar%27s_Lens"
+    },
+    "descriptions": [
+      "{Energy Recharge}#[k] +{20%}#[v].",
+      "Gaining Elemental Particles or Orbs gives 3 Energy to all members who have a bow or a catalyst equipped. Can only occur once every 3s."
+    ],
+    "setBonuses": [
+      {
+        "effects": {
+          "value": 20,
+          "target": {
+            "module": "ATTR",
+            "path": "er_"
+          }
+        }
+      }
+    ]
+  }
+]

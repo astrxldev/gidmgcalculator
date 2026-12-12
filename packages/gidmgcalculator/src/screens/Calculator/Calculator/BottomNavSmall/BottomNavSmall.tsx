@@ -1,6 +1,7 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
-import { BottomSheet } from "rond";
+import { BottomSheet } from "@/components/domain";
 
 import { MobileBottomNav, MobileBottomNavProps } from "@/components/MobileBottomNav";
 import { SetupDraftKit } from "../../SetupDraftKit";
@@ -22,14 +23,15 @@ export function BottomNavSmall<T extends string>(props: BottomNavSmallProps<T>) 
         {...props}
         extraEnd={
           <>
-            <div className="my-auto w-px h-2/3 bg-dark-line" />
-            <button
+            <div className="my-auto w-px h-2/3 bg-border" />
+            <UiButton
+              variant="ghost"
               type="button"
               className="shrink-0 w-10 flex-center rotate-180"
               onClick={() => setManagerActive(true)}
             >
               <FaChevronDown />
-            </button>
+            </UiButton>
           </>
         }
       />

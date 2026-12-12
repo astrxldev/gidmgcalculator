@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaToolbox } from "react-icons/fa";
 import { GiAnvil } from "react-icons/gi";
-import { Button, clsx, CollapseSpace, notification, PouchSvg } from "rond";
+import { Button, clsx, CollapseSpace, notification, PouchSvg } from "@/components/domain";
 
 import type { CalcSetupActions } from "@/logic/calculator";
 import type { ArtifactType } from "@/types";
@@ -209,7 +209,7 @@ export function SectionArtifacts() {
   };
 
   return (
-    <Section id={SECTION_ID} className="py-3 bg-dark-1">
+    <Section id={SECTION_ID} className="">
       {atfGear.list().length === 0 && <CopySelect />}
 
       <div className="flex">
@@ -222,7 +222,7 @@ export function SectionArtifacts() {
               key={type}
               className={clsx(
                 "w-1/5 border-2",
-                type === activeArtifactType ? "border-light-1" : "border-transparent",
+                type === activeArtifactType ? "border-border" : "border-transparent",
               )}
               onClick={() => handleClickTab(type)}
             >
@@ -309,7 +309,7 @@ export function SectionArtifacts() {
         active={modalType === "ARTIFACT_GENERATOR"}
         preset="small"
         title="Artifact Generator"
-        className="bg-dark-1"
+        className="bg-card"
         onClose={closeModal}
       >
         <ArtifactGenerator className="h-[70vh] custom-scrollbar" />

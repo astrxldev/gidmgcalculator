@@ -1,5 +1,6 @@
 import { HTMLAttributes } from "react";
-import { ClassValue, cn } from "rond";
+import { ClassValue, cn } from "@/components/domain";
+import { Card as Primitive, CardContent } from "@/components/ui/card";
 
 type CardProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   className?: ClassValue;
@@ -7,11 +8,8 @@ type CardProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
 
 export function Card({ className, ...props }: CardProps) {
   return (
-    <div
-      className={cn(
-        "w-full p-4 snap-center shrink-0 sm:w-88 sm:rounded-xl sm:shadow-common relative",
-        className
-      )}
+    <Primitive
+      className={cn("w-full min-w-0 snap-center shrink-0 relative", className)}
       data-slot="calculator-card"
       {...props}
     />

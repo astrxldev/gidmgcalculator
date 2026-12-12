@@ -1,5 +1,5 @@
 import { FaCopy } from "react-icons/fa";
-import { clsx, VersatileSelect } from "rond";
+import { clsx, VersatileSelect } from "@/components/domain";
 
 export type Option = {
   value: string | number;
@@ -23,7 +23,7 @@ export function CopySection<TOption extends Option>({
     <div className={clsx("flex justify-end", className)}>
       <VersatileSelect
         title="Select Setup"
-        className="w-30 h-8 font-semibold"
+        className="w-30 h-8"
         defaultValue={options[defaultIndex]?.value}
         options={options}
         action={{

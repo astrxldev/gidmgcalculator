@@ -29,7 +29,7 @@ export function FinalResultView({ calcResult, ...props }: FinalResultViewProps) 
         },
         {
           content: "Avg.",
-          className: "text-primary-1",
+          className: "text-primary",
         },
       ]}
       getRowConfig={(mainKey, subKey) => {
@@ -72,7 +72,7 @@ export function FinalResultView({ calcResult, ...props }: FinalResultViewProps) 
             },
             {
               value: values.average,
-              className: "text-right text-primary-1",
+              className: "text-right text-primary",
             },
           ],
           onDoubleClick() {

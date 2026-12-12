@@ -1,6 +1,7 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaPlus, FaTimes } from "react-icons/fa";
-import { Button } from "rond";
+import { Button } from "@/components/domain";
 
 import { ArtifactForge } from "@/components/ArtifactForge";
 import { GenshinImage } from "@/components/GenshinImage";
@@ -37,13 +38,14 @@ export function SetBonusConfiger() {
 
   return (
     <div>
-      <p className="mb-2 text-xs font-medium uppercase text-light-hint">Set Bonus</p>
+      <p className="mb-2 text-xs font-medium uppercase text-muted-foreground">Set Bonus</p>
 
       <div className="flex gap-4">
         {selectedAtfs.map((atf, index) => (
           <div key={index} className="relative">
-            <button
-              className="size-16 bg-dark-2 rounded-circle flex-center glow-on-hover"
+            <UiButton
+              variant="ghost"
+              className="size-16 flex-center"
               onClick={() => setForge({ active: true, slot: index })}
             >
               {atf ? (
@@ -56,10 +58,10 @@ export function SetBonusConfiger() {
               ) : (
                 <FaPlus className="text-2xl" />
               )}
-            </button>
+            </UiButton>
 
             <Button
-              className="absolute -bottom-1 -right-1 glow-on-hover"
+              className="absolute -bottom-1 -right-1"
               size="small"
               hidden={!atf}
               icon={<FaTimes />}

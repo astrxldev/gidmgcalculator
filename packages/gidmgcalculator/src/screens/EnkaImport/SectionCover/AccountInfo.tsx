@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { FaCaretRight, FaRedoAlt } from "react-icons/fa";
 import { secondsToTimeString } from "ron-utils";
-import { Button, clsx, Skeleton } from "rond";
+import { Button, clsx, Skeleton } from "@/components/domain";
 
 import { useTimer } from "@/hooks/useTimer";
 import { useDataImportState } from "../DataImporter";
@@ -15,11 +15,11 @@ export type AccountInfoProps = {
 export function AccountInfo({ className }: AccountInfoProps) {
   const { isMobile, goToSection } = useLayoutState();
   const { data: genshinUser, isLoading, isError, error } = useDataImportState();
-  const cls = ["p-3 rounded-lg bg-dark-1", className];
+  const cls = ["p-3 rounded-lg bg-card", className];
 
   if (isLoading) {
     return (
-      <div className={clsx(cls, "space-y-2")}>
+      <div className={clsx(cls, "flex flex-col gap-2")}>
         <div className="h-8 flex items-center">
           <Skeleton className="w-24 h-6 rounded-sm" />
         </div>
@@ -45,12 +45,12 @@ export function AccountInfo({ className }: AccountInfoProps) {
 
   if (genshinUser) {
     return (
-      <div className={clsx(cls, "space-y-2")}>
+      <div className={clsx(cls, "flex flex-col gap-2")}>
         <p>
           <span className="text-2xl font-bold">{genshinUser.name}</span>
-          <span className="text-xl text-light-4"> | AR {genshinUser.level}</span>
+          <span className="text-xl text-muted-foreground"> | AR {genshinUser.level}</span>
         </p>
-        <p className="text-light-hint">{genshinUser.signature}</p>
+        <p className="text-muted-foreground">{genshinUser.signature}</p>
 
         {actions}
       </div>
@@ -60,7 +60,7 @@ export function AccountInfo({ className }: AccountInfoProps) {
   if (error) {
     return (
       <div className={clsx(cls)}>
-        <div className="py-4 text-danger-2 flex-center">Error: {error.message}</div>
+        <div className="py-4 text-destructive flex-center">Error: {error.message}</div>
         {actions}
       </div>
     );

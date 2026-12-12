@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CollapseList, Tabs } from "rond";
+import { CollapseList, Tabs } from "@/components/domain";
 
 import { ECalculatorModifierTab, TOUR_STEP_ID } from "@/constants/ui";
 

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Badge, VersatileSelect, clsx, type ClassValue } from "rond";
+import { Badge, VersatileSelect, clsx, type ClassValue } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import type { Level } from "@/types";
@@ -13,7 +13,7 @@ import { genSequentialOptions, suffixOf } from "@/utils/ui.utils";
 import { GenshinImage } from "../GenshinImage";
 import { WeaponLevelControl } from "../LevelControl";
 
-const groupCls = "bg-dark-2 px-3";
+const groupCls = "bg-popover px-3";
 
 const travelerSword = {
   code: 246,
@@ -62,11 +62,11 @@ export function WeaponView<T extends Weapon>({
 
   return (
     <div className={clsx("w-full", className)} onDoubleClick={() => console.info(weapon)}>
-      <p className={`text-xlp text-rarity-${rarity} font-semibold`}>{data.name}</p>
+      <p className={`text-xl text-rarity-${rarity} font-semibold`}>{data.name}</p>
 
       <div className="mt-2 flex">
         {/* left */}
-        <div className="flex flex-col grow justify-between space-y-1">
+        <div className="flex flex-col grow justify-between flex flex-col gap-1">
           <div className={"pt-1 grow flex items-center " + groupCls}>
             <p className="mr-2 text-lg font-semibold">Level</p>
             {mutable ? (
@@ -91,7 +91,7 @@ export function WeaponView<T extends Weapon>({
               >
                 {t(subStat.type)}
               </p>
-              <p className={`text-rarity-${rarity} text-xlp leading-7 font-bold`}>
+              <p className={`text-rarity-${rarity} text-xl leading-7 font-bold`}>
                 {weapon.subStatValue}
                 {suffixOf(subStat.type)}
               </p>
@@ -121,7 +121,7 @@ export function WeaponView<T extends Weapon>({
               {mutable ? (
                 <VersatileSelect
                   title="Select Refinement"
-                  className={`w-10 text-lg text-rarity-${rarity} font-bold`}
+                  className={`w-10  text-rarity-${rarity} `}
                   transparent
                   align="right"
                   options={genSequentialOptions(5)}
@@ -136,7 +136,7 @@ export function WeaponView<T extends Weapon>({
         </div>
       </div>
       <div className="mt-3">
-        <p className="text-sm font-semibold text-heading">{data.passiveName}</p>
+        <p className="text-sm font-semibold text-foreground">{data.passiveName}</p>
         <p className="indent-4 text-base" dangerouslySetInnerHTML={{ __html: description }} />
       </div>
     </div>

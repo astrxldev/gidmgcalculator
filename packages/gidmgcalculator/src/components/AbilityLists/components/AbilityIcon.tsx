@@ -1,4 +1,5 @@
-import { clsx, type ClassValue } from "rond";
+import { Button as UiButton } from "@/components/ui/button";
+import { clsx, type ClassValue } from "@/components/domain";
 
 import type { ElementType } from "@/types";
 import { GenshinImage } from "@/components/GenshinImage";
@@ -17,11 +18,12 @@ type AbilityImgProps = {
 
 export function AbilityIcon({ className, img, vision, active = true, onClick }: AbilityImgProps) {
   return (
-    <button
+    <UiButton
+      variant="ghost"
       className={clsx(
         "transition-opacity duration-150 ease-in-out",
-        !active && "opacity-50",
-        className
+        !active && "",
+        className,
       )}
       onClick={onClick}
     >
@@ -29,8 +31,8 @@ export function AbilityIcon({ className, img, vision, active = true, onClick }: 
         src={img}
         width={ABILITY_ICON_SIZE}
         height={ABILITY_ICON_SIZE}
-        fallbackCls={`p-3 rounded-circle bg-${vision} ${styles[vision]}`}
+        fallbackCls={`p-3 rounded-full bg-${vision} ${styles[vision]}`}
       />
-    </button>
+    </UiButton>
   );
 }

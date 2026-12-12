@@ -1,6 +1,7 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
-import { BottomSheet, CarouselSpace, Match } from "rond";
+import { BottomSheet, CarouselSpace, Match } from "@/components/domain";
 
 import { type MobileBottomNavOption } from "@/components/MobileBottomNav";
 import { useDispatch } from "@Store/hooks";
@@ -35,7 +36,7 @@ export function MyCharactersSmall() {
   return (
     <ContextProvider>
       <div className="h-full flex flex-col">
-        <div className="p-4 grow hide-scrollbar bg-dark-1">
+        <div className="p-4 grow hide-scrollbar bg-card">
           <ActiveCharProvider>
             <Match
               value={activePanel}
@@ -75,14 +76,15 @@ export function MyCharactersSmall() {
           onSelect={(option) => setActivePanel(option.value)}
           extraEnd={
             <>
-              <div className="my-auto w-px h-2/3 bg-dark-line" />
-              <button
+              <div className="my-auto w-px h-2/3 bg-border" />
+              <UiButton
+                variant="ghost"
                 type="button"
                 className="shrink-0 w-10 flex-center rotate-180"
                 onClick={() => setMenuActive(true)}
               >
                 <FaChevronDown />
-              </button>
+              </UiButton>
             </>
           }
         />

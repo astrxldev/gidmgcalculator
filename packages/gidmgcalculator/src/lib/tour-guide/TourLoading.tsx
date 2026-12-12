@@ -1,4 +1,4 @@
-import { LoadingPlate } from "rond";
+import { LoadingPlate } from "@/components/domain";
 
 export function TourLoading() {
   return (

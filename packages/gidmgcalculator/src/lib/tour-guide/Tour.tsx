@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ButtonGroup } from "rond";
+import { ButtonGroup } from "@/components/domain";
 
 import type { TourSite } from "./types";
 
@@ -38,7 +38,7 @@ export function Tour({ site, totalSites, onNext, onCancel }: TourProps) {
       }}
     >
       <div
-        className="absolute top-full left-1/2 z-10 mt-3 p-4 rounded-md bg-light-1 text-black pointer-events-auto"
+        className="absolute top-full left-1/2 z-10 mt-3 p-4 rounded-md bg-secondary text-foreground pointer-events-auto"
         style={
           {
             width: intro.width,

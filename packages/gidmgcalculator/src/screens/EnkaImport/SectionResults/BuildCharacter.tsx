@@ -1,4 +1,4 @@
-import { ItemCase } from "rond";
+import { ItemCase } from "@/components/domain";
 
 import { GenshinUserBuild } from "@/services/enka";
 import { useSelectedBuildState } from "../DataImporter";

@@ -21,7 +21,7 @@ export function VapMeltBuffItem({ reaction, element, character, ...rest }: VapMe
       heading={
         <>
           <span className="capitalize">{reaction}</span>{" "}
-          <span className="text-light-hint font-normal">
+          <span className="text-muted-foreground font-normal">
             (vs {element === "pyro" ? (reaction === "melt" ? "Cryo" : "Hydro") : "Pyro"})
           </span>
         </>

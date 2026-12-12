@@ -1,3 +1,4 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import {
@@ -6,7 +7,7 @@ import {
   Input,
   useChildListObserver,
   useIntersectionObserver,
-} from "rond";
+} from "@/components/domain";
 
 import type { DbCharacter } from "@/types";
 
@@ -62,9 +63,10 @@ export function BottomMenu(props: BottomMenuProps) {
             const active = character.code === activeChar;
 
             return (
-              <button
+              <UiButton
+                variant="ghost"
                 key={character.code}
-                className="w-full py-2 border-b border-dark-line flex items-center gap-3"
+                className="w-full flex items-center gap-3"
                 hidden={hidden}
                 onClick={() => {
                   if (!active) {
@@ -91,18 +93,18 @@ export function BottomMenu(props: BottomMenuProps) {
                 <span data-active={active} className="font-semibold data-[active=true]:text-active">
                   {data.name}
                 </span>
-              </button>
+              </UiButton>
             );
           })}
         </div>
 
-        <p className="pt-8 text-center text-light-hint peer-has-[>:not([hidden])]:hidden">
+        <p className="pt-8 text-center text-muted-foreground peer-has-[>:not([hidden])]:hidden">
           No characters found
         </p>
       </div>
 
       <ButtonGroup
-        className="p-4 bg-dark-3"
+        className="p-4 bg-secondary"
         justify="end"
         buttons={[
           {

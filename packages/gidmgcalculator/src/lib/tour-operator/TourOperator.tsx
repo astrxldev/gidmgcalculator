@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import { notification } from "rond";
+import { notification } from "@/components/domain";
 
 import type { TourStep, TourStepErrorCode } from "@/lib/tour-guide";
 import type { TourKey } from "@/types";

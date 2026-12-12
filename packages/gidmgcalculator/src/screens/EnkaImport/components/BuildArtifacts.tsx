@@ -1,4 +1,4 @@
-import { clsx, ItemCase } from "rond";
+import { clsx, ItemCase } from "@/components/domain";
 
 import type { ArtifactType } from "@/types";
 import type { SelectedBuild } from "../types";
@@ -30,7 +30,7 @@ export function BuildArtifact({
 }: BuildArtifactProps) {
   if (!artifact) {
     return (
-      <div className={clsx("p-2 bg-dark-3 rounded opacity-50", className)}>
+      <div className={clsx("p-2 bg-secondary rounded opacity-50", className)}>
         <GenshinImage className="w-full" src={Artifact.iconOf(artifactType)} />
       </div>
     );

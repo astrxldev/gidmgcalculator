@@ -1,5 +1,9 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { PartiallyOptional, PartiallyRequired, PartiallyRequiredOnly } from "rond";
+import type {
+  PartiallyOptional,
+  PartiallyRequired,
+  PartiallyRequiredOnly,
+} from "@/components/domain";
 
 import type {
   AppCharacter,
@@ -32,9 +36,7 @@ export type RemoveDbArtifactAction = PayloadAction<{
 
 export type UpdateDbWeaponAction = PayloadAction<PartiallyRequired<Partial<RawWeapon>, "ID">>;
 
-export type UpdateDbArtifactAction = PayloadAction<
-  PartiallyRequired<Partial<RawArtifact>, "ID">
->;
+export type UpdateDbArtifactAction = PayloadAction<PartiallyRequired<Partial<RawArtifact>, "ID">>;
 
 export type RemoveDbWeaponAction = PayloadAction<{
   ID: number;

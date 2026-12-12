@@ -5,7 +5,7 @@ import type { ArtifactType } from "@/types";
 
 export type ItemSaverContextState = (
   build: GenshinUserBuild,
-  saveType: "WEAPON" | "ARTIFACTS" | ArtifactType
+  saveType: "WEAPON" | "ARTIFACTS" | ArtifactType,
 ) => void;
 
 export const ItemSaverContext = createContext<ItemSaverContextState>(() => {});

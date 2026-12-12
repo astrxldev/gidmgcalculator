@@ -65,6 +65,6 @@ export function TourGuide({ steps, onError, onFinish, onCancel }: TourGuideProps
     ) : (
       <TourLoading />
     ),
-    overlayElement
+    overlayElement,
   );
 }

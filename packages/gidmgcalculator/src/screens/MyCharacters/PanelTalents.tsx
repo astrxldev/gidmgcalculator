@@ -20,7 +20,7 @@ export function PanelTalents(props: PanelTalentsProps) {
           updateDbCharacter({
             code: character.code,
             [type]: level,
-          })
+          }),
         );
       }}
     />

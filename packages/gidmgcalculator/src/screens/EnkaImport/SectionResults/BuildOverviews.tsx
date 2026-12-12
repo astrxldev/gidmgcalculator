@@ -1,4 +1,4 @@
-import { clsx, Skeleton } from "rond";
+import { clsx, Skeleton } from "@/components/domain";
 
 import type { GenshinUserBuild } from "@/services/enka";
 import { useLayoutState } from "../Layout";
@@ -25,7 +25,7 @@ export function BuildOverviews({
 
   if (isLoading) {
     return (
-      <div className={clsx("space-y-2", className)}>
+      <div className={clsx("flex flex-col gap-2", className)}>
         <Skeleton className="h-44 rounded-lg" />
         <Skeleton className="h-44 rounded-lg" />
       </div>
@@ -34,7 +34,7 @@ export function BuildOverviews({
 
   if (builds?.length) {
     return (
-      <div className={clsx("space-y-2", className)}>
+      <div className={clsx("flex flex-col gap-2", className)}>
         {builds.map((build, index) => {
           return (
             <OverviewComponent
@@ -51,7 +51,7 @@ export function BuildOverviews({
 
   return (
     <div className={clsx("p-4 py-6 flex-center", className)}>
-      <p className="text-light-hint">No results found</p>
+      <p className="text-muted-foreground">No results found</p>
     </div>
   );
 }

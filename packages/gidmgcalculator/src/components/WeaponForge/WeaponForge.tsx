@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { FancyBackSvg, Modal } from "rond";
+import { FancyBackSvg, Modal } from "@/components/domain";
 
 import type { AppWeapon, WeaponType } from "@/types";
 

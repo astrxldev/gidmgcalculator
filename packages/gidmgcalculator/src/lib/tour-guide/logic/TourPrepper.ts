@@ -55,7 +55,7 @@ export class TourPrepper implements TourPrepperOptions {
     }
 
     const siteRightToWindowRight = Math.ceil(
-      window.innerWidth - (location.left + location.width / 2)
+      window.innerWidth - (location.left + location.width / 2),
     );
 
     if (siteRightToWindowRight < halfWidth) {

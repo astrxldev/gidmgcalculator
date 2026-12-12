@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SelectOption, VersatileSelect } from "rond";
+import { SelectOption, VersatileSelect } from "@/components/domain";
 
 import type { Character } from "@/models";
 import type { ElementType, ElementalEvent } from "@/types";
@@ -54,7 +54,7 @@ export function AnemoAbsorptionCtrl({ elmtEvent, character }: AnemoAbsorptionCtr
         <span className="mr-4 text-base leading-6 text-right">Swirled/Absorbed Element</span>
         <VersatileSelect
           title="Select Absorbed Element"
-          className="w-24 h-8 font-bold capitalize"
+          className="w-24 h-8 capitalize"
           options={ABSORB_OPTIONS}
           disabled={!absorption}
           value={absorbedValue}
@@ -63,7 +63,7 @@ export function AnemoAbsorptionCtrl({ elmtEvent, character }: AnemoAbsorptionCtr
       </div>
 
       {absorption ? (
-        <div className="mt-3 space-y-3">
+        <div className="mt-3 flex flex-col gap-3">
           <AttackReactionCtrl
             configType="absorbReaction"
             attackElmt={absorption}

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import isEqual from "react-fast-compare";
 import { Array_ } from "ron-utils";
-import { ConfirmModal, Modal } from "rond";
+import { ConfirmModal, Modal } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 
@@ -72,7 +72,7 @@ function SaveConfirm({ artifact, onClose }: SaveConfirmProps) {
           addDbArtifact({
             ...artifact.serialize(),
             ID: Date.now(),
-          })
+          }),
         );
         onClose();
       };

@@ -1,6 +1,6 @@
 import { ComponentProps, FormEvent, useState } from "react";
 import { Array_ } from "ron-utils";
-import { clsx, ExactOmit, Input } from "rond";
+import { clsx, ExactOmit, Input } from "@/components/domain";
 
 import { useStoreSnapshot } from "@/lib/dynamic-store";
 import { isDbSetup } from "@/logic/setup.logic";
@@ -90,9 +90,11 @@ export function SetupCombineForm({ className, onFinish, ...props }: SetupCombine
     >
       <div className="px-2">
         {isError ? (
-          <p className="text-danger-2">You cannot combine these setups.</p>
+          <p className="text-destructive">You cannot combine these setups.</p>
         ) : (
-          <p className="text-light-hint">Choose at least 2 setups with the same party members.</p>
+          <p className="text-muted-foreground">
+            Choose at least 2 setups with the same party members.
+          </p>
         )}
       </div>
 
@@ -106,7 +108,7 @@ export function SetupCombineForm({ className, onFinish, ...props }: SetupCombine
 
       <div className="mt-4">
         <Input
-          className="w-full text-center font-semibold"
+          className="w-full text-center"
           size="medium"
           value={input}
           maxLength={32}

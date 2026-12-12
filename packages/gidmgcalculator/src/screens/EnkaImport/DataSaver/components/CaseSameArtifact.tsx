@@ -21,14 +21,14 @@ export function CaseSameArtifacts({
 }: CaseSameArtifactsProps) {
   return (
     <SavingCase {...caseProps}>
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2">
         {sameArtifacts.map((item, index) => (
           <ArtifactSummary
             key={item.ID}
             label={
               <span>
                 <span>Artifact {index + 1}</span>{" "}
-                {item.owner && <span className="text-light-4">({item.owner})</span>}
+                {item.owner && <span className="text-muted-foreground">({item.owner})</span>}
               </span>
             }
             artifact={createArtifact(item, data)}

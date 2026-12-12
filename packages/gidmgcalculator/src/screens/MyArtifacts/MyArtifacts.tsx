@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Array_ } from "ron-utils";
-import { useScreenWatcher, useValues, WarehouseLayout } from "rond";
+import { useScreenWatcher, useValues, WarehouseLayout } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { ArtifactType } from "@/types";
@@ -69,7 +69,7 @@ function MyArtifacts() {
   };
 
   const actions = (
-    <div className="flex items-center space-x-4">
+    <div className="flex items-center gap-4">
       <AddButton currentArtifactsCount={dbArtifacts.length} />
 
       <UserItemSortButton onSelectSort={(sort) => dispatch(sortDbArtifacts(sort))} />

@@ -1,4 +1,4 @@
-import { IconSelect, IconSelectProps } from "rond";
+import { IconSelect, IconSelectProps } from "@/components/domain";
 
 import type { ElementType } from "@/types";
 import { ELEMENT_TYPES } from "@/constants/global";

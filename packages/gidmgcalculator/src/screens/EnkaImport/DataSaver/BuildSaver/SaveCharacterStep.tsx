@@ -123,23 +123,20 @@ function Overview({ character, data }: OverviewProps) {
   const elmtText = `text-${data.vision}`;
 
   return (
-    <div
-      data-slot="character-overview"
-      className="p-4 rounded-md bg-dark-1 flex items-center gap-3"
-    >
+    <div data-slot="character-overview" className="p-4 rounded-md bg-card flex items-center gap-3">
       <CharacterPortrait zoomable={false} info={{ icon: data.icon }} />
       <div>
         <p className={`text-xl font-bold ${elmtText}`}>{data.name}</p>
         <div className="flex items-center gap-1">
           <span>
-            <span className="text-light-4">Level:</span>{" "}
+            <span className="text-muted-foreground">Level:</span>{" "}
             <span className="font-medium">{character.level}</span>
           </span>
           <span className="text-dark-line">|</span>
           <span className="font-medium">C{character.cons}</span>
         </div>
         <p>
-          <span className="text-light-4">Talents:</span>{" "}
+          <span className="text-muted-foreground">Talents:</span>{" "}
           <span className="font-medium">
             {character.NAs} - {character.ES} - {character.EB}
           </span>

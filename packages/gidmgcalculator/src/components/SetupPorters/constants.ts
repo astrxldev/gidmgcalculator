@@ -1,6 +1,6 @@
-import type { ModalProps } from "rond";
+import type { ModalProps } from "@/components/domain";
 
 export const SETUP_PORTER_MODAL_PROPS = {
   preset: "small",
-  className: "bg-dark-1",
+  className: "bg-card",
 } as const satisfies Omit<ModalProps, "children">;

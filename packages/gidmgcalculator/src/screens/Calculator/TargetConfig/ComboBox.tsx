@@ -1,6 +1,7 @@
+import { Input as UiInput } from "@/components/ui/input";
 import { ChangeEvent, useRef, useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 import type { AppMonster } from "@/types";
 
@@ -44,10 +45,10 @@ export function ComboBox({ className, targetCode, targetTitle, onSelectMonster }
 
   return (
     <div className={"relative " + (className || "")}>
-      <label className="px-2 w-full text-black bg-light-1 rounded flex items-center peer">
-        <input
+      <label className="px-2 w-full text-foreground bg-secondary rounded flex items-center peer">
+        <UiInput
           ref={inputRef}
-          className="py-1 bg-transparent grow font-semibold placeholder:text-black focus:placeholder:text-light-hint"
+          className="grow"
           placeholder={targetTitle}
           value={keyword}
           maxLength={10}
@@ -60,7 +61,7 @@ export function ComboBox({ className, targetCode, targetTitle, onSelectMonster }
 
       <div
         id={LIST_ID}
-        className="absolute top-full z-10 mt-1 w-full text-black bg-light-1 custom-scrollbar cursor-default hidden peer-focus-within:block"
+        className="absolute top-full z-10 mt-1 w-full text-foreground bg-secondary custom-scrollbar cursor-default hidden peer-focus-within:block"
         style={{ maxHeight: "50vh" }}
       >
         {getMonsters().map((monster) => {
@@ -78,7 +79,9 @@ export function ComboBox({ className, targetCode, targetTitle, onSelectMonster }
               id={`monster-${monster.code}`}
               className={clsx(
                 "px-2 py-1 flex flex-col font-semibold",
-                monster.code === targetCode ? "bg-light-4" : "hover:bg-primary-1",
+                monster.code === targetCode
+                  ? "bg-secondary"
+                  : "hover:bg-primary text-primary-foreground",
               )}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => handleSelectMonster(monster)}

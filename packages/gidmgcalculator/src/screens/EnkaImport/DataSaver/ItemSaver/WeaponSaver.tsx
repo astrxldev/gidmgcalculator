@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaSave } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
-import { notification, OverflowWatcher } from "rond";
+import { notification, OverflowWatcher } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import type { RawWeapon } from "@/types";
@@ -42,7 +42,7 @@ export function WeaponSaver({ weapon, sameWeapons, onComplete }: WeaponSaverProp
       addDbWeapon({
         ...weaponToSave,
         ID: Date.now(),
-      })
+      }),
     );
 
     notification.success({
@@ -61,7 +61,7 @@ export function WeaponSaver({ weapon, sameWeapons, onComplete }: WeaponSaverProp
         ID: selectedWeapon?.ID,
         level: weapon.level,
         refi: weapon.refi,
-      })
+      }),
     );
 
     notification.success({

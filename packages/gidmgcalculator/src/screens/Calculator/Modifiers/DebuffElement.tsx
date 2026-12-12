@@ -26,7 +26,7 @@ export default function DebuffElement() {
   };
 
   return (
-    <div className="pt-2 space-y-3">
+    <div className="pt-2 flex flex-col gap-3">
       {rsnDebuffCtrls.map((ctrl) => {
         return (
           <ResonanceDebuffItem

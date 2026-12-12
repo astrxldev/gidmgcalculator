@@ -1,7 +1,13 @@
 import { useEffect, useId, useMemo } from "react";
 import { FaInfo } from "react-icons/fa";
 import { Array_ } from "ron-utils";
-import { Button, EmptyFallback, WarehouseLayout, clsx, useScreenWatcher } from "rond";
+import {
+  Button,
+  EmptyFallback,
+  WarehouseLayout,
+  clsx,
+  useScreenWatcher,
+} from "@/components/domain";
 
 import type { SetupOverviewInfo } from "./types";
 
@@ -104,7 +110,7 @@ function MySetups() {
         width: screenWatcher.isFromSize("xm") ? "auto" : undefined,
       }}
       actions={
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center gap-4">
           <ModalAction
             title="Tips"
             preset="large"
@@ -116,7 +122,7 @@ function MySetups() {
 
           <ModalAction
             title="Combine setups"
-            className="min-w-75 h-[90vh] max-h-256 bg-dark-2"
+            className="min-w-75 h-[90vh] max-h-256 bg-popover"
             bodyCls="grow hide-scrollbar"
             withActions
             formId={combineFormId}
@@ -136,7 +142,7 @@ function MySetups() {
             userSetups.length && "p-1 xm:pr-3",
             screenWatcher.isFromSize("lg") ? "min-w-135" : "min-w-78",
           )}
-          className="flex flex-col items-start space-y-3 peer"
+          className="flex flex-col items-start flex flex-col gap-3 peer"
           messageCls="text-lg"
           message="No setups found"
         >
@@ -149,10 +155,10 @@ function MySetups() {
                 id={`setup-${setupId}`}
                 key={setupId}
                 className={clsx(
-                  "px-2 pt-3 pb-2 rounded-lg bg-dark-3",
+                  "px-2 pt-3 pb-2 rounded-lg bg-secondary",
                   setupId === selectedSetupId
                     ? "shadow-hightlight-1 shadow-active"
-                    : "shadow-common",
+                    : "",
                 )}
                 onClick={() => dispatch(viewDbSetup(setupId))}
               >
@@ -169,7 +175,7 @@ function MySetups() {
         </EmptyFallback>
       </ActiveSetupModalProvider>
 
-      <div className="w-87 h-full px-4 pt-2 pb-4 rounded-lg bg-dark-3 flex flex-col shrink-0">
+      <div className="w-87 h-full px-4 pt-2 pb-4 rounded-lg bg-secondary flex flex-col shrink-0">
         <p className="text-sm text-right truncate shrink-0">{selectedInfo?.setup.name}</p>
 
         <div className="mt-2 grow hide-scrollbar">

@@ -1,5 +1,6 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useRef, useState } from "react";
-import { clsx, InputNumber, VersatileSelect } from "rond";
+import { clsx, InputNumber, VersatileSelect } from "@/components/domain";
 
 import type { CustomBuffCtrl, CustomBuffCtrlCategory, CustomBuffCtrlType } from "@/types";
 
@@ -106,7 +107,7 @@ export function BuffCtrlForm({ id, onSubmit }: BuffCtrlFormProps) {
     <div className="flex items-center">
       <InputNumber
         ref={inputRef}
-        className="w-16 font-semibold"
+        className="w-16"
         size="medium"
         autoFocus
         min={sign ? -99 : -9999}
@@ -134,13 +135,14 @@ export function BuffCtrlForm({ id, onSubmit }: BuffCtrlFormProps) {
           const selected = config.category === category;
 
           return (
-            <button
+            <UiButton
+              variant="ghost"
               key={category}
               className={clsx(
-                "px-4 py-1",
-                !index && "rounded-t sm:rounded-tr-none sm:rounded-l",
-                index === 3 && "rounded-b sm:rounded-bl-none sm:rounded-r",
-                selected ? "bg-light-1" : "bg-dark-3",
+                "",
+                !index && "",
+                index === 3 && "",
+                selected ? "" : "",
               )}
               // This will prevent the current input from being blurred
               onMouseDown={(e) => e.preventDefault()}
@@ -150,8 +152,10 @@ export function BuffCtrlForm({ id, onSubmit }: BuffCtrlFormProps) {
                 }
               }}
             >
-              <p className={clsx("font-semibold text-center", selected && "text-black")}>{label}</p>
-            </button>
+              <p className={clsx("font-semibold text-center", selected && "text-foreground")}>
+                {label}
+              </p>
+            </UiButton>
           );
         })}
       </div>

@@ -1,5 +1,6 @@
-import Dropdown from "@rc-component/dropdown";
-import { ChevronDownSvg, ClassValue, cn } from "rond";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { ChevronDownSvg, ClassValue, cn } from "@/components/domain";
 
 import { useControllableState } from "@/hooks/useControllableState";
 import { Level } from "@/types";
@@ -56,10 +57,18 @@ export function LevelControl({
   };
 
   return (
-    <Dropdown
-      trigger="click"
-      autoDestroy
-      overlay={
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          className={cn("justify-between", className)}
+          aria-label="Character level"
+        >
+          {level}
+          <ChevronDownSvg />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-auto p-0">
         <LevelMenu
           classNames={menuCls}
           level={bareLv}
@@ -68,14 +77,7 @@ export function LevelControl({
           onSelectLevel={handleLevelChange}
           onSelectLevelCap={handleSelectLvCap}
         />
-      }
-    >
-      <div className={cn("font-medium flex items-center justify-end cursor-default", className)}>
-        <span>{level}</span>
-        <div className="w-6 flex-center shrink-0">
-          <ChevronDownSvg className="text-xs" />
-        </div>
-      </div>
-    </Dropdown>
+      </PopoverContent>
+    </Popover>
   );
 }

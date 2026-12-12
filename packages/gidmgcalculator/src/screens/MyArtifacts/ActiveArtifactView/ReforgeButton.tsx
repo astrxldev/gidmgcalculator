@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MdEdit } from "react-icons/md";
-import { Button } from "rond";
+import { Button } from "@/components/domain";
 
 import { ArtifactForge } from "@/components/ArtifactForge";
 import { Artifact } from "@/models";
@@ -22,7 +22,7 @@ export function ReforgeButton({ artifact }: ReforgeButtonProps) {
       updateDbArtifact({
         ...artifact,
         ID: artifact.ID,
-      })
+      }),
     );
   };
 
@@ -31,7 +31,7 @@ export function ReforgeButton({ artifact }: ReforgeButtonProps) {
       <Button
         className="shrink-0"
         title="Reforge"
-        icon={<MdEdit className="text-lg text-black opacity-80" />}
+        icon={<MdEdit className="text-lg text-foreground opacity-80" />}
         boneOnly
         onClick={() => setOpen(true)}
       />

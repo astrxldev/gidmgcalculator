@@ -17,14 +17,14 @@ export function CaseSameWeapons({
 }: CaseSameWeaponsProps) {
   return (
     <SavingCase {...caseProps}>
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2">
         {sameWeapons.map((item, index) => (
           <WeaponSummary
             key={item.ID}
             label={
               <span>
                 <span>Weapon {index + 1}</span>{" "}
-                {item.owner && <span className="text-light-4">({item.owner})</span>}
+                {item.owner && <span className="text-muted-foreground">({item.owner})</span>}
               </span>
             }
             weapon={item}

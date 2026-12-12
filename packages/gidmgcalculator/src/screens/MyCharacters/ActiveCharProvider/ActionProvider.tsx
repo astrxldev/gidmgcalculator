@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ConfirmModal } from "rond";
+import { ConfirmModal } from "@/components/domain";
 
 import type { ArtifactGearSlot, Character } from "@/models";
 

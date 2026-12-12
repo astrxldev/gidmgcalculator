@@ -2,8 +2,8 @@ const typeToCls: Record<string, string> = {
   k: "text-bonus", // key
   v: "text-bonus font-bold", // value
   m: "text-max", // max
-  n: "text-light-hint", // note
-  ms: "text-primary-1", // milestone
+  n: "text-muted-foreground", // note
+  ms: "text-primary", // milestone
   anemo: "text-anemo",
   cryo: "text-cryo",
   dendro: "text-dendro",

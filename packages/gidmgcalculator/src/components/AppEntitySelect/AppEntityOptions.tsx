@@ -5,7 +5,7 @@ import {
   ObservedItem,
   useIntersectionObserver,
   type EntitySelectRenderArgs,
-} from "rond";
+} from "@/components/domain";
 
 import { AppEntityOption } from "./AppEntityOption";
 import { filterSortOptions } from "./filterSortOptions";
@@ -202,7 +202,7 @@ export function AppEntityOptions<T extends AppEntityOptionModel = AppEntityOptio
           })}
         </div>
 
-        <p className="py-4 text-light-hint text-lg text-center peer-has-[>:not([hidden])]:hidden">
+        <p className="py-4 text-muted-foreground text-lg text-center peer-has-[>:not([hidden])]:hidden">
           {emptyText}
         </p>
       </div>

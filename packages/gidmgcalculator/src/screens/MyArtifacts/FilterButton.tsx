@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal } from "rond";
+import { Modal } from "@/components/domain";
 
 import type { RawArtifact } from "@/types";
 
@@ -21,9 +21,9 @@ export function FilterButton({ artifacts, filter, onChange }: FilterButtonProps)
 
   const isFiltered = Boolean(
     filter.types.length ||
-    filter.codes.length ||
-    filter.stats.main !== "All" ||
-    filter.stats.subs.some((s) => s !== "All"),
+      filter.codes.length ||
+      filter.stats.main !== "All" ||
+      filter.stats.subs.some((s) => s !== "All"),
   );
 
   const closeModal = () => setOpen(false);

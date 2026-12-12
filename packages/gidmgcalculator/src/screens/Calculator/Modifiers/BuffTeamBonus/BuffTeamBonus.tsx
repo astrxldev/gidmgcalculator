@@ -44,8 +44,8 @@ export function BuffTeamBonus() {
         .filter((group) => !group.isEmpty)
         .map((group, index) => (
           <Fragment key={group.key}>
-            {index !== 0 && <div className="mx-auto my-3 w-1/2 h-px bg-dark-3" />}
-            {group.render("space-y-3")}
+            {index !== 0 && <div className="mx-auto my-3 w-1/2 h-px bg-secondary" />}
+            {group.render("flex flex-col gap-3")}
           </Fragment>
         ))}
     </div>

@@ -1,5 +1,5 @@
 import { Array_ } from "ron-utils";
-import { EmptyFallback } from "rond";
+import { EmptyFallback } from "@/components/domain";
 
 import type { ArtifactGearSet } from "@/types";
 import { parseArtifactDesc } from "@/utils/descriptionParsers";
@@ -12,11 +12,11 @@ type SetBonusesViewProps = {
 export function SetBonusesView({ sets, hideTitle }: SetBonusesViewProps) {
   return (
     <div>
-      <p className="text-lg leading-relaxed text-heading font-semibold" hidden={hideTitle}>
+      <p className="text-lg leading-relaxed text-foreground font-semibold" hidden={hideTitle}>
         Set bonus
       </p>
 
-      <EmptyFallback className="space-y-2" message="No set bonus">
+      <EmptyFallback className="flex flex-col gap-2" message="No set bonus">
         {sets.map((set, index) => {
           const content: React.ReactNode[] = [];
           const { name, descriptions, setBonuses } = set.data;
@@ -41,8 +41,8 @@ export function SetBonusesView({ sets, hideTitle }: SetBonusesViewProps) {
 
           return (
             <div key={index} className="mt-1">
-              <p className="text-lg leading-relaxed font-medium text-heading">{name}</p>
-              <ul className="pl-6 list-disc space-y-1">{content}</ul>
+              <p className="text-lg leading-relaxed font-medium text-foreground">{name}</p>
+              <ul className="pl-6 list-disc flex flex-col gap-1">{content}</ul>
             </div>
           );
         })}

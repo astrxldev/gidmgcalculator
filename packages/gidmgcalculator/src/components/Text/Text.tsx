@@ -1,5 +1,5 @@
 import { ComponentProps } from "react";
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 type TextProps = ComponentProps<"span"> & { bold?: boolean };
 
@@ -8,9 +8,11 @@ export function PositiveText({ className, bold, ...rest }: TextProps) {
 }
 
 export function HighlightText({ className, bold, ...rest }: TextProps) {
-  return <span className={clsx("text-primary-1", bold && "font-bold", className)} {...rest} />;
+  return <span className={clsx("text-primary", bold && "font-bold", className)} {...rest} />;
 }
 
 export function HintText({ className, bold, ...rest }: TextProps) {
-  return <span className={clsx("text-light-hint", bold && "font-bold", className)} {...rest} />;
+  return (
+    <span className={clsx("text-muted-foreground", bold && "font-bold", className)} {...rest} />
+  );
 }

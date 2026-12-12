@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from "react";
-import { cn, ButtonGroup, ButtonGroupItem } from "rond";
+import { cn, ButtonGroup, ButtonGroupItem } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 
@@ -40,9 +40,9 @@ export function ArtifactCard<T extends Artifact = Artifact>({
     <div className={cn("flex flex-col", wrapperCls)}>
       <div
         className={cn(
-          "grow hide-scrollbar bg-dark-1 flex flex-col",
+          "grow hide-scrollbar bg-card flex flex-col",
           withGutter && "p-4 rounded-lg",
-          className
+          className,
         )}
         style={style}
         data-slot="artifact-card"

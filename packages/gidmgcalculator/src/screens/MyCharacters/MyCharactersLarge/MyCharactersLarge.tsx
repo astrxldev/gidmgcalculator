@@ -1,4 +1,4 @@
-import { HiddenSpace } from "rond";
+import { HiddenSpace } from "@/components/domain";
 
 import { ActiveCharProvider } from "../ActiveCharProvider";
 import { ContextProvider } from "../ContextProvider";
@@ -9,16 +9,16 @@ import { PanelTalents } from "../PanelTalents";
 import { TopBar } from "./TopBar";
 
 export function MyCharactersLarge() {
-  const sectionCls = "p-4 rounded-lg bg-dark-1";
+  const sectionCls = "p-4 rounded-lg bg-card";
 
   return (
     <ContextProvider>
-      <div className="h-full flex flex-col bg-dark-3">
+      <div className="h-full flex flex-col bg-secondary">
         <TopBar />
 
         <ActiveCharProvider>
           <div className="grow overflow-auto flex-center">
-            <div className="py-4 flex h-98/100 space-x-2 custom-scrollbar" style={{ width: "92%" }}>
+            <div className="py-4 flex h-98/100 gap-2 custom-scrollbar" style={{ width: "92%" }}>
               <div className={sectionCls}>
                 <PanelAttributes className="w-76" />
               </div>

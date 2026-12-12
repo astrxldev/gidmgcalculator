@@ -1,5 +1,6 @@
+import { Textarea as UiTextarea } from "@/components/ui/textarea";
 import type { ComponentProps, ReactNode } from "react";
-import { clsx, cn } from "rond";
+import { clsx, cn } from "@/components/domain";
 
 export type SetupPorterProps = {
   message?: {
@@ -17,11 +18,11 @@ export function SetupPorter({ message, note, textareaProps, actions }: SetupPort
       {note != null && <div className="mb-2 text-sm">{note}</div>}
 
       <div className="flex flex-col">
-        <textarea
+        <UiTextarea
           rows={12}
           {...textareaProps}
           className={cn(
-            "w-full p-2 bg-light-2 text-black rounded resize-none",
+            "w-full resize-none",
             textareaProps.className,
           )}
         />
@@ -30,7 +31,7 @@ export function SetupPorter({ message, note, textareaProps, actions }: SetupPort
           <p
             className={clsx("mt-2 text-center", {
               "text-bonus": message.type === "success",
-              "text-danger-2": message.type === "error",
+              "text-destructive": message.type === "error",
             })}
           >
             {message.text}

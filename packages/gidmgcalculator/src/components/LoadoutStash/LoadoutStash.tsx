@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, EntitySelectTemplate, Match, Modal } from "rond";
+import { Button, EntitySelectTemplate, Match, Modal } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 
@@ -39,8 +39,8 @@ export function LoadoutStashCore({ onSelect, onClose }: LoadoutStashProps) {
   return (
     <EntitySelectTemplate title="Artifact Loadouts" hasSearch onClose={onClose}>
       {({ keyword }) => (
-        <div className="h-full flex flex-col overflow-hidden bg-dark-2">
-          <div className="flex space-x-4">
+        <div className="h-full flex flex-col overflow-hidden bg-popover">
+          <div className="flex gap-4">
             {LOADOUT_TYPE_OPTIONS.map((option) => {
               return (
                 <Button
@@ -55,7 +55,7 @@ export function LoadoutStashCore({ onSelect, onClose }: LoadoutStashProps) {
             })}
           </div>
 
-          <div className="pt-3 grow flex space-x-2 hide-scrollbar">
+          <div className="pt-3 grow flex gap-2 hide-scrollbar">
             <div className="min-w-72 grow hide-scrollbar">
               <Match
                 value={selectedType}

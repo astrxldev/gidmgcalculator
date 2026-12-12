@@ -1,45 +1,74 @@
-import { CSSProperties } from "react";
-import { ClassValue } from "rond";
-
+import type { CSSProperties, ReactNode } from "react";
+import { ClassValue, cn } from "@/components/domain";
 import { Card } from "../components/Card";
+import { CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Empty, EmptyHeader, EmptyDescription } from "@/components/ui/empty";
 import { CharacterOverview } from "../CharacterOverview";
 import { FinalResult } from "../FinalResult";
 import { Modifiers } from "../Modifiers";
 import { SetupDirector } from "../SetupDirector";
 import { SetupManager } from "../SetupManager";
-
-type CardProps = {
-  touched: boolean;
-  className?: ClassValue;
-  style?: CSSProperties;
-};
-
-export const OverviewCard = (props: CardProps) => (
-  <Card className={["bg-dark-1", props.className]} style={props.style}>
-    <CharacterOverview touched={props.touched} />
-  </Card>
-);
-
-export const ModifiersCard = (props: CardProps) => (
-  <Card className={["bg-dark-1", props.className]} style={props.style}>
-    {props.touched && <Modifiers />}
-  </Card>
-);
-
-export const SetupCard = (props: CardProps) => (
-  <Card className={["bg-dark-3 relative", props.className]} style={props.style}>
-    {props.touched && <SetupManager />}
-    <SetupDirector />
-  </Card>
-);
-
-export const ResultsCard = ({
-  touched,
+type CardProps = { touched: boolean; className?: ClassValue; style?: CSSProperties };
+function Panel({
+  title,
+  description,
+  children,
   className,
   style,
   CardComponent = Card,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+  className?: ClassValue;
+  style?: CSSProperties;
+  CardComponent?: typeof Card;
+}) {
+  return (
+    <CardComponent className={cn("min-h-80", className)} style={style}>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+      </CardHeader>
+      <CardContent className="relative flex-1 min-h-0">{children}</CardContent>
+    </CardComponent>
+  );
+}
+function StartHint() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyDescription>Select a character to start building your setup.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  );
+}
+export const OverviewCard = (props: CardProps) => (
+  <Panel title="Character" description="Attributes, equipment, and talents" {...props}>
+    <CharacterOverview touched={props.touched} />
+  </Panel>
+);
+export const ModifiersCard = (props: CardProps) => (
+  <Panel title="Modifiers" description="Reactions, buffs, and team effects" {...props}>
+    {props.touched ? <Modifiers /> : <StartHint />}
+  </Panel>
+);
+export const SetupCard = (props: CardProps) => (
+  <Panel title="Setup" description="Your team, equipment, and target" {...props}>
+    {props.touched ? <SetupManager /> : <StartHint />}
+    <SetupDirector />
+  </Panel>
+);
+export const ResultsCard = ({
+  CardComponent,
+  ...props
 }: CardProps & { CardComponent?: typeof Card }) => (
-  <CardComponent className={["bg-dark-3", className]} style={style}>
-    {touched && <FinalResult />}
-  </CardComponent>
+  <Panel
+    title="Results"
+    description="Damage, healing, and shielding"
+    CardComponent={CardComponent}
+    {...props}
+  >
+    {props.touched ? <FinalResult /> : <StartHint />}
+  </Panel>
 );

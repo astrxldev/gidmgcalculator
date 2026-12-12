@@ -1,5 +1,5 @@
 import { ComponentProps, FormEvent, useState } from "react";
-import { ExactOmit, Input } from "rond";
+import { ExactOmit, Input } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 
@@ -48,11 +48,11 @@ export function SetupSaveForm({
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit} {...props}>
-      <p className="mb-2 text-light-hint">
+      <p className="mb-2 text-muted-foreground">
         {isNewSetup ? "Do you want to save this setup as" : "Do you want to update this setup"}
       </p>
       <Input
-        className="text-center font-semibold"
+        className="text-center"
         size="large"
         autoFocus
         value={input}

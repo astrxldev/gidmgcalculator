@@ -62,8 +62,8 @@ export function ArtifactStatFilter({
       clearAllDisabled={clearAllDisabled}
       {...templateProps}
     >
-      <div className="space-y-1">
-        <p className="text-lg text-secondary-1 font-semibold">Main Stat</p>
+      <div className="flex flex-col gap-1">
+        <p className="text-lg text-muted-foreground font-semibold">Main Stat</p>
         <div className="mt-1 flex justify-center">
           <StatSelect
             value={filter.main}
@@ -73,9 +73,9 @@ export function ArtifactStatFilter({
         </div>
       </div>
 
-      <div className="mt-3 space-y-1">
-        <p className="text-lg text-secondary-1 font-semibold">Sub Stats</p>
-        <div className="flex flex-col items-center space-y-2">
+      <div className="mt-3 flex flex-col gap-1">
+        <p className="text-lg text-muted-foreground font-semibold">Sub Stats</p>
+        <div className="flex flex-col items-center flex flex-col gap-2">
           {[1, 2, 3, 4].map((no, i) => {
             const prevValue = filter.subs[i - 1];
 

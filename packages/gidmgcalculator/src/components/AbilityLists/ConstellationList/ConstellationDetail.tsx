@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { CloseButton, LoadingSpin } from "rond";
+import { CloseButton, LoadingSpin } from "@/components/domain";
 
 import { consQueryOptions } from "@/services/ability-description";
 import type { AppCharacter } from "@/types";

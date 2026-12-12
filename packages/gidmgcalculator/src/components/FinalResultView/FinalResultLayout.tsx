@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CollapseSpace } from "rond";
+import { CollapseSpace } from "@/components/domain";
 
 import type { Character } from "@/models";
 import type { LevelableTalentType } from "@/types";

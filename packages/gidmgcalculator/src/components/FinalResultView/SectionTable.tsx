@@ -1,4 +1,4 @@
-import { clsx, Table } from "rond";
+import { clsx, Table } from "@/components/domain";
 
 import type { LevelableTalentType } from "@/types";
 import type { GetRowConfig, HeaderConfig } from "./types";
@@ -25,11 +25,11 @@ export function SectionTable({
 }: SectionTableProps) {
   return (
     <Table
-      className="w-full"
+      className="w-full table-fixed text-xs [&_th]:px-1 [&_td]:px-1 [&_td]:whitespace-normal [&_th]:whitespace-normal"
+      style={headerConfigs.length > 3 ? { minWidth: 136 + headerConfigs.length * 60 } : undefined}
       colAttrs={[
         {
-          className: "w-34",
-          style: { width: "8.5rem", minWidth: "6rem" },
+          style: { width: headerConfigs.length > 3 ? "8.5rem" : "40%" },
         },
       ]}
       aria-label={label}

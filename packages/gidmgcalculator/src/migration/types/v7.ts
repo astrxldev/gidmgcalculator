@@ -1,5 +1,5 @@
 import { DbComplexSetup } from "@/types";
-import type { ExactOmit } from "rond";
+import type { ExactOmit } from "@/components/domain";
 import type { CurrentDatabaseData } from "./current";
 
 export type DatabaseDataV7 = ExactOmit<CurrentDatabaseData, "version"> & {

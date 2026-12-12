@@ -1,4 +1,4 @@
-import { IconSelect, IconSelectProps } from "rond";
+import { IconSelect, IconSelectProps } from "@/components/domain";
 
 import { Artifact } from "@/models";
 import type { ArtifactType } from "@/types";

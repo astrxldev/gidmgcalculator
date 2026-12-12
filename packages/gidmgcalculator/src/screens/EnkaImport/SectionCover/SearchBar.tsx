@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Object_ } from "ron-utils";
-import { Button, clsx, Input, LoadingSpin, SearchSvg, Select } from "rond";
+import { Button, clsx, Input, LoadingSpin, SearchSvg, Select } from "@/components/domain";
 
 import type { EnkaSearchParams } from "../types";
 
@@ -96,7 +96,7 @@ export function SearchBar({ className, onSearchProfile }: SearchBarProps) {
   return (
     <div className={clsx("flex gap-2", className)}>
       <Select
-        className="w-20 shrink-0 border-b border-dark-line rounded-none"
+        className="w-20 shrink-0"
         transparent
         options={[
           {
@@ -126,7 +126,7 @@ export function SearchBar({ className, onSearchProfile }: SearchBarProps) {
         className="shrink-0"
         variant="primary"
         shape="square"
-        icon={isLoading ? <LoadingSpin className="text-black" /> : <SearchSvg />}
+        icon={isLoading ? <LoadingSpin className="text-foreground" /> : <SearchSvg />}
         disabled={!trimmedValue || isLoading}
         onClick={handleSearch}
       />

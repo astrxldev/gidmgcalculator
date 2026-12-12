@@ -1,6 +1,6 @@
 import type { CalcSetup } from "@/logic/calculator";
 import type { SetupImportMeta } from "@Store/ui/types";
-import type { ExactOmit } from "rond";
+import type { ExactOmit } from "@/components/domain";
 
 import { sendToImportCenter } from "@Store/ui";
 

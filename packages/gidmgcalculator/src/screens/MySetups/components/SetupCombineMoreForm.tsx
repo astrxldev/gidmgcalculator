@@ -1,6 +1,6 @@
 import { ComponentProps, useState } from "react";
 import { Array_ } from "ron-utils";
-import { clsx, ExactOmit } from "rond";
+import { clsx, ExactOmit } from "@/components/domain";
 
 import type { DbComplexSetup, DbSetup } from "@/types";
 
@@ -114,9 +114,9 @@ export function SetupCombineMoreForm({ className, onFinish, ...props }: SetupCom
     >
       <div className="px-2">
         {isError ? (
-          <p className="text-danger-2">These 2 Setups feature the same Character.</p>
+          <p className="text-destructive">These 2 Setups feature the same Character.</p>
         ) : (
-          <p className="text-light-hint">
+          <p className="text-muted-foreground">
             Choose setups to be combined into "<b>{targetSetup?.name}</b>".
           </p>
         )}

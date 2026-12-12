@@ -1,6 +1,13 @@
 import { ReactNode, useId, useState } from "react";
 import { FaPlus } from "react-icons/fa";
-import { Button, CloseButton, InputNumber, Modal, ModalProps, TrashCanSvg } from "rond";
+import {
+  Button,
+  CloseButton,
+  InputNumber,
+  Modal,
+  ModalProps,
+  TrashCanSvg,
+} from "@/components/domain";
 
 export type ModItemRenderConfig = {
   label: string;
@@ -21,7 +28,7 @@ type CustomModLayoutProps = {
   onValueChange: (value: number, index: number) => void;
   onRemoveItem: (index: number) => void;
   onRemoveAll: () => void;
-  renderCreateForm: (props: CreateFormProps) => JSX.Element;
+  renderCreateForm: (props: CreateFormProps) => React.JSX.Element;
 };
 
 export function CustomModLayout({
@@ -59,7 +66,7 @@ export function CustomModLayout({
       {copySelect}
 
       <div
-        className="mt-6 flex flex-col-reverse space-y-4 space-y-reverse"
+        className="mt-6 flex flex-col-reverse flex flex-col gap-4 space-y-reverse"
         style={{ marginLeft: "-0.5rem" }}
       >
         {items.map((item, itemI) => {
@@ -70,7 +77,7 @@ export function CustomModLayout({
               <p className="pl-1 pr-2 text-sm capitalize">{item.label}</p>
 
               <InputNumber
-                className="ml-auto w-16 font-semibold"
+                className="ml-auto w-16"
                 size="medium"
                 min={item.min}
                 max={item.max}
@@ -86,7 +93,7 @@ export function CustomModLayout({
 
       <Modal
         active={modalOn}
-        className="bg-dark-1"
+        className="bg-card"
         formId={id}
         {...createModalProps}
         withActions

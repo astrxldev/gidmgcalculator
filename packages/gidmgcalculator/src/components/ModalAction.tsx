@@ -8,14 +8,14 @@ import {
   useImperativeHandle,
 } from "react";
 import { isFunction } from "ron-utils";
-import { Modal, ModalProps } from "rond";
+import { Modal, ModalProps } from "@/components/domain";
 
 import { useControllableState } from "@/hooks/useControllableState";
 
 export type ModalActionProps = Omit<ModalProps, "active" | "children" | "onClose"> & {
   open?: boolean;
   content: ReactNode | ((open: boolean, setOpen: (open: boolean) => void) => ReactNode);
-  children: ReactElement;
+  children: ReactElement<{ onClick?: MouseEventHandler }>;
   onOpenChange?: (open: boolean) => void;
 };
 

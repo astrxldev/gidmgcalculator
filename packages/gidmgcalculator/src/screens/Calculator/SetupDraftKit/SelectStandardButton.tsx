@@ -1,5 +1,5 @@
 import { SiTarget } from "react-icons/si";
-import { Button, ButtonProps } from "rond";
+import { Button, ButtonProps } from "@/components/domain";
 
 import { MultiSetupChange } from "@Store/calculator/actions";
 import { useSetupDraftKit } from "./context";

@@ -1,5 +1,6 @@
 import { validCapsOfLevel } from "@/utils/level.utils";
-import { ClassValue, clsx, cn } from "rond";
+import { ClassValue, clsx, cn } from "@/components/domain";
+import { Button } from "@/components/ui/button";
 
 export type LevelMenuProps = {
   classNames?: {
@@ -34,17 +35,19 @@ export function LevelMenu({
   return (
     <div
       className={cn(
-        "h-fit flex bg-light-2 text-black text-base rounded-sm overflow-clip",
+        "h-fit flex bg-secondary text-foreground text-base rounded-sm overflow-clip",
         classNames.root,
       )}
     >
       <div className="grow custom-scrollbar border-r border-black/40 cursor-default">
         {lvOptions.map((lvOption, index) => (
-          <div
+          <Button
+            variant={lvOption === selectedLv ? "secondary" : "ghost"}
+            aria-label={`Level ${lvOption}`}
             key={index}
             className={clsx(
               "min-h-7 pr-2 flex items-center justify-end",
-              lvOption === selectedLv ? "bg-primary-1" : "hover:bg-light-4",
+              lvOption === selectedLv ? "" : "",
             )}
             onClick={(e) => {
               e.stopPropagation();
@@ -52,7 +55,7 @@ export function LevelMenu({
             }}
           >
             <span>{lvOption}</span>
-          </div>
+          </Button>
         ))}
       </div>
 
@@ -61,11 +64,13 @@ export function LevelMenu({
           const selected = lvCapOption === levelCap;
 
           return (
-            <div
+            <Button
+              variant={selected ? "secondary" : "ghost"}
+              aria-label={`Level cap ${lvCapOption}`}
               key={index}
               className={clsx(
                 "min-h-7 pr-2 flex items-center justify-end",
-                selected ? "bg-primary-1" : "hover:bg-light-4",
+                selected ? "" : "",
               )}
               onClick={() => {
                 if (!selected) {
@@ -74,7 +79,7 @@ export function LevelMenu({
               }}
             >
               <span>{lvCapOption}</span>
-            </div>
+            </Button>
           );
         })}
       </div>

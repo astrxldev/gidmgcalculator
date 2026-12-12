@@ -1,5 +1,7 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { FaPuzzlePiece } from "react-icons/fa";
-import { cn, Popover } from "rond";
+import { cn } from "@/components/domain";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
 import type { RawArtifact, RawWeapon } from "@/types";
 
@@ -22,7 +24,7 @@ export function OwnerLabel({ className, item, ...restProps }: OwnerLabelProps) {
   };
 
   const classNames = [
-    "pl-4 rounded-sm font-bold bg-primary-2 text-black flex justify-between relative",
+    "pl-4 rounded-sm font-bold bg-secondary text-secondary-foreground flex justify-between relative",
     className,
   ];
 
@@ -37,25 +39,27 @@ export function OwnerLabel({ className, item, ...restProps }: OwnerLabelProps) {
       <p className="py-1">Equipped: {ownerName || <span className="opacity-80">None</span>}</p>
 
       {containingSetups.length !== 0 && (
-        <>
-          <button className="w-8 h-8 flex-center peer" onMouseDown={handleMouseDown}>
-            <FaPuzzlePiece className="w-5 h-5" />
-          </button>
-
-          <Popover
-            className="bottom-full right-2 mb-2 shadow-popup scale-0 peer-focus:scale-100"
-            withTooltipStyle
-          >
+        <Popover>
+          <PopoverTrigger asChild>
+            <UiButton
+              variant="ghost"
+              className="w-8 h-8 flex-center peer"
+              onMouseDown={handleMouseDown}
+            >
+              <FaPuzzlePiece className="w-5 h-5" />
+            </UiButton>
+          </PopoverTrigger>
+          <PopoverContent>
             <div className="px-4 py-2 flex flex-col overflow-auto">
-              <p className="text-heading font-medium">This item is used on these setups:</p>
+              <p className="text-foreground font-medium">This item is used on these setups:</p>
               <ul className="mt-1 pl-4 list-disc font-semibold overflow-auto custom-scrollbar">
                 {containingSetups.map((setup, i) => {
                   return <li key={i}>{setup.name}</li>;
                 })}
               </ul>
             </div>
-          </Popover>
-        </>
+          </PopoverContent>
+        </Popover>
       )}
     </div>
   );

@@ -1,5 +1,5 @@
 import { ErrorBoundary } from "react-error-boundary";
-import { useScreenWatcher } from "rond";
+import { useScreenWatcher } from "@/components/domain";
 
 import { Layout, MOBILE_SECTION_CLASS } from "./Layout";
 import { DataImporter } from "./DataImporter";

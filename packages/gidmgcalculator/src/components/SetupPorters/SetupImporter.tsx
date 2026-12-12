@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "rond";
+import { Button } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaCaretDown } from "react-icons/fa";
 import { round } from "ron-utils";
-import { clsx, CollapseSpace, StatsTable } from "rond";
+import { clsx, CollapseSpace, StatsTable } from "@/components/domain";
 
 import { PositiveText } from "@/components/Text";
 import { getRxnBonusesFromEM } from "@/logic/calculator";
@@ -17,7 +17,7 @@ export function EmSection({ value = 0 }: EmSectionProps) {
   const rxnBonusesFromEM = getRxnBonusesFromEM(value);
 
   return (
-    <div>
+    <>
       <Row className="!hidden" />
       <Row
         className="cursor-pointer"
@@ -29,14 +29,15 @@ export function EmSection({ value = 0 }: EmSectionProps) {
           <FaCaretDown
             className={clsx(
               "duration-150 ease-linear",
-              dropped ? "text-active" : "text-light-1 rotate-90",
+              dropped ? "text-active" : "text-foreground rotate-90",
             )}
           />
         </Cell>
         <Cell className="mr-2">{round(value, 1)}</Cell>
       </Row>
+      <Row><Cell colSpan={2} className="p-0">
       <CollapseSpace active={dropped}>
-        <ul className="px-2 py-1 text-sm flex flex-col space-y-1">
+        <ul className="px-2 py-1 text-sm flex flex-col flex flex-col gap-1">
           <li>
             • Vaporize, Melt DMG +<PositiveText>{rxnBonusesFromEM.amplifying}%</PositiveText>.
           </li>
@@ -58,6 +59,7 @@ export function EmSection({ value = 0 }: EmSectionProps) {
           </li>
         </ul>
       </CollapseSpace>
-    </div>
+      </Cell></Row>
+    </>
   );
 }

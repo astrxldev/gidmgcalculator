@@ -1,5 +1,5 @@
 import { FaPlus } from "react-icons/fa";
-import { Button, ButtonProps } from "rond";
+import { Button, ButtonProps } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
 
@@ -13,7 +13,7 @@ export function AddButton({ className, onClick, children = "Add", ...props }: Bu
 
   return (
     <Button
-      className={["bg-secondary-1 text-black", className]}
+      className={["", className]}
       icon={<FaPlus />}
       disabled={!canAddMoreSetup}
       onClick={handleClick}

@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { InputNumber, VersatileSelect } from "rond";
+import { InputNumber, VersatileSelect } from "@/components/domain";
 
 import type { CustomDebuffCtrl, CustomDebuffCtrlType } from "@/types";
 
@@ -59,7 +59,7 @@ export function DebuffCtrlForm({ id, onSubmit }: DebuffCtrlFormProps) {
       />
       <InputNumber
         ref={inputRef}
-        className="ml-4 w-16 font-semibold"
+        className="ml-4 w-16"
         size="medium"
         autoFocus
         max={200}

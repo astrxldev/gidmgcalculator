@@ -1,4 +1,4 @@
-import { Button, ExclamationCircleSvg } from "rond";
+import { Button, ExclamationCircleSvg } from "@/components/domain";
 
 import { SetupExporter } from "@/components/SetupPorters";
 import { useCalcStore } from "@Store/calculator";
@@ -16,7 +16,7 @@ export function CalcSetupExporter({
   if (!calcSetup) {
     return (
       <div className="py-4 flex flex-col items-center justify-center gap-4">
-        <ExclamationCircleSvg className="text-danger-2 size-20" />
+        <ExclamationCircleSvg className="text-destructive size-20" />
         <p className="uppercase">Setup not found</p>
         <Button onClick={onCancel}>Cancel</Button>
       </div>

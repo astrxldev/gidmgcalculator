@@ -1,4 +1,4 @@
-import { cn } from "rond";
+import { cn } from "@/components/domain";
 import { SetBonusConfiger } from "./SetBonusConfiger";
 import { MainStatsConfiger } from "./MainStatsConfiger";
 
@@ -8,7 +8,7 @@ type ArtifactGeneratorProps = {
 
 export function ArtifactGenerator({ className }: ArtifactGeneratorProps) {
   return (
-    <div className={cn(className, "space-y-6")}>
+    <div className={cn(className, "flex flex-col gap-6")}>
       <SetBonusConfiger />
       <MainStatsConfiger />
     </div>

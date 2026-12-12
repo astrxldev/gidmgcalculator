@@ -13,7 +13,7 @@ export type EntitySelectRenderArgs = {
   isMultiSelect: boolean;
   searchOn: boolean;
   keyword: string;
-  inputRef: React.RefObject<HTMLInputElement>;
+  inputRef: React.RefObject<HTMLInputElement | null>;
 };
 
 export type EntitySelectTemplateProps = {
@@ -50,7 +50,7 @@ export function EntitySelectTemplate({
   const screenWatcher = useScreenWatcher();
   const inputRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const timeoutId = useRef<NodeJS.Timeout>();
+  const timeoutId = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const [filterOn, setFilterOn] = useState(initialFilterOn);
   const [searchOn, setSearchOn] = useState(false);
@@ -87,7 +87,7 @@ export function EntitySelectTemplate({
     if (filterToggleable) setFilterOn(on ?? !filterOn);
   };
 
-  let searchTool: JSX.Element | null = null;
+  let searchTool: React.JSX.Element | null = null;
   const searchInput = (
     <Input
       ref={inputRef}

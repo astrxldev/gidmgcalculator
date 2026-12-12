@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react";
-import { Modal } from "rond";
+import { Modal } from "@/components/domain";
 
 import { useDispatch, useSelector } from "@Store/hooks";
 import { addDbCharacter, selectDbCharacters, viewDbCharacter } from "@Store/userdbSlice";
@@ -54,7 +54,7 @@ export function ModalProvider(props: { children: React.ReactNode }) {
         active={modalType === "SORT_CHARACTERS"}
         preset="small"
         title="Sort characters"
-        className="bg-dark-1"
+        className="bg-card"
         withActions
         moreActions={[
           {

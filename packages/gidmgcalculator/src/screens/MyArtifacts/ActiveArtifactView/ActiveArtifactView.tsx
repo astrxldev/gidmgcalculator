@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ConfirmModal, TrashCanSvg } from "rond";
+import { ConfirmModal, TrashCanSvg } from "@/components/domain";
 
 import { Artifact } from "@/models";
 import { useDispatch } from "@Store/hooks";
@@ -58,7 +58,7 @@ export function ActiveArtifactView({ artifact, onRemoveArtifact }: ActiveArtifac
             updateDbArtifact({
               ID: artifact.ID,
               mainStatType: type,
-            })
+            }),
           );
         }}
         onChangeSubStat={(subStatIndex, changes, artifact) => {
@@ -67,7 +67,7 @@ export function ActiveArtifactView({ artifact, onRemoveArtifact }: ActiveArtifac
               ID: artifact.ID,
               subStatIndex,
               ...changes,
-            })
+            }),
           );
         }}
         headerAction={

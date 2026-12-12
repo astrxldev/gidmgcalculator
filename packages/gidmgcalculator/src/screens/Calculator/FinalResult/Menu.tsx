@@ -1,8 +1,9 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
 import { FaExpandArrowsAlt } from "react-icons/fa";
 import { MdMoreVert } from "react-icons/md";
 import { BiDetail } from "react-icons/bi";
-import { useClickOutside, Modal, CloseButton } from "rond";
+import { useClickOutside, Modal, CloseButton } from "@/components/domain";
 
 import { updateUI } from "@Store/ui";
 
@@ -16,7 +17,7 @@ export function Menu(props: { calcResultRender: React.ReactNode }) {
     {
       icon: BiDetail,
       text: "Tracker",
-      className: "flex hover:bg-primary-1",
+      className: "flex hover:bg-primary text-primary-foreground",
       onClick: () => {
         updateUI({ trackerState: "open" });
       },
@@ -24,7 +25,7 @@ export function Menu(props: { calcResultRender: React.ReactNode }) {
     {
       icon: FaExpandArrowsAlt,
       text: "Expand",
-      className: "hover:bg-primary-1 hidden xm:flex",
+      className: "hover:bg-primary text-primary-foreground hidden xm:flex",
       onClick: () => setResultsEnlarged(true),
     },
   ];
@@ -35,18 +36,20 @@ export function Menu(props: { calcResultRender: React.ReactNode }) {
 
   return (
     <div ref={wrapperRef} className="absolute top-2 right-2 w-8">
-      <button
+      <UiButton
+        variant="ghost"
         className={
-          "w-8 h-8 flex-center rounded-md text-2xl" + (menuDropped ? " bg-active text-black" : "")
+          "w-8 h-8 flex-center" +
+          (menuDropped ? "" : "")
         }
         onClick={() => setMenuDropped(!menuDropped)}
       >
         <MdMoreVert />
-      </button>
+      </UiButton>
 
       <div
         className={
-          "absolute right-0 z-10 mt-1 rounded bg-light-1 text-black hide-scrollbar" +
+          "absolute right-0 z-10 mt-1 rounded bg-secondary text-foreground hide-scrollbar" +
           (menuDropped ? "" : " max-h-0")
         }
       >
@@ -73,7 +76,7 @@ export function Menu(props: { calcResultRender: React.ReactNode }) {
 
       <Modal.Core
         active={resultsEnlarged}
-        className={[Modal.LARGE_HEIGHT_CLS, "p-4 pt-2 rounded-lg shadow-popup bg-dark-3"]}
+        className={[Modal.LARGE_HEIGHT_CLS, "p-4 pt-2 rounded-lg  bg-secondary"]}
         onClose={closeEnlargedView}
       >
         <CloseButton className={Modal.CLOSE_BTN_CLS} boneOnly onClick={closeEnlargedView} />

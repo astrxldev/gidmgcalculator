@@ -6,7 +6,7 @@ import {
   type EntitySelectTemplateProps,
   Modal,
   useScreenWatcher,
-} from "rond";
+} from "@/components/domain";
 
 import type { RawArtifact, RawItem, RawWeapon } from "@/types";
 
@@ -27,7 +27,7 @@ type ItemMultiSelectProps<T> = Pick<EntitySelectTemplateProps, "title" | "onClos
   onConfirm: (selectedIds: ItemMultiSelectIds) => void;
 };
 
-function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>): JSX.Element {
+function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>): React.JSX.Element {
   const { items, required, initialValue = new Set() } = props;
 
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -107,7 +107,7 @@ function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>):
         <div
           className={screen.isFromSize("sm") ? "flex items-center gap-3" : "flex flex-col gap-1"}
         >
-          <p className="text-right text-base text-light-1 font-semibold">
+          <p className="text-right text-base text-foreground font-semibold">
             {selectedIds.size}
             {required ? `/${required}` : ""} selected
           </p>
@@ -153,7 +153,7 @@ function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>):
                 />
               )
             ) : (
-              <div className="w-76 rounded-lg bg-dark-1 shrink-0" />
+              <div className="w-76 rounded-lg bg-card shrink-0" />
             )}
           </div>
         );

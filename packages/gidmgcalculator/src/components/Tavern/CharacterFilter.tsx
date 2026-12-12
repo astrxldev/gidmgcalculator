@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ButtonGroup, clsx, RaritySelect, useValues, type ClassValue } from "rond";
+import { ButtonGroup, clsx, RaritySelect, useValues, type ClassValue } from "@/components/domain";
 
 import type { ElementType, WeaponType } from "@/types";
 
@@ -72,8 +72,8 @@ export function CharacterFilter({
   };
 
   return (
-    <div className={clsx("px-3 py-4 bg-dark-1 flex flex-col", className)}>
-      <div className="grow space-y-4 hide-scrollbar">
+    <div className={clsx("px-3 py-4 bg-card flex flex-col", className)}>
+      <div className="grow flex flex-col gap-4 hide-scrollbar">
         <FilterTemplate
           title="Filter by Element"
           clearAllDisabled={!elementTypes.length}
@@ -84,7 +84,7 @@ export function CharacterFilter({
           </div>
         </FilterTemplate>
 
-        <div className="w-full h-px bg-dark-line" />
+        <div className="w-full h-px bg-border" />
 
         <FilterTemplate
           title="Filter by Weapon"
@@ -94,7 +94,7 @@ export function CharacterFilter({
           <WeaponTypeSelect className="px-1" values={weaponTypes} onSelect={toggleWeaponType} />
         </FilterTemplate>
 
-        <div className="w-full h-px bg-dark-line" />
+        <div className="w-full h-px bg-border" />
 
         <FilterTemplate
           title="Filter by Rarity"

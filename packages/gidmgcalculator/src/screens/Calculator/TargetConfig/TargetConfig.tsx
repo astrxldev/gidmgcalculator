@@ -1,5 +1,5 @@
 import { Array_ } from "ron-utils";
-import { clsx, InputNumber, Modal, VersatileSelect } from "rond";
+import { clsx, InputNumber, Modal, VersatileSelect } from "@/components/domain";
 
 import type { AppMonster, AttackElement, ElementType } from "@/types";
 
@@ -57,9 +57,9 @@ function TargetConfigCore() {
         <div className="grow overflow-auto flex flex-col">
           <div className="flex">
             <label className="ml-auto flex items-center">
-              <span className="mr-4 text-lg text-primary-1">Level</span>
+              <span className="mr-4 text-lg text-primary">Level</span>
               <InputNumber
-                className="w-16 font-semibold"
+                className="w-16"
                 size="medium"
                 value={target.level}
                 max={MAX_TARGET_LEVEL}
@@ -78,11 +78,11 @@ function TargetConfigCore() {
 
           {variantTypes?.length && target.variantType ? (
             <div className="mt-4 flex justify-end items-center">
-              <p className="mr-4 text-light-1">Variant</p>
+              <p className="mr-4 text-foreground">Variant</p>
 
               <VersatileSelect
                 title="Select Variant"
-                className="w-24 h-8 font-bold capitalize"
+                className="w-24 h-8 capitalize"
                 options={variantTypes.map((variantType) => {
                   const item = typeof variantType === "string" ? variantType : variantType.value;
                   return {
@@ -113,20 +113,20 @@ function TargetConfigCore() {
       </div>
 
       <div className="w-76 shrink-0 flex flex-col">
-        <div className="space-y-3 grow custom-scrollbar">
+        <div className="flex flex-col gap-3 grow custom-scrollbar">
           {ATTACK_ELEMENTS.map((attElmt) => {
             return (
               <div key={attElmt} className="flex justify-end items-center">
                 <p
                   className={clsx(
                     "mr-4 text-base",
-                    attElmt === "phys" ? "text-light-1" : `text-${attElmt}`,
+                    attElmt === "phys" ? "text-foreground" : `text-${attElmt}`,
                   )}
                 >
                   {t(attElmt, { ns: "resistance" })}
                 </p>
                 <InputNumber
-                  className="w-20 font-semibold"
+                  className="w-20"
                   size="medium"
                   disabled={target.code !== 0}
                   value={target.resistances[attElmt]}
@@ -140,7 +140,7 @@ function TargetConfigCore() {
           })}
         </div>
 
-        <p className="mt-4 pr-1 text-sm text-right text-light-1">
+        <p className="mt-4 pr-1 text-sm text-right text-foreground">
           You can search for your target's Resistances on{" "}
           <a
             href="https://genshin-impact.fandom.com/wiki/Resistance#Base_Enemy_Resistances"
@@ -170,7 +170,7 @@ export function TargetConfig() {
   return (
     <Modal
       active={targetConfig.active}
-      className={[Modal.LARGE_HEIGHT_CLS, "bg-dark-1"]}
+      className={[Modal.LARGE_HEIGHT_CLS, "bg-card"]}
       title="Target Configuration (live)"
       bodyCls="grow hide-scrollbar"
       withActions

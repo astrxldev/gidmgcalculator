@@ -1,6 +1,6 @@
 import { Target } from "@/models";
 import { MonsterInputConfig } from "@/types";
-import { Checkbox, VersatileSelect } from "rond";
+import { Checkbox, VersatileSelect } from "@/components/domain";
 
 type InputControlProps = {
   config: MonsterInputConfig;
@@ -32,7 +32,7 @@ export function InputControl({ config, input, onChange }: InputControlProps) {
         return (
           <VersatileSelect
             title={`Select ${config.label}`}
-            className="w-32 font-bold capitalize"
+            className="w-32 capitalize"
             options={[
               {
                 label: "None",

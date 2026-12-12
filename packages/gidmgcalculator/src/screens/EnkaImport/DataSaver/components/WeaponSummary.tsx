@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { clsx, Radio } from "rond";
+import { clsx, Radio } from "@/components/domain";
 
 import type { RawWeapon } from "@/types";
 
@@ -7,7 +7,7 @@ const SLOT_NAME = "weapon-summary";
 
 export function WeaponSubtitle({ item }: { item: RawWeapon }) {
   return (
-    <div className="text-sm text-light-4 flex items-center gap-2">
+    <div className="text-sm text-muted-foreground flex items-center gap-2">
       <span>Level: {item.level}</span>
       <span className="text-dark-line">|</span>
       <span>Refinement: {item.refi}</span>
@@ -38,17 +38,17 @@ export function WeaponSummary(props: WeaponSummaryProps) {
   return (
     <div
       data-slot={SLOT_NAME}
-      className={clsx("px-3 py-2 rounded-md bg-dark-1 relative", props.className)}
+      className={clsx("px-3 py-2 rounded-md bg-card relative", props.className)}
     >
       <p
         className={
-          variant === "primary" ? "text-primary-1 font-semibold" : "text-light-1 font-medium"
+          variant === "primary" ? "text-primary font-semibold" : "text-foreground font-medium"
         }
       >
         {props.label}
       </p>
 
-      <div className="text-sm text-light-4 flex items-center gap-2">
+      <div className="text-sm text-muted-foreground flex items-center gap-2">
         <span>Level: {weapon.level}</span>
         <span className="text-dark-line">|</span>
         <span>Refinement: {weapon.refi}</span>

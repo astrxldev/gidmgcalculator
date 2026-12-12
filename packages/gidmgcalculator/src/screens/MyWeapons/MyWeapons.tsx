@@ -1,7 +1,7 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Array_ } from "ron-utils";
-import { useScreenWatcher, useValues, WarehouseLayout } from "rond";
+import { useScreenWatcher, useValues, WarehouseLayout } from "@/components/domain";
 
 import type { RawWeapon, WeaponType } from "@/types";
 
@@ -25,7 +25,7 @@ const selectWeaponInventory = createSelector(
   (userWps, types) => ({
     filteredWeapons: types.length ? userWps.filter((wp) => types.includes(wp.type)) : userWps,
     totalCount: userWps.length,
-  })
+  }),
 );
 
 function MyWeapons() {
@@ -43,7 +43,7 @@ function MyWeapons() {
     multiple: true,
   });
   const { filteredWeapons, totalCount } = useSelector((state) =>
-    selectWeaponInventory(state, weaponTypes)
+    selectWeaponInventory(state, weaponTypes),
   );
 
   const activeWeapon = useMemo(() => {

@@ -1,8 +1,9 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { useLayoutEffect } from "react";
 import { FaCaretRight } from "react-icons/fa";
 import { PiCaretLineRightFill } from "react-icons/pi";
 import { TbRectangleVerticalFilled } from "react-icons/tb";
-import { ClassValue, cn, InputNumber } from "rond";
+import { ClassValue, cn, InputNumber } from "@/components/domain";
 
 type JumpButtonProps = {
   disabled?: boolean;
@@ -13,8 +14,9 @@ type JumpButtonProps = {
 
 function JumpButton({ disabled, backward, Icon = FaCaretRight, onClick }: JumpButtonProps) {
   return (
-    <button
-      className="w-7 h-7 flex-center glow-on-hover disabled:opacity-50"
+    <UiButton
+      variant="ghost"
+      className="w-7 h-7 flex-center"
       disabled={disabled}
       onClick={onClick}
     >
@@ -23,7 +25,7 @@ function JumpButton({ disabled, backward, Icon = FaCaretRight, onClick }: JumpBu
       ) : (
         <Icon className={`text-2xl ${backward ? "rotate-180" : ""}`} />
       )}
-    </button>
+    </UiButton>
   );
 }
 
@@ -47,10 +49,10 @@ export function Pagination({ className, total, pageIndex, pageSize, onChange }: 
 
   return (
     <div className={cn("h-7 flex items-center justify-between shrink-0", className)}>
-      <div className="text-sm leading-none text-light-hint">{total} items</div>
+      <div className="text-sm leading-none text-muted-foreground">{total} items</div>
 
       {lastPageIndex !== 0 && (
-        <div className="flex-center space-x-2">
+        <div className="flex-center gap-2">
           {showFirstLast && (
             <JumpButton
               Icon={PiCaretLineRightFill}
@@ -67,9 +69,9 @@ export function Pagination({ className, total, pageIndex, pageSize, onChange }: 
           />
 
           <div className="font-semibold flex items-center">
-            <div className="h-6 flex items-center border-b border-dark-line">
+            <div className="h-6 flex items-center border-b border-border">
               <InputNumber
-                className="py-0 w-10 bg-transparent! text-light-1!"
+                className="w-10"
                 value={pageIndex + 1}
                 max={lastPageIndex + 1}
                 onChange={(value) => onChange?.(value - 1)}

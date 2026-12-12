@@ -1,7 +1,9 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
-import { CarouselSpace, Popover } from "rond";
+import { CarouselSpace } from "@/components/domain";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
 import type { CharacterToBeSorted } from "./types";
 
@@ -87,38 +89,37 @@ export function CharacterSortForm({ id, onClose }: CharacterSortFormProps) {
   return (
     <form
       id={id}
-      className="space-y-4"
+      className="flex flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
         handleSubmit();
       }}
     >
       <div className="h-8 flex justify-between">
-        <div className="px-4 flex group relative cursor-default">
-          <p className="h-full flex items-center space-x-2">
-            <span>Quick sort</span>
-            <FaChevronDown className="text-sm" />
-          </p>
-          <Popover
-            className="p-2 top-full bg-light-2 text-black font-bold rounded group-hover:scale-100"
-            origin="top center"
-          >
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="outline">
+              <span>Quick sort</span>
+              <FaChevronDown className="text-sm" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="flex flex-col gap-1">
             {quickSortOptions.map(({ label, onSelect }, i) => {
               return (
-                <p key={i} className="p-2 rounded-sm hover:bg-primary-1" onClick={onSelect}>
+                <Button variant="ghost" key={i} onClick={onSelect}>
                   {label}
-                </p>
+                </Button>
               );
             })}
-          </Popover>
-        </div>
+          </PopoverContent>
+        </Popover>
 
         <div className="flex items-center">
           <span>Mode</span>
           <div className="w-30 px-2 select-none">
             <div className="h-8" onClick={() => setInMarkingMode(!inMarkingMode)}>
               <CarouselSpace
-                className="text-center cursor-default bg-dark-2 rounded"
+                className="text-center cursor-default bg-popover rounded"
                 current={inMarkingMode ? 1 : 0}
               >
                 <p className="h-full flex-center">Drag & drop</p>

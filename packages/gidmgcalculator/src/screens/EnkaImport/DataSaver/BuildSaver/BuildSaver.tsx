@@ -1,5 +1,5 @@
 import { ReactNode, useCallback, useRef, useState } from "react";
-import { CloseButton, Modal } from "rond";
+import { CloseButton, Modal } from "@/components/domain";
 
 import type { GenshinUserBuild } from "@/services/enka";
 import type { SavingSteps } from "./types";
@@ -12,7 +12,7 @@ import { SavingStepper } from "./SavingStepper";
 
 export function BuildSaver({ children }: { children: ReactNode }) {
   const store = useStore();
-  const buildRef = useRef<GenshinUserBuild>();
+  const buildRef = useRef<GenshinUserBuild | undefined>(undefined);
   const [saveModalOpen, setSaveModalOpen] = useState(false);
   const [savingSteps, setSavingSteps] = useState<SavingSteps>();
 
@@ -41,7 +41,7 @@ export function BuildSaver({ children }: { children: ReactNode }) {
 
       <Modal.Core
         active={saveModalOpen}
-        className="w-88 h-[90vh] max-h-[736px] rounded-lg shadow-popup"
+        className="w-88 h-[90vh] max-h-[736px] rounded-lg "
         closeOnMaskClick={false}
         onClose={closeSaveModal}
       >

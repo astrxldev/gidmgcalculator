@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
-import { Button, message } from "rond";
+import { Button, message } from "@/components/domain";
 
 import { MAX_USER_ARTIFACTS } from "@/constants";
 import { Artifact } from "@/models";

@@ -1,5 +1,5 @@
 import { round } from "ron-utils";
-import { StatsTable, useScreenWatcher } from "rond";
+import { StatsTable, useScreenWatcher } from "@/components/domain";
 
 import type { AttackBonusControl } from "@/models/Character";
 import type { AllAttributes } from "@/types";

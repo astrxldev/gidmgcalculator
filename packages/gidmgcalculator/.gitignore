@@ -9,6 +9,10 @@ lerna-debug.log*
 
 node_modules
 dist
+.next/
+.cache/
+next-env.d.ts
+*.tsbuildinfo
 dist-ssr
 *.local
 

@@ -1,0 +1,38 @@
+.ron-warehouse {
+  padding-top: 3rem;
+  width: 384px;
+  max-width: calc(100% - 2rem);
+}
+
+@media (min-width: 480px) {
+  .ron-warehouse {
+    width: 448px;
+    max-width: none;
+  }
+}
+@media (min-width: 640px) {
+  .ron-warehouse {
+    width: 592px;
+  }
+}
+@media (min-width: 768px) {
+  .ron-warehouse-layout {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .ron-warehouse {
+    width: 736px;
+    padding-top: 3.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .ron-warehouse {
+    width: 944px;
+  }
+}
+@media (min-width: 1280px) {
+  .ron-warehouse {
+    width: 1152px;
+  }
+}

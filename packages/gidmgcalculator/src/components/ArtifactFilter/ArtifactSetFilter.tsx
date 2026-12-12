@@ -1,4 +1,4 @@
-import { clsx } from "rond";
+import { clsx } from "@/components/domain";
 
 import type { ArtifactFilterSet } from "./types";
 
@@ -35,14 +35,14 @@ export function ArtifactSetFilter({
                 <div
                   title={set.data.name}
                   className={clsx(
-                    "rounded-circle",
-                    set.selected ? "shadow-hightlight-2 shadow-bonus bg-dark-1" : "bg-transparent"
+                    "rounded-full",
+                    set.selected ? "shadow-hightlight-2 shadow-bonus bg-card" : "bg-transparent",
                   )}
                 >
                   <GenshinImage className="p-1" src={set.icon} imgType="artifact" />
                 </div>
 
-                <span className="absolute top-1 left-1 rounded bg-black/60 text-light-1 flex">
+                <span className="absolute top-1 left-1 rounded bg-black/60 text-foreground flex">
                   <span className="px-1 text-sm font-semibold rounded bg-black/30">
                     {set.count}
                   </span>

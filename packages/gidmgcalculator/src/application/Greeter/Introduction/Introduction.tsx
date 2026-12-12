@@ -1,0 +1,72 @@
+import { clsx, CollapseList, LoadingSpin, Skeleton } from "@/components/domain";
+
+import type { AppData } from "@/services/app-data";
+
+import { About, Credits, Notes, VersionRecap } from "./CollapsibleSections";
+import { UpdateList } from "./UpdateList";
+
+type IntroductionProps = {
+  className?: string;
+  data?: AppData;
+  loading?: boolean;
+};
+
+export const Introduction = ({ className, data, loading }: IntroductionProps) => {
+  const { updates = [], supporters = [] } = data || {};
+  const latestDate: string | undefined = updates[0]?.date;
+
+  const latestDateElement = loading ? (
+    <Skeleton className="w-28 h-4 rounded" />
+  ) : (
+    latestDate && <span className="px-1 text-sm rounded text-foreground bg-card">{latestDate}</span>
+  );
+
+  return (
+    <div className={clsx("custom-scrollbar", className)}>
+      <CollapseList
+        items={[
+          {
+            heading: (expanded) => (
+              <div className="flex items-center gap-2">
+                <span>Updates</span>
+
+                {!expanded && latestDateElement}
+              </div>
+            ),
+            body: loading ? (
+              <div className="h-20 flex-center">
+                <LoadingSpin size="large" />
+              </div>
+            ) : (
+              <div>
+                <UpdateList
+                  className="flex flex-col gap-2 contains-inline-svg peer"
+                  updates={updates}
+                />
+                <div className="h-20 flex-center text-destructive hidden peer-empty:flex">
+                  <p>Failed to get updates</p>
+                </div>
+              </div>
+            ),
+          },
+          {
+            heading: "New in v3.0.0",
+            body: VersionRecap,
+          },
+          {
+            heading: "Notes",
+            body: Notes,
+          },
+          {
+            heading: "About",
+            body: About,
+          },
+          {
+            heading: "Credits",
+            body: <Credits loading={loading} supporters={supporters} />,
+          },
+        ]}
+      />
+    </div>
+  );
+};

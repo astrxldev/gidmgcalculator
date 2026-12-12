@@ -1,10 +1,4 @@
-import type {
-  RawArtifact,
-  DbCharacter,
-  DbComplexSetup,
-  DbSetup,
-  RawWeapon,
-} from "@/types";
+import type { RawArtifact, DbCharacter, DbComplexSetup, DbSetup, RawWeapon } from "@/types";
 
 export type CurrentDatabaseData = {
   version: number;

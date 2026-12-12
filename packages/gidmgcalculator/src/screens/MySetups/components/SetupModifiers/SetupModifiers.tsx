@@ -1,5 +1,5 @@
 import { Object_ } from "ron-utils";
-import { clsx, CollapseList } from "rond";
+import { clsx, CollapseList } from "@/components/domain";
 
 import type { CalcSetup } from "@/logic/calculator";
 
@@ -23,7 +23,7 @@ import { CustomDebuffs, ElementDebuffs } from "./DebuffComponents";
 type SectionLayoutProps = {
   className?: string;
   title?: string;
-  children: JSX.Element;
+  children: React.JSX.Element;
 };
 
 const SectionLayout = ({ className, title, children }: SectionLayoutProps) => {
@@ -46,7 +46,7 @@ export function SetupModifiers({ setup }: SetupModifiersProps) {
   const { title, variant, statuses } = getTargetInfo(target);
 
   return (
-    <div className="h-full px-4 flex space-x-4" onDoubleClick={() => console.info(setup)}>
+    <div className="h-full px-4 flex gap-4" onDoubleClick={() => console.info(setup)}>
       <SectionLayout title="Debuffs used" className="w-76 flex flex-col">
         <CollapseList
           items={[

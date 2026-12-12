@@ -1,7 +1,7 @@
 import { RefCallback, useState } from "react";
 import { FaAngleDoubleRight, FaPlus } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
-import { ButtonProps, Checkbox, notification } from "rond";
+import { ButtonProps, Checkbox, notification } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { RawArtifact } from "@/types";
@@ -96,7 +96,7 @@ export function SaveArtifactStep({
             icon: <EquipmentIcon className="text-xl" />,
             hidden: !selectedArtifact,
             onClick: handleUpdate,
-          }
+          },
     );
 
     // We already Update button, do not need checkbox for this case
@@ -125,7 +125,7 @@ export function SaveArtifactStep({
           children: "Skip",
           icon: <FaAngleDoubleRight />,
           onClick: handleSkip,
-        }
+        },
       )}
     >
       <div className="h-full flex flex-col">

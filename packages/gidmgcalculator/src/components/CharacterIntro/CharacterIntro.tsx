@@ -1,124 +1,116 @@
-import { FaSyncAlt, FaUserSlash } from "react-icons/fa";
-import { Badge, Button, clsx, Rarity, VersatileSelect } from "rond";
-
+import { RefreshCwIcon, UserMinusIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+} from "@/components/ui/select";
+import { getImgSrc } from "@/utils/getImgSrc";
+import { cn } from "@/lib/utils";
 import type { AppCharacter, RawCharacter, Level } from "@/types";
-
 import { EnhanceTag } from "../EnhanceTag";
-import { GenshinImage } from "../GenshinImage";
 import { CharacterLevelControl } from "../LevelControl";
-
-type CharacterIntroProps = {
+type Props = {
   className?: string;
   character: RawCharacter & { data: AppCharacter };
   switchable?: boolean;
   removable?: boolean;
-  /** Default true */
   mutable?: boolean;
-  ids?: {
-    enhanceTag?: string;
-  };
+  ids?: { enhanceTag?: string };
   onSwitch?: () => void;
   onRemove?: () => void;
-  onChangeLevel?: (newLevel: Level) => void;
-  onChangeCons?: (newCons: number) => void;
+  onChangeLevel?: (level: Level) => void;
+  onChangeCons?: (cons: number) => void;
   onEnhanceToggle?: (enhanced: boolean) => void;
 };
-
-export function CharacterIntro(props: CharacterIntroProps) {
-  const { className = "", character, mutable = true, ids } = props;
+export function CharacterIntro({
+  className,
+  character,
+  mutable = true,
+  switchable,
+  removable,
+  ids,
+  onSwitch,
+  onRemove,
+  onChangeLevel,
+  onChangeCons,
+  onEnhanceToggle,
+}: Props) {
   const { data } = character;
-  const elmtText = `text-${data.vision}`;
-
   return (
-    <div className={`flex relative ${className}`}>
-      <div
-        className="mr-2 relative shrink-0"
-        onClick={props.switchable ? props.onSwitch : undefined}
-        style={{ width: "5.25rem", height: "5.25rem" }}
-      >
-        <GenshinImage
-          className="cursor-pointer"
-          src={data.icon}
-          imgType="character"
-          fallbackCls="p-2"
-        />
-
-        {props.switchable ? (
-          <Button className="absolute -top-1 -left-1 z-10" size="small" icon={<FaSyncAlt />} />
-        ) : null}
-
-        <Badge active={data.beta} className="absolute -top-1 -right-1 z-10">
-          BETA
-        </Badge>
-      </div>
-
-      <div className="min-w-0 grow">
-        <div className="overflow-hidden">
-          <h2
-            className={clsx(
-              `text-2xl leading-7 truncate font-black`,
-              elmtText,
-              props.removable && "pr-9"
-            )}
-            onDoubleClick={() => console.info(character)}
-          >
-            {data.name}
-          </h2>
-
-          <div className="flex items-center">
-            <Rarity value={data.rarity} />
-
-            <div hidden={!data.enhanceType} className="mx-2 w-px h-4 bg-dark-line" />
-
+    <div className={cn("flex flex-col gap-3", className)}>
+      <div className="flex items-center gap-3">
+        <Avatar size="lg">
+          <AvatarImage src={getImgSrc(data.icon)} alt={data.name} />
+          <AvatarFallback>{data.name.slice(0, 2)}</AvatarFallback>
+        </Avatar>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-base font-semibold">{data.name}</h2>
+          <div className="flex flex-wrap items-center gap-1">
+            <Badge variant="secondary">{data.rarity}★</Badge>
+            <Badge variant="outline">{data.vision}</Badge>
+            {data.beta && <Badge variant="secondary">Beta</Badge>}
             <EnhanceTag
               id={ids?.enhanceTag}
               mutable={mutable}
               character={character}
-              onToggle={() => props.onEnhanceToggle?.(!character.enhanced)}
+              onToggle={() => onEnhanceToggle?.(!character.enhanced)}
             />
           </div>
         </div>
-
-        <div className="mt-2 pl-1 flex justify-between items-center">
-          <div className="flex items-center text-lg" aria-label="calculator_character-level">
-            <label className="mr-1">Level</label>
+        {switchable && (
+          <Button variant="ghost" size="icon" aria-label="Switch character" onClick={onSwitch}>
+            <RefreshCwIcon />
+          </Button>
+        )}
+        {removable && (
+          <Button variant="ghost" size="icon" aria-label="Remove character" onClick={onRemove}>
+            <UserMinusIcon />
+          </Button>
+        )}
+      </div>
+      <FieldGroup className="flex-row gap-3">
+        <Field>
+          <FieldLabel>Level</FieldLabel>
+          <div aria-label="calculator_character-level">
             {mutable ? (
-              <CharacterLevelControl
-                className={`w-24 ${elmtText} text-lg font-bold`}
-                value={character.level}
-                onChange={(value) => props.onChangeLevel?.(value)}
-              />
+              <CharacterLevelControl value={character.level} onChange={onChangeLevel} />
             ) : (
-              <p className={`${elmtText} text-lg font-bold`}>{character.level}</p>
+              character.level
             )}
           </div>
-
+        </Field>
+        <Field>
+          <FieldLabel>Constellation</FieldLabel>
           {mutable ? (
-            <VersatileSelect
-              title="Select Constellation"
-              className={`ml-auto w-14 text-lg ${elmtText} font-bold bg-dark-2`}
-              align="right"
-              options={Array.from({ length: 7 }, (_, i) => ({
-                label: `C${i}`,
-                value: i,
-              }))}
-              value={character.cons}
-              onChange={(newCons) => props.onChangeCons?.(newCons)}
-            />
+            <Select
+              value={String(character.cons)}
+              onValueChange={(value) => onChangeCons?.(Number(value))}
+            >
+              <SelectTrigger aria-label="Constellation">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {Array.from({ length: 7 }, (_, i) => (
+                    <SelectItem key={i} value={String(i)}>
+                      C{i}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
           ) : (
-            <p className={`ml-auto text-lg ${elmtText} font-bold`}>C{character.cons}</p>
+            <span>C{character.cons}</span>
           )}
-        </div>
-      </div>
-
-      {props.removable && (
-        <Button
-          className="absolute top-0 right-0"
-          boneOnly
-          icon={<FaUserSlash />}
-          onClick={props.onRemove}
-        />
-      )}
+        </Field>
+      </FieldGroup>
     </div>
   );
 }

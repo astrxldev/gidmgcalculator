@@ -1,5 +1,5 @@
 import { FaCopy } from "react-icons/fa";
-import { Button, ButtonProps } from "rond";
+import { Button, ButtonProps } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
 

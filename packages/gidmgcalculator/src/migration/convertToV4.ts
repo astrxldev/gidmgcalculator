@@ -140,7 +140,7 @@ export function convertToV4(data: DatabaseDataV3_1): DatabaseDataV4 {
       owner: owner ?? undefined,
     })),
     setups: parseArray(data.setups).map((setup) =>
-      isComplexSetup(setup) ? setup : convertSetup(setup)
+      isComplexSetup(setup) ? setup : convertSetup(setup),
     ),
   };
 }

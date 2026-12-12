@@ -1,5 +1,5 @@
 import { forwardRef, useImperativeHandle, useState } from "react";
-import { ConfirmModal, message } from "rond";
+import { ConfirmModal, message } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import type { RawWeapon } from "@/types";
@@ -77,7 +77,7 @@ export const ActiveWeaponView = forwardRef<ActiveWeaponViewControlRef, ActiveWea
                 swapWeaponOwner({
                   weaponID: weapon.ID,
                   newOwner: character.data.code,
-                })
+                }),
               );
             }}
             onClose={closeModal}
@@ -105,5 +105,5 @@ export const ActiveWeaponView = forwardRef<ActiveWeaponViewControlRef, ActiveWea
         )}
       </>
     );
-  }
+  },
 );

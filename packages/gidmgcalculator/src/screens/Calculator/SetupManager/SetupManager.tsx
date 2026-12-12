@@ -1,6 +1,6 @@
 import { FaSkull } from "react-icons/fa";
 import { IoDocumentText } from "react-icons/io5";
-import { Button, clsx, useScreenWatcher } from "rond";
+import { Button, clsx, useScreenWatcher } from "@/components/domain";
 
 import { useSettingsStore } from "@Store/settings";
 import { updateUI, useUIStore } from "@Store/ui";
@@ -22,7 +22,7 @@ export function SetupManager() {
   };
 
   const renderMainContent = (className?: string) => (
-    <div className={clsx("hide-scrollbar space-y-2 scroll-smooth", className)}>
+    <div className={clsx("hide-scrollbar flex flex-col gap-2 scroll-smooth", className)}>
       <SectionTeammates />
       <SectionWeapon />
       <SectionArtifacts />

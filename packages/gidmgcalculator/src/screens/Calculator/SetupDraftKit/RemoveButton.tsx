@@ -1,4 +1,4 @@
-import { Button, ButtonProps, TrashCanSvg } from "rond";
+import { Button, ButtonProps, TrashCanSvg } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
 

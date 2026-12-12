@@ -21,7 +21,7 @@ export function PanelConstellation(props: PanelConstellationProps) {
           updateDbCharacter({
             code: character.code,
             cons: character.cons === i + 1 ? i : i + 1,
-          })
+          }),
         );
       }}
     />

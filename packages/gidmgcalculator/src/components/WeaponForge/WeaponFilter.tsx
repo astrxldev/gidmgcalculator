@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ButtonGroup, type ClassValue, clsx, RaritySelect, useValues } from "rond";
+import { ButtonGroup, type ClassValue, clsx, RaritySelect, useValues } from "@/components/domain";
 
 import type { WeaponType } from "@/types";
 import { FilterTemplate } from "@/components/FilterTemplate";
@@ -63,8 +63,8 @@ export function WeaponFilter({
   };
 
   return (
-    <div className={clsx("p-4 bg-dark-1 flex flex-col", className)}>
-      <div className="grow space-y-4 hide-scrollbar">
+    <div className={clsx("p-4 bg-card flex flex-col", className)}>
+      <div className="grow flex flex-col gap-4 hide-scrollbar">
         {withTypeSelect ? (
           <>
             <FilterTemplate
@@ -75,7 +75,7 @@ export function WeaponFilter({
               <WeaponTypeSelect className="px-1" values={weaponTypes} onSelect={toggleWeaponType} />
             </FilterTemplate>
 
-            <div className="w-full h-px bg-dark-line" />
+            <div className="w-full h-px bg-border" />
           </>
         ) : null}
 

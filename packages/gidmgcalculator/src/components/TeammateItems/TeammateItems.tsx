@@ -1,4 +1,5 @@
-import { CloseButton, clsx, cn, VersatileSelect } from "rond";
+import { Button as UiButton } from "@/components/ui/button";
+import { CloseButton, clsx, cn, VersatileSelect } from "@/components/domain";
 
 import type { Teammate } from "@/models";
 import { genSequentialOptions } from "@/utils/ui.utils";
@@ -30,15 +31,16 @@ export function TeammateItems({
   const { icon: artifactSetIcon } = flower || {};
 
   return (
-    <div className={cn("space-y-3", className)}>
-      <div className="flex space-x-2">
-        <button
+    <div className={cn("flex flex-col gap-3", className)}>
+      <div className="flex gap-2">
+        <UiButton
+          variant="ghost"
           className={`w-14 h-14 rounded bg-gradient-${weaponData.rarity} shrink-0`}
           disabled={!mutable}
           onClick={onClickWeapon}
         >
           <GenshinImage src={weaponData.icon} alt="weapon" fallbackCls="p-2" />
-        </button>
+        </UiButton>
 
         <div className="overflow-hidden">
           <p className={`text-rarity-${weaponData.rarity} text-base font-semibold truncate`}>
@@ -70,21 +72,26 @@ export function TeammateItems({
         </div>
       </div>
 
-      <div className="flex items-start space-x-2">
-        <button className="w-14 h-14 shrink-0" disabled={!mutable} onClick={onClickArtifact}>
+      <div className="flex items-start gap-2">
+        <UiButton
+          variant="ghost"
+          className="w-14 h-14 shrink-0"
+          disabled={!mutable}
+          onClick={onClickArtifact}
+        >
           <GenshinImage
-            className={clsx("bg-dark-3 rounded", !artifactSetIcon && "p-1")}
+            className={clsx("bg-secondary rounded", !artifactSetIcon && "p-1")}
             src={artifactSetIcon || "6/6a/Icon_Inventory_Artifacts"}
             alt="artifact"
             fallbackCls="p-2"
             imgType="unknown"
           />
-        </button>
+        </UiButton>
 
         <p
           className={clsx(
             "mt-1 grow font-semibold text-base truncate",
-            artifactSetName ? "text-light-1" : "text-light-hint",
+            artifactSetName ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {artifactSetName || "No artifact buff / debuff"}

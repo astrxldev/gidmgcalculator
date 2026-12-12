@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FaInfo } from "react-icons/fa";
-import { Button, CarouselSpace, clsx, type ClassValue } from "rond";
+import { Button, CarouselSpace, clsx, type ClassValue } from "@/components/domain";
 
 import type { Character } from "@/models";
 
@@ -49,7 +49,7 @@ export function ConstellationList(props: ConstellationListProps) {
         }
       }}
     >
-      <div className="h-full hide-scrollbar flex flex-col space-y-4">
+      <div className="h-full hide-scrollbar flex flex-col flex flex-col gap-4">
         {constellation.map((cons, i) => {
           const active = character.cons >= i + 1;
 
@@ -69,7 +69,7 @@ export function ConstellationList(props: ConstellationListProps) {
                   {cons.name}
                 </p>
                 <Button
-                  className="mt-1 ml-auto group-hover:bg-primary-1 shrink-0"
+                  className="mt-1 ml-auto shrink-0"
                   size="small"
                   icon={<FaInfo />}
                 />

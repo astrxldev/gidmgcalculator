@@ -4,7 +4,7 @@ export function useTimer() {
   /** Remaining seconds */
   const [seconds, setSeconds] = useState(0);
   const startTime = useRef(0);
-  const intervalId = useRef<NodeJS.Timeout>();
+  const intervalId = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const getElapsedSeconds = () => {
     return (Date.now() - startTime.current) / 1000;

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { cn, InputNumber, VersatileSelect } from "rond";
+import { cn, InputNumber, VersatileSelect } from "@/components/domain";
 
 import { useTranslation } from "@/hooks";
 import type { ArtifactSubStat, AttributeStat } from "@/types";
@@ -45,17 +45,17 @@ export function ArtifactSubstatsControl({
   };
 
   return (
-    <div ref={wrapper} className={cn("space-y-2", className)}>
+    <div ref={wrapper} className={cn("flex flex-col gap-2", className)}>
       {subStats.map(({ type, value }, i) => {
         const isValid = isValidSubstatValue(value, VALID_SUBSTAT_VALUES[type][rarity]);
 
         return mutable ? (
-          <div key={i} className="h-9 flex-center bg-dark-2 relative">
+          <div key={i} className="h-9 flex-center bg-popover relative">
             <VersatileSelect
               title="Select Sub-stat"
               className={[
                 "w-41 h-full",
-                statTypeCount[type] === 1 ? "text-light-1" : "text-danger-2",
+                statTypeCount[type] === 1 ? "" : "",
               ]}
               transparent
               arrowAt="start"
@@ -66,7 +66,7 @@ export function ArtifactSubstatsControl({
             <span>+</span>
             <InputNumber
               transparent
-              className={`w-17 h-full pt-1.5 px-0.5 ${isValid ? "text-light-1" : "text-danger-2"}`}
+              className={`w-17 h-full pt-1.5 px-0.5 ${isValid ? "" : ""}`}
               maxDecimalDigits={2}
               value={value}
               onChange={(value) => onChangeSubStat?.(i, { value })}
@@ -75,15 +75,15 @@ export function ArtifactSubstatsControl({
             <span className="w-5 pt-2 pb-1">{suffixOf(type)}</span>
           </div>
         ) : (
-          <div key={i} className="mt-2 pt-2 pb-1 flex items-center bg-dark-2">
+          <div key={i} className="mt-2 pt-2 pb-1 flex items-center bg-popover">
             <span className="mx-3">•</span>
             <p>
               <span
-                className={`mr-1 ${statTypeCount[type] === 1 ? "text-light-1" : "text-danger-2"}`}
+                className={`mr-1 ${statTypeCount[type] === 1 ? "text-foreground" : "text-destructive"}`}
               >
                 {t(type)}
               </span>{" "}
-              <span className={isValid ? "text-bonus" : "text-danger-2"}>
+              <span className={isValid ? "text-bonus" : "text-destructive"}>
                 +{value}
                 {suffixOf(type)}
               </span>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { FaInfoCircle } from "react-icons/fa";
-import { ButtonGroup, FancyBackSvg, Modal, useValues } from "rond";
+import { ButtonGroup, FancyBackSvg, Modal, useValues } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { AppArtifact, ArtifactType, RawArtifactState } from "@/types";
@@ -185,10 +185,10 @@ const ArtifactSmith = ({
     return (
       <div className="pt-4 px-1 border-t border-light-900">
         <div className="flex items-start">
-          <FaInfoCircle className="mr-1 text-secondary-1 text-lg" />
+          <FaInfoCircle className="mr-1 text-muted-foreground text-lg" />
 
           <div>
-            <h5 className="text-secondary-1 text-sm font-semibold">Batch Forging</h5>
+            <h5 className="text-muted-foreground text-sm font-semibold">Batch Forging</h5>
             <p className="text-sm">You can select multiple Artifact types.</p>
           </div>
         </div>
@@ -201,7 +201,7 @@ const ArtifactSmith = ({
             {artifactTypes.map((type) => (
               <div key={type} className="w-1/5 p-1">
                 <GenshinImage
-                  className="bg-dark-3 rounded"
+                  className="bg-secondary rounded"
                   fallbackCls="p-2"
                   src={artifactSet[type].icon}
                 />
