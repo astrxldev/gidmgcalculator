@@ -35,7 +35,7 @@ export const updateSetupAfterSave = (
   });
 };
 
-export const duplicateSetup = (sourceId: number) => {
+export const duplicateSetup = (sourceId: number, activate = false) => {
   useCalcStore.setState((state) => {
     const { comparedIds, setupManagers, setupsById } = state;
 
@@ -54,7 +54,10 @@ export const duplicateSetup = (sourceId: number) => {
       });
       setupsById[setupID] = setupsById[sourceId].deepClone(setupID);
 
-      if (comparedIds.includes(sourceId)) {
+      if (activate) {
+        state.activeId = setupID;
+        state.comparedIds = [];
+      } else if (comparedIds.includes(sourceId)) {
         state.comparedIds.push(setupID);
       }
     }

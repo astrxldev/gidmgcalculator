@@ -5,6 +5,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { createUniver, LocaleType, type IWorkbookData } from "@univerjs/presets";
 import {
   IEditorService,
+  InsertTextCommand,
   UniverSheetsCorePreset,
   type FWorkbook,
 } from "@univerjs/preset-sheets-core";
@@ -77,10 +78,7 @@ function useResultRows() {
             name: parts.length > 1 ? label + " (" + (i + 1) + ")" : label,
             values: (["base", "crit", "average"] as const).map((aspect) =>
               Math.round(part[aspect])
-                ? resultReference(
-                    { group, keyName: key, aspect, setupId: ids.length > 1 ? id : undefined },
-                    i,
-                  )
+                ? resultReference({ group, keyName: key, aspect, setupId: id }, i)
                 : null,
             ),
           }))
@@ -93,7 +91,7 @@ function useResultRows() {
 export default function ResultSpreadsheet() {
   const container = useRef<HTMLDivElement>(null);
   const workbook = useRef<FWorkbook | null>(null);
-  const editors = useRef<IEditorService | null>(null);
+  const insertReference = useRef<(reference: string) => boolean>(() => false);
   const rows = useResultRows();
   const cloudStatus = useCloudStatus();
   const [sheetStatus, setSheetStatus] = useState(() =>
@@ -113,7 +111,25 @@ export default function ResultSpreadsheet() {
     const formula = univerAPI.getFormula();
     formula.registerFunction("GIRESULT", readResult, "Live calculator result");
     const book = univerAPI.createWorkbook(loadWorkbook());
-    editors.current = univer.__getInjector().get(IEditorService);
+    const editors = univer.__getInjector().get(IEditorService);
+    insertReference.current = (reference) => {
+      const editor = book.isCellEditing() ? editors.getFocusEditor() : null;
+      if (!editor) return false;
+      const text = editor.getDocumentData().body?.dataStream.replace(/\r\n$/, "") ?? "";
+      if (text && !text.startsWith("=")) return false;
+      // Use the typing command so the formula bar and cell editor stay in sync.
+      const range = editor.getSelectionRanges()[0] ?? {
+        startOffset: text.length,
+        endOffset: text.length,
+        collapsed: true,
+      };
+      return univerAPI.syncExecuteCommand(InsertTextCommand.id, {
+        unitId: editor.getEditorId(),
+        body: { dataStream: text ? reference : "=" + reference },
+        range,
+        segmentId: range.segmentId ?? "",
+      });
+    };
     const unsubscribe = useCalcStore.subscribe((state, previous) => {
       if (state.setupsById !== previous.setupsById || state.activeId !== previous.activeId) {
         formula.executeCalculation();
@@ -163,7 +179,7 @@ export default function ResultSpreadsheet() {
       window.removeEventListener("pagehide", save);
       save();
       unsubscribe();
-      editors.current = null;
+      insertReference.current = () => false;
       workbook.current = null;
       host.remove();
       // Univer owns a separate React root. Unmount it after this React commit.
@@ -176,24 +192,10 @@ export default function ResultSpreadsheet() {
     if (!pending) return;
     const book = workbook.current!;
     const cell = book.getActiveCell() ?? book.getActiveSheet().getRange("A1");
-    // Insert at the caret without committing the expression, so the user can keep typing.
-    const editor = book.isCellEditing() ? editors.current?.getFocusEditor() : null;
-    const text = editor?.getDocumentData().body?.dataStream.replace(/\r\n$/, "") ?? "";
-    if (editor && text.startsWith("=")) {
-      const selection = editor.getSelectionRanges()[0];
-      const start = selection?.startOffset ?? text.length;
-      const end = selection?.endOffset ?? start;
-      const cursor = start + pending.reference.length;
-      editor.replaceText(text.slice(0, start) + pending.reference + text.slice(end), [
-        { startOffset: cursor, endOffset: cursor, collapsed: true },
-      ]);
-      editor.focus();
-    } else {
-      cell.setFormula("=" + pending.reference);
-    }
+    const inserted = insertReference.current(pending.reference);
+    if (!inserted) cell.setFormula("=" + pending.reference);
     const message =
-      (editor && text.startsWith("=") ? "Inserted reference in " : "Linked result to ") +
-      cell.getA1Notation();
+      (inserted ? "Inserted reference in " : "Linked result to ") + cell.getA1Notation();
     setStatus(message);
     toast.success(message, { id: "spreadsheet-copy", duration: 1500 });
     setPending(null);

@@ -19,11 +19,13 @@ export function resultReference(
     '"' + aspect + '"',
     index + 1,
   ];
-  if (setupId !== undefined) args.push(setupId);
+  const { activeId, setupManagers } = useCalcStore.getState();
+  const id = setupId ?? activeId;
+  // Keep the primary setup portable across sessions, which generate fresh IDs.
+  if (id !== setupManagers[0]?.ID) args.push(id);
   return "GIRESULT(" + args.join(",") + ")";
 }
 
-// Single-setup references follow the active setup. Comparison columns pin their setup.
 export function readResult(
   group: unknown,
   key: unknown,
@@ -31,8 +33,8 @@ export function readResult(
   hit: unknown,
   setupId?: unknown,
 ) {
-  const { activeId, setupsById } = useCalcStore.getState();
-  const setup = setupsById[typeof setupId === "number" ? setupId : activeId];
+  const { setupManagers, setupsById } = useCalcStore.getState();
+  const setup = setupsById[typeof setupId === "number" ? setupId : setupManagers[0]?.ID];
   if (
     !setup ||
     typeof group !== "string" ||

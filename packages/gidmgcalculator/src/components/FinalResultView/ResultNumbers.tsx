@@ -24,7 +24,7 @@ export function ResultNumbers({ values, ...source }: { values: number[] } & Resu
       <button
         type="button"
         title="Link to selected spreadsheet cell"
-        className="cursor-pointer rounded px-0.5 underline decoration-dotted underline-offset-4 hover:bg-muted hover:decoration-solid"
+        className="cursor-pointer rounded px-0.5 underline-offset-4 hover:bg-muted hover:underline focus-visible:underline"
         onPointerDown={(event) => {
           event.preventDefault();
           event.stopPropagation();

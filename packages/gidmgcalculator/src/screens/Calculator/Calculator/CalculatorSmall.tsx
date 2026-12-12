@@ -1,3 +1,4 @@
+import { CalculatorTabs } from "./CalculatorTabs";
 import { ResultTransferProvider } from "@/components/FinalResultView/ResultNumbers";
 import { useState } from "react";
 
@@ -55,12 +56,35 @@ export function CalculatorSmall() {
 
   return (
     <ResultTransferProvider>
-      {isTabLayout ? (
-        <div className="h-full flex flex-col border-t border-border [&_[data-slot=tabs-trigger]]:px-0.5 [&_[data-slot=tabs-trigger]]:text-xs">
-          <div className="grow overflow-hidden relative">
+      <div className="flex h-full min-h-0 flex-col">
+        <div className="min-h-0 flex-1">
+          {isTabLayout ? (
+            <div className="h-full flex flex-col border-t border-border [&_[data-slot=tabs-trigger]]:px-0.5 [&_[data-slot=tabs-trigger]]:text-xs">
+              <div className="grow overflow-hidden relative">
+                <div
+                  className="h-full flex absolute inset-0"
+                  style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+                >
+                  <OverviewCard touched={touched} />
+                  <ModifiersCard touched={touched} />
+                  <SetupCard touched={touched} />
+                  <ResultsCard touched={touched} />
+                  <SpreadsheetCard touched={touched} />
+                </div>
+              </div>
+
+              {touched && (
+                <BottomNavSmall
+                  value={activePanel}
+                  options={panelOptions}
+                  onSelect={(option) => handleSelectPanel(option.value)}
+                />
+              )}
+            </div>
+          ) : (
             <div
-              className="h-full flex absolute inset-0"
-              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+              id={TOUR_STEP_ID.scrollCalculator}
+              className="h-full flex hide-scrollbar border-t border-border relative snap-x snap-mandatory"
             >
               <OverviewCard touched={touched} />
               <ModifiersCard touched={touched} />
@@ -68,29 +92,10 @@ export function CalculatorSmall() {
               <ResultsCard touched={touched} />
               <SpreadsheetCard touched={touched} />
             </div>
-          </div>
-
-          {touched && (
-            <BottomNavSmall
-              value={activePanel}
-              options={panelOptions}
-              onSelect={(option) => handleSelectPanel(option.value)}
-            />
           )}
         </div>
-      ) : (
-        <div
-          id={TOUR_STEP_ID.scrollCalculator}
-          className="h-full flex hide-scrollbar border-t border-border relative snap-x snap-mandatory"
-        >
-          <OverviewCard touched={touched} />
-          <ModifiersCard touched={touched} />
-          <SetupCard touched={touched} />
-          <ResultsCard touched={touched} />
-          <SpreadsheetCard touched={touched} />
-        </div>
-      )}
-
+        <CalculatorTabs />
+      </div>
       <TargetConfig />
       <SetupURLImporter />
     </ResultTransferProvider>
