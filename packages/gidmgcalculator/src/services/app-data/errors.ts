@@ -6,8 +6,4 @@ export type AppDataServiceErrorData = {
 
 export class AppDataServiceError extends ServiceError<AppDataServiceErrorData> {
   name = "AppDataServiceError";
-
-  data = {
-    cooldown: 60,
-  };
 }
