@@ -113,3 +113,7 @@ To use PostgreSQL for development, set `DATABASE_URL`, `BETTER_AUTH_SECRET` and 
 Sign in from the account dialog. Guest saves remain separate. **Merge local saves** imports this browser's guest database into the current account. Existing cloud characters, workspace, spreadsheet and preferences take priority. Distinct inventory items and setups are kept with their references updated. Save browser preferences before merging, since applying a cloud save reloads the page.
 
 Signed-in edits sync after 10 seconds without input or edits in a single upload containing the workbook, workspace, inventory and preferences with an 8 MiB request limit. Leave browser database saving enabled. Reopen the calculator to fetch another device's changes. If revisions conflict, use Settings → Sync & recovery to combine changes, use the cloud copy, or explicitly replace it. The server retains one backup from before the latest manual write, or the first prior autosave until a manual write occurs. Sign-out switches to guest storage. Account caches remain in the browser for later use.
+
+## Beta kit reviews
+
+From this package, run `npm run beta:check` to check beta IDs, revisions and explicit 15-level talent tables. Use `npm run beta:check -- Danica HEAD` to compare one working-tree character with a committed baseline by local code. Array comparisons are positional. Review reordered hits manually. The check reads local data and never imports or writes a catalog. Run `npm run unit-test -- --runInBand` to verify mechanics separately.

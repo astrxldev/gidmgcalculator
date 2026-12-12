@@ -12,6 +12,7 @@
     "e2e-test": "npx playwright test",
     "unit-test": "jest",
     "start": "next start -p 4201",
+    "beta:check": "node scripts/check-beta.mjs",
     "data:import": "node scripts/import-data.mjs",
     "images:sync": "node scripts/sync-images.mjs",
     "enka:assets": "node scripts/update-enka-assets.mjs",
