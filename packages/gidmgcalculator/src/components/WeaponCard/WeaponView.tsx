@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { useMemo } from "react";
 import { Badge, VersatileSelect, clsx, type ClassValue } from "@/components/domain";
 
@@ -108,7 +109,7 @@ export function WeaponView<T extends Weapon>({
 
         {/* right */}
         <div className="ml-2">
-          <div className={`rounded-lg bg-gradient-${rarity} relative`}>
+          <div className={["rounded-lg relative", rarityBackground(rarity)].filter(Boolean).join(" ")}>
             <GenshinImage src={data.icon} imgType="weapon" width={112} height={112} />
             <Badge active={data.beta} className="absolute bottom-0 right-0">
               BETA

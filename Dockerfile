@@ -1,0 +1,24 @@
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/gidmgcalculator/package.json packages/gidmgcalculator/
+COPY packages/ron-utils/package.json packages/ron-utils/
+COPY packages/rond/package.json packages/rond/
+COPY packages/tailwind-theme/package.json packages/tailwind-theme/
+RUN npm ci --foreground-scripts --no-audit --no-fund
+COPY packages/ packages/
+ENV DOCKER_BUILD=1 NEXT_TELEMETRY_DISABLED=1
+RUN npm run gidmgcalculator:build
+
+FROM node:22-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=4201
+COPY --from=build --chown=node:node /app/packages/gidmgcalculator/.next/standalone/ ./
+WORKDIR /app/packages/gidmgcalculator
+COPY --from=build /app/packages/gidmgcalculator/public/ ./public/
+COPY --from=build /app/packages/gidmgcalculator/.next/static/ ./.next/static/
+# Next.js standalone tracing omits Enka's downloaded game data.
+COPY --from=build --chown=node:node /app/node_modules/enka-network-api/cache/ ./.cache/enka/
+USER node
+EXPOSE 4201
+CMD ["node", "server.js"]

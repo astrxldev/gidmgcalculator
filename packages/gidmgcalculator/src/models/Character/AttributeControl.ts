@@ -122,7 +122,7 @@ export class AttributeControl {
     // ===== Ascension stats =====
     {
       const { statBonus } = data;
-      const ascensionStatMult = character.ascension > 2 ? character.ascension - 2 : 0;
+      const ascensionStatMult = data.ascensionSteps?.[character.ascension] ?? Math.max(0, character.ascension - 2);
       const ascensionStatValue = statBonus.value * ascensionStatMult;
 
       this.addBase(statBonus.type, ascensionStatValue, "Character ascension stat");

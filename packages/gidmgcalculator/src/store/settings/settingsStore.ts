@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { storage } from "@/cloud/client";
+import { persist, createJSONStorage } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 import type { AppSettingsState } from "./types";
@@ -11,7 +12,7 @@ import { DEFAULT_TRAVELER } from "@/constants/settings";
 
 const initialState: AppSettingsState = {
   traveler: DEFAULT_TRAVELER,
-  persistUserData: false,
+  persistUserData: true,
   isTabLayout: true,
   separateCharInfo: false,
   keepArtStatsOnSwitch: false,
@@ -33,6 +34,7 @@ export const useSettingsStore = create<AppSettingsState>()(
     immer(() => initialState),
     {
       name: "storage:settings",
+      storage: createJSONStorage(() => storage),
     },
   ),
 );

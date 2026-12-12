@@ -72,46 +72,15 @@ export function getTableKeys(
   return result;
 }
 
-export const DEFAULT_RESULT_ITEM: Record<CalcAspect, string | number> = {
-  base: 0,
-  crit: 0,
-  average: 0,
-};
-
-export const displayResultItem = (item: CalcResultItem): Record<CalcAspect, string | number> => {
-  switch (item.type) {
-    case "attack":
-    case "reaction": {
-      const bases: number[] = [];
-      const crits: number[] = [];
-      const averages: number[] = [];
-
-      for (const result of item.results) {
-        bases.push(Math.round(result.base));
-        crits.push(Math.round(result.crit));
-        averages.push(Math.round(result.average));
-      }
-
-      return {
-        base: bases[0] === 0 ? "-" : bases.join(" + "),
-        crit: crits[0] === 0 ? "-" : crits.join(" + "),
-        average: averages[0] === 0 ? "-" : averages.join(" + "),
-      };
-    }
-    case "healing":
-    case "shield":
-    case "other": {
-      const base = Math.round(item.result) || "-";
-
-      return {
-        base,
-        crit: "-",
-        average: base,
-      };
-    }
-    default:
-      item satisfies never;
-
-      return DEFAULT_RESULT_ITEM;
+export function displayResultItem(item: CalcResultItem): Record<CalcAspect, number[]> {
+  if (item.type === "attack" || item.type === "reaction") {
+    const parts = (aspect: CalcAspect) => {
+      const values = item.results.map((result) => Math.round(result[aspect]));
+      return values[0] ? values : [];
+    };
+    return { base: parts("base"), crit: parts("crit"), average: parts("average") };
   }
-};
+  const value = Math.round(item.result);
+  const base = value ? [value] : [];
+  return { base, crit: [], average: base };
+}

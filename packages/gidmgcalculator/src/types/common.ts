@@ -76,6 +76,7 @@ export type TalentCalcItemBonusId = `id.${number}`;
 
 export type AttackBonusType =
   | "all"
+  | `${StellarReaction}.${AttackElement}`
   | LunarReaction
   | StellarReaction
   | SwirlVariant
@@ -93,6 +94,7 @@ export type CalcItemFactor =
   | number
   | {
       root: number;
+      levels?: number[];
       /** On characters only: When 0 stat not scale off talent level */
       scale?: number;
       /** On weapons only: multiplied by refi. Default 1/3 [root] */

@@ -27,6 +27,8 @@ export type AppCharacter = {
   code: number;
   name: string;
   beta?: boolean;
+  betaVersion?: string;
+  ascensionSteps?: number[];
   GOOD?: string;
   icon: string;
   sideIcon: string;
@@ -109,6 +111,7 @@ export type CalcItemFlatFactor =
   | number
   | {
       root: number;
+      levels?: number[];
       /**
        * Calc default to getTalentDefaultInfo's return.flatFactorScale.
        * When 0 not scale off talent level.

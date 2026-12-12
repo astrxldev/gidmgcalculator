@@ -1,3 +1,4 @@
+import { ResultTransferProvider } from "@/components/FinalResultView/ResultNumbers";
 import { useState } from "react";
 
 import { TOUR_STEP_ID } from "@/constants/ui";
@@ -9,9 +10,15 @@ import { updateUI } from "@Store/ui";
 import { SetupURLImporter } from "../SetupURLImporter";
 import { TargetConfig } from "../TargetConfig";
 import { BottomNavSmall, BottomNavSmallProps } from "./BottomNavSmall";
-import { ModifiersCard, OverviewCard, ResultsCard, SetupCard } from "./CardComponents";
+import {
+  ModifiersCard,
+  OverviewCard,
+  ResultsCard,
+  SetupCard,
+  SpreadsheetCard,
+} from "./CardComponents";
 
-type CalculatorPanelType = "OVERVIEW" | "MODIFIERS" | "SETUP" | "RESULTS";
+type CalculatorPanelType = "OVERVIEW" | "MODIFIERS" | "SETUP" | "RESULTS" | "SPREADSHEET";
 
 export function CalculatorSmall() {
   const touched = useCalcStore((state) => state.setupManagers.length !== 0);
@@ -41,23 +48,25 @@ export function CalculatorSmall() {
       value: "SETUP",
     },
     { label: "Results", value: "RESULTS" },
+    { label: "Sheet", value: "SPREADSHEET" },
   ];
 
   const activeIndex = panelOptions.findIndex((option) => option.value === activePanel) ?? 0;
 
   return (
-    <>
+    <ResultTransferProvider>
       {isTabLayout ? (
-        <div className="h-full flex flex-col border-t border-border">
+        <div className="h-full flex flex-col border-t border-border [&_[data-slot=tabs-trigger]]:px-0.5 [&_[data-slot=tabs-trigger]]:text-xs">
           <div className="grow overflow-hidden relative">
             <div
-              className="h-full overflow-auto flex absolute left-0 top-0"
-              style={{ width: "400%", transform: `translateX(calc(-25% * ${activeIndex}))` }}
+              className="h-full flex absolute inset-0"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
             >
-              <OverviewCard touched={touched} className="w-1/4" />
-              <ModifiersCard touched={touched} className="w-1/4" />
-              <SetupCard touched={touched} className="w-1/4" />
-              <ResultsCard touched={touched} className="w-1/4" />
+              <OverviewCard touched={touched} />
+              <ModifiersCard touched={touched} />
+              <SetupCard touched={touched} />
+              <ResultsCard touched={touched} />
+              <SpreadsheetCard touched={touched} />
             </div>
           </div>
 
@@ -78,11 +87,12 @@ export function CalculatorSmall() {
           <ModifiersCard touched={touched} />
           <SetupCard touched={touched} />
           <ResultsCard touched={touched} />
+          <SpreadsheetCard touched={touched} />
         </div>
       )}
 
       <TargetConfig />
       <SetupURLImporter />
-    </>
+    </ResultTransferProvider>
   );
 }

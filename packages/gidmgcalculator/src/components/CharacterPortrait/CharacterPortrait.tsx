@@ -5,6 +5,8 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getImgSrc } from "@/utils/getImgSrc";
+import { characterRarityBackground } from "@/lib/rarity";
+import { getAppCharacter } from "@/services/app-data";
 import type { ElementType } from "@/types";
 type Props = AriaAttributes & {
   id?: string;
@@ -28,7 +30,7 @@ export function CharacterPortrait({
   ...rest
 }: Props) {
   const image = info ? (
-    <Avatar size="lg">
+    <Avatar size="lg" className={info.code === undefined ? undefined : characterRarityBackground(info.code, getAppCharacter(info.code)?.rarity)}>
       <AvatarImage src={getImgSrc(info.icon)} alt={info.name} />
       <AvatarFallback>{info.name?.slice(0, 2) ?? "?"}</AvatarFallback>
     </Avatar>
@@ -38,7 +40,7 @@ export function CharacterPortrait({
   return recruitable ? (
     <Button
       variant={rest["aria-pressed"] ? "secondary" : "outline"}
-      className={cn("h-auto", className)}
+      className={cn("h-auto p-0", className)}
       aria-label={info?.name ?? "Add character"}
       title={info?.name}
       {...rest}

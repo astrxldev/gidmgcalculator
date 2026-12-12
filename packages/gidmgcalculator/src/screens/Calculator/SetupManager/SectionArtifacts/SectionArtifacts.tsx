@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { useEffect, useState } from "react";
 import { FaToolbox } from "react-icons/fa";
 import { GiAnvil } from "react-icons/gi";
@@ -228,7 +229,7 @@ export function SectionArtifacts() {
             >
               <GenshinImage
                 className={clsx(
-                  `h-full bg-gradient-${piece ? piece.rarity || 5 : 1} cursor-pointer`,
+                  "h-full cursor-pointer", rarityBackground(piece ? piece.rarity || 5 : 1),
                   !piece && "p-2 opacity-80",
                 )}
                 title={piece?.data?.name}

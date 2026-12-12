@@ -7,6 +7,7 @@ export type AppModalType =
   | "INTRO"
   | "GUIDES"
   | "VERSIONS"
+  | "ACCOUNT"
   | "SETTINGS"
   | "UPLOAD"
   | "DOWNLOAD"

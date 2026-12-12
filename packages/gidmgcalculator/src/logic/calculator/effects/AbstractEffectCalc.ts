@@ -254,6 +254,8 @@ export abstract class AbstractEffectCalc<TPerformer extends TeamMember = TeamMem
     const level = this.getTalentLevel(spec);
 
     if ("scale" in spec) {
+      const exact = spec.levels?.[level - 1];
+      if (exact !== undefined) return { multiplier: 0, extra: exact };
       return {
         extra: 0,
         multiplier: Character.getTalentMult(spec.scale, level),

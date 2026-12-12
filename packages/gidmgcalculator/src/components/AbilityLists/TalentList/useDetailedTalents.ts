@@ -65,7 +65,8 @@ function processTalents(
         } = typeof factor === "number" ? { root: factor } : factor;
 
         if (scale && root) {
-          let string = round(root * Character.getTalentMult(scale, level), 2) + "%";
+          const exact = typeof factor === "object" ? factor.levels?.[level - 1] : undefined;
+          let string = round(exact ?? root * Character.getTalentMult(scale, level), 2) + "%";
 
           if (basedOn) {
             string += ` ${translate(basedOn)}`;
@@ -79,7 +80,8 @@ function processTalents(
         const { root, scale = default_.flatFactorScale } =
           typeof flatFactor === "number" ? { root: flatFactor } : flatFactor;
 
-        factorStrings.push(Math.round(root * (scale ? Character.getTalentMult(scale, level) : 1)));
+        const exact = typeof flatFactor === "object" ? flatFactor.levels?.[level - 1] : undefined;
+        factorStrings.push(exact ?? Math.round(root * (scale ? Character.getTalentMult(scale, level) : 1)));
       }
 
       talent.stats.push({

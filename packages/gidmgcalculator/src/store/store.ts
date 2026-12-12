@@ -11,7 +11,12 @@ import {
   REGISTER,
   REHYDRATE,
 } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+import { storage as local } from "@/cloud/client";
+const storage = {
+  getItem: async (key: string) => local.getItem(key),
+  setItem: async (key: string, value: string) => local.setItem(key, value),
+  removeItem: async (key: string) => local.removeItem(key),
+};
 
 import { PERSISTED_DATA_VERSION } from "@/constants/config";
 import { migrates } from "./migration";

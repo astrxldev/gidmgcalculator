@@ -1,0 +1,7 @@
+# docker compose -f compose.local.yml up --build
+name: gaming-tools
+services:
+  gidmgcalculator:
+    build: .
+    ports:
+      - "127.0.0.1:4201:4201"

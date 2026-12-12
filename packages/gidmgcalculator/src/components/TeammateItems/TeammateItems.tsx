@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { Button as UiButton } from "@/components/ui/button";
 import { CloseButton, clsx, cn, VersatileSelect } from "@/components/domain";
 
@@ -35,7 +36,7 @@ export function TeammateItems({
       <div className="flex gap-2">
         <UiButton
           variant="ghost"
-          className={`w-14 h-14 rounded bg-gradient-${weaponData.rarity} shrink-0`}
+          className={["size-14 rounded shrink-0", rarityBackground(weaponData.rarity)].filter(Boolean).join(" ")}
           disabled={!mutable}
           onClick={onClickWeapon}
         >

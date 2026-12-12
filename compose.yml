@@ -1,0 +1,25 @@
+# managedBy: kuber # See https://npmx.dev/@dmgnr/kuber for documentation.
+name: gaming-tools
+services:
+  gidmgcalculator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - gidmgcal.gunshiz.top:3000
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+    env_file:
+      - .env
+    volumes:
+      - postgresql:gidmgcalculator
+    deploy:
+      replicas: 1
+      resources:
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+        limits:
+          cpus: '1'
+          memory: 512M

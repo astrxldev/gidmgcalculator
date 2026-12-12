@@ -120,21 +120,12 @@ export function SectionTeammates() {
             );
           }
 
-          // Must fill the previous slot first
-          if (tmIndex && !teammates[tmIndex - 1]) {
-            return null;
-          }
-
           return (
-            <div
-              key={`empty-${tmIndex}`}
-              className="flex justify-center items-end"
-              style={{ height: "5.25rem" }}
-            >
+            <div key={`empty-${tmIndex}`} className="h-21 flex justify-center pt-3">
               <CharacterPortrait
-                withColorBg
+                className="size-10 rounded-full border-dashed"
                 recruitable
-                onClick={() => handleShowTavern(tmIndex)}
+                onClick={() => handleShowTavern(teammates.length)}
               />
             </div>
           );

@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { useState } from "react";
 import { Badge, Button, PouchSvg, VersatileSelect } from "@/components/domain";
 
@@ -42,7 +43,7 @@ export function SectionWeapon() {
       onDoubleClick={() => console.info(weapon)}
     >
       <div
-        className={`w-20 h-20 shrink-0 relative bg-gradient-${rarity} cursor-pointer rounded-md`}
+        className={["size-20 shrink-0 relative cursor-pointer rounded-md", rarityBackground(rarity)].filter(Boolean).join(" ")}
         onClick={() => setModalType("MAKE_NEW_WEAPON")}
       >
         <GenshinImage src={icon} alt={name} imgType="weapon" />

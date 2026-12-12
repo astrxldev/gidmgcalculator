@@ -1,7 +1,10 @@
+import { account } from "@/cloud/client";
+import { CloudStatus } from "@/cloud/CloudSettings";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
+  CircleUserRoundIcon,
   CalculatorIcon,
   LayersIcon,
   GemIcon,
@@ -74,7 +77,29 @@ export function WorkspaceNav() {
         </nav>
       </SidebarContent>
       <SidebarFooter>
+        <Separator />
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              aria-haspopup="dialog"
+              title={account.name || "Account"}
+              onClick={() => {
+                setOpenMobile(false);
+                updateUI({ appModalType: "ACCOUNT" });
+              }}
+            >
+              <CircleUserRoundIcon />
+              <span className="grid min-w-0">
+                <span className="truncate font-medium">
+                  {account.id ? account.name || "Account" : "Sign in / Register"}
+                </span>
+                <span className="truncate text-xs text-muted-foreground">
+                  <CloudStatus />
+                </span>
+              </span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton onClick={() => updateUI({ appModalType: "SETTINGS" })}>
               <SettingsIcon />
@@ -82,7 +107,6 @@ export function WorkspaceNav() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <p className="text-xs text-muted-foreground">Your builds stay on this device.</p>
       </SidebarFooter>
     </Sidebar>
   );
@@ -93,9 +117,9 @@ export function WorkspaceHeader() {
   const appReady = useUIStore(selectAppReady);
   return (
     <header className="flex shrink-0 items-center justify-between gap-2 border-b px-4 py-3">
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger aria-label="Open navigation" />
-        <h1 className="text-sm font-medium">
+        <h1 className="truncate text-sm font-medium">
           {links.find((link) => link.href === pathname)?.label ?? "Workspace"}
         </h1>
       </div>
@@ -109,6 +133,16 @@ export function WorkspaceHeader() {
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
         </Button>
         <RightSide appReady={appReady} />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden"
+          aria-label="Account"
+          aria-haspopup="dialog"
+          onClick={() => updateUI({ appModalType: "ACCOUNT" })}
+        >
+          <CircleUserRoundIcon />
+        </Button>
       </div>
     </header>
   );

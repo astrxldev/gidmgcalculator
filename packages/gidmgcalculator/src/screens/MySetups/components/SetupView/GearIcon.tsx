@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { Button as UiButton } from "@/components/ui/button";
 import { clsx } from "@/components/domain";
 
@@ -14,7 +15,7 @@ export function GearIcon({ item, disabled, onClick }: GearIconProps) {
     <UiButton
       variant="ghost"
       className={clsx(
-        `w-16 h-16 p-1 rounded flex bg-gradient-${item.rarity}`,
+        "size-16 p-1 rounded flex", rarityBackground(item.rarity),
         onClick && !disabled ? "" : "cursor-default",
       )}
       disabled={disabled}

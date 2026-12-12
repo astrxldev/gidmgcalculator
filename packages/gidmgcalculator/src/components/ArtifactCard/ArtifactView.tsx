@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { Badge, clsx, VersatileSelect } from "@/components/domain";
 
 import type { ArtifactSubStat, AttributeStat } from "@/types";
@@ -61,7 +62,7 @@ export function ArtifactView<T extends Artifact>({
           onChangeLevel={(level) => onEnhance?.(level, artifact)}
         />
 
-        <div className={`bg-gradient-${rarity} relative rounded-lg shrink-0`}>
+        <div className={["relative rounded-lg shrink-0", rarityBackground(rarity)].filter(Boolean).join(" ")}>
           <GenshinImage
             src={artifact.icon}
             alt={name}

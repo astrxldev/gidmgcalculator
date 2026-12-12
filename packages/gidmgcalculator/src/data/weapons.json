@@ -12,8 +12,8 @@
       "scale": "9.6%b"
     },
     "descriptions": [
-      "Gains White Crown's Bequest for 6s after using ES or EB: increases {ATK}#[k] by {28^12%}#[v]\n\t\t\tand {Stellar Glimmer CRIT DMG}#[k] by {28^12^%}#[v].",
-      "Its duration is extended by 3s when the wielder triggers/deals Stellar Glimmer, trigger CD\n\t\t\tis 0.1s, up to 8 times. Additionally, the wielder regenerates {9.5^0.5} Energy when they trigger/deal\n\t\t\tStellar Glimmer, trigger CD is 15s."
+      "Gains White Crown's Bequest for 6s after using ES or EB: increases {ATK}#[k] by {28^12%}#[v]\n\t\t\tand {Stellar Glimmer CRIT DMG}#[k] by {28^12%}#[v].",
+      "Triggering a Stellar Glimmer reaction or dealing Stellar Glimmer reaction DMG extends White Crown's Bequest by 3s, up to once every 0.1s and 8 times per activation. The wielder also regenerates {9.5^0.5} Energy on these triggers, up to once every 18s. Both effects can trigger off-field."
     ],
     "buffs": [
       {
@@ -1938,7 +1938,7 @@
     },
     "descriptions": [
       "Increases {ATK}#[k] by {12^%}#[v].",
-      "When the wielder's Electro attacks hit opponents, increases the active member's\n      {Stellar-Conduct DMG}#[k] by {15^%}#[v] for 15s. During this effect, when the wielder's Electro\n\t\t\tStellar-Conduct attacks hit opponents, the effect is completed, increases the wielder's {ATK}#[k]\n\t\t\tby {12^%}#[v], and increases the active member's {Stellar-Conduct DMG}#[k] by another {15^%}#[v].\n\t\t\tCan trigger off-field."
+      "When the wielder hits an opponent with an Electro attack, the active character gains {15^%}#[v] {Stellar-Conduct DMG}#[k] for 15s. During this time, a hit from the wielder that triggers Stellar-Conduct or deals Stellar-Conduct DMG grants the wielder another {12^%}#[v] {ATK}#[k] and the active character another {15^%}#[v] {Stellar-Conduct DMG}#[k]. Both effects can trigger off-field."
     ],
     "bonuses": [
       {
@@ -1967,10 +1967,7 @@
             "value": 15
           },
           "target": {
-            "module": [
-              "stellarConduct",
-              "stellarSwirl"
-            ],
+            "module": "stellarConduct",
             "path": "pct_"
           }
         }

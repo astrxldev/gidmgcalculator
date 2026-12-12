@@ -8,10 +8,6 @@ export default async function gotoPageAndSkipIntro(page: Page) {
 
   await page.goto("/");
 
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "Close", exact: true })
-    .first()
-    .click();
   await expect(page.getByRole("button", { name: "Select a character", exact: true })).toBeEnabled();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 }

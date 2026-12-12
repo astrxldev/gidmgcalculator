@@ -1,4 +1,4 @@
-import { MenuIcon, HeartIcon, DownloadIcon } from "lucide-react";
+import { MenuIcon, DownloadIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -17,10 +17,6 @@ export function RightSide({ appReady }: { appReady?: boolean }) {
   const router = useRouter();
   return (
     <div className="flex items-center gap-2">
-      <Button variant="outline" onClick={() => updateUI({ appModalType: "DONATE" })}>
-        <HeartIcon data-icon="inline-start" />
-        Donate
-      </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" aria-label="Open actions">

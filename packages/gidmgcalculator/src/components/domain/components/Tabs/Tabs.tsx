@@ -38,7 +38,7 @@ export function Tabs<V extends string | number, T extends TabItem<V> = TabItem<V
       {...rest}
     >
       {prefix}
-      <TabsList className="max-w-full overflow-auto">
+      <TabsList className="h-auto max-w-full flex-wrap">
         {items.map((tab) => (
           <TabsTrigger
             key={tab.value}

@@ -156,7 +156,7 @@ export const createTarget = (codeOrRaw: number | RawTarget = 0, data?: AppMonste
   const code = typeof codeOrRaw === "number" ? codeOrRaw : codeOrRaw.code;
 
   if (code === 0) {
-    const target = Target.default();
+    const target = Target.default(typeof codeOrRaw === "object" ? codeOrRaw.level : undefined);
 
     if (typeof codeOrRaw === "object") {
       target.updateResistances(codeOrRaw.resistances);

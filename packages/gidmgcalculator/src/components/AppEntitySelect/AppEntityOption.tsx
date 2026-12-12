@@ -1,3 +1,4 @@
+import { characterRarityBackground, rarityBackground } from "@/lib/rarity";
 import { memo } from "react";
 import { Badge, clsx } from "@/components/domain";
 
@@ -29,17 +30,21 @@ const AppEntityOptionCore = ({
 
       <div
         className={clsx(
-          "overflow-hidden relative rounded-t-lg",
-          item.rarity && `bg-gradient-${item.rarity}`,
-          item.vision ? "pt-4" : "p-1",
+          "relative aspect-square overflow-hidden rounded-t-lg",
+          item.vision ? characterRarityBackground(item.code, item.rarity) : rarityBackground(item.rarity),
         )}
       >
         <div
           data-viewed={viewed}
-          className="aspect-square transition-opacity duration-400 opacity-0 data-[viewed=true]:opacity-100"
+          className="size-full transition-opacity duration-400 opacity-0 data-[viewed=true]:opacity-100"
         >
           {viewed && (
-            <GenshinImage className={imgCls} src={item.icon} imgType="unknown" fallbackCls="p-4" />
+            <GenshinImage
+              className={clsx("size-full", item.vision ? "object-cover" : "object-contain", imgCls)}
+              src={item.icon}
+              imgType="unknown"
+              fallbackCls="p-4"
+            />
           )}
         </div>
 

@@ -61,8 +61,10 @@ export function makeTalentItemCalc(
       } = typeof factor === "number" ? { root: factor } : factor;
 
       const attribute = performer.getAttr(basedOn);
-      const multiplier = root * Character.getTalentMult(scale, talentLv) + extraMult;
+      const coefficient = (typeof factor === "object" ? factor.levels?.[talentLv - 1] : undefined) ??
+        root * Character.getTalentMult(scale, talentLv);
 
+      const multiplier = coefficient + extraMult;
       values.push((attribute * multiplier) / 100);
 
       factors.push({
@@ -162,7 +164,8 @@ export function makeTalentItemCalc(
       const { root, scale = default_.flatFactorScale } =
         typeof flatFactor === "number" ? { root: flatFactor } : flatFactor;
 
-      const extraBase = root * Character.getTalentMult(scale, talentLv);
+      const extraBase = (typeof flatFactor === "object" ? flatFactor.levels?.[talentLv - 1] : undefined) ??
+        root * Character.getTalentMult(scale, talentLv);
 
       flat += extraBase;
     }

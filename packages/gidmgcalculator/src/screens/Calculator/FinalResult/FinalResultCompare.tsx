@@ -1,3 +1,4 @@
+import { ResultNumbers } from "@/components/FinalResultView/ResultNumbers";
 import { useEffect, useRef, useState } from "react";
 import { FaLongArrowAltUp } from "react-icons/fa";
 import { Select, clsx, useScreenWatcher } from "@/components/domain";
@@ -64,7 +65,8 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
   const parseResultItem = (setupId: number, mainKey: CalcResultKey, subKey: string) => {
     const item = setupsById[setupId].result[mainKey].get(subKey);
     const values: number[] = [];
-    let view = "-";
+    const source = { group: mainKey, keyName: subKey, aspect: focusedAspect, setupId };
+    let view: React.ReactNode = "-";
 
     if (item === undefined) {
       return { values, view };
@@ -85,7 +87,7 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
         }
 
         if (total > 0) {
-          view = displayParts.join(" + ");
+          view = <ResultNumbers {...source} values={displayParts} />;
         }
         break;
       }
@@ -95,7 +97,7 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
         values.push(item.result);
 
         if (item.result > 0 && focusedAspect !== "crit") {
-          view = Math.round(item.result).toString();
+          view = <ResultNumbers {...source} values={[Math.round(item.result)]} />;
         }
         break;
       }

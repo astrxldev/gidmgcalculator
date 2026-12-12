@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import openCalculator from "./utils/go-to-page-and-skip-intro";
 import selectCharacter from "./utils/select-character";
 
-test("desktop displays four panels and keeps the session across routes", async ({ page }) => {
+test("desktop displays five panels and keeps the session across routes", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", message => {
@@ -15,12 +15,17 @@ test("desktop displays four panels and keeps the session across routes", async (
   const inactiveBackground = await navigation.getByRole("link", { name: "My Weapons" }).evaluate(element => getComputedStyle(element).backgroundColor);
   expect(activeBackground).not.toBe(inactiveBackground);
   const panels = page.getByTestId("calculator-panels");
-  await expect(panels.locator(':scope > [data-slot="calculator-card"]')).toHaveCount(4);
+  await expect(panels.locator(':scope > [data-slot="calculator-card"]')).toHaveCount(5);
   expect(
     await panels.evaluate(
       (element) => getComputedStyle(element).gridTemplateColumns.split(" ").length,
     ),
-  ).toBe(4);
+  ).toBe(3);
+  const cards = panels.locator(':scope > [data-slot="calculator-card"]');
+  const results = await cards.nth(3).boundingBox();
+  const sheet = await cards.nth(4).boundingBox();
+  expect(sheet!.y).toBe(results!.y);
+  expect(sheet!.x).toBeGreaterThan(results!.x);
   await selectCharacter(page, "Albedo");
   await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible();
   const image = page.locator('img[src*="api.lunaris.moe"][src*="Albedo"]').first();
@@ -71,6 +76,9 @@ test("mobile navigation and calculator tabs work", async ({ page }) => {
     "data-state",
     "active",
   );
+  await page.getByRole("tab", { name: "Sheet", exact: true }).click();
+  await expect(page.getByText("Spreadsheet", { exact: true })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Import all to new sheet" })).toBeInViewport({ timeout: 30000 });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "My Characters" }).click();
   await expect(page).toHaveURL(/\/characters$/);

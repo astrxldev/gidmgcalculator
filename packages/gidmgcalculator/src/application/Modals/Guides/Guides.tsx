@@ -85,14 +85,10 @@ export function Guides() {
                   - You can save setups from the Calculator and view them in{" "}
                   <HighlightText>My Setups</HighlightText>.
                 </p>
-                <p className="text-destructive">
-                  - Your data saved in the App is just temporary. If you wish it to be available in
-                  your next visit, you need to download your data and then upload it to the App
-                  again.
-                </p>
                 <p>
-                  - Or you can turn on "Auto save my database to browser's local storage" option in{" "}
-                  <FaCog /> Settings.
+                  - Your calculator builds and spreadsheet save automatically in this browser.
+                  Database autosave is on by default. You can change it in <FaCog /> Settings.
+                  Clearing site data removes these local copies.
                 </p>
                 <p>
                   - Open the <FaBars /> menu at the top right corner to{" "}

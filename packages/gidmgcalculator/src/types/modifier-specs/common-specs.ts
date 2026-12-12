@@ -31,6 +31,7 @@ export type TalentLevelIncrementBaseSpec = {
 };
 
 type TalentLevelScaleSpec = TalentLevelIncrementBaseSpec & {
+  levels?: number[];
   /**
    * scaleValue = TALENT_LV_MULTIPLIERS[scale][level].
    */

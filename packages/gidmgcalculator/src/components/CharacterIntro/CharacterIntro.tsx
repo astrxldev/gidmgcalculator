@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { getImgSrc } from "@/utils/getImgSrc";
 import { cn } from "@/lib/utils";
+import { characterRarityBackground } from "@/lib/rarity";
 import type { AppCharacter, RawCharacter, Level } from "@/types";
 import { EnhanceTag } from "../EnhanceTag";
 import { CharacterLevelControl } from "../LevelControl";
@@ -46,7 +47,7 @@ export function CharacterIntro({
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       <div className="flex items-center gap-3">
-        <Avatar size="lg">
+        <Avatar size="lg" className={characterRarityBackground(data.code, data.rarity)}>
           <AvatarImage src={getImgSrc(data.icon)} alt={data.name} />
           <AvatarFallback>{data.name.slice(0, 2)}</AvatarFallback>
         </Avatar>

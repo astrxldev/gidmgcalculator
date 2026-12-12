@@ -13,6 +13,13 @@
 
 @theme {
   /* --color-*: initial; */
+  /* Catalog artwork gradients shared with buzz-sheet; controls use shadcn tokens. */
+  --background-image-rarity-art-1: linear-gradient(90deg, #697177 0%, #899093 100%);
+  --background-image-rarity-art-2: linear-gradient(90deg, #5d8972 0%, #79a77f 100%);
+  --background-image-rarity-art-3: linear-gradient(90deg, #4d7691 0%, #4787a5 100%);
+  --background-image-rarity-art-4: linear-gradient(90deg, #6d6a9c 0%, #967ab3 100%);
+  --background-image-rarity-art-5: linear-gradient(90deg, #a67b34 0%, #b27b2c 100%);
+  --background-image-rarity-art-special: linear-gradient(90deg, #9a424e 0%, #b85d67 100%);
   --color-max: #f43f5e;
   --color-pyro: #ff504a;
   --color-hydro: #2eaaff;
@@ -135,19 +142,80 @@
   }
 }
 
+/* Legacy panels use this utility to enable scrolling on both axes. */
 @utility hide-scrollbar {
-  &::-webkit-scrollbar {
-    display: none; /* Chrome, Safari and Opera */
-  }
-
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
   overflow: auto;
 }
 
 @utility custom-scrollbar {
   overflow: auto;
 }
+
+/* Match the shadcn ScrollArea thumb without replacing native scroll containers. */
+@layer base {
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      background: var(--border) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:vertical {
+      border-left-width: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:horizontal {
+      border-top-width: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--muted-foreground);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+  }
+}
+/* Keep artwork inside compact controls, including icons in a wrapper. */
+button > img, [data-slot="button"] > img,
+button > .ron-image, button > .ron-image > img,
+button > [data-slot="avatar"], button > [data-icon] .ron-image,
+button > [data-icon], button > [data-icon] img {
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+button > [data-icon]:has(img) {
+  display: inline-flex;
+  height: 100%;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+}
+button > .ron-image:has(img), button > [data-slot="avatar"] {
+  aspect-ratio: 1;
+  flex-shrink: 1;
+  object-fit: contain;
+}
+button > .ron-image > img { height: 100%; }
+[data-slot="button"]:has(img) { overflow: hidden; }
+
 @utility button-group {
   display: flex;
   gap: 0.75rem;

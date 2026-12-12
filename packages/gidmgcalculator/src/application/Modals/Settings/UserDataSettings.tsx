@@ -13,7 +13,7 @@ export function UserDataSettings({ initialValues, onChange }: UserDataSettingsPr
       key: "persistUserData",
       label: "Auto save my database to browser's local storage",
       description: [
-        "Your data is available on this browser only and will be lost if the local storage is cleared. Does not work as expected in Incognito mode.",
+        "Keep this enabled for cloud sync. Clearing browser storage removes guest saves and unsynced changes.",
       ],
       type: "CHECK",
       controlProps: {

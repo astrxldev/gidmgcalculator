@@ -1,5 +1,7 @@
+import { applyingCloudSave } from "@/cloud/client";
+import { startWorkspaceAutosave } from "@Store/calculator/autosave";
 import { useSettingsStore } from "@Store/settings";
-import { updateUI } from "@Store/ui";
+import { selectAppReady, updateUI, useUIStore } from "@Store/ui";
 import { useLayoutEffect } from "react";
 
 import { Greeter } from "./Greeter";
@@ -12,13 +14,22 @@ import { TourOperator } from "./TourOperator";
 import { Tracker } from "./Tracker";
 
 export function App() {
+  const ready = useUIStore(selectAppReady);
   useLayoutEffect(() => {
-    updateUI({ appModalType: "INTRO" });
+    if (ready) {
+      if (sessionStorage.getItem("review-cloud")) {
+        sessionStorage.removeItem("review-cloud");
+        updateUI({ appModalType: "ACCOUNT" });
+      }
+      return startWorkspaceAutosave();
+    }
+  }, [ready]);
 
+  useLayoutEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       const { askBeforeUnload } = useSettingsStore.getState();
 
-      if (askBeforeUnload) {
+      if (askBeforeUnload && !applyingCloudSave()) {
         e.preventDefault();
         return (e.returnValue = "Are you sure you want to exit?");
       }

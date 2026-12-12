@@ -1,8 +1,9 @@
+import { ResultNumbers } from "./ResultNumbers";
 import type { CalcResult } from "@/logic/calculator";
 
 import { useTranslation } from "@/hooks";
 import { attackCalcItemSubtitleParts, reactionCalcItemSubtitleParts } from "@/utils/ui.utils";
-import { DEFAULT_RESULT_ITEM, displayResultItem } from "./utils";
+import { displayResultItem } from "./utils";
 
 import { FinalResultLayout, type FinalResultLayoutProps } from "./FinalResultLayout";
 
@@ -57,21 +58,42 @@ export function FinalResultView({ calcResult, ...props }: FinalResultViewProps) 
           }
         }
 
-        const values = result ? displayResultItem(result) : DEFAULT_RESULT_ITEM;
+        const values = result ? displayResultItem(result) : null;
 
         return {
           title,
           cells: [
             {
-              value: values.base,
+              value: values && (
+                <ResultNumbers
+                  group={mainKey}
+                  keyName={subKey}
+                  aspect="base"
+                  values={values.base}
+                />
+              ),
               className: "text-right",
             },
             {
-              value: values.crit,
+              value: values && (
+                <ResultNumbers
+                  group={mainKey}
+                  keyName={subKey}
+                  aspect="crit"
+                  values={values.crit}
+                />
+              ),
               className: "text-right",
             },
             {
-              value: values.average,
+              value: values && (
+                <ResultNumbers
+                  group={mainKey}
+                  keyName={subKey}
+                  aspect="average"
+                  values={values.average}
+                />
+              ),
               className: "text-right text-primary",
             },
           ],

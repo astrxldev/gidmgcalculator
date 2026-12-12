@@ -6,5 +6,11 @@ type SectionProps = React.ComponentProps<"div"> & {
 };
 
 export function Section({ className, children, ...rest }: SectionProps) {
-  return <Card size="sm"><CardContent className={cn("relative", className)} {...rest}>{children}</CardContent></Card>;
+  return (
+    <Card size="sm" className="shrink-0">
+      <CardContent className={cn("relative", className)} {...rest}>
+        {children}
+      </CardContent>
+    </Card>
+  );
 }

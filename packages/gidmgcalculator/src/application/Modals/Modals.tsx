@@ -1,3 +1,4 @@
+import { AccountDialog } from "@/cloud/CloudSettings";
 import { Modal } from "@/components/domain";
 
 import { updateUI, useUIStore } from "@Store/ui";
@@ -51,6 +52,7 @@ export function Modals() {
         />
       </Modal.Core>
 
+      <AccountDialog open={appModalType === "ACCOUNT"} onClose={closeModal} />
       <SettingsModal active={appModalType === "SETTINGS"} onClose={closeModal} />
 
       <Modal

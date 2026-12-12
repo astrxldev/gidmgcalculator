@@ -1,3 +1,4 @@
+import { rarityBackground } from "@/lib/rarity";
 import { clsx } from "@/components/domain";
 
 import { getAppCharacter } from "@/services/app-data";
@@ -78,7 +79,7 @@ export function ItemThumbnail(props: ItemThumbProps) {
       <div
         className={clsx(
           "aspect-square overflow-hidden",
-          item.rarity && `bg-gradient-${item.rarity}`,
+          rarityBackground(item.rarity),
           !compact && "rounded rounded-br-2xl ",
         )}
       >

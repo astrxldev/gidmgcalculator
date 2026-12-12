@@ -1672,261 +1672,402 @@
       "NA": [
         {
           "name": "1-Hit DMG",
-          "factor": 39.62
+          "factor": {
+            "root": 39.62,
+            "levels": [39.62, 42.84, 46.07, 50.68, 53.9, 57.59, 62.65, 67.72, 72.79, 78.32, 83.85, 89.37, 94.9, 100.43, 105.96]
+          }
         },
         {
           "name": "2-Hit DMG",
-          "factor": 40.29
+          "factor": {
+            "root": 40.29,
+            "levels": [40.29, 43.57, 46.85, 51.54, 54.82, 58.57, 63.72, 68.87, 74.03, 79.65, 85.27, 90.89, 96.52, 102.14, 107.76]
+          }
         },
         {
           "name": "3-Hit DMG (1/2)",
-          "factor": 25.25
+          "factor": {
+            "root": 25.25,
+            "levels": [25.25, 27.3, 29.36, 32.29, 34.35, 36.7, 39.93, 43.15, 46.38, 49.91, 53.43, 56.95, 60.48, 64, 67.52]
+          }
         },
         {
           "name": "4-Hit DMG (1/3)",
-          "factor": 18.32
+          "factor": {
+            "root": 18.32,
+            "levels": [18.32, 19.81, 21.3, 23.43, 24.92, 26.63, 28.97, 31.31, 33.65, 36.21, 38.77, 41.32, 43.88, 46.43, 48.99]
+          }
         },
         {
           "name": "5-Hit DMG",
-          "factor": 65.71
+          "factor": {
+            "root": 65.71,
+            "levels": [65.71, 71.06, 76.41, 84.05, 89.4, 95.51, 103.92, 112.32, 120.73, 129.9, 139.07, 148.24, 157.41, 166.58, 175.75]
+          }
         }
       ],
       "CA": [
         {
           "name": "Aimed Shot",
-          "factor": 43.86
+          "factor": {
+            "root": 43.86,
+            "levels": [43.86, 47.43, 51, 56.1, 59.67, 63.75, 69.36, 74.97, 80.58, 86.7, 92.82, 98.94, 105.06, 111.18, 117.3]
+          }
         },
         {
           "name": "Fully-charged Aimed Shot",
           "subAttPatt": "FCA",
           "factor": {
             "root": 124,
-            "scale": 2
+            "levels": [124, 133.3, 142.6, 155, 164.3, 173.6, 186, 198.4, 210.8, 223.2, 235.6, 248, 263.5, 279, 294.5]
           }
         }
       ],
       "PA": [
         {
           "name": "Plunge DMG",
-          "factor": 56.829
+          "factor": {
+            "root": 56.83,
+            "levels": [56.83, 61.45, 66.08, 72.69, 77.31, 82.6, 89.87, 97.14, 104.41, 112.34, 120.27, 128.2, 136.12, 144.05, 151.98]
+          }
         },
         {
           "name": "Low Plunge",
-          "factor": 113.633
+          "factor": {
+            "root": 113.63,
+            "levels": [113.63, 122.88, 132.13, 145.35, 154.59, 165.16, 179.7, 194.23, 208.77, 224.62, 240.48, 256.34, 272.19, 288.05, 303.9]
+          }
         },
         {
           "name": "High Plunge",
-          "factor": 141.934
+          "factor": {
+            "root": 141.93,
+            "levels": [141.93, 153.49, 165.04, 181.54, 193.1, 206.3, 224.45, 242.61, 260.76, 280.57, 300.37, 320.18, 339.98, 359.79, 379.59]
+          }
         }
       ],
       "ES": [
         {
           "name": "Tap DMG",
-          "factor": 118.2,
+          "factor": {
+            "root": 118.2,
+            "levels": [118.2, 127.07, 135.93, 147.75, 156.61, 165.48, 177.3, 189.12, 200.94, 212.76, 224.58, 236.4, 251.17, 265.95, 280.73]
+          },
           "attPatt": "ES"
         },
         {
           "name": "Hold DMG",
-          "factor": 157.6,
+          "factor": {
+            "root": 157.6,
+            "levels": [157.6, 169.42, 181.24, 197, 208.82, 220.64, 236.4, 252.16, 267.92, 283.68, 299.44, 315.2, 334.9, 354.6, 374.3]
+          },
           "attPatt": "ES"
         },
         {
           "name": "Palestar Crown DMG (1/2)",
-          "factor": 64,
+          "factor": {
+            "root": 64,
+            "levels": [64, 68.8, 73.6, 80, 84.8, 89.6, 96, 102.4, 108.8, 115.2, 121.6, 128, 136, 144, 152]
+          },
           "attPatt": "ES"
         },
         {
           "name": "Palestar Crown SC",
-          "factor": 33.6,
+          "factor": {
+            "root": 33.6,
+            "levels": [33.6, 36.12, 38.64, 42, 44.52, 47.04, 50.4, 53.76, 57.12, 60.48, 63.84, 67.2, 71.4, 75.6, 79.8]
+          },
           "attPatt": "ES",
           "reaction": "stellarConduct"
         },
         {
           "name": "Palestar Crown SS",
-          "factor": 50.4,
+          "factor": {
+            "root": 50.4,
+            "levels": [50.4, 54.18, 57.96, 63, 66.78, 70.56, 75.6, 80.64, 85.68, 90.72, 95.76, 100.8, 107.1, 113.4, 119.7]
+          },
           "attPatt": "ES",
           "reaction": "stellarSwirl"
         },
         {
           "name": "1-Hit",
-          "factor": 62.7
+          "factor": {
+            "root": 62.7,
+            "levels": [62.7, 67.4, 72.1, 78.37, 83.08, 87.78, 94.05, 100.32, 106.59, 112.86, 119.13, 125.4, 133.23, 141.07, 148.91]
+          }
         },
         {
           "name": "2-Hit (1/2)",
-          "factor": 32.85
+          "factor": {
+            "root": 32.85,
+            "levels": [32.85, 35.31, 37.78, 41.06, 43.52, 45.99, 49.27, 52.56, 55.84, 59.13, 62.41, 65.7, 69.8, 73.91, 78.02]
+          }
         },
         {
           "name": "3-Hit",
-          "factor": 79.75
+          "factor": {
+            "root": 79.75,
+            "levels": [79.75, 85.73, 91.71, 99.69, 105.67, 111.65, 119.62, 127.6, 135.57, 143.55, 151.52, 159.5, 169.47, 179.44, 189.41]
+          }
         },
         {
           "name": "4-Hit (1/3)",
-          "factor": 29.42
+          "factor": {
+            "root": 29.42,
+            "levels": [29.42, 31.62, 33.83, 36.77, 38.98, 41.18, 44.13, 47.07, 50.01, 52.95, 55.89, 58.84, 62.51, 66.19, 69.87]
+          }
         },
         {
           "name": "5-Hit (1/3)",
-          "factor": 35.43
+          "factor": {
+            "root": 35.43,
+            "levels": [35.43, 38.09, 40.75, 44.29, 46.95, 49.61, 53.15, 56.69, 60.24, 63.78, 67.32, 70.87, 75.29, 79.72, 84.15]
+          }
         },
         {
           "id": "id.1",
           "name": "1-Hit SC",
-          "factor": 43.3,
+          "factor": {
+            "root": 43.34,
+            "levels": [43.34, 46.59, 49.84, 54.17, 57.42, 60.67, 65, 69.34, 73.67, 78.01, 82.34, 86.67, 92.09, 97.51, 102.92]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "2-Hit SC",
-          "factor": 45.4,
+          "factor": {
+            "root": 45.41,
+            "levels": [45.41, 48.82, 52.22, 56.76, 60.17, 63.57, 68.11, 72.65, 77.2, 81.74, 86.28, 90.82, 96.49, 102.17, 107.85]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "3-Hit SC",
-          "factor": 55.1,
+          "factor": {
+            "root": 55.12,
+            "levels": [55.12, 59.26, 63.39, 68.9, 73.04, 77.17, 82.68, 88.2, 93.71, 99.22, 104.73, 110.24, 117.13, 124.02, 130.91]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "4-Hit SC",
-          "factor": 63,
+          "factor": {
+            "root": 63,
+            "levels": [63, 67.73, 72.45, 78.75, 83.48, 88.2, 94.5, 100.8, 107.1, 113.4, 119.7, 126, 133.88, 141.75, 149.63]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "5-Hit SC",
-          "factor": 76.9,
+          "factor": {
+            "root": 76.87,
+            "levels": [76.87, 82.64, 88.4, 96.09, 101.85, 107.62, 115.31, 122.99, 130.68, 138.37, 146.05, 153.74, 163.35, 172.96, 182.57]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "1-Hit SS",
-          "factor": 65,
+          "factor": {
+            "root": 65,
+            "levels": [65, 69.88, 74.75, 81.26, 86.13, 91.01, 97.51, 104.01, 110.51, 117.01, 123.51, 130.01, 138.13, 146.26, 154.39]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "2-Hit SS",
-          "factor": 68.1,
+          "factor": {
+            "root": 68.11,
+            "levels": [68.11, 73.22, 78.33, 85.14, 90.25, 95.36, 102.17, 108.98, 115.79, 122.61, 129.42, 136.23, 144.74, 153.26, 161.77]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "3-Hit SS",
-          "factor": 82.7,
+          "factor": {
+            "root": 82.68,
+            "levels": [82.68, 88.88, 95.09, 103.35, 109.55, 115.76, 124.02, 132.29, 140.56, 148.83, 157.1, 165.37, 175.7, 186.04, 196.37]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "4-Hit SS",
-          "factor": 94.5,
+          "factor": {
+            "root": 94.5,
+            "levels": [94.5, 101.59, 108.68, 118.13, 125.22, 132.3, 141.75, 151.21, 160.66, 170.11, 179.56, 189.01, 200.82, 212.63, 224.45]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "5-Hit SS",
-          "factor": 115.3,
+          "factor": {
+            "root": 115.31,
+            "levels": [115.31, 123.95, 132.6, 144.13, 152.78, 161.43, 172.96, 184.49, 196.02, 207.55, 219.08, 230.61, 245.03, 259.44, 273.85]
+          },
           "reaction": "stellarSwirl"
         }
       ],
       "EB": [
         {
           "name": "To the New World DMG",
-          "factor": 200.4
+          "factor": {
+            "root": 200.4,
+            "levels": [200.4, 215.43, 230.46, 250.5, 265.53, 280.56, 300.6, 320.64, 340.68, 360.72, 380.76, 400.8, 425.85, 450.9, 475.95]
+          }
         },
         {
           "name": "Palestar Crown Extra SC",
-          "factor": 11.2,
+          "factor": {
+            "root": 11.2,
+            "levels": [11.2, 12.04, 12.88, 14, 14.84, 15.68, 16.8, 17.92, 19.04, 20.16, 21.28, 22.4, 23.8, 25.2, 26.6]
+          },
           "reaction": "stellarConduct"
         },
         {
           "name": "Palestar Crown Extra SS",
-          "factor": 16.8,
+          "factor": {
+            "root": 16.8,
+            "levels": [16.8, 18.06, 19.32, 21, 22.26, 23.52, 25.2, 26.88, 28.56, 30.24, 31.92, 33.6, 35.7, 37.8, 39.9]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "name": "Triumph SC",
-          "factor": 222.67,
+          "factor": {
+            "root": 222.67,
+            "levels": [222.67, 239.37, 256.07, 278.33, 295.03, 311.73, 334, 356.27, 378.53, 400.8, 423.07, 445.33, 473.17, 501, 528.83]
+          },
           "reaction": "stellarConduct"
         },
         {
           "name": "Triumph SS",
-          "factor": 334,
+          "factor": {
+            "root": 334,
+            "levels": [334, 359.05, 384.1, 417.5, 442.55, 467.6, 501, 534.4, 567.8, 601.2, 634.6, 668, 709.75, 751.5, 793.25]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "name": "Triumph SC (C6)",
-          "factor": 445.34,
+          "factor": {
+            "root": 445.34,
+            "levels": [445.34, 478.74, 512.14, 556.66, 590.06, 623.46, 668, 712.54, 757.06, 801.6, 846.14, 890.66, 946.34, 1002, 1057.66]
+          },
           "reaction": "stellarConduct"
         },
         {
           "name": "Triumph SS (C6)",
-          "factor": 668,
+          "factor": {
+            "root": 668,
+            "levels": [668, 718.1, 768.2, 835, 885.1, 935.2, 1002, 1068.8, 1135.6, 1202.4, 1269.2, 1336, 1419.5, 1503, 1586.5]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "The Evernight Yields to Dawn SC",
-          "factor": 311.73,
+          "factor": {
+            "root": 311.73,
+            "levels": [311.73, 335.11, 358.49, 389.67, 413.05, 436.43, 467.6, 498.77, 529.95, 561.12, 592.29, 623.47, 662.43, 701.4, 740.37]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "The Evernight Yields to Dawn SS",
-          "factor": 467.6,
+          "factor": {
+            "root": 467.6,
+            "levels": [467.6, 502.67, 537.74, 584.5, 619.57, 654.64, 701.4, 748.16, 794.92, 841.68, 888.44, 935.2, 993.65, 1052.1, 1110.55]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "Doom 1-Hit (1/5)",
-          "factor": 26.72,
+          "factor": {
+            "root": 26.72,
+            "levels": [26.72, 28.72, 30.73, 33.4, 35.4, 37.41, 40.08, 42.75, 45.42, 48.1, 50.77, 53.44, 56.78, 60.12, 63.46]
+          },
           "attPatt": "ES"
         },
         {
           "id": "id.1",
           "name": "Doom 1-Hit SC",
-          "factor": 66.8,
+          "factor": {
+            "root": 66.8,
+            "levels": [66.8, 71.81, 76.82, 83.5, 88.51, 93.52, 100.2, 106.88, 113.56, 120.24, 126.92, 133.6, 141.95, 150.3, 158.65]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "Doom 2-Hit SC",
-          "factor": 111.3,
+          "factor": {
+            "root": 111.33,
+            "levels": [111.33, 119.68, 128.03, 139.17, 147.52, 155.87, 167, 178.13, 189.27, 200.4, 211.53, 222.67, 236.58, 250.5, 264.42]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "Doom 3-Hit SC",
-          "factor": 155.9,
+          "factor": {
+            "root": 155.87,
+            "levels": [155.87, 167.56, 179.25, 194.83, 206.52, 218.21, 233.8, 249.39, 264.97, 280.56, 296.15, 311.73, 331.22, 350.7, 370.18]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "Doom 3-Hit SC (C6)",
-          "factor": 389.75,
+          "factor": {
+            "root": 389.675,
+            "levels": [389.675, 418.9, 448.125, 487.075, 516.3, 545.525, 584.5, 623.475, 662.425, 701.4, 740.375, 779.325, 828.05, 876.75, 925.45]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "Doom 1-Hit SS",
-          "factor": 100.2,
+          "factor": {
+            "root": 100.2,
+            "levels": [100.2, 107.71, 115.23, 125.25, 132.76, 140.28, 150.3, 160.32, 170.34, 180.36, 190.38, 200.4, 212.93, 225.45, 237.98]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "Doom 2-Hit SS",
-          "factor": 167,
+          "factor": {
+            "root": 167,
+            "levels": [167, 179.53, 192.05, 208.75, 221.27, 233.8, 250.5, 267.2, 283.9, 300.6, 317.3, 334, 354.87, 375.75, 396.62]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "Doom 3-Hit SS",
-          "factor": 233.8,
+          "factor": {
+            "root": 233.8,
+            "levels": [233.8, 251.34, 268.87, 292.25, 309.79, 327.32, 350.7, 374.08, 397.46, 420.84, 444.22, 467.6, 496.82, 526.05, 555.28]
+          },
           "reaction": "stellarSwirl"
         },
         {
           "id": "id.1",
           "name": "Doom 3-Hit SS (C6)",
-          "factor": 584.5,
+          "factor": {
+            "root": 584.5,
+            "levels": [584.5, 628.35, 672.175, 730.625, 774.475, 818.3, 876.75, 935.2, 993.65, 1052.1, 1110.55, 1169, 1242.05, 1315.125, 1388.2]
+          },
           "reaction": "stellarConduct"
         }
       ]
@@ -2096,9 +2237,9 @@
         "src": "Constellation 2",
         "affect": "SELF",
         "grantedAt": "C2",
-        "description": "Under Honor Blessing [~ES], after Anastasya use ES, increases {DMG}#[k] of her\n\t\t\tNA, The Evernight Yields to Dawn [EB], and Palestar Edict: Doom to {1.3}#[v] times for 15s.",
+        "description": "Under Honor Blessing [~ES], after Anastasya use ES, increases {DMG}#[k] of her\n\t\t\tNA, The Evernight Yields to Dawn [EB], and Palestar Edict: Doom to {1.25}#[v] times for 15s.",
         "effects": {
-          "value": 30,
+          "value": 25,
           "target": {
             "module": [
               "NA",
@@ -2197,7 +2338,9 @@
       {
         "name": "Look Up, a Dawn Unstained Shall Rise"
       }
-    ]
+    ],
+    "betaVersion": "7.2.54",
+    "ascensionSteps": [0, 0, 1, 2, 2, 3, 4]
   },
   {
     "code": 1,
@@ -8027,16 +8170,16 @@
     },
     "statBases": {
       "hp": {
-        "level": 1015.504,
-        "ascension": 4167.512
+        "level": 1015.285,
+        "ascension": 4169.319
       },
       "atk": {
-        "level": 25.471,
-        "ascension": 114.412
+        "level": 26.251,
+        "ascension": 107.833
       },
       "def": {
-        "level": 59.801,
-        "ascension": 253.402
+        "level": 60.429,
+        "ascension": 248.171
       }
     },
     "statBonus": {
@@ -8047,115 +8190,190 @@
       "NA": [
         {
           "name": "1-Hit",
-          "factor": 63.5
+          "factor": {
+            "root": 63.5,
+            "levels": [63.5, 68.67, 73.84, 81.22, 86.39, 92.3, 100.42, 108.54, 116.66, 125.52, 134.39, 143.25, 152.11, 160.97, 169.83]
+          }
         },
         {
           "name": "2-Hit",
-          "factor": 58.1
+          "factor": {
+            "root": 58.09,
+            "levels": [58.09, 62.82, 67.55, 74.3, 79.03, 84.43, 91.86, 99.29, 106.72, 114.83, 122.93, 131.04, 139.14, 147.25, 155.36]
+          }
         },
         {
           "name": "3-Hit (1/2)",
-          "factor": 37.9
+          "factor": {
+            "root": 37.88,
+            "levels": [37.88, 40.97, 44.05, 48.45, 51.54, 55.06, 59.91, 64.75, 69.6, 74.88, 80.17, 85.45, 90.74, 96.03, 101.31]
+          }
         },
         {
           "name": "4-Hit",
-          "factor": 92.8
+          "factor": {
+            "root": 92.83,
+            "levels": [92.83, 100.39, 107.94, 118.74, 126.29, 134.93, 146.8, 158.67, 170.55, 183.5, 196.45, 209.41, 222.36, 235.31, 248.26]
+          }
         }
       ],
       "CA": [
         {
           "name": "Charged Attack Cyclic",
-          "factor": 62.5
+          "factor": {
+            "root": 62.52,
+            "levels": [62.52, 67.61, 72.7, 79.97, 85.06, 90.87, 98.87, 106.87, 114.87, 123.59, 132.31, 141.04, 149.76, 158.49, 167.21]
+          }
         },
         {
           "name": "Charged Attack Final",
-          "factor": 113
+          "factor": {
+            "root": 113.09,
+            "levels": [113.09, 122.29, 131.5, 144.65, 153.86, 164.37, 178.84, 193.31, 207.77, 223.55, 239.33, 255.11, 270.89, 286.67, 302.45]
+          }
         }
       ],
       "PA": [
         {
           "name": "Plunge DMG",
-          "factor": 74.59
+          "factor": {
+            "root": 74.59,
+            "levels": [74.59, 80.66, 86.73, 95.4, 101.47, 108.41, 117.95, 127.49, 137.03, 147.44, 157.85, 168.26, 178.66, 189.07, 199.48]
+          }
         },
         {
           "name": "Low Plunge",
-          "factor": 149.14
+          "factor": {
+            "root": 149.14,
+            "levels": [149.14, 161.28, 173.42, 190.77, 202.91, 216.78, 235.86, 254.93, 274.01, 294.82, 315.63, 336.44, 357.25, 378.06, 398.87]
+          }
         },
         {
           "name": "High Plunge",
-          "factor": 186.29
+          "factor": {
+            "root": 186.29,
+            "levels": [186.29, 201.45, 216.62, 238.28, 253.44, 270.77, 294.6, 318.42, 342.25, 368.25, 394.24, 420.23, 446.23, 472.22, 498.21]
+          }
         }
       ],
       "ES": [
         {
           "name": "Skill DMG",
-          "factor": 42.8
+          "factor": {
+            "root": 42.75,
+            "levels": [42.75, 45.96, 49.16, 53.44, 56.65, 59.85, 64.13, 68.4, 72.68, 76.95, 81.23, 85.5, 90.85, 96.19, 101.54]
+          }
         },
         {
           "name": "Will to Protect",
-          "factor": 67.8,
+          "factor": {
+            "root": 67.84,
+            "levels": [67.84, 72.93, 78.02, 84.8, 89.89, 94.98, 101.76, 108.54, 115.33, 122.11, 128.9, 135.68, 144.16, 152.64, 161.12]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "Will to Purge",
-          "factor": 79.8,
+          "factor": {
+            "root": 79.81,
+            "levels": [79.81, 85.79, 91.78, 99.76, 105.75, 111.73, 119.71, 127.69, 135.67, 143.65, 151.64, 159.62, 169.59, 179.57, 189.54]
+          },
           "reaction": "stellarConduct"
         },
         {
           "id": "id.1",
           "name": "Special Will to Purge (C2)",
-          "factor": 119.69999999999999,
+          "factor": {
+            "root": 119.715,
+            "levels": [119.715, 128.685, 137.67, 149.64, 158.625, 167.595, 179.565, 191.535, 203.505, 215.475, 227.46, 239.43, 254.385, 269.355, 284.31]
+          },
           "reaction": "stellarConduct"
         },
         {
           "name": "Anchor Coordinated DMG",
-          "factor": 38.1
+          "factor": {
+            "root": 38.08,
+            "levels": [38.08, 40.94, 43.79, 47.6, 50.46, 53.31, 57.12, 60.93, 64.74, 68.54, 72.35, 76.16, 80.92, 85.68, 90.44]
+          }
         },
         {
           "type": "shield",
           "name": "Shield Absorption",
-          "factor": 233.5,
-          "flatFactor": 1463.7
+          "factor": {
+            "root": 233.47,
+            "levels": [233.47, 250.98, 268.49, 291.84, 309.35, 326.86, 350.21, 373.56, 396.9, 420.25, 443.6, 466.94, 496.13, 525.31, 554.5]
+          },
+          "flatFactor": {
+            "root": 1463.71,
+            "levels": [1463.71, 1610.11, 1768.7, 1939.49, 2122.48, 2317.67, 2525.05, 2744.64, 2976.43, 3220.41, 3476.6, 3744.98, 4025.57, 4318.35, 4623.33]
+          }
         },
         {
           "name": "Anchor 1-Hit",
-          "factor": 73.7
+          "factor": {
+            "root": 73.67,
+            "levels": [73.67, 79.2, 84.72, 92.09, 97.62, 103.14, 110.51, 117.88, 125.24, 132.61, 139.98, 147.34, 156.55, 165.76, 174.97]
+          }
         },
         {
           "name": "Anchor 2-Hit",
-          "factor": 67.4
+          "factor": {
+            "root": 67.39,
+            "levels": [67.39, 72.45, 77.5, 84.24, 89.3, 94.35, 101.09, 107.83, 114.57, 121.31, 128.05, 134.79, 143.21, 151.64, 160.06]
+          }
         },
         {
           "name": "Anchor 3-Hit (1/2)",
-          "factor": 43.9
+          "factor": {
+            "root": 43.95,
+            "levels": [43.95, 47.25, 50.54, 54.94, 58.23, 61.53, 65.92, 70.32, 74.71, 79.11, 83.5, 87.9, 93.39, 98.89, 104.38]
+          }
         },
         {
           "name": "Anchor 4-Hit",
-          "factor": 107.7
+          "factor": {
+            "root": 107.7,
+            "levels": [107.7, 115.78, 123.85, 134.62, 142.7, 150.78, 161.55, 172.32, 183.09, 193.86, 204.63, 215.4, 228.86, 242.32, 255.78]
+          }
         }
       ],
       "EB": [
         {
           "name": "1-Hit",
-          "factor": 74.8
+          "factor": {
+            "root": 74.78,
+            "levels": [74.78, 80.39, 86, 93.48, 99.09, 104.7, 112.18, 119.65, 127.13, 134.61, 142.09, 149.57, 158.92, 168.26, 177.61]
+          }
         },
         {
           "name": "1-Hit SC",
-          "factor": 44.2,
+          "factor": {
+            "root": 44.22,
+            "levels": [44.22, 47.53, 50.85, 55.27, 58.59, 61.9, 66.32, 70.75, 75.17, 79.59, 84.01, 88.43, 93.96, 99.49, 105.01]
+          },
           "reaction": "stellarConduct"
         },
         {
           "name": "2/3/4-Hit",
-          "factor": 11.8
+          "factor": {
+            "root": 11.81,
+            "levels": [11.81, 12.69, 13.58, 14.76, 15.65, 16.53, 17.71, 18.89, 20.07, 21.25, 22.44, 23.62, 25.09, 26.57, 28.04]
+          }
         },
         {
           "name": "5-Hit",
-          "factor": 86.6
+          "factor": {
+            "root": 86.59,
+            "levels": [86.59, 93.09, 99.58, 108.24, 114.73, 121.23, 129.89, 138.55, 147.21, 155.87, 164.52, 173.18, 184.01, 194.83, 205.66]
+          }
         },
         {
           "name": "5-Hit SC",
-          "factor": 66.3,
+          "factor": {
+            "root": 66.3,
+            "levels": [66.3, 71.27, 76.24, 82.87, 87.84, 92.81, 99.44, 106.07, 112.7, 119.33, 125.96, 132.59, 140.88, 149.17, 157.45]
+          },
           "reaction": "stellarConduct"
         }
       ]
@@ -8205,7 +8423,7 @@
         "id": 102,
         "src": "Anchor",
         "affect": "PARTY",
-        "description": "Danica enters Anchor effect by using ES.\n\t\t\t<br>• {C2}#[ms]: grants all members 10 stacks each of which is consumed to increase\n\t\t\t{Stellar-Conduct DMG}#[k] by {80%}#[v] of Danica's {ATK}#[k]. Danica's Stellar-Conduct DMG\n\t\t\tin Cleaner mode consumes 2 stacks and the bonus is {500%}#[v] of her {ATK}#[k].\n\t\t\t<br>• {C6}#[ms]: elevates all members' {Stellar-Conduct DMG}#[k] by {15%}#[v].\n\t\t\t<br>In Guard mode, every 1000 {ATK}#[k] Danica has increases the active member's\n\t\t\t{Stellar-Conduct DMG}#[k] by {10%}#[v], up to {40%}#[m].\n\t\t\t<br>In Cleaner mode, every 500 ATK Danica has increases her {Will to Purge}#[k]'s {Crit Rate}#[k]\n\t\t\tby {2.5%}#[v] and {Crit DMG}#[k] by {10%}#[v], up to {4}#[m] times.",
+        "description": "Danica enters Anchor effect by using ES.\n\t\t\t<br>• {C2}#[ms]: grants all members 10 stacks each of which is consumed to increase\n\t\t\t{Stellar-Conduct DMG}#[k] by {80%}#[v] of Danica's {ATK}#[k]. Danica's Stellar-Conduct DMG\n\t\t\tin Cleaner mode consumes 2 stacks and the bonus is {500%}#[v] of her {ATK}#[k].\n\t\t\t<br>• {C6}#[ms]: elevates all members' {Stellar-Conduct DMG}#[k] by {15%}#[v].\n\t\t\t<br>In Guard mode, every 1000 {ATK}#[k] Danica has increases the active member's\n\t\t\t{Stellar-Conduct DMG}#[k] by {10%}#[v], up to {40%}#[m].\n\t\t\t<br>In Cleaner mode, every 500 ATK Danica has increases her {Will to Purge}#[k]'s {Crit Rate}#[k]\n\t\t\tby {2.5%}#[v] and {Crit DMG}#[k] by {25%}#[v], up to {4}#[m] times.",
         "inputConfigs": [
           {
             "type": "SELECT",
@@ -8369,10 +8587,11 @@
         "affect": "SELF",
         "description": "Using EB in Cleaner mode [~ES] increases {Will to Purge DMG}#[k] by {@0.1%}#[v].\n\t\t\t<br>• {C1}#[ms]: increases the bonus to {2.2}#[v] times.",
         "effects": {
-          "value": 39,
+          "value": 39.04,
           "lvIncre": {
             "talent": "EB",
-            "scale": 2
+            "scale": 2,
+            "levels": [39.04, 41.97, 44.9, 48.8, 51.73, 54.66, 58.56, 62.46, 66.37, 70.27, 74.18, 78.08, 82.96, 87.84, 92.72]
           },
           "mult": {
             "grantedAt": "C1",
@@ -8495,7 +8714,9 @@
       {
         "name": "The Star That Wakes Ere Dawn Breaks"
       }
-    ]
+    ],
+    "betaVersion": "7.2.54",
+    "ascensionSteps": [0, 0, 1, 2, 2, 3, 4]
   },
   {
     "code": 68,

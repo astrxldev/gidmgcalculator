@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Object_ } from "ron-utils";
 import { Modal } from "@/components/domain";
 import { FieldGroup } from "@/components/ui/field";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 import type { ElementType, TravelerConfig, TravelerKey } from "@/types";
 
@@ -78,39 +79,37 @@ const Settings = ({ onClose }: SettingsProps) => {
   };
 
   return (
-    <form
-      id="app-settings-form"
-      className="h-full overflow-auto flex flex-col gap-2"
-      onSubmit={(e) => {
-        e.preventDefault();
-        handleSubmit();
-      }}
-    >
-      <FieldGroup>
-        <TravelerSettings
-          initialConfig={newSettings.traveler}
-          onChangeSelection={handleTravelerSelect}
-          onChangePowerups={handlePowerupsChange}
-          onChangeResonatedElmts={handleResonatedElmtsChange}
-        />
+    <ScrollArea className="h-full">
+      <form
+        id="app-settings-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+      >
+        <FieldGroup className="px-4">
+          <TravelerSettings
+            initialConfig={newSettings.traveler}
+            onChangeSelection={handleTravelerSelect}
+            onChangePowerups={handlePowerupsChange}
+            onChangeResonatedElmts={handleResonatedElmtsChange}
+          />
 
-        <CalculatorSettings initialValues={newSettings} onChange={handleAppSettingChange} />
+          <CalculatorSettings initialValues={newSettings} onChange={handleAppSettingChange} />
 
-        <UserDataSettings initialValues={newSettings} onChange={handleAppSettingChange} />
+          <UserDataSettings initialValues={newSettings} onChange={handleAppSettingChange} />
 
-        <DefaultValuesSettings initialValues={newSettings} onChange={handleAppSettingChange} />
-      </FieldGroup>
-    </form>
+          <DefaultValuesSettings initialValues={newSettings} onChange={handleAppSettingChange} />
+        </FieldGroup>
+      </form>
+    </ScrollArea>
   );
 };
 
 export const SettingsModal = Modal.wrap(Settings, {
   title: "Settings",
-  className: ["bg-popover", Modal.LARGE_HEIGHT_CLS],
-  style: {
-    width: 412,
-  },
-  bodyCls: "py-0",
+  className: ["bg-popover sm:max-w-lg", Modal.LARGE_HEIGHT_CLS],
+  bodyCls: "min-h-0 overflow-hidden p-0",
   withHeaderDivider: false,
   withFooterDivider: false,
   withActions: true,
