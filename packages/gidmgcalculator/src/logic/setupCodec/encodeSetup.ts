@@ -130,6 +130,14 @@ export function encodeSetup(calcSetup: CalcSetup) {
       +elmtEvent.polestarProc,
       elmtEvent.polestarCount,
       elmtEvent.vortexLv,
+      ...(elmtEvent.beta74
+        ? [
+            Object.entries(elmtEvent.beta74)
+              .filter(([k, v]) => /^[a-zA-Z0-9]+$/.test(k) && Number.isFinite(v))
+              .map(([k, v]) => k + ":" + v)
+              .join(","),
+          ]
+        : []),
     ].join(DIVIDER[1]);
 
     const teamBuffStr = teamBuffCtrls.map((ctrl) => {

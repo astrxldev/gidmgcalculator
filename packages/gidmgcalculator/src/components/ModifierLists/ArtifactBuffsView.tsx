@@ -7,6 +7,7 @@ import { GenshinModifierView } from "../GenshinModifierView";
 import { ModifierContainer } from "./ModifierContainer";
 
 type ArtifactBuffsViewProps = {
+  extra?: React.ReactNode;
   mutable?: boolean;
   teammates: Teammate[];
   artBuffCtrls: ArtifactBuffCtrl[];
@@ -15,6 +16,7 @@ type ArtifactBuffsViewProps = {
 };
 
 export function ArtifactBuffsView({
+  extra,
   mutable,
   teammates,
   artBuffCtrls,
@@ -23,6 +25,7 @@ export function ArtifactBuffsView({
 }: ArtifactBuffsViewProps) {
   return (
     <ModifierContainer type="buffs" mutable={mutable}>
+      {extra}
       {artBuffCtrls.map((ctrl) => {
         const { data, setData } = ctrl;
 

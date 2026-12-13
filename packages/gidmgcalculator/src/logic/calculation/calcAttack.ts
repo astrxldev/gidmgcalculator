@@ -13,6 +13,7 @@ import type { CalcAttackOutputs, CalcAttackResult } from "./types";
 import { limitCRate } from "@/utils/stat.utils";
 
 type CalcAttackInputs = {
+  originalMult?: number;
   itemId?: TalentCalcItemBonusId;
   attElmt?: AttackElement;
   attPatt?: ActualAttackPattern;
@@ -40,6 +41,7 @@ export function calcAttack(
   // BASE MULTIPLIER
   let baseMult = getBonus("baseMult_");
   baseMult = baseMult >= 0 ? toMult(baseMult) : -baseMult / 100;
+  baseMult *= inputs.originalMult ?? 1;
 
   // FLAT
   let flat = getBonus("flat");

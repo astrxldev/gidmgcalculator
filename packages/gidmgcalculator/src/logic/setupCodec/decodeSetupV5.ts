@@ -258,17 +258,18 @@ export function decodeSetupV5(code: string): DecodeResult {
 
       let artifact: RawTeammate["artifact"];
 
-      try {
-        const [atfCodeStr, atfBcStrs, atfDcStrs] = split(artifactStr, 2);
-        artifact = {
-          code: parseNumber(atfCodeStr, "Artifact Code"),
-          buffCtrls: splitModCtrls(atfBcStrs, 3),
-          debuffCtrls: splitModCtrls(atfDcStrs, 3),
-        };
-      } catch (e) {
-        console.error(e);
-        artifact = undefined;
-      }
+      if (artifactStr)
+        try {
+          const [atfCodeStr, atfBcStrs, atfDcStrs] = split(artifactStr, 2);
+          artifact = {
+            code: parseNumber(atfCodeStr, "Artifact Code"),
+            buffCtrls: splitModCtrls(atfBcStrs, 3),
+            debuffCtrls: splitModCtrls(atfDcStrs, 3),
+          };
+        } catch (e) {
+          console.error(e);
+          artifact = undefined;
+        }
 
       return createTeammate(
         {
@@ -314,9 +315,23 @@ export function decodeSetupV5(code: string): DecodeResult {
     polestarProc,
     polestarCount,
     vortexLv,
+    beta74,
   ] = split(elmtMcStr, 1);
 
   const elmtEvent: ElementalEvent = {
+    ...(beta74
+      ? {
+          beta74: Object.fromEntries(
+            beta74
+              .split(",")
+              .filter((s) => /^[a-zA-Z0-9]+:\d+$/.test(s))
+              .map((s) => {
+                const [k, v] = s.split(":");
+                return [k, Number(v)];
+              }),
+          ),
+        }
+      : {}),
     reaction: (reaction || null) as AttackReaction,
     infusion: decodeElement(infusion) || null,
     infuseReaction: (infuseReaction || null) as AttackReaction,

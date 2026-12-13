@@ -99,7 +99,7 @@
     },
     "descriptions": [
       "{Energy Recharge}#[k] +{20%}#[v]",
-      "Increases {ES and EB DMG}#[k] by {25%}#[v]."
+      "Increases {ES and EB DMG}#[k] by {25%}#[v]. 7.4 Beta: Skill or Burst hits grant nearby Enlightened party members 30% All Elemental DMG for 10s, even if triggered off-field. Identical set bonuses do not stack."
     ],
     "setBonuses": [
       {

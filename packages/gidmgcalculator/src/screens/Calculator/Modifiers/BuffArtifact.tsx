@@ -1,3 +1,4 @@
+import { BetaModifiers } from "./Beta74";
 import { Object_ } from "ron-utils";
 
 import type { Teammate } from "@/models";
@@ -31,6 +32,7 @@ export default function BuffArtifact() {
 
   return (
     <ArtifactBuffsView
+      extra={<BetaModifiers section="artifact" />}
       mutable
       teammates={teammates}
       artBuffCtrls={artBuffCtrls}

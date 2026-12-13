@@ -49,6 +49,7 @@ function renderWeaponModifiers({
 }
 
 type WeaponBuffsViewProps = {
+  extra?: React.ReactNode;
   mutable?: boolean;
   weapon: Weapon;
   wpBuffCtrls: WeaponBuffCtrl[];
@@ -58,6 +59,7 @@ type WeaponBuffsViewProps = {
 };
 
 export function WeaponBuffsView({
+  extra,
   mutable,
   weapon,
   wpBuffCtrls,
@@ -67,6 +69,7 @@ export function WeaponBuffsView({
 }: WeaponBuffsViewProps) {
   return (
     <ModifierContainer type="buffs" mutable={mutable}>
+      {extra}
       {renderWeaponModifiers({
         mutable,
         keyPrefix: "main",

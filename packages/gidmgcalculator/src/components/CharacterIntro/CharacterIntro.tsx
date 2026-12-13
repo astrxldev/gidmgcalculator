@@ -56,7 +56,11 @@ export function CharacterIntro({
           <div className="flex flex-wrap items-center gap-1">
             <Badge variant="secondary">{data.rarity}★</Badge>
             <Badge variant="outline">{data.vision}</Badge>
-            {data.beta && <Badge variant="secondary">Beta</Badge>}
+            {data.beta && (
+              <Badge variant="secondary">
+                {data.betaVersion === "7.4 V0" ? "7.4 Beta" : "Beta"}
+              </Badge>
+            )}
             <EnhanceTag
               id={ids?.enhanceTag}
               mutable={mutable}

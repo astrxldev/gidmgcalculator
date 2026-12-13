@@ -1,3 +1,4 @@
+import type { beta74 } from "./beta74";
 import { Array_ } from "ron-utils";
 
 import type { Character, Teammate } from "@/models";
@@ -6,7 +7,7 @@ import type { CalcSetup } from "../CalcSetup";
 
 import { ELEMENT_TYPES, PHEC_ELEMENT_TYPES } from "@/constants/global";
 
-export function applyDebuffs(setup: CalcSetup) {
+export function applyDebuffs(setup: CalcSetup, overlay: ReturnType<typeof beta74>) {
   const { main, teammates, team, target } = setup;
   const appliedRecords = new Set<string>();
 
@@ -130,5 +131,6 @@ export function applyDebuffs(setup: CalcSetup) {
     target.takeResistReduction("phys", 40, "Superconduct");
   }
 
+  overlay.applyDebuffs();
   target.finalizeCalculation();
 }

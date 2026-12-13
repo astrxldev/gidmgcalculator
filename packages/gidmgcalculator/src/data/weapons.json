@@ -10243,5 +10243,39 @@
     "icon": "2/2f/Weapon_Dull_Blade",
     "rarity": 1,
     "mainStatScale": "23"
+  },
+  {
+    "code": 257,
+    "beta": true,
+    "name": "Pingmo Polearm (7.4 V0)",
+    "type": "polearm",
+    "icon": "9/91/Weapon-class-polearm-icon",
+    "rarity": 5,
+    "mainStatScale": "48",
+    "subStat": {
+      "type": "cRate_",
+      "scale": "4.8%"
+    },
+    "passiveName": "Adeptal Melody & Cadence",
+    "descriptions": [
+      "Skill or Burst grants 20/25/30/35/40% ATK for 20s. Party Normal, Charged or Plunge hits restore 2 Energy and grant 20/27/34/41/48% Elemental DMG for 4s (2s CD). Liyue wielders share both bonuses."
+    ]
+  },
+  {
+    "code": 258,
+    "beta": true,
+    "name": "Zhongli Polearm (7.4 V0)",
+    "type": "polearm",
+    "icon": "9/91/Weapon-class-polearm-icon",
+    "rarity": 5,
+    "mainStatScale": "43-V0",
+    "subStat": {
+      "type": "cDmg_",
+      "scale": "24%"
+    },
+    "passiveName": "Geo Contract",
+    "descriptions": [
+      "HP +16/20/24/28/32%. For 20s after creating a shield, wielder and active character gain 0.7/0.875/1.05/1.225/1.4% DMG per 1000 Max HP up to 28/35/42/49/56%. Increased by 50% for Liyue wielders."
+    ]
   }
 ]

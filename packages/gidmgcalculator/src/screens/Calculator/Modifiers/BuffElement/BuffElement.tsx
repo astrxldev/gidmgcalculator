@@ -1,3 +1,4 @@
+import { BetaModifiers, useBetaSection } from "../Beta74";
 import { Fragment, ReactElement } from "react";
 import { Object_ } from "ron-utils";
 
@@ -16,7 +17,9 @@ export function BuffElement() {
   );
   const { vision, weaponType } = main.data;
 
+  const showBeta = useBetaSection("element");
   const nodes: ReactElement[] = [
+    ...(showBeta ? [<BetaModifiers section="element" />] : []),
     <PolestarFieldCtrl
       polestarProc={elmtEvent.polestarProc}
       polestarCount={elmtEvent.polestarCount}

@@ -122,6 +122,7 @@ export type CalcItemFlatFactor =
 export type TalentReaction = LunarReaction | StellarReaction;
 
 export type TalentCalcItem = {
+  originalMult?: number;
   id?: TalentCalcItemBonusId;
   type?: CalcItemType;
   name: string;

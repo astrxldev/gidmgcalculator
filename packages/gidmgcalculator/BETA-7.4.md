@@ -1,0 +1,32 @@
+# Liyue 7.4 V0
+
+Unofficial snapshot retrieved 2026-12-13 against gaming-tools 85b0c09826936f08c20c180004b54190d24dd2a3. Subject to change.
+
+In Calculator → Buffs → Team Bonus, enable the overlay for released rosters. It is automatically present for the two new units and polearms. Existing character entries are unchanged. DB setups carry the optional beta74 map in elmtEvent. V5 URLs append one optional field to the elemental event. Absent fields preserve released calculations.
+
+## Sources
+
+Discord channel 943477052949032960, reports.txt (December 13 classification 1581601436767092828, detailed jsm reports at 11:24–11:25 UTC, weapon reports 1581590035214376993 and 1581589980550271007, Sojourn 1581554373664837663), Pingmo-1.jpg through Pingmo-4.jpg and Qingping-1.png through Qingping-4.png. The detailed kit and the provider data take precedence over earlier rumors.
+
+Gachabase identified these English beta pages as **7.3.50**, the internal revision matching the supplied 7.4 V0 screens. The links follow the live beta. The identifiers below are the retrieved DTO hashes. Cross-check the pinned [Lunaris character list](https://api.lunaris.moe/data/7.3.50/charlist.json), [weapon list](https://api.lunaris.moe/data/7.3.50/weaponlist.json), [Pingmo](https://api.lunaris.moe/data/7.3.50/en/char/10000142.json), [Qingping](https://api.lunaris.moe/data/7.3.50/en/char/10000144.json) and [Xiao](https://api.lunaris.moe/data/7.3.50/en/char/10000026.json).
+
+| Page | DTO hash | Revision details |
+| --- | --- | --- |
+| [Pingmo](https://gi.gachabase.net/characters/10000142/pingmo/beta?lang=en) · 132 | f70cb7ebbbc83d17d028f73c9245285b | Skill params 3/4 at Lv10 give 131.328/58.32% ATK. Apply once per qualifying hit. C1 interpreted as increasing the ATK input limit from 2500 to 3000. |
+| [Qingping](https://gi.gachabase.net/characters/10000144/qingping/beta?lang=en) · 133 | 57e9fb0cd3200f8f72b7fc82915bd4aa | Capture uses Invigorate (216% at Lv10). Black Stone adds 403.2% MV. Wake-Up Call adds 444% ATK. Burst param 2 drops 1–4 stones depending on level. |
+| [Pingmo polearm](https://gi.gachabase.net/weapons/13518/weapon-polearm/beta?lang=en) · 257 | b7311caf75220579772895c57b456698 | R1–5 ATK 20/25/30/35/40%, elemental 20/27/34/41/48%. |
+| [Zhongli polearm](https://gi.gachabase.net/weapons/13519/weapon-polearm/beta?lang=en) · 258 | d8ef31a0bf8ad32b4ed733b3c23acb22 | Curve 1305, 2301. R1–5 HP 16/20/24/28/32%. Geo Contract cap 28/35/42/49/56% before Liyue amplification. Both weapon names currently read Weapon: Polearm. |
+| [Zhongli](https://gi.gachabase.net/characters/10000030/zhongli/beta?lang=en) | ff8e13fe1dce69755da3955d7a2880e7 | Resonance and spear are separate Geo hits without a confirmed talent damage tag. The report places the extra charge in base while provider text mentions it at C1. |
+| [Yelan](https://gi.gachabase.net/characters/10000060/yelan/beta?lang=en) | 9488bdf72e84a0f1b81fdec357ead161 | 5s → 4s, C4 10/40% → 15/60%. C2 adds up to 40 points to both bonus and cap. |
+| [Xiao](https://gi.gachabase.net/characters/10000026/xiao/beta?lang=en) | 0ae5d11e1b91dc2d902ba96db6b95b45 | A1 shares 25% cap. Ground impact ×1.2. Feathered Flight is a separate plunge hit per provider. C6 additional hits have no verified talent tag. |
+| [Xianyun](https://gi.gachabase.net/characters/10000093/xianyun/beta?lang=en) | a22de90b2e73a3a02f3304a335f90030 | One quill bonus per target. Extra Anemo hit coefficient unknown. Reports cite Starwicker for C6, provider cites Driftcloud Waves. Use manual DEF window. |
+| [Keqing](https://gi.gachabase.net/characters/10000042/keqing/beta?lang=en) | 78b106d958445375e20238a8d848ee99 | Storm Scar also called Thunderbrand. C4 Accord Skill/Burst extension includes Enlightened allies. |
+| [Hu Tao](https://gi.gachabase.net/characters/10000046/hu-tao/beta?lang=en) | 63c641100f2b623c3acbbcbbfd5c77e7 | A4 33% → 44/33%. C2 NA/CA use 3.33/3% snapshot HP in provider order. C4 separate AoE. C6 uses report ratio 1:1.5 and provider 150% cap. Manual proc handles conflicting threshold text. |
+| [Ganyu](https://gi.gachabase.net/characters/10000037/ganyu/beta?lang=en) | 533f6288e56367459c95c9cada349922 | Burst param 5 gives 758.88% solo at Lv10. C4 +5 per interval → +15. C6 uses report base placement, provider marks it Accord. |
+| [Shenhe](https://gi.gachabase.net/characters/10000063/shenhe/beta?lang=en) | d0e4b3ccb8263228800d6f4102cf424a | Hydro quills, unified seal, C1 quota, C2 seal enhancement and C4 CRIT. |
+| [Chongyun](https://gi.gachabase.net/characters/10000036/chongyun/beta?lang=en) | dd6bf8005764e5e6dae08295088299cf | Field blade, C6 CRIT DMG and Grand Accord Skill bonus. |
+| [Yanfei](https://gi.gachabase.net/characters/10000048/yanfei/beta?lang=en) | 8cab0be84e0257504bc55284a3463e95 | Liyue Passive Contract interpreted as Accord. Charged ×2.4, Sealed Verdict and C6 seals. |
+
+## Scope
+
+The calculator previews individual hits. Enter current teammate stats including buffs. Teammates assume unlocked ascension passives. Select each quest separately. Tooltip 11420001 requires Yin and Yang. One dual unit alone remains unverified. Tooltip 11420002 leaves the skill/burst interval as Xs, so Grand Accord is manual. No automatic rotations, enemy movement, aura application, random Foresight rolls, resource timeline, cooldown simulation or DPS. Energy, defensive and non-damage events are shown as per-trigger values or notes. Independent attacks use the selected reaction scenario. Unchanged released rows keep the original calculator scaling. Full new unit coefficients use parameters from levels 1–15 multiplied by 100 for percentage fields. Sojourn retains set 57 and the original two static bonuses.

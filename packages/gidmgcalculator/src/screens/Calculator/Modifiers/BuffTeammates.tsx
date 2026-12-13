@@ -1,4 +1,5 @@
-import { Object_ } from "ron-utils";
+import { BetaModifiers } from "./Beta74";
+import { beta74 } from "@/logic/calculator/calculateSetup/beta74";
 
 import type { Teammate } from "@/models";
 import type { AbilityBuffCtrl } from "@/types";
@@ -11,9 +12,9 @@ import { toggleModCtrl, updateModCtrlInputs } from "@Store/calculator/utils";
 import { TeammateBuffsView } from "@/components/ModifierLists";
 
 export default function BuffTeammates() {
-  const { teammates, team } = useShallowCalcStore((state) =>
-    Object_.extract(selectSetup(state), ["teammates", "team"]),
-  );
+  const setup = useShallowCalcStore(state => selectSetup(state));
+  const { teammates, team } = setup;
+  const overlay = beta74(setup);
 
   const handleUpdateCtrls = (teammate: Teammate, ctrls: AbilityBuffCtrl[]) => {
     updateSetup((setup) => {
@@ -25,8 +26,10 @@ export default function BuffTeammates() {
 
   return (
     <TeammateBuffsView
+      extra={<BetaModifiers section="teammates" />}
       mutable
       teammates={teammates}
+      replaces={overlay.replaces}
       team={team}
       getHanlders={(teammate, ctrl) => {
         const updateCtrlInput = (value: number, inputIndex: number) => {

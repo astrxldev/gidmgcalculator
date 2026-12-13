@@ -55,6 +55,7 @@ export type ResonanceModCtrl = {
 export type AttackReaction = AmplifyingReaction | QuickenReaction | null;
 
 export type ElementalEvent = {
+  beta74?: Record<string, number>;
   reaction: AttackReaction;
   absorption: ElementType | null;
   absorbReaction: AttackReaction;

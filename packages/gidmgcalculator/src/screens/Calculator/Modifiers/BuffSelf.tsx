@@ -1,4 +1,5 @@
-import { Object_ } from "ron-utils";
+import { BetaModifiers } from "./Beta74";
+import { beta74 } from "@/logic/calculator/calculateSetup/beta74";
 
 import type { AbilityBuffCtrl } from "@/types";
 
@@ -10,9 +11,9 @@ import { toggleModCtrl, updateModCtrlInputs } from "@Store/calculator/utils";
 import { SelfBuffsView } from "@/components/ModifierLists";
 
 export default function BuffSelf() {
-  const { main, team, selfBuffCtrls } = useShallowCalcStore((state) =>
-    Object_.extract(selectSetup(state), ["main", "team", "selfBuffCtrls"]),
-  );
+  const setup = useShallowCalcStore(state => selectSetup(state));
+  const { main, team, selfBuffCtrls } = setup;
+  const overlay = beta74(setup);
 
   const handleUpdateCtrls = (newCtrls: AbilityBuffCtrl[]) => {
     updateSetup((setup) => {
@@ -22,10 +23,11 @@ export default function BuffSelf() {
 
   return (
     <SelfBuffsView
+      extra={<BetaModifiers section="self" />}
       mutable
       character={main}
       team={team}
-      modCtrls={selfBuffCtrls}
+      modCtrls={selfBuffCtrls.filter(ctrl => !overlay.replaces(main.data.name, ctrl.id))}
       getHanlders={(ctrl) => {
         const updateBuffCtrlInput = (value: number, inputIndex: number) => {
           handleUpdateCtrls(updateModCtrlInputs(selfBuffCtrls, ctrl.id, inputIndex, value));

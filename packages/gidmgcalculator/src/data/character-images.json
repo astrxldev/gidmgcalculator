@@ -648,6 +648,16 @@
       "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Anastasya.webp",
       "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Anastasya.webp",
       "gameId": "10000149"
+    },
+    "132": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Pingmo.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Pingmo.webp",
+      "gameId": "10000142"
+    },
+    "133": {
+      "portrait": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qingping.webp",
+      "side": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qingping.webp",
+      "gameId": "10000144"
     }
   },
   "sources": {

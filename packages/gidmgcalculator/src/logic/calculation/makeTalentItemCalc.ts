@@ -147,6 +147,7 @@ export function makeTalentItemCalc(
 
     const result = calcAttack(performer, target, base.values, {
       itemId: item.id,
+      originalMult: item.originalMult,
       attElmt,
       attPatt,
       reaction,

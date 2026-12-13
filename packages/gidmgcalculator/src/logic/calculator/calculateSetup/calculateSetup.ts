@@ -18,6 +18,7 @@ import {
 } from "@/constants/global";
 import { createExtraCalcItems } from "../createExtraCalcItems";
 import { getTalentDefaultValues } from "../getTalentDefaultValues";
+import { beta74 } from "./beta74";
 import { applyBuffs } from "./applyBuffs";
 import { applyDebuffs } from "./applyDebuffs";
 import { getAttackAlters } from "./getAttackAlters";
@@ -31,10 +32,11 @@ export function calculateSetup(setup: CalcSetup, options: CalculateSetupOptions 
   const { target, elmtEvent } = setup;
   const main = (setup.main = setup.main.clone());
 
-  const { calcList } = main.data;
+  const overlay = beta74(setup);
+  const calcList = overlay.list;
 
-  applyBuffs(setup, options);
-  applyDebuffs(setup);
+  applyBuffs(setup, options, overlay);
+  applyDebuffs(setup, overlay);
 
   const attackAlters = getAttackAlters(setup);
 
@@ -51,7 +53,10 @@ export function calculateSetup(setup: CalcSetup, options: CalculateSetupOptions 
 
   for (const ATT_PATT of ATTACK_PATTERNS) {
     const talentType = ATT_PATT === "ES" || ATT_PATT === "EB" ? ATT_PATT : "NAs";
-    const alterConfig = attackAlters.get(ATT_PATT);
+    const alterConfig =
+      talentType === "NAs" && overlay.infusion
+        ? { attElmt: overlay.infusion }
+        : attackAlters.get(ATT_PATT);
     const defaultValues = getTalentDefaultValues(main.data, ATT_PATT);
 
     const talentCalc = makeTalentItemCalc(main, target, talentType, defaultValues, alterConfig);

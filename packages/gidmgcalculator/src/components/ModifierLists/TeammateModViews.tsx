@@ -7,7 +7,9 @@ import { GenshinModifierView } from "../GenshinModifierView";
 import { ModifierContainer } from "./ModifierContainer";
 
 type TeamModsViewProps = {
+  extra?: React.ReactNode;
   mutable?: boolean;
+  replaces?: (name: string, id: number) => boolean;
   teammates: Teammate[];
   team: Team;
   getHanlders?: (teammate: Teammate, ctrl: ModifierCtrlState) => ModifierHanlders;
@@ -20,8 +22,10 @@ function getTeammateModifierElmts<TModCtrl extends AbilityBuffCtrl | AbilityDebu
   renderDesc: (ctrl: TModCtrl) => string,
 ) {
   const { vision } = teammate.data;
-  const availableCtrls = modCtrls.filter((ctrl) =>
-    props.team.member(teammate).canPerformEffect(ctrl.data),
+  const availableCtrls = modCtrls.filter(
+    (ctrl) =>
+      !props.replaces?.(teammate.data.name, ctrl.id) &&
+      props.team.member(teammate).canPerformEffect(ctrl.data),
   );
 
   if (!availableCtrls.length) {
@@ -58,6 +62,7 @@ function getTeammateModifierElmts<TModCtrl extends AbilityBuffCtrl | AbilityDebu
 export function TeammateBuffsView(props: TeamModsViewProps) {
   return (
     <ModifierContainer type="buffs" mutable={props.mutable}>
+      {props.extra}
       {props.teammates.map((teammate) => {
         const memberOps = props.team.member(teammate);
 

@@ -1,3 +1,4 @@
+import { BetaModifiers, useBetaSection } from "../Beta74";
 import { Fragment } from "react";
 
 import { ENHANCE_TOUR_SITE_ID } from "@/constants/ui";
@@ -14,7 +15,11 @@ import { SECRET_RITE_BUFF_CONFIG } from "@/components/ModifierItems/config";
 export function BuffTeamBonus() {
   const team = useCalcStore((state) => selectSetup(state).team);
 
+  const showBeta = useBetaSection("team");
   const groups: ControlGroup[] = [
+    showBeta
+      ? { isEmpty: false, key: "enlightenment", render: () => <BetaModifiers section="team" /> }
+      : { isEmpty: true },
     team.witchRiteLv === 2
       ? {
           isEmpty: false,

@@ -7,6 +7,7 @@ import { GenshinModifierView } from "../GenshinModifierView";
 import { ModifierContainer } from "./ModifierContainer";
 
 type SelfModsViewProps<T extends AbilityBuffCtrl | AbilityDebuffCtrl> = {
+  extra?: React.ReactNode;
   mutable?: boolean;
   character: Character;
   team: Team;
@@ -60,6 +61,7 @@ export function SelfBuffsView(props: SelfModsViewProps<AbilityBuffCtrl>) {
 
   return (
     <ModifierContainer type="buffs" mutable={props.mutable}>
+      {props.extra}
       {innateBuffs.map((buff, index) => {
         if (mainOps.canPerformEffect(buff)) {
           return (

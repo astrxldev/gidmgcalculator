@@ -37989,5 +37989,827 @@
         "image": "d/dd/Constellation_The_World%2C_A_Journey_in_Passing"
       }
     ]
+  },
+  {
+    "code": 132,
+    "name": "Pingmo",
+    "beta": true,
+    "betaVersion": "7.4 V0",
+    "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Pingmo.webp",
+    "sideIcon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Pingmo.webp",
+    "rarity": 5,
+    "nation": "liyue",
+    "vision": "hydro",
+    "weaponType": "polearm",
+    "EBcost": 55,
+    "talentLvBonus": {
+      "ES": 3,
+      "EB": 5
+    },
+    "statBases": {
+      "hp": {
+        "level": 962.8532,
+        "ascension": 3953.9958
+      },
+      "atk": {
+        "level": 27.93,
+        "ascension": 114.6873
+      },
+      "def": {
+        "level": 63.12065,
+        "ascension": 259.2135
+      }
+    },
+    "statBonus": {
+      "type": "cDmg_",
+      "value": 9.6
+    },
+    "ascensionSteps": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ],
+    "calcList": {
+      "NA": [
+        {
+          "name": "1-Hit",
+          "factor": {
+            "root": 42.6405,
+            "levels": [
+              42.6405,
+              46.1113,
+              49.582,
+              54.5402,
+              58.0109,
+              61.9775,
+              67.4315,
+              72.8855,
+              78.3396,
+              84.2894,
+              90.2392,
+              96.1891,
+              102.1389,
+              108.0888,
+              114.0386
+            ]
+          }
+        },
+        {
+          "name": "2-Hit",
+          "factor": {
+            "root": 42.9372,
+            "levels": [
+              42.9372,
+              46.4321,
+              49.927,
+              54.9197,
+              58.4146,
+              62.4088,
+              67.9007,
+              73.3927,
+              78.8847,
+              84.8759,
+              90.8671,
+              96.8584,
+              102.8496,
+              108.8409,
+              114.8321
+            ]
+          }
+        },
+        {
+          "name": "3-Hit",
+          "factor": [
+            {
+              "root": 17.0882,
+              "levels": [
+                17.0882,
+                18.4791,
+                19.87,
+                21.857,
+                23.2479,
+                24.8375,
+                27.0232,
+                29.2089,
+                31.3946,
+                33.779,
+                36.1634,
+                38.5478,
+                40.9322,
+                43.3166,
+                45.701
+              ]
+            },
+            {
+              "root": 17.0882,
+              "levels": [
+                17.0882,
+                18.4791,
+                19.87,
+                21.857,
+                23.2479,
+                24.8375,
+                27.0232,
+                29.2089,
+                31.3946,
+                33.779,
+                36.1634,
+                38.5478,
+                40.9322,
+                43.3166,
+                45.701
+              ]
+            },
+            {
+              "root": 17.0882,
+              "levels": [
+                17.0882,
+                18.4791,
+                19.87,
+                21.857,
+                23.2479,
+                24.8375,
+                27.0232,
+                29.2089,
+                31.3946,
+                33.779,
+                36.1634,
+                38.5478,
+                40.9322,
+                43.3166,
+                45.701
+              ]
+            }
+          ]
+        },
+        {
+          "name": "4-Hit",
+          "factor": {
+            "root": 59.6625,
+            "levels": [
+              59.6625,
+              64.5188,
+              69.375,
+              76.3125,
+              81.1687,
+              86.7188,
+              94.35,
+              101.9813,
+              109.6125,
+              117.9375,
+              126.2625,
+              134.5875,
+              142.9125,
+              151.2375,
+              159.5625
+            ]
+          }
+        },
+        {
+          "name": "5-Hit",
+          "factor": {
+            "root": 73.7699,
+            "levels": [
+              73.7699,
+              79.7745,
+              85.779,
+              94.3569,
+              100.3614,
+              107.2237,
+              116.6594,
+              126.0951,
+              135.5308,
+              145.8243,
+              156.1178,
+              166.4113,
+              176.7047,
+              186.9982,
+              197.2917
+            ]
+          }
+        }
+      ],
+      "CA": [
+        {
+          "name": "Charged Attack",
+          "factor": {
+            "root": 103.888,
+            "levels": [
+              103.888,
+              112.344,
+              120.8,
+              132.88,
+              141.336,
+              151,
+              164.288,
+              177.576,
+              190.864,
+              205.36,
+              219.856,
+              234.352,
+              248.848,
+              263.344,
+              277.84
+            ]
+          }
+        }
+      ],
+      "PA": [
+        {
+          "name": "Plunge DMG",
+          "factor": {
+            "root": 63.9324,
+            "levels": [
+              63.9324,
+              69.1362,
+              74.34,
+              81.774,
+              86.9778,
+              92.925,
+              101.1024,
+              109.2798,
+              117.4572,
+              126.378,
+              135.2988,
+              144.2196,
+              153.1404,
+              162.0612,
+              170.982
+            ]
+          }
+        },
+        {
+          "name": "Low Plunge",
+          "factor": {
+            "root": 127.8377,
+            "levels": [
+              127.8377,
+              138.2431,
+              148.6485,
+              163.5134,
+              173.9187,
+              185.8106,
+              202.162,
+              218.5133,
+              234.8646,
+              252.7025,
+              270.5403,
+              288.3781,
+              306.2159,
+              324.0537,
+              341.8915
+            ]
+          }
+        },
+        {
+          "name": "High Plunge",
+          "factor": {
+            "root": 159.6762,
+            "levels": [
+              159.6762,
+              172.6731,
+              185.67,
+              204.237,
+              217.2339,
+              232.0875,
+              252.5112,
+              272.9349,
+              293.3586,
+              315.639,
+              337.9194,
+              360.1998,
+              382.4802,
+              404.7606,
+              427.041
+            ]
+          }
+        }
+      ],
+      "ES": [
+        {
+          "name": "Skill DMG",
+          "factor": {
+            "root": 98.4,
+            "levels": [
+              98.4,
+              105.78,
+              113.16,
+              123,
+              130.38,
+              137.76,
+              147.6,
+              157.44,
+              167.28,
+              177.12,
+              186.96,
+              196.8,
+              209.1,
+              221.4,
+              233.7
+            ]
+          }
+        }
+      ],
+      "EB": [
+        {
+          "name": "Burst DMG",
+          "factor": {
+            "root": 212,
+            "levels": [
+              212,
+              227.9,
+              243.8,
+              265,
+              280.9,
+              296.8,
+              318,
+              339.2,
+              360.4,
+              381.6,
+              402.8,
+              424,
+              450.5,
+              477,
+              503.5
+            ]
+          }
+        },
+        {
+          "name": "Lake Lotus",
+          "factor": {
+            "root": 126,
+            "levels": [
+              126,
+              135.45,
+              144.9,
+              157.5,
+              166.95,
+              176.4,
+              189,
+              201.6,
+              214.2,
+              226.8,
+              239.4,
+              252,
+              267.75,
+              283.5,
+              299.25
+            ]
+          }
+        },
+        {
+          "name": "Mountain Pavilion",
+          "factor": {
+            "root": 126,
+            "levels": [
+              126,
+              135.45,
+              144.9,
+              157.5,
+              166.95,
+              176.4,
+              189,
+              201.6,
+              214.2,
+              226.8,
+              239.4,
+              252,
+              267.75,
+              283.5,
+              299.25
+            ]
+          }
+        },
+        {
+          "name": "Arbored Zithersong",
+          "factor": {
+            "root": 154,
+            "levels": [
+              154,
+              165.55,
+              177.1,
+              192.5,
+              204.05,
+              215.6,
+              231,
+              246.4,
+              261.8,
+              277.2,
+              292.6,
+              308,
+              327.25,
+              346.5,
+              365.75
+            ]
+          }
+        }
+      ]
+    },
+    "activeTalents": {
+      "NAs": {
+        "name": "Cleansing Whispers",
+        "description": "Normal Attack<br>Performs up to 5 consecutive spear strikes.<br><br>Charged Attack<br>Consumes a certain amount of Stamina to lunge forward, dealing damage to opponents along the way.<br><br>Plunging Attack<br>Plunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.<br>Charged attack stamina cost 25"
+      },
+      "ES": {
+        "name": "Sanctifying Strains",
+        "description": "Using adeptal arts, Pingmo designates a set AoE to be a Sub-Space Creation realm that follows the current active character around. During this time, she will create Enigmas near opponents at intervals, with which to create different mind constructs.<br><br>Enigma<br>· When the current active party member hits an opponent with a Normal, Charged, or Plunging Attack, a nearby Enigma will manifest as a Lake Lotus. This effect can trigger once every 3s. <br>· When a party member hits an opponent with their Elemental Skill or Burst, a nearby Enigma will manifest as a Mountain Pavilion. This effect can trigger once every 4s.<br>· When an Enigma manifests, it will apply Hydro to nearby opponents, and grant Pingmo 1 Cleansing stack.\n<br><br>\"The wicked are reduced to dust, the evil shall rejoin the just. Do as I command!\"<br>Special models for the devising of different mind constructs. After using the Elemental Skill Sanctifying Strains or Elemental Burst Threefold Heart-Strings, Pingmo will create the corresponding realms and create Enigmas at intervals.<br><br>Enigmas can manifest the following three different sceneries:<br>· Lake Lotus: When the current active character hits an opponent with Normal, Charged, or Plunging Attacks, a nearby Enigma will manifest as a Lake Lotus. This effect can trigger once every 3s. <br>· Mountain Pavilion: When a party member hits an opponent with their Elemental Skill or Burst, a nearby Enigma will manifest as a Mountain Pavilion. This effect can trigger once every 4s.<br>· Arbored Zithersong: After Pingmo uses her Elemental Burst Threefold Heart-Strings, she will create an Enigma at intervals, which will manifest as an Arbored Zithersong.<br><br>When Enigmasmanifest, they will apply Hydro to nearby opponents while granting Pingmo 1 Cleansing stack, increasing on-field Normal, Charged, and Plunging Attack DMG, or off-field Elemental Skill and Burst DMG.<br>A special realm created after the usage of the Elemental Skill Sanctifying Strains. It will move with the current active character and will create Enigmas near opponents at intervals.<br><br>A higher-level Sub-Space Creation realm will be created after using the Elemental Burst Threefold Heart-Strings, which will create 1 additional Enigma near opponents at intervals, while causing Enigmas to deal AoE Hydro DMG to opponents when manifesting.<br>When an active character possessing Cleansing stacks hits an opponent with Normal, Charged, or Plunging Attacks, or when an off-field character hits an opponent with their Elemental Skill or Elemental Burst, they will consume 1 Cleansing stack and increase their DMG dealt based on Pingmo's current ATK. Cleansing lasts 20s. Max 5 stacks. When 1 DMG instance hits multiple opponents, it will consume stacks based on the number of opponents hit. The number of times the effect is triggered is calculated independently for each party member with Cleansing stacks.<br>20s field, 3.2s creation interval, 15s CD. Cleansing uses up to 2,500 ATK."
+      },
+      "EB": {
+        "name": "Threefold Heart-Strings",
+        "description": "Uses the zither's song to manifest the true shape of the \"Alignment of Spheres,\" designating an AoE as a Sub-Space Epiphany realm that follows the current active character around, dealing AoE Hydro DMG and granting Pingmo 3 Cleansing stacks. If there is already a Sub-Space Creation realm created by Pingmo on the field, it will be upgraded to a Sub-Space Epiphany realm, and its duration will be refreshed.<br><br>A Sub-Space Epiphany realm has the various traits of a Sub-Space Creation realm, and has the following additional traits:<br>· Creates 1 additional Enigma near opponents, manifesting it as an Arbored Zithersong.<br>· When Enigmas manifest, they will instead deal AoE Hydro DMG to nearby opponents, and grant Pingmo 1 Cleansing stack.\n<br><br>\"That which takes from in the realm within are simply manifestations of the heart. In other words, my heart is the universe itself.\"<br>18s CD. Arbored Zithersong every 3.4s."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Cloudborne Grandeur",
+        "description": "For each party member from Liyue apart from Pingmo, all Enigma has its creation interval decreased by 0.4s and its manifestation trigger CD decreased by 0.4s. This effect can have a maximum of 2 stacks."
+      },
+      {
+        "name": "The Grand View Shines Upon All",
+        "description": "When an Enigma manifests, if all 3 different manifestation types have been triggered within the last 6s (including this manifestation), Pingmo will gain Preserved Panorama for 10s: All nearby party members gain 1.6% All Elemental DMG Bonus for every 100 ATK points Pingmo has, up to a maximum of 40% Elemental DMG Bonus to be gained this way.<br><br>Additionally, using the Elemental Burst Threefold Heart-Strings will be viewed as having manifested 3 different sceneries, which will grant Pingmo Preserved Panorama for 10s."
+      },
+      {
+        "name": "Vistas of the Realm",
+        "description": "When Pingmo crafts Landscape, Building, and Outdoor-type Furnishings, she has a 100% chance to refund a portion of the materials used."
+      },
+      {
+        "name": "Enlightenment: Baneward",
+        "description": "After completing the quest \"Annals of Enlightenment: Chasing Waves,\" Pingmo will be viewed as both Radiant Yang and Profound Yin simultaneously.<br><br>Accord: When Pingmo gains Cleansing, she will also grant other Enlightened party members an identical number of Cleansing stacks.<br>Grand Accord: Pingmo and all Enlightened party members gain 30% ATK."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Walking the Earth to Map the Heavens",
+        "description": "The max DMG increase granted by Cleansing is increased to 3,000.<br>Additionally, Enigma manifestation will also increase Pingmo's ATK by 10% for 6s. Max 3 stacks. Each manifested scenery can grant Pingmo 1 stack at most.<br>After unlocking the Ascension Talent The Grand View Shines Upon All, Preserved Panorama will also grant Pingmo an additional 20% ATK."
+      },
+      {
+        "name": "In Deep Contemplation to Cross the Stars",
+        "description": "The DMG increase effect of Cleansing is now 150% of the original.<br>Accord: When Pingmo gains Cleansing, she will also grant all other party members (not just Enlightened characters) the same number of Cleansing stacks."
+      },
+      {
+        "name": "Amidst the Flowers, Returning Clouds Know Me Not",
+        "description": "Increases the Level of Sanctifying Strains by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "Winds Rippling Through Lush Waters",
+        "description": "Enigmas will also decrease nearby opponents' DEF by 30% for 6s when they manifest."
+      },
+      {
+        "name": "Through Shifting Eons Unbound I Remain",
+        "description": "Increases the Level of Threefold Heart-Strings by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "Sun and Moon Keeping Watch Over Past and Present",
+        "description": "Within 3s after a party member gains Cleansing, their CRIT DMG is increased by 100%. Within 8s after using the Elemental Burst Threefold Heart-Strings, Pingmo gains a Hydro infusion while her Normal Attacks deal increased DMG to opponnets equal to 360% of her ATK. This effect will be dispelled after Pingmo's Normal Attacks deal DMG to opponents 7 times."
+      }
+    ]
+  },
+  {
+    "code": 133,
+    "name": "Qingping",
+    "beta": true,
+    "betaVersion": "7.4 V0",
+    "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qingping.webp",
+    "sideIcon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qingping.webp",
+    "rarity": 4,
+    "nation": "liyue",
+    "vision": "cryo",
+    "weaponType": "catalyst",
+    "EBcost": 60,
+    "talentLvBonus": {
+      "ES": 3,
+      "EB": 5
+    },
+    "statBases": {
+      "hp": {
+        "level": 761.3455,
+        "ascension": 2724.0806
+      },
+      "atk": {
+        "level": 22.43719,
+        "ascension": 80.281746
+      },
+      "def": {
+        "level": 47.782875,
+        "ascension": 170.96625
+      }
+    },
+    "statBonus": {
+      "type": "atk_",
+      "value": 6
+    },
+    "ascensionSteps": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ],
+    "calcList": {
+      "NA": [
+        {
+          "name": "1-Hit",
+          "factor": {
+            "root": 44.6136,
+            "levels": [
+              44.6136,
+              47.9596,
+              51.3056,
+              55.767,
+              59.113,
+              62.459,
+              66.9204,
+              71.3818,
+              75.8431,
+              80.3045,
+              84.7658,
+              89.2272,
+              94.8039,
+              100.3806,
+              105.9573
+            ]
+          }
+        },
+        {
+          "name": "2-Hit",
+          "factor": {
+            "root": 36.8784,
+            "levels": [
+              36.8784,
+              39.6443,
+              42.4102,
+              46.098,
+              48.8639,
+              51.6298,
+              55.3176,
+              59.0054,
+              62.6933,
+              66.3811,
+              70.069,
+              73.7568,
+              78.3666,
+              82.9764,
+              87.5862
+            ]
+          }
+        },
+        {
+          "name": "3-Hit",
+          "factor": {
+            "root": 59.2288,
+            "levels": [
+              59.2288,
+              63.671,
+              68.1131,
+              74.036,
+              78.4782,
+              82.9203,
+              88.8432,
+              94.7661,
+              100.689,
+              106.6118,
+              112.5347,
+              118.4576,
+              125.8612,
+              133.2648,
+              140.6684
+            ]
+          }
+        }
+      ],
+      "CA": [
+        {
+          "name": "Charged Attack",
+          "factor": {
+            "root": 132.24,
+            "levels": [
+              132.24,
+              142.158,
+              152.076,
+              165.3,
+              175.218,
+              185.136,
+              198.36,
+              211.584,
+              224.808,
+              238.032,
+              251.256,
+              264.48,
+              281.01,
+              297.54,
+              314.07
+            ]
+          }
+        }
+      ],
+      "PA": [
+        {
+          "name": "Plunge DMG",
+          "factor": {
+            "root": 56.8288,
+            "levels": [
+              56.8288,
+              61.4544,
+              66.08,
+              72.688,
+              77.3136,
+              82.6,
+              89.8688,
+              97.1376,
+              104.4064,
+              112.336,
+              120.2656,
+              128.1952,
+              136.1248,
+              144.0544,
+              151.984
+            ]
+          }
+        },
+        {
+          "name": "Low Plunge",
+          "factor": {
+            "root": 113.6335,
+            "levels": [
+              113.6335,
+              122.8828,
+              132.132,
+              145.3452,
+              154.5944,
+              165.165,
+              179.6995,
+              194.234,
+              208.7686,
+              224.6244,
+              240.4802,
+              256.3361,
+              272.1919,
+              288.0478,
+              303.9036
+            ]
+          }
+        },
+        {
+          "name": "High Plunge",
+          "factor": {
+            "root": 141.9344,
+            "levels": [
+              141.9344,
+              153.4872,
+              165.04,
+              181.544,
+              193.0968,
+              206.3,
+              224.4544,
+              242.6088,
+              260.7632,
+              280.568,
+              300.3728,
+              320.1776,
+              339.9824,
+              359.7872,
+              379.592
+            ]
+          }
+        }
+      ],
+      "ES": [
+        {
+          "name": "Skill DMG",
+          "factor": {
+            "root": 76.8,
+            "levels": [
+              76.8,
+              82.56,
+              88.32,
+              96,
+              101.76,
+              107.52,
+              115.2,
+              122.88,
+              130.56,
+              138.24,
+              145.92,
+              153.6,
+              163.2,
+              172.8,
+              182.4
+            ]
+          }
+        },
+        {
+          "name": "Capture (Invigorate)",
+          "factor": {
+            "root": 120,
+            "levels": [
+              120,
+              129,
+              138,
+              150,
+              159,
+              168,
+              180,
+              192,
+              204,
+              216,
+              228,
+              240,
+              255,
+              270,
+              285
+            ]
+          }
+        }
+      ],
+      "EB": [
+        {
+          "name": "Burst DMG",
+          "factor": {
+            "root": 196.8,
+            "levels": [
+              196.8,
+              211.56,
+              226.32,
+              246,
+              260.76,
+              275.52,
+              295.2,
+              314.88,
+              334.56,
+              354.24,
+              373.92,
+              393.6,
+              418.2,
+              442.8,
+              467.4
+            ]
+          }
+        }
+      ]
+    },
+    "activeTalents": {
+      "NAs": {
+        "name": "Initiative Seized",
+        "description": "Normal Attack<br>Performs up to 3 attacks using Cryo-forged weiqi pieces that deal Cryo DMG to opponents in front.<br><br>Charged Attack<br>Consumes a certain amount of Stamina to deal AoE Cryo DMG to opponents in front after a short charge-up.<br><br>Plunging Attack<br>Calling upon the might of Cryo, plunges towards the ground from mid-air, damaging all opponents along the path. Deals AoE Cryo DMG upon impact with the ground.<br>Charged attack stamina cost 50"
+      },
+      "ES": {
+        "name": "Battle for the Throne",
+        "description": "Carves a pattern of nineteen rows and columns along the ground, dealing AoE Cryo DMG, designating the nearby area as a Game Board.\n<br><br>\"Caution is the way of weiqi. The highly placed take the center, those lower dominate edges, and the middling occupy the edges. This is the Zhulu School's path.\"<br>When nearby active party members hit opponents who are inside the Game Board, or when off-field party members' attacks hit opponents in the aforementioned state, Qingping will drop a White Stone into the Game Board. The two different methods of dropping White Stones have indepedently calculated CDs.<br>When at least 4 White Stones have been dropped inside the Game Board, Qingping will consume 4 White Stones and trigger 1 Capture attack, dealing AoE Cryo DMG.<br>When opponents enter the Game Board, Qingping will apply this special effect to them.<br>When a Capture attack hits opponents affected by Black Stone, Black Stone will be dispelled to increase the DMG dealt by said attack. Each opponent can only gain 1 Black Stone effect per Game Board instance.<br>A unique field created by Qingping after she uses the Elemental Skill Battle for the Throne.<br>Qingping will drop White Stones or Black Stones into the field based on the circumstances.<br>After she has dropped at least 4 White Stones in, she will trigger the Capture attack, dealing AoE Cryo DMG. If the opponent is affected by Black Stone, this attack will deal increased DMG.<br>Only 1 Game Board created by Qingping herself can exist at any one time.<br>15s duration and CD. Active and off-field hits drop stones every 1.5s and 1s independently."
+      },
+      "EB": {
+        "name": "Phoenix-Wing Formation",
+        "description": "Makes a play akin to a phoenix spreading its wings, culling the black stones and dealing AoE Cryo DMG. If there is a Game Board nearby, it will also let fall a number of White Stones upon said board.\n<br><br>\"Start orthodox, then win in an unconventional way. A textbook example of a sacrificial play!\"<br>18s CD. Drops 4 White Stones at level 10."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Subtle Foresight",
+        "description": "When Qingping drops White Stones, she will randomly gain 1 of the following 3 buff types until the Game Board expires:<br>· DMG dealt increased by 4%.<br>· CRIT Rate increased by 4%.<br>· Energy Recharge increased by 4%.<br>Each of the 3 types have a maximum of 4 stacks. A buff that has already reached 4 stacks cannot be gained on White Stone drop."
+      },
+      {
+        "name": "Wake-Up Call",
+        "description": "After using the Elemental Burst Phoenix-Wing Formation, the next time the Capture effect of the White Stones is used, this attack will deal increased DMG equal to 444% of Qingping's ATK."
+      },
+      {
+        "name": "The Way of Weiqi",
+        "description": "When Qingping crafts Character Talent Materials, she has a 10% chance to receive double the product."
+      },
+      {
+        "name": "Enlightenment: Counsel",
+        "description": "After completing \"Annals of Enlightenment: Seeking a Match,\" Qingping will be considered an Enlightened: Profound Yin character.<br><br>Accord: The Ascension Talent Subtle Foresight's various buffs now have a maximum of 6 stacks each.<br><br>Grand Accord: While Subtle Foresight buffs are active, all other Enlightened party members will obtain 75% of their effects."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Precise Perception",
+        "description": "When using the Elemental Skill Battle for the Throne, Game Board's duration is extended by 6s.<br>Additionally, while Game Board is active, Qingping will drop 1 additional White Stone on the field every 3s."
+      },
+      {
+        "name": "Strategic Superiority",
+        "description": "When triggering the Capture effect of White Stones, the DMG dealt is increased by 25% until the Game Board expires. This effect can gain a maximum of 3 stacks after a Game Board is created."
+      },
+      {
+        "name": "Circumstantial Calculus",
+        "description": "Increases the Level of Battle for the Throne by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "Solid Self-Knowledge",
+        "description": "Dropping a White Stone will also restore 5 Energy for Qingping. This effect can trigger once every 6s."
+      },
+      {
+        "name": "All-Angle Approach",
+        "description": "Increases the Level of Phoenix-Wing Formation by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "Facts and Fabrications",
+        "description": "The Ascension Talent Subtle Foresight is enhanced: All buffs now perform at 150% of their original effect.<br>You must first unlock the Ascension Talent Subtle Foresight."
+      }
+    ]
   }
 ]

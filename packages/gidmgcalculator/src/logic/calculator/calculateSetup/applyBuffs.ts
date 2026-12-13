@@ -1,3 +1,4 @@
+import type { beta74 } from "./beta74";
 import { Array_ } from "ron-utils";
 
 import type { Character } from "@/models/Character";
@@ -29,12 +30,17 @@ type ApplyBuffsOptions = {
   resonatedElmts?: AttackElement[];
 };
 
-export function applyBuffs(setup: CalcSetup, options: ApplyBuffsOptions = {}) {
+export function applyBuffs(
+  setup: CalcSetup,
+  options: ApplyBuffsOptions,
+  overlay: ReturnType<typeof beta74>,
+) {
   const { main, teammates, team } = setup;
   const { weapon, attrCtrl, attkBonusCtrl } = main;
   const { resonatedElmts = [] } = options;
 
   main.initCalculation({ team });
+  overlay.applyStats();
 
   // POLYSTAR FIELD BONUSES
   const { polestarProc = false, polestarCount = 0 } = setup.elmtEvent;
@@ -166,7 +172,11 @@ export function applyBuffs(setup: CalcSetup, options: ApplyBuffsOptions = {}) {
     for (const ctrl of setup.selfBuffCtrls) {
       const { data: buff, inputs } = ctrl;
 
-      if (ctrl.activated && mainOps.canPerformEffect(buff, inputs)) {
+      if (
+        !overlay.replaces(main.data.name, ctrl.id) &&
+        ctrl.activated &&
+        mainOps.canPerformEffect(buff, inputs)
+      ) {
         applyBonus(`Self / ${buff.src}`, main, buff.effects, { inputs }, isFinalStage);
       }
     }
@@ -333,7 +343,11 @@ export function applyBuffs(setup: CalcSetup, options: ApplyBuffsOptions = {}) {
   for (const teammate of teammates) {
     //
     for (const ctrl of teammate.buffCtrls) {
-      if (ctrl.activated && team.member(teammate).canPerformEffect(ctrl.data, ctrl.inputs)) {
+      if (
+        !overlay.replaces(teammate.data.name, ctrl.id) &&
+        ctrl.activated &&
+        team.member(teammate).canPerformEffect(ctrl.data, ctrl.inputs)
+      ) {
         const buff = ctrl.data;
         const label = `${teammate.data.name} / ${buff.src}`;
         applyBonus(label, teammate, buff.effects, { inputs: ctrl.inputs });
@@ -372,6 +386,7 @@ export function applyBuffs(setup: CalcSetup, options: ApplyBuffsOptions = {}) {
   applyAbilityBuffs(true);
   applyArtifactBuffs(true);
 
+  overlay.applyLate();
   main.finalizeCalculation();
 
   const em = main.getAttr("em");

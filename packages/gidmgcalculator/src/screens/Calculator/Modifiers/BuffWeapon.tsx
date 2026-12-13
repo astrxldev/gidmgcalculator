@@ -1,3 +1,4 @@
+import { BetaModifiers } from "./Beta74";
 import type { Teammate } from "@/models";
 import type { WeaponBuffCtrl } from "@/types";
 
@@ -35,6 +36,7 @@ export default function BuffWeapon() {
 
   return (
     <WeaponBuffsView
+      extra={<BetaModifiers section="weapon" />}
       mutable
       teammates={teammates}
       weapon={weapon}
