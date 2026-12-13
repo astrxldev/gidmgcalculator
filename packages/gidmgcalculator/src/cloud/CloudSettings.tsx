@@ -49,7 +49,7 @@ function AccountPanel() {
   const state = useCloudStatus();
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
-  const [preview, setPreview] = useState<Save | undefined>(() => {
+  const [preview] = useState<Save | undefined>(() => {
     if (account.id) {
       try {
         const guest = read("");
@@ -128,18 +128,6 @@ function AccountPanel() {
       </DialogHeader>
       {account.id ? (
         <>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="secondary"
-              disabled={pending}
-              onClick={() => void run(async () => setPreview(read("")))}
-            >
-              Merge local saves
-            </Button>
-            <Button variant="ghost" disabled={pending} onClick={() => void run(() => auth())}>
-              Sign out
-            </Button>
-          </div>
           {preview && (
             <div className="grid gap-2">
               <table className="w-full text-left text-xs">
@@ -169,43 +157,19 @@ function AccountPanel() {
                 Cloud characters, workspace, spreadsheet and preferences win conflicts. Distinct
                 gear and setups are added. Guest saves stay on this device.
               </p>
-              {action(
-                "Confirm merge",
-                "merge",
-                "Merge this browser’s guest saves into your account?",
-              )}
-              <Button variant="ghost" onClick={() => setPreview(undefined)}>
-                Cancel
-              </Button>
             </div>
           )}
-          <details>
-            <summary className="cursor-pointer">Sync & recovery</summary>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {action(
-                "Combine changes",
-                "combine",
-                "Merge this account’s device changes with the latest cloud save? Cloud wins conflicts.",
-              )}
-              {action("Use cloud", "pull", "Discard unsynced edits on this device?")}
-              <Button
-                variant="outline"
-                disabled={pending}
-                onClick={() => {
-                  if (confirm("Replace the latest cloud save with this device’s account data?"))
-                    void run(() => sync("push"));
-                }}
-              >
-                Replace cloud
-              </Button>
-              {account.recoverable &&
-                action(
-                  "Restore backup",
-                  "restore",
-                  "Restore the previous manual backup on all devices?",
-                )}
-            </div>
-          </details>
+          <div className="grid gap-2">
+            {action(
+              "Merge local save",
+              "merge",
+              "Merge guest saves from this browser and account edits into your account? Cloud data wins conflicts.",
+            )}
+            {action("Load from database", "pull", "Discard unsynced edits on this device?")}
+          </div>
+          <Button variant="ghost" disabled={pending} onClick={() => void run(() => auth())}>
+            Sign out
+          </Button>
         </>
       ) : (
         <>
