@@ -1,6 +1,6 @@
 import type { CalcSetup } from "@/logic/calculator";
 import type { ArtifactType } from "@/types";
-import type { AppThunk } from "./store";
+import type { AppThunk } from "@/store";
 import { toDbSetup } from "@/logic/setup.logic";
 import { planSetupInventory } from "@/logic/setupInventory";
 import { updateSetupAfterSave } from "./calculator/actions";

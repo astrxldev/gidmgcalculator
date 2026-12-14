@@ -1,4 +1,4 @@
-import type { RootState } from "@Store/store";
+import type { RootState } from "@/store";
 
 import { createCharacterFromDb } from "@/logic/userdb.logic";
 import { useSelector } from "@Store/hooks";

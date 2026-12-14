@@ -7,7 +7,15 @@ import { useTourPrepper } from "./hooks/useTourPrepper";
 
 import { Tour } from "./Tour";
 import { TourFrame } from "./TourFrame";
-import { TourLoading } from "./TourLoading";
+import { LoadingPlate } from "@/components/domain";
+
+function TourLoading() {
+  return (
+    <div className="absolute inset-0 bg-black/40 flex-center">
+      <LoadingPlate />
+    </div>
+  );
+}
 
 // TODO: move to rond
 function useOverlayElement(id: string) {

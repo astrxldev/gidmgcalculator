@@ -14,7 +14,7 @@
     "start": "next start -p 4201",
     "beta:check": "node scripts/check-beta.mjs",
     "data:import": "node scripts/import-data.mjs",
-    "images:sync": "node scripts/sync-images.mjs",
+    "images:sync": "node scripts/sync-images.mjs && node scripts/sync-weapon-images.mjs && node scripts/sync-artifact-images.mjs && node scripts/sync-ability-images.mjs",
     "enka:assets": "node scripts/update-enka-assets.mjs",
     "predev": "cd ../ron-utils && npm run build",
     "prebuild": "cd ../ron-utils && npm run build"

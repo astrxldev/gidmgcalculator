@@ -1,4 +1,4 @@
-import type { RootState } from "../store";
+import type { RootState } from "@/store";
 
 export const selectDbWeapons = (state: RootState) => state.userdb.userWps;
 export const selectDbArtifacts = (state: RootState) => state.userdb.userArts;

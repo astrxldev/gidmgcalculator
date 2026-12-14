@@ -162,11 +162,11 @@ function deriveStateFromLevel(level: Level, data: AppWeapon) {
 type WeaponTypeIcon = { type: WeaponType; src: string };
 
 const WEAPON_TYPE_ICONS: WeaponTypeIcon[] = [
-  { type: "bow", src: "9/97/Weapon-class-bow-icon" },
-  { type: "catalyst", src: "0/02/Weapon-class-catalyst-icon" },
-  { type: "claymore", src: "5/51/Weapon-class-claymore-icon" },
-  { type: "polearm", src: "9/91/Weapon-class-polearm-icon" },
-  { type: "sword", src: "9/95/Weapon-class-sword-icon" },
+  { type: "bow", src: "https://api.lunaris.moe/data/assets/icons/bow.webp" },
+  { type: "catalyst", src: "https://api.lunaris.moe/data/assets/icons/catalyst.webp" },
+  { type: "claymore", src: "https://api.lunaris.moe/data/assets/icons/claymore.webp" },
+  { type: "polearm", src: "https://api.lunaris.moe/data/assets/icons/polearm.webp" },
+  { type: "sword", src: "https://api.lunaris.moe/data/assets/icons/sword.webp" },
 ];
 
 const BASE_ATTACK_TYPE: Record<string, number[]> = {

@@ -189,11 +189,11 @@ function correctMainStatType(mainStatType: AttributeStat | undefined, type: Arti
 type ArtifactTypeIcon = { type: ArtifactType; src: string };
 
 const ARTIFACT_TYPE_ICONS: ArtifactTypeIcon[] = [
-  { type: "flower", src: "2/2d/Icon_Flower_of_Life" },
-  { type: "plume", src: "8/8b/Icon_Plume_of_Death" },
-  { type: "sands", src: "9/9f/Icon_Sands_of_Eon" },
-  { type: "goblet", src: "3/37/Icon_Goblet_of_Eonothem" },
-  { type: "circlet", src: "6/64/Icon_Circlet_of_Logos" },
+  { type: "flower", src: "https://api.lunaris.moe/data/assets/icons/Icon_Flower_of_Life.webp" },
+  { type: "plume", src: "https://api.lunaris.moe/data/assets/icons/Icon_Plume_of_Death.webp" },
+  { type: "sands", src: "https://api.lunaris.moe/data/assets/icons/Icon_Sands_of_Eon.webp" },
+  { type: "goblet", src: "https://api.lunaris.moe/data/assets/icons/Icon_Goblet_of_Eonothem.webp" },
+  { type: "circlet", src: "https://api.lunaris.moe/data/assets/icons/Icon_Circlet_of_Logos.webp" },
 ];
 
 const DEFAULT_SUB_STATS: ArtifactSubStat[] = [

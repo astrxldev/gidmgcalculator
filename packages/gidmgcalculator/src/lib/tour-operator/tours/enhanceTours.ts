@@ -6,7 +6,11 @@ import { nextFrame } from "@/utils/window.utils";
 import { useCalcStore } from "@Store/calculator";
 import { updateMain, updateSetup } from "@Store/calculator/actions";
 import { selectSetup } from "@Store/calculator/selectors";
-import { $ } from "../utils";
+import { Fluent } from "ron-utils";
+
+function $(id: string) {
+  return new Fluent(document.getElementById(id));
+}
 
 const CONDITION_TEXT = "This is a condition for some buffs & debuffs.";
 

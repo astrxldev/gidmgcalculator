@@ -71,7 +71,7 @@ Ability descriptions are served by `/api/characters/[code]/descriptions` from th
 
 `src/data/character-images.json` maps calculator codes and original icon references to verified Lunaris portrait/side-image URLs. Aether and Lumine have separate mappings. `images:sync` reads Lunaris's released and latest catalogs and verifies each image before recording it. Inspect the `missing` list when adding new characters. There are no missing mappings in the initial snapshot.
 
-Next.js optimizes game icons from Lunaris, the Genshin Impact Wiki and local files in `public/game`. The remote path allowlist lives in `src/lib/game-image-sources.json`. Character portraits use Lunaris. Three weapon icons and ten artifact icons are stored locally. Their filenames follow the original artwork references, which may differ from calculator IDs. Data imports preserve these local overrides by item code and artifact slot.
+Next.js optimizes game icons from Lunaris and local files in `public/game`. The remote path allowlist lives in `src/lib/game-image-sources.json`. Character portraits, matched weapon icons, artifact slots and non-local artifact pieces use Lunaris. The artifact sync verifies set images before writing src/data/artifact-images.json. The images:sync command verifies weapon URLs and writes src/data/weapon-images.json. Talent and constellation icons are mapped in src/data/ability-images.json. Missing icons use the component placeholder. Three weapon icons and ten artifact icons are stored locally. Their filenames follow the original artwork references, which may differ from calculator IDs. Data imports preserve these local overrides by item code and artifact slot.
 
 ## Enka
 

@@ -3,7 +3,11 @@ import type { ClassValue } from "clsx";
 import { XIcon } from "lucide-react";
 import { Button as Primitive } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { ButtonShape, ButtonSize, ButtonVariant } from "./config";
+/** Input aliases retained for calculator actions; visual variants come from shadcn Button. */
+type ButtonVariant = "default" | "primary" | "danger" | "active";
+type ButtonShape = "rounded" | "square";
+type ButtonSize = "small" | "medium" | "large";
+
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   refProp?: Ref<HTMLButtonElement>;
   className?: ClassValue;
