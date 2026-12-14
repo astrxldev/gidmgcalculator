@@ -2,7 +2,8 @@ import { Button as UiButton } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { rarityBackground } from "@/lib/rarity";
 import { useState } from "react";
-import { Badge, Button, PouchSvg, VersatileSelect } from "@/components/domain";
+import { Badge, PouchSvg, VersatileSelect } from "@/components/domain";
+import { SimpleTooltip } from "@/components/tooltip";
 
 import type { CalcSetupActions } from "@/logic/calculator";
 
@@ -50,14 +51,21 @@ export function SectionWeapon() {
           className={cn("size-full", rarityBackground(rarity))}
           onClick={() => setModalType("MAKE_NEW_WEAPON")}
         >
-          <GenshinImage src={icon} alt={name} imgType="weapon" loading="eager" width={80} height={80} />
+          <GenshinImage
+            src={icon}
+            alt={name}
+            imgType="weapon"
+            loading="eager"
+            width={80}
+            height={80}
+          />
         </UiButton>
         <Badge active={beta} className="pointer-events-none absolute -top-1 -left-1">
           BETA
         </Badge>
       </div>
 
-      <div className="ml-2 overflow-hidden flex flex-col gap-1">
+      <div className="ml-2 min-w-0 flex-1 flex flex-col gap-1">
         <p className="truncate font-medium">{name}</p>
 
         <div className="pl-1 flex items-center flex-wrap">
@@ -85,15 +93,21 @@ export function SectionWeapon() {
             />
           </div>
         )}
+        <div className="mt-auto flex justify-end">
+          <SimpleTooltip text="Open weapon inventory">
+            <UiButton
+              type="button"
+              aria-label="Open weapon inventory"
+              variant="ghost"
+              size="icon"
+              className="size-7"
+              onClick={() => setModalType("SELECT_USER_WEAPON")}
+            >
+              <PouchSvg aria-hidden="true" />
+            </UiButton>
+          </SimpleTooltip>
+        </div>
       </div>
-
-      <Button
-        title="Inventory"
-        className="absolute bottom-1 right-1"
-        boneOnly
-        icon={<PouchSvg className="text-xl" />}
-        onClick={() => setModalType("SELECT_USER_WEAPON")}
-      />
 
       <WeaponForge
         active={modalType === "MAKE_NEW_WEAPON"}

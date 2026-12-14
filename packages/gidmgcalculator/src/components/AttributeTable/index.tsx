@@ -38,17 +38,13 @@ export function AttributeTable({ className, attributes, attkBonusCtrl }: Attribu
         return (
           <Row key={type} aria-label={label} className="group" tabIndex={isMobile ? 0 : undefined}>
             <Cell>{label}</Cell>
-            <Cell className="relative mr-2">
-              <p className="group-hover:hidden group-focus-within:hidden">{total}</p>
-
-              <p
-                className={
-                  "hidden whitespace-nowrap absolute top-0 right-0 " +
-                  "group-hover:block group-focus-within:block"
-                }
-              >
-                {base} + <PositiveText>{total - base}</PositiveText>
-              </p>
+            <Cell>
+              <div className="flex justify-end whitespace-nowrap">
+                <p className="group-hover:hidden group-focus-within:hidden">{total}</p>
+                <p className="hidden group-hover:block group-focus-within:block">
+                  {base} + <PositiveText>{total - base}</PositiveText>
+                </p>
+              </div>
             </Cell>
           </Row>
         );

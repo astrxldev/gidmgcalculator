@@ -9,7 +9,7 @@ export default async function selectCharacter(page: Page, name: string) {
     .filter({ hasText: "Enhanceable" })
     .getByRole("button", { name: "Cancel", exact: true });
   try {
-    await enhancementNotice.waitFor({ state: "visible", timeout: 1500 });
+    await enhancementNotice.waitFor({ state: "visible", timeout: 6000 });
     await enhancementNotice.click();
   } catch (error) {
     if (!(error instanceof Error) || !error.message.includes("Timeout")) throw error;

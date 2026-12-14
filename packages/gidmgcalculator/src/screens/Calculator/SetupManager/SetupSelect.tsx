@@ -1,22 +1,46 @@
+import { SimpleTooltip } from "@/components/tooltip";
+import { updateSettings } from "@Store/settings";
 import { Button as UiButton } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { ComponentProps, useId, useState } from "react";
-import { CopyIcon, SaveIcon, ScaleIcon, Share2Icon, TargetIcon } from "lucide-react";
+import {
+  CopyIcon,
+  ImportIcon,
+  PencilIcon,
+  SaveIcon,
+  ScaleIcon,
+  Share2Icon,
+  TargetIcon,
+} from "lucide-react";
 import { Array_, Object_ } from "ron-utils";
 import { ClassValue, clsx, ConfirmModal, TrashCanSvg } from "@/components/domain";
 
 import { SETUP_PORTER_MODAL_PROPS } from "@/components/SetupPorters";
 import { MAX_CALC_SETUPS } from "@/constants/config";
 import { useShallowCalcStore } from "@Store/calculator";
-import { duplicateSetup, removeSetup, updateCalculator } from "@Store/calculator/actions";
+import {
+  duplicateSetup,
+  removeSetup,
+  renameSetup,
+  updateCalculator,
+} from "@Store/calculator/actions";
 
 // Component
 import { ComplexSelect, ComplexSelectOption } from "@/components/ComplexSelect";
 import { ModalAction } from "@/components/ModalAction";
 import { CalcSetupExporter } from "../components/CalcSetupExporter";
+import { SetupImportAction } from "../components/SetupImportAction";
 import { SetupSaveAction } from "../components/SetupSaveAction";
 
 type ModalState = {
-  type: "REMOVE_SETUP" | "SHARE" | "SAVE" | "";
+  type: "IMPORT" | "RENAME" | "REMOVE_SETUP" | "SHARE" | "SAVE" | "";
   setupIndex: number;
 };
 
@@ -76,7 +100,17 @@ export function SetupSelect() {
       renderActions: ({ closeSelect }) => (
         <div className="ml-auto flex justify-end">
           <Action
+            title="Rename setup"
+            onClick={() => {
+              openModal("RENAME", i);
+              closeSelect();
+            }}
+          >
+            <PencilIcon />
+          </Action>
+          <Action
             title="Delete setup"
+            hint={setupManagers.length < 2 ? "Keep at least one setup" : "Delete this setup"}
             danger
             disabled={setupManagers.length < 2}
             onClick={() => {
@@ -98,6 +132,7 @@ export function SetupSelect() {
           </Action>
           <Action
             title="Save setup"
+            hint="Save this setup to My Setups"
             onClick={() => {
               openModal("SAVE", i);
               closeSelect();
@@ -108,6 +143,7 @@ export function SetupSelect() {
 
           <Action
             title="Duplicate setup"
+            hint={isAtMax ? "Setup limit reached" : "Create a copy of this setup"}
             disabled={isAtMax}
             onClick={() => {
               duplicateSetup(setup.ID, true);
@@ -120,6 +156,13 @@ export function SetupSelect() {
           <Action
             className="text-xl"
             title="Compare setup"
+            hint={
+              setupManagers.length < 2
+                ? "Add another setup to compare damage"
+                : comparedIds.includes(setup.ID)
+                  ? "Remove from comparison"
+                  : "Add to damage comparison"
+            }
             active={comparedIds.includes(setup.ID)}
             disabled={setupManagers.length < 2}
             onClick={handleToggleCompared(setup.ID)}
@@ -130,6 +173,13 @@ export function SetupSelect() {
           <Action
             className="text-xl"
             title="Set comparison baseline"
+            hint={
+              comparedIds.length < 2
+                ? "Select two setups to compare first"
+                : !comparedIds.includes(setup.ID)
+                  ? "Add this setup to the comparison first"
+                  : "Use this setup as the comparison baseline"
+            }
             active={setup.ID === standardId}
             disabled={comparedIds.length < 2 || !comparedIds.includes(setup.ID)}
             onClick={handleSelectStandard(setup.ID)}
@@ -144,13 +194,79 @@ export function SetupSelect() {
   const selected = setupManagers[modal.setupIndex];
   return (
     <>
-      <ComplexSelect
-        selectId={id}
-        value={Array_.findById(setupManagers, activeId)?.ID}
-        options={options}
-        onChange={handleClickSetupName}
-      />
+      <div className="flex items-center gap-2">
+        <ComplexSelect
+          className="min-w-0 flex-1 justify-between overflow-hidden"
+          selectId={id}
+          value={Array_.findById(setupManagers, activeId)?.ID}
+          options={options}
+          onChange={handleClickSetupName}
+          footer={(close) => (
+            <UiButton
+              variant="ghost"
+              className="w-full justify-start border-t"
+              disabled={isAtMax}
+              onClick={() => {
+                close();
+                openModal("IMPORT", 0);
+              }}
+            >
+              <ImportIcon aria-hidden="true" />
+              Import setup
+            </UiButton>
+          )}
+        />
+        <UiButton
+          variant="outline"
+          disabled={isAtMax}
+          title="Add setup"
+          onClick={() => {
+            updateSettings({ separateCharInfo: true });
+            duplicateSetup(activeId, true);
+          }}
+        >
+          + Add
+        </UiButton>
+      </div>
 
+      {modal.type === "IMPORT" && (
+        <SetupImportAction open onOpenChange={closeModal}>
+          <span hidden />
+        </SetupImportAction>
+      )}
+      {selected && modal.type === "RENAME" && (
+        <Dialog open onOpenChange={(open) => !open && closeModal()}>
+          <DialogContent aria-describedby={undefined}>
+            <DialogTitle>Rename setup</DialogTitle>
+            <form
+              className="space-y-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                renameSetup(selected.ID, String(new FormData(event.currentTarget).get("name")));
+                closeModal();
+              }}
+            >
+              <Input
+                name="name"
+                aria-label="Setup name"
+                defaultValue={selected.name}
+                maxLength={20}
+                required
+                pattern=".*\S.*"
+                onFocus={(event) => event.currentTarget.select()}
+              />
+              <DialogFooter>
+                <DialogClose asChild>
+                  <UiButton type="button" variant="outline">
+                    Cancel
+                  </UiButton>
+                </DialogClose>
+                <UiButton type="submit">Rename</UiButton>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
+      )}
       {selected && modal.type === "SHARE" && (
         <ModalAction
           {...SETUP_PORTER_MODAL_PROPS}
@@ -185,17 +301,22 @@ export function SetupSelect() {
 
 type ActionProps = Omit<ComponentProps<"button">, "className"> & {
   className?: ClassValue;
+  title: string;
+  hint?: string;
   danger?: boolean;
   active?: boolean;
 };
 
-function Action({ className, danger, active, ...rest }: ActionProps) {
+function Action({ title, hint, className, danger, active, ...rest }: ActionProps) {
   return (
-    <UiButton
-      variant={danger ? "destructive" : active ? "secondary" : "ghost"}
-      type="button"
-      className={clsx("size-9 flex-center shrink-0", className)}
-      {...rest}
-    />
+    <SimpleTooltip text={hint ?? title} side="top">
+      <UiButton
+        aria-label={title}
+        variant={danger ? "destructive" : active ? "secondary" : "ghost"}
+        type="button"
+        className={clsx("size-9 flex-center shrink-0", className)}
+        {...rest}
+      />
+    </SimpleTooltip>
   );
 }

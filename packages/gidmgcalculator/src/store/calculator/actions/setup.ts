@@ -1,8 +1,7 @@
 import { Array_, Object_ } from "ron-utils";
 
-import type { ArtifactType, SetupManager } from "@/types";
+import type { ArtifactType } from "@/types";
 
-import { CalcSetup } from "@/logic/calculator";
 import { useCalcStore } from "../calculatorStore";
 import { getCopyName } from "../utils";
 
@@ -34,6 +33,15 @@ export const updateSetupAfterSave = (
     }
   });
 };
+
+export function renameSetup(id: number, name: string) {
+  const trimmed = name.trim();
+  if (!trimmed) return;
+  useCalcStore.setState((state) => {
+    const manager = state.setupManagers.find((item) => item.ID === id);
+    if (manager) manager.name = trimmed;
+  });
+}
 
 export const duplicateSetup = (sourceId: number, activate = false) => {
   useCalcStore.setState((state) => {
@@ -84,91 +92,5 @@ export const removeSetup = (removeId: number) => {
         state.standardId = state.comparedIds[0];
       }
     }
-  });
-};
-
-export type MultiSetupChange = SetupManager & {
-  status: "REMOVED" | "OLD" | "NEW" | "DUPLICATE";
-  originId?: number;
-  isCompared: boolean;
-};
-
-export const updateMultiSetups = (changes: MultiSetupChange[], newStandardId: number) => {
-  useCalcStore.setState((state) => {
-    const { setupManagers, setupsById, activeId } = state;
-    const removedIds: number[] = [];
-    const tempManagers: SetupManager[] = [];
-
-    const target = state.target.clone();
-
-    // Reset comparedIds before repopulate with changes
-    state.comparedIds = [];
-
-    for (const change of changes) {
-      if (change.isCompared) {
-        state.comparedIds.push(change.ID);
-      }
-
-      const newSetupName = change.name.trim();
-
-      switch (change.status) {
-        case "REMOVED": {
-          // Store to delete later coz they can be used for ref of DUPLICATE case
-          removedIds.push(change.ID);
-          break;
-        }
-        case "OLD": {
-          const oldManager = Array_.findById(setupManagers, change.ID);
-
-          if (oldManager) {
-            tempManagers.push({
-              ...oldManager,
-              name: newSetupName,
-            });
-          }
-          break;
-        }
-        case "DUPLICATE": {
-          const { originId } = change;
-
-          if (originId && setupsById[originId]) {
-            tempManagers.push({
-              ID: change.ID,
-              name: newSetupName,
-              type: "original",
-            });
-            setupsById[change.ID] = setupsById[originId].deepClone(change.ID);
-          }
-          break;
-        }
-        case "NEW": {
-          tempManagers.push({
-            ID: change.ID,
-            name: newSetupName,
-            type: "original",
-          });
-
-          const activeMainClone = setupsById[activeId].main.deepClone();
-
-          const newSetup = CalcSetup.create(change.ID, activeMainClone, {
-            target,
-          });
-
-          setupsById[change.ID] = newSetup.calculate();
-          break;
-        }
-      }
-    }
-
-    for (const ID of removedIds) {
-      delete setupsById[ID];
-    }
-
-    const newActive = Array_.findById(tempManagers, activeId) || tempManagers[0];
-
-    state.activeId = newActive.ID;
-    state.comparedIds = state.comparedIds.length === 1 ? [] : state.comparedIds;
-    state.standardId = state.comparedIds.length ? newStandardId : 0;
-    state.setupManagers = tempManagers;
   });
 };

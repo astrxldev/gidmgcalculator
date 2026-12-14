@@ -12,7 +12,6 @@ const initialState: UIState = {
     active: false,
     overviewed: true,
   },
-  setupDirectorActive: false,
   trackerState: "close",
   setupImportInfo: null,
   tourType: undefined,

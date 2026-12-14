@@ -93,7 +93,7 @@ export class CalcSetup extends CalcSetupCore {
       this.customBuffCtrls,
       this.customDebuffCtrls,
       this.result,
-    );
+    ).calculate();
   }
 
   static create(id: number, main: Character, options: CreateCalcSetupOptions = {}) {

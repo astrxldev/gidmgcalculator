@@ -1,65 +1,54 @@
-import { useState } from "react";
-import { ChevronDownIcon } from "lucide-react";
 import { round } from "ron-utils";
-import { clsx, CollapseSpace, StatsTable } from "@/components/domain";
-
+import { StatsTable } from "@/components/domain";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { PositiveText } from "@/components/Text";
 import { getRxnBonusesFromEM } from "@/logic/calculator";
 
 const { Row, Cell } = StatsTable;
 
-type EmSectionProps = {
-  value?: number;
-};
-
-export function EmSection({ value = 0 }: EmSectionProps) {
-  const [dropped, setDropped] = useState(false);
+export function EmSection({ value = 0 }: { value?: number }) {
   const rxnBonusesFromEM = getRxnBonusesFromEM(value);
 
   return (
-    <>
-      <Row className="!hidden" />
-      <Row
-        className="cursor-pointer"
-        aria-label="Elemental Mastery"
-        onClick={() => setDropped(!dropped)}
-      >
-        <Cell className="flex items-center">
-          <p className="mr-1">Elemental Mastery</p>
-          <ChevronDownIcon
-            className={clsx(
-              "duration-150 ease-linear",
-              dropped ? "text-active" : "text-foreground rotate-90",
-            )}
-          />
-        </Cell>
-        <Cell className="mr-2">{round(value, 1)}</Cell>
-      </Row>
-      <Row><Cell colSpan={2} className="p-0">
-      <CollapseSpace active={dropped}>
-        <ul className="px-2 py-1 text-sm flex flex-col flex flex-col gap-1">
-          <li>
-            • Vaporize, Melt DMG +<PositiveText>{rxnBonusesFromEM.amplifying}%</PositiveText>.
-          </li>
-          <li>
-            • Overloaded, Superconduct, Electro-Charged, Burning, Shattered, Swirl, Bloom,
-            Hyperbloom, Burgeon DMG +<PositiveText>{rxnBonusesFromEM.transformative}%</PositiveText>
-            .
-          </li>
-          <li>
-            • Aggravate, Spread DMG +<PositiveText>{rxnBonusesFromEM.quicken}%</PositiveText>.
-          </li>
-          <li>
-            • Lunar-Charged, Solar-Bloom, Lunar-Crystallize, Stellar-Conduct, Stellar-Swirl DMG +
-            <PositiveText>{rxnBonusesFromEM.lunar}%</PositiveText>.
-          </li>
-          <li>
-            • Crystallize shield DMG absorption +
-            <PositiveText>{rxnBonusesFromEM.shield}%</PositiveText>
-          </li>
-        </ul>
-      </CollapseSpace>
-      </Cell></Row>
-    </>
+    <Row aria-label="Elemental Mastery">
+      <Cell colSpan={2} className="p-0">
+        <Accordion type="single" collapsible>
+          <AccordionItem value="mastery">
+            <AccordionTrigger className="items-center gap-2 border-0 px-2 py-2">
+              <span>Elemental Mastery</span>
+              <span className="order-last font-normal tabular-nums">{round(value, 1)}</span>
+            </AccordionTrigger>
+            <AccordionContent className="px-2 text-left font-normal text-muted-foreground">
+              <ul className="list-disc space-y-1 pl-4">
+                <li>
+                  Vaporize, Melt DMG +<PositiveText>{rxnBonusesFromEM.amplifying}%</PositiveText>.
+                </li>
+                <li>
+                  Overloaded, Superconduct, Electro-Charged, Burning, Shattered, Swirl, Bloom,
+                  Hyperbloom, Burgeon DMG +
+                  <PositiveText>{rxnBonusesFromEM.transformative}%</PositiveText>.
+                </li>
+                <li>
+                  Aggravate, Spread DMG +<PositiveText>{rxnBonusesFromEM.quicken}%</PositiveText>.
+                </li>
+                <li>
+                  Lunar-Charged, Solar-Bloom, Lunar-Crystallize, Stellar-Conduct, Stellar-Swirl DMG
+                  +<PositiveText>{rxnBonusesFromEM.lunar}%</PositiveText>.
+                </li>
+                <li>
+                  Crystallize shield DMG absorption +
+                  <PositiveText>{rxnBonusesFromEM.shield}%</PositiveText>
+                </li>
+              </ul>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </Cell>
+    </Row>
   );
 }

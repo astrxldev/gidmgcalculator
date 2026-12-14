@@ -1,4 +1,4 @@
-import { FileTextIcon, SkullIcon } from "lucide-react";
+import { SkullIcon } from "lucide-react";
 import { Button, clsx } from "@/components/domain";
 
 import { updateUI, useUIStore } from "@Store/ui";
@@ -50,33 +50,20 @@ export function SetupManager() {
 
       {renderMainContent("grow")}
 
-      <div className="mt-4 grid grid-cols-3">
-        <div />
-
-        <div className="flex-center">
+      <div className="mt-4 flex justify-end">
+        {!targetConfig.overviewed && (
           <Button
-            className="mx-auto"
-            title="Setup Manager"
-            icon={<FileTextIcon className="text-xl" />}
-            onClick={() => updateUI({ setupDirectorActive: true })}
+            title="Target"
+            boneOnly
+            icon={<SkullIcon className="text-lg" />}
+            onClick={() => {
+              updateTargetConfig({
+                active: true,
+                overviewed: false,
+              });
+            }}
           />
-        </div>
-
-        <div className="flex justify-end gap-3">
-          {!targetConfig.overviewed && (
-            <Button
-              title="Target"
-              boneOnly
-              icon={<SkullIcon className="text-lg" />}
-              onClick={() => {
-                updateTargetConfig({
-                  active: true,
-                  overviewed: false,
-                });
-              }}
-            />
-          )}
-        </div>
+        )}
       </div>
     </div>
   );

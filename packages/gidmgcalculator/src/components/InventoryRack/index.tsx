@@ -1,7 +1,7 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MinusIcon } from "lucide-react";
-import { cn, ItemCase, useIntersectionObserver } from "@/components/domain";
+import { cn, ItemCase } from "@/components/domain";
 
 import type { AppArtifact, AppWeapon, RawItem, RawWeapon } from "@/types";
 
@@ -50,16 +50,14 @@ export function InventoryRack<
 }: InventoryRackProps<T, U>): React.JSX.Element {
   const [pageIndex, setPageIndex] = useState(0);
 
-  const { container } = useIntersectionObserver({
-    deps: [data, pageIndex, pageSize],
-  });
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const firstItemIndex = pageSize * pageIndex;
   const nextFirstItemIndex = firstItemIndex + pageSize;
 
   const resetScroll = () => {
-    if (container.ref.current) {
-      container.ref.current.scrollTop = 0;
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
     }
   };
 
@@ -68,12 +66,12 @@ export function InventoryRack<
     resetScroll();
   };
 
-  const toItemOption = (item: T, viewed: boolean): ItemOption<T, U> => {
+  const toItemOption = (item: T): ItemOption<T, U> => {
     if (isWeapon(item)) {
       const data = getAppWeapon(item.code)!;
 
       return {
-        icon: viewed ? data.icon : undefined,
+        icon: data.icon,
         rarity: data.rarity,
         level: item.level,
         refi: item.refi,
@@ -86,7 +84,7 @@ export function InventoryRack<
     const data = getAppArtifact(item.code)!;
 
     return {
-      icon: viewed ? data[item.type].icon : undefined,
+      icon: data[item.type].icon,
       rarity: item.rarity,
       level: item.level,
       owner: item.owner,
@@ -95,8 +93,8 @@ export function InventoryRack<
     };
   };
 
-  const renderItem = (item: T, viewed: boolean) => {
-    const option = toItemOption(item, viewed);
+  const renderItem = (item: T) => {
+    const option = toItemOption(item);
 
     return (
       <>
@@ -120,25 +118,19 @@ export function InventoryRack<
 
   return (
     <div className="w-full min-w-84 flex flex-col overflow-hidden">
-      <div ref={container.ref} className="grow custom-scrollbar overflow-x-hidden xm:pr-2">
+      <div ref={scrollRef} className="grow custom-scrollbar overflow-x-hidden xm:pr-2">
         <div className="flex flex-wrap peer">
           {data.map((dataItem, index) => {
-            const viewed = container.isItemViewed(dataItem.code);
             const isOnPage = index >= firstItemIndex && index < nextFirstItemIndex;
 
             return (
               <div
                 key={dataItem.ID}
-                className={cn(
-                  "p-2 transition-opacity duration-400 relative",
-                  isOnPage && viewed ? "opacity-100" : "opacity-0",
-                  itemCls,
-                )}
+                className={cn("p-2 relative", itemCls)}
                 hidden={!isOnPage}
                 data-index={index}
-                {...container.itemAttributes(dataItem.code)}
               >
-                {isOnPage && renderItem(dataItem, viewed)}
+                {isOnPage && renderItem(dataItem)}
               </div>
             );
           })}

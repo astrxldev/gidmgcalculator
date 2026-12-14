@@ -7,7 +7,6 @@ import { CharacterOverview } from "../CharacterOverview";
 import { FinalResult } from "../FinalResult";
 import dynamic from "next/dynamic";
 import { Modifiers } from "../Modifiers";
-import { SetupDirector } from "../SetupDirector";
 import { SetupManager } from "../SetupManager";
 type CardProps = { touched: boolean; className?: ClassValue; style?: CSSProperties };
 function Panel({
@@ -57,7 +56,6 @@ export const ModifiersCard = (props: CardProps) => (
 export const SetupCard = (props: CardProps) => (
   <Panel title="Setup" description="Your team, equipment, and target" {...props}>
     {props.touched ? <SetupManager /> : <StartHint />}
-    <SetupDirector />
   </Panel>
 );
 export const ResultsCard = ({

@@ -1,4 +1,11 @@
-import { CalculatorTabs } from "./CalculatorTabs";
+import { CalculatorDialog } from "../../components/CalculatorDialog";
+import {
+  CalculatorIcon,
+  ChevronDownIcon,
+  CopyIcon,
+  PencilIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { ResultTransferProvider } from "@/components/FinalResultView/ResultNumbers";
 import { memo, useEffect, useRef, useState } from "react";
 import { TOUR_STEP_ID } from "@/constants/ui";
@@ -10,7 +17,7 @@ import {
   useWorkspace,
   type Calculator,
 } from "@Store/calculator/calculatorStore";
-import { addCalculator } from "@Store/calculator/autosave";
+import { addCalculator, saveWorkspace, useSavedWorkspaces } from "@Store/calculator/autosave";
 import { SetupURLImporter } from "../SetupURLImporter";
 import { TargetConfig } from "../TargetConfig";
 import {
@@ -29,7 +36,6 @@ function append(source?: Calculator) {
 }
 
 function removeCalculator(calc: Calculator) {
-  if (!window.confirm("Remove " + calc.name + " and its setups?")) return;
   const calculators = useWorkspace.getState().calculators.filter((item) => item.id !== calc.id);
   if (calculators.length) useWorkspace.setState({ calculators, active: calculators[0].id });
 }
@@ -77,25 +83,39 @@ const CalculatorRow = memo(function CalculatorRow({
             aria-expanded={!collapsed}
             onClick={() => patchCalculator(id, { collapsed: !collapsed })}
           >
-            {collapsed ? "▸" : "▾"} {name}
+            <CalculatorIcon aria-hidden="true" data-icon="inline-start" />
+            {name}
+            <ChevronDownIcon aria-hidden="true" className={collapsed ? "-rotate-90" : ""} />
           </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              const value = window.prompt("Calculator name", name)?.trim();
-              if (value) patchCalculator(id, { name: value });
-            }}
+          <CalculatorDialog
+            title="Rename calculator"
+            description="Choose a name for this calculator."
+            action="Rename"
+            initialName={name}
+            onConfirm={(value) => patchCalculator(id, { name: value })}
           >
-            Rename
-          </Button>
+            <Button size="sm" variant="ghost">
+              <PencilIcon aria-hidden="true" data-icon="inline-start" />
+              Rename
+            </Button>
+          </CalculatorDialog>
           <Button size="sm" variant="ghost" onClick={() => append(calc)}>
+            <CopyIcon aria-hidden="true" data-icon="inline-start" />
             Duplicate
           </Button>
           {removable && (
-            <Button size="sm" variant="ghost" onClick={() => removeCalculator(calc)}>
-              Remove
-            </Button>
+            <CalculatorDialog
+              title="Delete calculator?"
+              description={`This removes “${name}” and all its setups from the current workspace.`}
+              action="Delete"
+              destructive
+              onConfirm={() => removeCalculator(calc)}
+            >
+              <Button size="sm" variant="ghost">
+                <Trash2Icon aria-hidden="true" data-icon="inline-start" />
+                Delete
+              </Button>
+            </CalculatorDialog>
           )}
         </header>
         {!collapsed && (
@@ -118,7 +138,6 @@ const CalculatorRow = memo(function CalculatorRow({
                 </>
               )}
             </div>
-            <CalculatorTabs />
           </>
         )}
       </section>
@@ -153,9 +172,25 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
               panel={panel}
             />
           ))}
-          <Button variant="outline" className="w-full" onClick={() => append()}>
-            + Add Calculator
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" className="flex-1" onClick={() => append()}>
+              + Add Calculator
+            </Button>
+            {touched && (
+              <CalculatorDialog
+                title="Save all calculator"
+                action="Save"
+                description="Save all calculators, setups, settings and the spreadsheet together in My Setups."
+                initialName={calculators[0].name}
+                exists={(name) =>
+                  useSavedWorkspaces.getState().items.some((item) => item.name === name)
+                }
+                onConfirm={saveWorkspace}
+              >
+                <Button>Save all calculator</Button>
+              </CalculatorDialog>
+            )}
+          </div>
         </div>
         <div
           className={

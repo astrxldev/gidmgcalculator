@@ -14,6 +14,7 @@ type Props<TValue extends string | number> = {
   value?: TValue;
   options?: ComplexSelectOption<TValue>[];
   onChange?: (value: TValue) => void;
+  footer?: (close: () => void) => React.ReactNode;
   onToggleDropdown?: (open: boolean) => void;
 };
 export function ComplexSelect<TValue extends string | number>({
@@ -22,6 +23,7 @@ export function ComplexSelect<TValue extends string | number>({
   value,
   options = [],
   onChange,
+  footer,
   onToggleDropdown,
 }: Props<TValue>) {
   const [open, setOpen] = useState(false);
@@ -64,6 +66,7 @@ export function ComplexSelect<TValue extends string | number>({
             </CommandGroup>
           </CommandList>
         </Command>
+        {footer?.(() => changeOpen(false))}
       </PopoverContent>
     </Popover>
   );

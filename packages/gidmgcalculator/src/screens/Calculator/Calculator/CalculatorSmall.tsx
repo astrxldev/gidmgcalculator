@@ -3,8 +3,7 @@ import { CalculatorWorkspace, type PanelName as CalculatorPanelType } from "./Ca
 import { useWorkspace } from "@Store/calculator/calculatorStore";
 import { useState } from "react";
 import { TOUR_STEP_ID } from "@/constants/ui";
-import { updateUI } from "@Store/ui";
-import { BottomNavSmall, BottomNavSmallProps } from "./BottomNavSmall";
+import { MobileBottomNav, type MobileBottomNavProps } from "@/components/MobileBottomNav";
 
 export function CalculatorSmall() {
   const tabs = useSettingsStore((state) => state.isTabLayout);
@@ -13,12 +12,7 @@ export function CalculatorSmall() {
   );
   const [activePanel, setActivePanel] = useState<CalculatorPanelType>("OVERVIEW");
 
-  const handleSelectPanel = (type: CalculatorPanelType) => {
-    setActivePanel(type);
-    updateUI({ setupDirectorActive: false });
-  };
-
-  const panelOptions: BottomNavSmallProps<CalculatorPanelType>["options"] = [
+  const panelOptions: MobileBottomNavProps<CalculatorPanelType>["options"] = [
     {
       id: TOUR_STEP_ID.overviewPanel,
       label: "Overview",
@@ -44,10 +38,10 @@ export function CalculatorSmall() {
         <CalculatorWorkspace panel={tabs ? (touched ? activePanel : "OVERVIEW") : "SWIPE"} />
       </div>
       {tabs && touched && (
-        <BottomNavSmall
+        <MobileBottomNav
           value={activePanel}
           options={panelOptions}
-          onSelect={(option) => handleSelectPanel(option.value)}
+          onSelect={(option) => setActivePanel(option.value)}
         />
       )}
     </div>

@@ -62,28 +62,144 @@ test("setup menu opens dialogs and manages comparison", async ({ page }) => {
   page.setDefaultTimeout(9000);
   await selectCharacter(page, "Albedo");
   const menu = page.getByRole("combobox").filter({ hasText: "Setup 1" });
+  await expect(page.getByTitle("Setup Manager")).toHaveCount(0);
+  await menu.click();
+  await page.getByRole("button", { name: "Rename setup" }).hover();
+  await expect(page.getByRole("tooltip")).toHaveText("Rename setup");
+  await page.getByRole("button", { name: "Compare setup" }).locator("..").hover();
+  await expect(
+    page.getByRole("tooltip", { name: "Add another setup to compare damage" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Import setup", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   for (const title of ["Share setup", "Save setup"]) {
     await menu.click();
-    await page.getByTitle(title, { exact: true }).click();
+    await page.getByRole("button", { name: title, exact: true }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
   await menu.click();
-  await page.getByTitle("Duplicate setup").click();
-  await page.getByRole("navigation", { name: "Calculators" }).getByRole("button").first().click();
+  await page.getByRole("button", { name: "Duplicate setup", exact: true }).click();
+  await page.getByRole("combobox").filter({ hasText: /Setup/ }).click();
+  await page.getByRole("option", { name: "Setup 1", exact: true }).click();
   await menu.click();
-  await expect(page.getByTitle("Compare setup")).toHaveCount(2);
-  await page.getByTitle("Compare setup").first().click();
-  await page.getByTitle("Compare setup").last().click();
-  await page.getByTitle("Set comparison baseline").last().click();
-  await expect(page.getByTitle("Set comparison baseline").last()).toHaveAttribute(
-    "data-variant",
-    "secondary",
-  );
-  await page.getByTitle("Delete setup").last().click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Confirm" }).click();
+  await expect(page.getByRole("button", { name: "Compare setup", exact: true })).toHaveCount(2);
+  await page.getByRole("button", { name: "Compare setup", exact: true }).first().click();
+  await page.getByRole("button", { name: "Compare setup", exact: true }).last().click();
+  await page.getByRole("button", { name: "Set comparison baseline", exact: true }).last().click();
   await expect(
-    page.getByRole("navigation", { name: "Calculators" }).getByRole("button"),
-  ).toHaveCount(2);
+    page.getByRole("button", { name: "Set comparison baseline", exact: true }).last(),
+  ).toHaveAttribute("data-variant", "secondary");
+  await page.getByRole("button", { name: "Delete setup", exact: true }).last().click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Confirm" }).click();
+  await menu.click();
+  await expect(page.getByRole("button", { name: "Compare setup", exact: true })).toHaveCount(1);
+});
+
+test("switching characters preserves the selected setup and its siblings", async ({ page }) => {
+  await selectCharacter(page, "Albedo");
+  await page.getByTitle("Add setup").click();
+  const chooser = page.getByRole("combobox").filter({ hasText: /Setup/ });
+  const copy = await chooser.innerText();
+  await page.getByRole("button", { name: "Switch character", exact: true }).click();
+  await page.getByTitle("Amber", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Amber", exact: true })).toBeVisible();
+  await expect(chooser).toHaveText(copy);
+  await chooser.click();
+  await page.getByRole("option", { name: "Setup 1", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible();
+});
+
+test("My Setups reopens a named workspace with its active setup", async ({ page }) => {
+  test.setTimeout(90000);
+  await selectCharacter(page, "Albedo");
+  await page.getByTitle("Add setup").click();
+  const chooser = page.getByRole("combobox").filter({ hasText: /Setup/ });
+  const copy = await chooser.innerText();
+  await page.getByRole("button", { name: "Save all calculator" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Calculator name").fill("My builds");
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await chooser.click();
+  await page.getByRole("option", { name: "Setup 1", exact: true }).click();
+  await page.goto("/setups");
+  const saved = page.locator("section").filter({ hasText: "My builds" }).last();
+  await expect(saved).toBeVisible({ timeout: 30000 });
+  await saved.getByRole("button", { name: "Open", exact: true }).click();
+  await dialog.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page).toHaveURL("/");
+  await expect(chooser).toHaveText(copy, { timeout: 30000 });
+  await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible();
+});
+
+test("rename a setup from the selector and keep its name after reload", async ({ page }) => {
+  test.setTimeout(60000);
+  await selectCharacter(page, "Albedo");
+  await page.getByRole("combobox").filter({ hasText: "Setup 1" }).click();
+  await page.getByRole("button", { name: "Rename setup", exact: true }).click();
+  await page.getByRole("textbox", { name: "Setup name" }).fill("  Geo team  ");
+  await page.getByRole("button", { name: "Rename", exact: true }).last().click();
+  const renamed = page.getByRole("combobox").filter({ hasText: "Geo team" });
+  await expect(renamed).toBeVisible();
+  await page.reload();
+  await expect(renamed).toBeVisible({ timeout: 30000 });
+});
+
+test("calculator rename and delete use in-app dialogs", async ({ page }) => {
+  const dialog = page.getByRole("dialog");
+  await page.getByRole("button", { name: "Rename", exact: true }).click();
+  await dialog.getByLabel("Calculator name").fill("Team A");
+  await dialog.getByRole("button", { name: "Rename" }).click();
+  await expect(page.getByRole("button", { name: "Team A", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Duplicate", exact: true }).click();
+  const copy = page.getByRole("region", { name: "Team A copy" });
+  await copy.getByRole("button", { name: "Delete" }).click();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(copy).toBeVisible();
+  await copy.getByRole("button", { name: "Delete" }).click();
+  await dialog.getByRole("button", { name: "Delete" }).click();
+  await expect(copy).toHaveCount(0);
+});
+
+test("setup and calculator copies preserve HP, ATK and DEF immediately", async ({ page }) => {
+  await selectCharacter(page, "Albedo");
+  const rows = page.getByRole("region", { name: /^Calculator 1/ });
+  const totals = (index: number) =>
+    rows
+      .nth(index)
+      .getByRole("table", { name: "Attribute Table" })
+      .locator("tbody tr:nth-child(-n+3) td:last-child p:first-child");
+  const inventory = page.getByRole("button", { name: "Open weapon inventory" });
+  await inventory.hover();
+  await expect(page.getByRole("tooltip", { name: "Open weapon inventory" })).toBeVisible();
+  const level = inventory.locator("../..").locator("..").getByText("Level", { exact: true });
+  const levelBox = await level.locator("..").boundingBox();
+  expect((await inventory.boundingBox())!.y).toBeGreaterThanOrEqual(levelBox!.y + levelBox!.height);
+  const original = await totals(0).allTextContents();
+  expect(original).toHaveLength(3);
+  for (const value of original) expect(Number(value)).toBeGreaterThan(0);
+  await page.getByTitle("Add setup").click();
+  await expect(totals(0)).toHaveText(original);
+  await page.getByRole("button", { name: "Duplicate", exact: true }).click();
+  await expect(totals(1)).toHaveText(original);
+});
+
+test("Polestar Field hints at the limit without applying it", async ({ page }) => {
+  await selectCharacter(page, "Albedo");
+  await page.getByTitle("Elemental Event buffs").click();
+  const stacks = page.getByRole("textbox", { name: "Stacks", exact: true });
+  await expect(stacks).toHaveValue("");
+  await expect(stacks).toHaveAttribute("placeholder", "12");
+  await stacks.fill("12");
+  await expect(stacks).toHaveValue("12");
+  await stacks.fill("13");
+  await expect(stacks).toHaveValue("12");
+  await stacks.clear();
+  await expect(stacks).toHaveValue("");
+  await expect(stacks).toHaveAttribute("placeholder", "12");
+  await stacks.fill("5");
+  await expect(stacks).toHaveValue("5");
 });

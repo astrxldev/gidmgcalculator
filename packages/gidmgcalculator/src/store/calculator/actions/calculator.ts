@@ -33,8 +33,6 @@ export const initSession = (payload: InitSessionPayload) => {
     activeId: ID,
     target: calcSetup.target,
   });
-
-  updateSettings({ separateCharInfo: false });
 };
 
 export const updateCalculator = (
@@ -143,11 +141,16 @@ export function initSessionWithCharacter({
     atfGear,
   });
 
-  const calcSetup = CalcSetup.create(idStore.gen(), main);
-
-  initSession({
-    calcSetup,
-  });
+  const { activeId, setupsById, setupManagers, target } = useCalcStore.getState();
+  const current = setupsById[activeId];
+  if (current) {
+    const teammates = current.teammates.filter((member) => member.data.code !== data.code);
+    const replacement = CalcSetup.create(activeId, main, { target, teammates }).calculate();
+    if (setupManagers.length > 1) updateSettings({ separateCharInfo: true });
+    useCalcStore.setState({ setupsById: { ...setupsById, [activeId]: replacement } });
+  } else {
+    initSession({ calcSetup: CalcSetup.create(idStore.gen(), main) });
+  }
 
   if (!isTourFinished("CHAR_ENHANCE") && main.data.enhanceType) {
     updateUI({ appModalType: "CHAR_ENHANCE_NOTICE" });

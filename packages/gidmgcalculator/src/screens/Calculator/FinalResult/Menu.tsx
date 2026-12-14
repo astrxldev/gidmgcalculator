@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { EllipsisVerticalIcon, ListTreeIcon, MaximizeIcon } from "lucide-react";
-import { Modal, CloseButton } from "@/components/domain";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,7 +12,6 @@ import { updateUI } from "@Store/ui";
 
 export function Menu(props: { calcResultRender: React.ReactNode }) {
   const [resultsEnlarged, setResultsEnlarged] = useState(false);
-  const closeEnlargedView = () => setResultsEnlarged(false);
 
   return (
     <div className="absolute top-2 right-2">
@@ -34,15 +33,16 @@ export function Menu(props: { calcResultRender: React.ReactNode }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Modal.Core
-        accessibleTitle="Calculation results"
-        active={resultsEnlarged}
-        className={[Modal.LARGE_HEIGHT_CLS, "p-4 pt-2 rounded-lg  bg-secondary"]}
-        onClose={closeEnlargedView}
-      >
-        <CloseButton className={Modal.CLOSE_BTN_CLS} boneOnly onClick={closeEnlargedView} />
-        {props.calcResultRender}
-      </Modal.Core>
+      <Dialog open={resultsEnlarged} onOpenChange={setResultsEnlarged}>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>Calculation results</DialogTitle>
+          </DialogHeader>
+          <div className="min-w-0 max-h-[calc(100dvh-7rem)] overflow-auto">
+            {props.calcResultRender}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

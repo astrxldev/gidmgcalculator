@@ -1,6 +1,7 @@
 import { startWorkspaceAutosave } from "@Store/calculator/autosave";
 import { selectAppReady, updateUI, useUIStore } from "@Store/ui";
-import { useLayoutEffect } from "react";
+import { preloadGameImages } from "./preloadGameImages";
+import { useEffect, useLayoutEffect } from "react";
 
 import { Greeter } from "./Greeter";
 import { Main } from "./Main";
@@ -13,6 +14,10 @@ import { Tracker } from "./Tracker";
 
 export function App() {
   const ready = useUIStore(selectAppReady);
+  useEffect(() => {
+    if (ready) return preloadGameImages();
+  }, [ready]);
+
   useLayoutEffect(() => {
     if (ready) {
       if (sessionStorage.getItem("review-cloud")) {

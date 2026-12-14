@@ -192,7 +192,6 @@ export function AppEntityOptions<T extends AppEntityOptionModel = AppEntityOptio
                       className={className}
                       imgCls={imgCls}
                       item={option.data}
-                      viewed={container.isItemViewed(option.key)}
                       selectedAmount={itemCounts[option.key] || 0}
                     />
                   )}

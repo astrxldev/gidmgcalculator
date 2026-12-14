@@ -1,3 +1,4 @@
+import { SavedWorkspaces } from "./SavedWorkspaces";
 import { useEffect, useId, useMemo } from "react";
 import { InfoIcon } from "lucide-react";
 import { Array_ } from "ron-utils";
@@ -156,9 +157,7 @@ function MySetups() {
                 key={setupId}
                 className={clsx(
                   "px-2 pt-3 pb-2 rounded-lg bg-secondary",
-                  setupId === selectedSetupId
-                    ? "shadow-hightlight-1 shadow-active"
-                    : "",
+                  setupId === selectedSetupId ? "shadow-hightlight-1 shadow-active" : "",
                 )}
                 onClick={() => dispatch(viewDbSetup(setupId))}
               >
@@ -195,7 +194,12 @@ function MySetups() {
 export function MySetupsWrapper() {
   return (
     <WarehouseWrapper>
-      <MySetups />
+      <div className="flex h-full min-h-0 flex-col gap-2">
+        <SavedWorkspaces />
+        <div className="min-h-0 flex-1">
+          <MySetups />
+        </div>
+      </div>
     </WarehouseWrapper>
   );
 }

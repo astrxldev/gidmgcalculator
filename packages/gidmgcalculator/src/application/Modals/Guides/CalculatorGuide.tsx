@@ -2,7 +2,7 @@ import {
   ChevronDownIcon,
   CopyIcon,
   EllipsisVerticalIcon,
-  FileTextIcon,
+  PencilIcon,
   ImportIcon,
   InfoIcon,
   RefreshCwIcon,
@@ -21,6 +21,7 @@ const LIST_DISC_CLS = "mt-1 list-disc list-inside flex flex-col gap-1";
 
 export function CalculatorGuide() {
   const quickActions = [
+    { Icon: PencilIcon, desc: "Rename the setup" },
     { Icon: TrashCanSvg, desc: "Remove the setup" },
     { Icon: Share2Icon, desc: "Encode the setup to share it with others" },
     { Icon: SaveIcon, desc: "Save the setup to My Setups" },
@@ -115,7 +116,7 @@ export function CalculatorGuide() {
           </ul>
         </li>
         <li>
-          <PositiveText>Setups Manager</PositiveText>. Here you can
+          <PositiveText>Setup</PositiveText>. Here you can
           <ul className={LIST_DISC_CLS}>
             <li>
               Make changes to <HighlightText>Teammates</HighlightText>,{" "}
@@ -125,8 +126,7 @@ export function CalculatorGuide() {
               <i>(see User Data guide section below)</i>.
             </li>
             <li>
-              Switch setups and perform quick actions to setups, or open the full manager with{" "}
-              <FileTextIcon /> and do the management there. Icons meaning:
+              Open the setup dropdown to switch setups or use these actions.
               <ul className="mt-1 pl-4 flex flex-col gap-1">
                 {quickActions.map((action, i) => {
                   return (
@@ -139,9 +139,8 @@ export function CalculatorGuide() {
               </ul>
             </li>
             <li>
-              You can <HighlightText>import a setup</HighlightText> in 2 ways: (1) Open the full
-              manager, choose <ImportIcon /> Import then paste the code, choose Proceed. (2) Follow
-              the link which contains the code.
+              To <HighlightText>import a setup</HighlightText>, choose <ImportIcon /> Import setup
+              from the setup dropdown, paste the code, and choose Proceed. You can also open a setup link.
             </li>
           </ul>
         </li>

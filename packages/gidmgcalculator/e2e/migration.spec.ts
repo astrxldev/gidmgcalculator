@@ -75,7 +75,8 @@ test("mobile navigation and calculator tabs work", async ({ page }) => {
     "data-state",
     "active",
   );
-  await page.getByRole("tab", { name: "Sheet", exact: true }).click();
+  // The Next.js dev badge can cover the last tab at mobile widths.
+  await page.getByRole("tab", { name: "Sheet", exact: true }).press("Enter");
   await expect(page.getByText("Spreadsheet", { exact: true })).toBeInViewport();
   await expect(page.getByRole("button", { name: "Import all to new sheet" })).toBeInViewport({ timeout: 30000 });
   await page.getByRole("button", { name: "Open navigation" }).click();

@@ -120,7 +120,6 @@ function ImportCenter({ meta, params }: SetupImportInfo) {
     importSetup(params, meta, config);
 
     updateUI({
-      setupDirectorActive: false,
       setupImportInfo: null,
     });
   };
@@ -141,7 +140,6 @@ function ImportCenter({ meta, params }: SetupImportInfo) {
       !isTourFinished("CHAR_ENHANCE") && (enhanceType || teammates.some((t) => t.data.enhanceType));
 
     updateUI({
-      setupDirectorActive: false,
       setupImportInfo: null,
       appModalType: shouldShowEnhanceNotice ? "CHAR_ENHANCE_NOTICE" : "",
     });
@@ -158,7 +156,6 @@ function ImportCenter({ meta, params }: SetupImportInfo) {
 
   const resetExistingSetup = () => {
     // TODO implement
-    updateUI({ setupDirectorActive: false });
 
     router.navigate({ to: SCREEN_PATH.CALCULATOR });
   };

@@ -25,6 +25,7 @@ export type InputNumberProps = Omit<
   defaultValue?: number;
   /** Default 9999 */
   max?: number;
+  showMaxPlaceholder?: boolean;
   /** Default 0 */
   min?: number;
   /** Default 0 */
@@ -42,6 +43,7 @@ export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>((props
     defaultValue = 0,
     min = 0,
     max = 9999,
+    showMaxPlaceholder = false,
     maxDecimalDigits = 0,
     onBlur,
     onKeyDown,
@@ -162,7 +164,8 @@ export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>((props
       type="text"
       inputMode="decimal"
       className={cn("text-right", className)}
-      value={localValue}
+      placeholder={showMaxPlaceholder ? String(max) : nativeProps.placeholder}
+      value={showMaxPlaceholder && localValue === "0" ? "" : localValue}
       onKeyDown={handleKeyDown}
       onFocus={handleFocus}
       onBlur={handleBlur}

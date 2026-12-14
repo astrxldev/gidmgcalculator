@@ -1,10 +1,13 @@
-import { storage } from "@/cloud/client";
+import { reloadAccount, scoped, storage } from "@/cloud/client";
 import { toast } from "sonner";
 import { createTarget, createWeapon } from "@/logic/entity.logic";
 import { restoreCalcSetup, toDbSetup } from "@/logic/setup.logic";
 import { parseDbArtifacts } from "@/logic/userdb.logic";
 import { useWorkspace, initialState, type Calculator } from "./calculatorStore";
 import type { CalculatorState } from "./types";
+
+import { useSettingsStore, type AppSettingsState } from "@Store/settings";
+import { create } from "zustand";
 
 const key = "calculator-workspace-v1";
 
@@ -77,12 +80,17 @@ export function startWorkspaceAutosave() {
     const current = useWorkspace.getState();
     if (saved && current.nextId === 2 && !current.calculators[0].state.setupManagers.length) {
       const data = JSON.parse(saved);
+      useSavedWorkspaces.setState({ items: data.savedWorkspaces ?? [] });
       if (data.calculators) {
         const calculators = data.calculators.map((item: SavedCalculator) => ({
           ...item,
           state: restore(item.state),
         }));
-        useWorkspace.setState({ calculators, nextId: data.nextId, active: calculators[0].id });
+        useWorkspace.setState({
+          calculators,
+          nextId: data.nextId,
+          active: data.active ?? calculators[0].id,
+        });
       } else {
         useWorkspace.setState({
           calculators: [{ ...current.calculators[0], state: restore(data) }],
@@ -95,7 +103,7 @@ export function startWorkspaceAutosave() {
   }
 
   const cache = new WeakMap<CalculatorState, ReturnType<typeof snapshot>>();
-  return useWorkspace.subscribe(({ calculators, nextId }, previous) => {
+  return useWorkspace.subscribe(({ calculators, nextId, active }, previous) => {
     if (calculators === previous.calculators) return;
     try {
       const items = calculators.map(({ state, ...metadata }) => {
@@ -103,9 +111,114 @@ export function startWorkspaceAutosave() {
         cache.set(state, saved);
         return { ...metadata, state: saved };
       });
-      storage.setItem(key, JSON.stringify({ calculators: items, nextId }));
+      storage.setItem(
+        key,
+        JSON.stringify({
+          calculators: items,
+          nextId,
+          active,
+          savedWorkspaces: useSavedWorkspaces.getState().items,
+        }),
+      );
     } catch {
       toast.error("Could not save your builds in this browser.", { id: key });
     }
   });
+}
+
+type SavedWorkspace = {
+  name: string;
+  calculators: SavedCalculator[];
+  nextId: number;
+  active: number;
+  settings: AppSettingsState;
+  spreadsheet: string | null;
+};
+
+export const useSavedWorkspaces = create(() => ({ items: [] as SavedWorkspace[] }));
+const sheetKey = "calculator-spreadsheet";
+
+function writeLibrary(items: SavedWorkspace[]) {
+  const { calculators, nextId, active } = useWorkspace.getState();
+  const current = calculators.map(({ state, ...row }) => ({ ...row, state: snapshot(state) }));
+  storage.setItem(
+    key,
+    JSON.stringify({ calculators: current, nextId, active, savedWorkspaces: items }),
+  );
+  useSavedWorkspaces.setState({ items });
+}
+
+function flushSheet() {
+  if (!window.dispatchEvent(new Event("flush-spreadsheet", { cancelable: true }))) {
+    throw new Error("Spreadsheet save failed");
+  }
+}
+
+export function saveWorkspace(name: string) {
+  const { calculators, nextId, active } = useWorkspace.getState();
+  if (!name) return;
+  const { items } = useSavedWorkspaces.getState();
+  try {
+    flushSheet();
+    const saved = {
+      name,
+      nextId,
+      active,
+      calculators: calculators.map(({ state, ...row }) => ({ ...row, state: snapshot(state) })),
+      settings: useSettingsStore.getState(),
+      spreadsheet: storage.getItem(sheetKey) ?? sessionStorage.getItem(scoped(sheetKey)),
+    };
+    writeLibrary([saved, ...items.filter((item) => item.name !== name)]);
+    toast.success("Workspace saved to My Setups");
+  } catch {
+    toast.error("Could not save workspace. Check browser storage space.");
+  }
+}
+
+export function deleteWorkspace(saved: SavedWorkspace) {
+  try {
+    writeLibrary(useSavedWorkspaces.getState().items.filter((item) => item !== saved));
+  } catch {
+    toast.error("Could not delete workspace.");
+  }
+}
+
+export function openWorkspace(saved: SavedWorkspace) {
+  try {
+    flushSheet();
+    const { calculators, active, nextId, settings, spreadsheet } = saved;
+    for (const row of calculators) restore(row.state);
+    const workspace = JSON.stringify({
+      calculators,
+      active,
+      nextId,
+      savedWorkspaces: useSavedWorkspaces.getState().items,
+    });
+    const persistUserData = useSettingsStore.getState().persistUserData;
+    const changes = [
+      [sheetKey, spreadsheet],
+      ["storage:settings", JSON.stringify({ state: { ...settings, persistUserData }, version: 0 })],
+      [key, workspace],
+    ] as const;
+    const undo: Array<() => void> = [];
+    function write(k: string, value: string | null) {
+      if (value === null) storage.removeItem(k);
+      else storage.setItem(k, value);
+    }
+    try {
+      for (const [k, value] of changes) {
+        const previous = storage.getItem(k);
+        write(k, value);
+        undo.unshift(() => write(k, previous));
+      }
+      sessionStorage.removeItem(scoped(sheetKey));
+      window.history.replaceState(null, "", "/");
+      reloadAccount();
+    } catch (error) {
+      for (const rollback of undo) rollback();
+      throw error;
+    }
+  } catch {
+    toast.error("Could not open the saved workspace.");
+  }
 }

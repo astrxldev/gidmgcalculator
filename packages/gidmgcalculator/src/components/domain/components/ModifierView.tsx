@@ -79,8 +79,10 @@ export const ModifierView = ({
         return (
           <InputNumber
             className="w-20 text-right"
+            aria-label={config.label}
             value={input}
             max={config.max}
+            showMaxPlaceholder={config.max !== undefined && config.max > 0 && config.max < Number.MAX_SAFE_INTEGER}
             onChange={(value) => onChangeText?.(value, index)}
           />
         );

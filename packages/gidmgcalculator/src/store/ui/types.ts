@@ -47,7 +47,6 @@ export type UIState = {
     active: boolean;
     overviewed: boolean;
   };
-  setupDirectorActive: boolean;
   trackerState: TrackerState;
   setupImportInfo: SetupImportInfo | null;
   tourType?: TourType;

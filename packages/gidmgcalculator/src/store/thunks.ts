@@ -4,7 +4,6 @@ import type { AppThunk } from "@/store";
 import { toDbSetup } from "@/logic/setup.logic";
 import { planSetupInventory } from "@/logic/setupInventory";
 import { updateSetupAfterSave } from "./calculator/actions";
-import { updateUI } from "./ui";
 import {
   addDbArtifact,
   addDbWeapon,
@@ -35,7 +34,5 @@ export function saveSetupThunk(setup: CalcSetup, name: string): AppThunk {
     dispatch(saveSetup(newDbSetup));
 
     updateSetupAfterSave(setup.ID, weaponID, newPieceIds);
-
-    updateUI({ setupDirectorActive: false });
   };
 }

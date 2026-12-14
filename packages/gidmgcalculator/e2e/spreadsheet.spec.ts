@@ -66,8 +66,7 @@ test("link calculator results in Univer formulas and recalculate when character 
   await page.keyboard.type("+1");
   await page.keyboard.press("Enter");
   await expect.poll(async () => (await cells())[4]?.v).toBe(value + 1);
-  const tabs = page.getByRole("navigation", { name: "Calculators" });
-  await tabs.getByText("+ Add").click();
+  await page.getByTitle("Add setup").click();
   await grid.click({ position: { x: 350, y: 35 }, force: true });
   await number.click();
   await expect.poll(async () => (await cells())[3]?.v).toBe(value);
@@ -78,7 +77,8 @@ test("link calculator results in Univer formulas and recalculate when character 
   const updated = Number(await number.textContent());
   await expect.poll(async () => (await cells())[3].v).toBe(updated);
   expect((await cells())[0].v).toBe(value);
-  await tabs.getByRole("button").first().click();
+  await page.getByRole("combobox").filter({ hasText: /Setup/ }).click();
+  await page.getByRole("option", { name: "Setup 1", exact: true }).click();
   await expect(number).toHaveText(String(value));
   await expect.poll(async () => (await cells())[3].v).toBe(updated);
   await expect.poll(async () => (await cells())[1]?.v).toBe(value * 2);
