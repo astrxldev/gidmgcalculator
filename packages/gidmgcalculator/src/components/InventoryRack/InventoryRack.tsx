@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
-import { FaMinus } from "react-icons/fa";
+import { MinusIcon } from "lucide-react";
 import { cn, ItemCase, useIntersectionObserver } from "@/components/domain";
 
 import type { AppArtifact, AppWeapon, RawItem, RawWeapon } from "@/types";
@@ -106,7 +106,7 @@ export function InventoryRack<
             className="absolute z-10 top-1 left-1 w-8 h-8 flex-center"
             onClick={() => onUnselectItem?.(option)}
           >
-            <FaMinus />
+            <MinusIcon />
           </UiButton>
         )}
         <ItemCase selected={item.ID === activeId} onClick={() => onChangeItem?.(option)}>

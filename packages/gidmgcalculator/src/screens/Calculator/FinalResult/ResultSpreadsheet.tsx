@@ -12,7 +12,7 @@ import {
 import enUS from "@univerjs/preset-sheets-core/locales/en-US";
 import "@univerjs/preset-sheets-core/lib/index.css";
 
-import { getTableKeys } from "@/components/FinalResultView/utils";
+import { getTableKeys, RESULT_ASPECTS, resultParts } from "@/components/FinalResultView/utils";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks";
 import { useCalcStore, useShallowCalcStore } from "@Store/calculator";
@@ -52,37 +52,30 @@ function useResultRows() {
       main.data.calcList,
       main.weapon.data.calcItems,
       calcItems.map((item) => item.name),
+      [result],
     );
 
     return keys.flatMap(({ main: group, subs }) => {
-      const section =
-        group === "WP"
-          ? "Weapon"
-          : group === "RXN"
-            ? "Reaction"
-            : group === "EXTRA"
-              ? "Extra"
-              : t(group);
+      const section = t(group);
       return subs.flatMap((key) => {
         const item = result[group].get(key);
         if (!item) return [];
         const label = group === "RXN" ? t(key) : key;
-        const parts =
-          item.type === "attack" || item.type === "reaction"
-            ? item.results
-            : [{ base: item.result, crit: 0, average: item.result }];
-        return parts
-          .map((part, i) => ({
-            setup,
-            section,
-            name: parts.length > 1 ? label + " (" + (i + 1) + ")" : label,
-            values: (["base", "crit", "average"] as const).map((aspect) =>
-              Math.round(part[aspect])
-                ? resultReference({ group, keyName: key, aspect, setupId: id }, i)
-                : null,
-            ),
-          }))
-          .filter((row) => row.values.some((value) => value !== null));
+        const columns = RESULT_ASPECTS.map(({ value: aspect }) => ({
+          aspect,
+          parts: resultParts(item, aspect),
+        }));
+        const hits = Math.max(...columns.map(({ parts }) => parts.length));
+        return Array.from({ length: hits }, (_, i) => ({
+          setup,
+          section,
+          name: hits > 1 ? label + " (" + (i + 1) + ")" : label,
+          values: columns.map(({ aspect, parts }) =>
+            Number.isFinite(parts[i])
+              ? resultReference({ group, keyName: key, aspect, setupId: id }, i)
+              : null,
+          ),
+        }));
       });
     });
   });
@@ -92,6 +85,7 @@ export default function ResultSpreadsheet() {
   const container = useRef<HTMLDivElement>(null);
   const workbook = useRef<FWorkbook | null>(null);
   const insertReference = useRef<(reference: string) => boolean>(() => false);
+  const { t } = useTranslation();
   const rows = useResultRows();
   const cloudStatus = useCloudStatus();
   const [sheetStatus, setSheetStatus] = useState(() =>
@@ -209,7 +203,12 @@ export default function ResultSpreadsheet() {
     const sheet = book.insertSheet("Results " + index);
     book.setActiveSheet(sheet);
     const data = [
-      ["Setup", "Section", "Result", "Non-crit", "Crit", "Average"].map((v) => ({ v })),
+      [
+        "result.setup",
+        "result.section",
+        "result.name",
+        ...RESULT_ASPECTS.map(({ label }) => label),
+      ].map((key) => ({ v: t(key) })),
       ...rows.map(({ setup, section, name, values }) => [
         { v: setup },
         { v: section },

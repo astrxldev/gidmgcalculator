@@ -32,7 +32,7 @@ export function Modals() {
         <Guides />
       </Modal>
 
-      <Modal.Core
+      <Modal.Core accessibleTitle="Version history"
         active={appModalType === "VERSIONS"}
         preset="small"
         className="max-h-[90vh] p-4 bg-popover flex flex-col gap-2"

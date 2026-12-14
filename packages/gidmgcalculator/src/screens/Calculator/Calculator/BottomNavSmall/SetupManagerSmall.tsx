@@ -1,5 +1,4 @@
-import { FaCheck } from "react-icons/fa";
-import { MdDownload } from "react-icons/md";
+import { CheckIcon, DownloadIcon } from "lucide-react";
 import { Button, FancyBackSvg } from "@/components/domain";
 
 import { useCalcStore } from "@Store/calculator";
@@ -49,7 +48,7 @@ export function SetupManagerSmall({ onClose }: SetupManagerSmallProps) {
         <SetupImportAction onImportStart={onClose}>
           <Button
             className="w-full"
-            icon={<MdDownload className="text-xl" />}
+            icon={<DownloadIcon className="text-xl" />}
             disabled={!canAddMoreSetup}
           >
             Import
@@ -61,7 +60,7 @@ export function SetupManagerSmall({ onClose }: SetupManagerSmallProps) {
 
       <div className="p-4 button-group justify-end bg-secondary">
         <Button icon={<FancyBackSvg />} onClick={onClose} />
-        <Button variant="primary" icon={<FaCheck />} onClick={handleApply}>
+        <Button variant="primary" icon={<CheckIcon />} onClick={handleApply}>
           Apply
         </Button>
       </div>

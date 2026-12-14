@@ -27,10 +27,30 @@ for (const key of collections) {
       throw new Error(`Invalid or duplicate codes in ${key}`);
   }
 }
+const portraits = JSON.parse(await fs.readFile(path.join(root, "character-images.json"), "utf8"));
 for (const character of data.characters) {
+  const portrait = portraits.characters[character.code]?.portrait;
+  if (portrait && character.icon?.startsWith("https://")) character.icon = portrait;
   if (!character.name || !character.statBases || !character.calcList || !character.activeTalents)
     throw new Error(`Invalid character ${character.code}`);
 }
+// Keep bundled artwork across catalog updates. Weapon artwork IDs can differ from item codes.
+for (const key of ["weapons", "artifacts"]) {
+  const existing = JSON.parse(await fs.readFile(path.join(root, key + ".json"), "utf8"));
+  const byCode = new Map(existing.map((item) => [item.code, item]));
+  for (const item of data[key]) {
+    const previous = byCode.get(item.code);
+    if (!previous) continue;
+    if (key === "weapons") {
+      if (previous.icon?.startsWith("/game/")) item.icon = previous.icon;
+    } else {
+      for (const [slot, piece] of Object.entries(previous)) {
+        if (piece?.icon?.startsWith("/game/") && item[slot]) item[slot].icon = piece.icon;
+      }
+    }
+  }
+}
+
 // Validate the complete payload before writing any collection.
 await fs.mkdir(root, { recursive: true });
 for (const key of collections)

@@ -1,5 +1,5 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { BiDetail } from "react-icons/bi";
+import { ListTreeIcon } from "lucide-react";
 
 import { updateUI, useUIStore } from "@Store/ui";
 
@@ -17,7 +17,7 @@ export function TrackerButton() {
         className="w-8 h-8 flex-center"
         onClick={onClick}
       >
-        <BiDetail className="text-xl" />
+        <ListTreeIcon className="text-xl" />
       </UiButton>
     );
   }

@@ -172,6 +172,7 @@ export function EntitySelectTemplate({
         })}
 
         <Drawer
+          title="Filters"
           active={filterOn}
           className=""
           width={screenWatcher.isFromSize("sm") ? filterWrapWidth : "100%"}

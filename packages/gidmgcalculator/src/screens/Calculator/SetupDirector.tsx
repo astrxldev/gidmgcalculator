@@ -1,9 +1,9 @@
+import { DownloadIcon } from "lucide-react";
 import { Button, CloseButton, CollapseSpace, Modal } from "@/components/domain";
 
 import { updateUI, useUIStore } from "@Store/ui";
 
 // Component
-import { MdDownload } from "react-icons/md";
 import { Card } from "./components/Card";
 import { SetupImportAction } from "./components/SetupImportAction";
 import {
@@ -38,7 +38,7 @@ function SetupDirectorCore() {
         <SetupImportAction onImportStart={handleImportStart}>
           <Button
             className=""
-            icon={<MdDownload className="text-xl" />}
+            icon={<DownloadIcon className="text-xl" />}
             disabled={!canAddMoreSetup}
           >
             Import

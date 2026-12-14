@@ -1,7 +1,7 @@
 import type { AppSettingsState } from "@Store/settings";
 import type { OnSettingChange } from "./types";
 
-import { MAX_TARGET_LEVEL } from "@/constants";
+import { MAX_BASE_TALENT_LEVEL, MAX_TARGET_LEVEL } from "@/constants";
 import { genSequentialOptions } from "@/utils/ui.utils";
 
 // Components
@@ -68,7 +68,7 @@ export function DefaultValuesSettings({ initialValues, onChange }: DefaultValues
       label: "Character Normal Attack level",
       type: "SELECT",
       controlProps: {
-        options: genSequentialOptions(10),
+        options: genSequentialOptions(MAX_BASE_TALENT_LEVEL),
         defaultValue: initialValues.charNAs,
         onChange: (value) => onChange?.("charNAs", value as number),
       },
@@ -78,7 +78,7 @@ export function DefaultValuesSettings({ initialValues, onChange }: DefaultValues
       label: "Character Elemental Skill level",
       type: "SELECT",
       controlProps: {
-        options: genSequentialOptions(10),
+        options: genSequentialOptions(MAX_BASE_TALENT_LEVEL),
         defaultValue: initialValues.charES,
         onChange: (value) => onChange?.("charES", value as number),
       },
@@ -88,7 +88,7 @@ export function DefaultValuesSettings({ initialValues, onChange }: DefaultValues
       label: "Character Elemental Burst level",
       type: "SELECT",
       controlProps: {
-        options: genSequentialOptions(10),
+        options: genSequentialOptions(MAX_BASE_TALENT_LEVEL),
         defaultValue: initialValues.charEB,
         onChange: (value) => onChange?.("charEB", value as number),
       },

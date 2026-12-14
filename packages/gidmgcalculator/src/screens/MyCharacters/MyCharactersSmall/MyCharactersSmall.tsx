@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { ChevronDownIcon } from "lucide-react";
 import { BottomSheet, CarouselSpace, Match } from "@/components/domain";
 
 import { type MobileBottomNavOption } from "@/components/MobileBottomNav";
@@ -83,7 +83,7 @@ export function MyCharactersSmall() {
                 className="shrink-0 w-10 flex-center rotate-180"
                 onClick={() => setMenuActive(true)}
               >
-                <FaChevronDown />
+                <ChevronDownIcon />
               </UiButton>
             </>
           }

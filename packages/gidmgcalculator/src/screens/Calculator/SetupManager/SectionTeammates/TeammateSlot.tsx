@@ -1,5 +1,5 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { FaSyncAlt, FaUserSlash } from "react-icons/fa";
+import { RefreshCwIcon, UserRoundXIcon } from "lucide-react";
 import { clsx } from "@/components/domain";
 
 import type { Teammate } from "@/models";
@@ -34,11 +34,11 @@ export function TeammateSlot({
         )}
       >
         <UiButton variant="ghost" className={buttonClass} onClick={onRemove}>
-          <FaUserSlash />
+          <UserRoundXIcon />
         </UiButton>
 
         <UiButton variant="ghost" className={buttonClass} onClick={onRequestChange}>
-          <FaSyncAlt />
+          <RefreshCwIcon />
         </UiButton>
       </div>
 

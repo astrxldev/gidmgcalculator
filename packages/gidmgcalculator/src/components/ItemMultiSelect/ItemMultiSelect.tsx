@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { FaCheck, FaMinus, FaPlus } from "react-icons/fa";
+import { CheckIcon, MinusIcon, PlusIcon } from "lucide-react";
 import {
   Button,
   EntitySelectTemplate,
@@ -42,13 +42,13 @@ function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>):
       ? {
           id: actionId,
           children: "Unselect",
-          icon: <FaMinus />,
+          icon: <MinusIcon />,
           onClick: () => unselectItem(id, true),
         }
       : {
           id: actionId,
           children: "Select",
-          icon: <FaPlus />,
+          icon: <PlusIcon />,
           onClick: () => selectItem(id),
         };
   }
@@ -114,7 +114,7 @@ function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>):
           <Button
             variant="primary"
             size="small"
-            icon={<FaCheck />}
+            icon={<CheckIcon />}
             disabled={!!required && selectedIds.size < required}
             onClick={() => props.onConfirm(selectedIds)}
           >
@@ -162,7 +162,7 @@ function ItemMultiSelectCore<T extends RawItem>(props: ItemMultiSelectProps<T>):
   );
 }
 
-export const ItemMultiSelect = Modal.coreWrap(ItemMultiSelectCore, {
+export const ItemMultiSelect = Modal.coreWrap(ItemMultiSelectCore, { accessibleTitle: "Select items",
   preset: "large",
   className: Modal.MAX_SIZE_CLS,
 });

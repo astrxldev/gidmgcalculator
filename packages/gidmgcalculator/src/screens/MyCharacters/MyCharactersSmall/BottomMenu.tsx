@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
-import { FaPlus } from "react-icons/fa";
+import { PlusIcon } from "lucide-react";
 import {
   ButtonGroup,
   FancyBackSvg,
@@ -113,7 +113,7 @@ export function BottomMenu(props: BottomMenuProps) {
           },
           {
             children: "Add",
-            icon: <FaPlus />,
+            icon: <PlusIcon />,
             onClick: () => modalCtrl.requestAddCharacter(),
           },
         ]}

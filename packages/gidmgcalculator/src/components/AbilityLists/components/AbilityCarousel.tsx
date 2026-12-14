@@ -1,6 +1,5 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { FaCaretRight } from "react-icons/fa";
-import { TbRectangleVerticalFilled } from "react-icons/tb";
+import { ChevronRightIcon } from "lucide-react";
 
 import type { ElementType } from "@/types";
 import { ABILITY_ICON_SIZE, AbilityIcon } from "./AbilityIcon";
@@ -71,20 +70,18 @@ const MoveButton = ({
 
   return (
     <UiButton
+      type="button"
+      size="icon-lg"
+      aria-label={isLeft ? "Previous ability" : "Next ability"}
       variant="ghost"
       className={clsx(
         "absolute top-2 size-10 flex-center",
-        disabled ? "" : "",
         isLeft ? "right-full mr-4" : "left-full ml-4",
       )}
       disabled={disabled}
       onClick={onClick}
     >
-      {disabled ? (
-        <TbRectangleVerticalFilled className="text-2xl" />
-      ) : (
-        <FaCaretRight className={clsx("text-4xl", isLeft && "rotate-180")} />
-      )}
+      <ChevronRightIcon className={clsx(isLeft && "rotate-180")} />
     </UiButton>
   );
 };

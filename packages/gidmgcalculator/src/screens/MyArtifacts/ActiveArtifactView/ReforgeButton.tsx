@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdEdit } from "react-icons/md";
+import { PencilIcon } from "lucide-react";
 import { Button } from "@/components/domain";
 
 import { ArtifactForge } from "@/components/ArtifactForge";
@@ -31,7 +31,7 @@ export function ReforgeButton({ artifact }: ReforgeButtonProps) {
       <Button
         className="shrink-0"
         title="Reforge"
-        icon={<MdEdit className="text-lg text-foreground opacity-80" />}
+        icon={<PencilIcon className="text-lg text-foreground opacity-80" />}
         boneOnly
         onClick={() => setOpen(true)}
       />

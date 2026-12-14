@@ -9,23 +9,23 @@
     ],
     "flower": {
       "name": "Flower",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-flower.png"
+      "icon": "/game/artifacts/58-flower.png"
     },
     "plume": {
       "name": "Plume",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-plume.png"
+      "icon": "/game/artifacts/58-plume.png"
     },
     "sands": {
       "name": "Sands",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-sands.png"
+      "icon": "/game/artifacts/58-sands.png"
     },
     "goblet": {
       "name": "Goblet",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-goblet.png"
+      "icon": "/game/artifacts/58-goblet.png"
     },
     "circlet": {
       "name": "Circlet",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/58-circlet.png"
+      "icon": "/game/artifacts/58-circlet.png"
     },
     "descriptions": [
       "{ATK}#[k] +{18%}#[v]",
@@ -79,23 +79,23 @@
     ],
     "flower": {
       "name": "Flower",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-flower.png"
+      "icon": "/game/artifacts/57-flower.png"
     },
     "plume": {
       "name": "Plume",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-plume.png"
+      "icon": "/game/artifacts/57-plume.png"
     },
     "sands": {
       "name": "Sands",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-sands.png"
+      "icon": "/game/artifacts/57-sands.png"
     },
     "goblet": {
       "name": "Goblet",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-goblet.png"
+      "icon": "/game/artifacts/57-goblet.png"
     },
     "circlet": {
       "name": "Circlet",
-      "icon": "https://gi.cdn.ronqueroc.com/artifacts/57-circlet.png"
+      "icon": "/game/artifacts/57-circlet.png"
     },
     "descriptions": [
       "{Energy Recharge}#[k] +{20%}#[v]",

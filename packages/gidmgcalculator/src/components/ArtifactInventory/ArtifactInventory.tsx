@@ -138,4 +138,4 @@ const ArtifactInventoryCore = ({
   );
 };
 
-export const ArtifactInventory = Modal.coreWrap(ArtifactInventoryCore, { preset: "large" });
+export const ArtifactInventory = Modal.coreWrap(ArtifactInventoryCore, { accessibleTitle: "Artifact inventory", preset: "large" });

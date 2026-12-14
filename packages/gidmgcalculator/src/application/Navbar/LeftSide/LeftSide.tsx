@@ -36,7 +36,8 @@ export function LeftSide({ appReady }: LeftSideProps) {
       {isMobile ? (
         <UiButton
           variant="ghost"
-          className="size-8 flex-center"
+          size="icon"
+          aria-label="Open navigation"
           disabled={!appReady}
           onClick={() => setDrawerActive(true)}
         >
@@ -59,6 +60,7 @@ export function LeftSide({ appReady }: LeftSideProps) {
       )}
 
       <Drawer
+        title="Main navigation"
         active={drawerActive}
         destroyOnClose
         width={240}

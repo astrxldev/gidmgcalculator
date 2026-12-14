@@ -6,8 +6,8 @@ import { Button } from "../Button";
 type Size = "small" | "medium";
 
 const classBySize: Record<Size, string> = {
-  small: "text-lg",
-  medium: "text-[1.625rem]",
+  small: "size-4",
+  medium: "size-5",
 };
 
 export type RarityProps = {
@@ -41,10 +41,11 @@ export const Rarity = ({
           return (
             <Button
               key={i}
-              className={inactive ? "" : ""}
+              aria-label={rarity + (rarity === 1 ? " star" : " stars")}
+              aria-pressed={rarity === value}
               variant="custom"
               withShadow={false}
-              icon={<StarSvg className={classBySize[size]} />}
+              icon={<StarSvg className={cn(classBySize[size], !inactive && "fill-current")} />}
               size={size}
               disabled={!!mutable.min && rarity < mutable.min}
               onClick={() => {
@@ -60,7 +61,7 @@ export const Rarity = ({
   return (
     <div className={cls}>
       {Array.from({ length: value }, (_, i) => (
-        <StarSvg key={i} className={classBySize[size]} />
+        <StarSvg key={i} className={cn(classBySize[size], "fill-current")} />
       ))}
     </div>
   );

@@ -1,9 +1,11 @@
-import { Button, CollapseSpace } from "@/components/domain";
+import { Button } from "@/components/ui/button";
+import { MAX_BASE_TALENT_LEVEL } from "@/constants/global";
+import { CollapseSpace } from "@/components/domain";
 import { SectionHeader } from "./SectionHeader";
 import { SectionTable, SectionTableProps } from "./SectionTable";
 import { TableCalcItemKey } from "./utils";
 import { useTranslation } from "@/hooks";
-import { MdEdit } from "react-icons/md";
+import { Pencil } from "lucide-react";
 import { LevelableTalentType } from "@/types";
 
 type TalentSectionProps = Pick<SectionTableProps, "headerConfigs" | "getRowConfig"> & {
@@ -32,25 +34,6 @@ export function TalentSection({
   const title = t(tableKey.main);
   const talentType = tableKey.main;
 
-  const renderLvButtons = (talent: LevelableTalentType, buffer = 0) => {
-    return Array.from({ length: 5 }, (_, i) => {
-      const level = i + 1 + buffer;
-
-      return (
-        <Button
-          key={i}
-          size="custom"
-          className="w-8 h-8"
-          onClick={() => {
-            onLevelChange?.(talent, level);
-          }}
-        >
-          {level}
-        </Button>
-      );
-    });
-  };
-
   return (
     <div>
       <SectionHeader
@@ -58,32 +41,46 @@ export function TalentSection({
         open={open}
         level={level}
         extra={
-          talentMutable && talentType ? (
+          talentMutable ? (
             <Button
-              boneOnly
-              size="custom"
-              className={`w-7 h-7  ${isLvling ? "" : ""}`}
-              icon={<MdEdit />}
-              onClick={() => onRequestChangeLevel()}
-            />
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t("result.editLevel") + ": " + title}
+              aria-expanded={isLvling}
+              onClick={onRequestChangeLevel}
+            >
+              <Pencil />
+            </Button>
           ) : null
         }
         onClickTitle={onToggle}
       />
 
-      {isLvling && talentType ? (
-        <div className="mt-2">
-          <div className="text-sm">Select level</div>
-          <div className="mt-1 flex gap-3">{renderLvButtons(talentType)}</div>
-          <div className="mt-3 flex gap-3">{renderLvButtons(talentType, 5)}</div>
+      {isLvling && (
+        <div className="mt-2 flex flex-col gap-2">
+          <span className="text-sm">{t("result.selectLevel")}</span>
+          <div className="grid max-w-60 grid-cols-5 gap-2">
+            {Array.from({ length: MAX_BASE_TALENT_LEVEL }, (_, index) => (
+              <Button
+                key={index}
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => onLevelChange(talentType, index + 1)}
+              >
+                {index + 1}
+              </Button>
+            ))}
+          </div>
         </div>
-      ) : null}
+      )}
 
       <CollapseSpace active={open}>
         {tableKey.subs.length === 0 ? (
           <div className="pt-2">
             <p className="pt-2 pb-1 bg-popover text-center text-muted-foreground">
-              This talent does not deal damage.
+              {t("result.noDamage")}
             </p>
           </div>
         ) : (

@@ -1,4 +1,4 @@
-import { FaCopy } from "react-icons/fa";
+import { CopyIcon } from "lucide-react";
 import { clsx, VersatileSelect } from "@/components/domain";
 
 export type Option = {
@@ -28,7 +28,7 @@ export function CopySection<TOption extends Option>({
         options={options}
         action={{
           variant: "primary",
-          icon: <FaCopy className="text-base" />,
+          icon: <CopyIcon className="text-base" />,
           onClick: (value) => {
             const selectedOption = options.find((option) => option.value === value);
 

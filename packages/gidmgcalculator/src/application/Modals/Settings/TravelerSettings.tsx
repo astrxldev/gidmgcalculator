@@ -1,7 +1,7 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { produce } from "immer";
 import { useState } from "react";
-import { FaCaretRight } from "react-icons/fa";
+import { ChevronRightIcon } from "lucide-react";
 import { Object_ } from "ron-utils";
 import { Checkbox, clsx, CollapseSpace } from "@/components/domain";
 
@@ -167,7 +167,7 @@ export function TravelerSettings({
         className="flex items-center gap-1"
         onClick={() => setPowerupsExpanded(!powerupsExpanded)}
       >
-        <FaCaretRight
+        <ChevronRightIcon
           className={clsx("duration-200 ease-linear", powerupsExpanded && "rotate-90")}
         />
         <span>

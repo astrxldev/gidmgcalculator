@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useMemo, useState } from "react";
-import { FaUndoAlt } from "react-icons/fa";
+import { Undo2Icon } from "lucide-react";
 import {
   Button,
   CheckboxGroup,
@@ -103,7 +103,7 @@ export function MainStatsConfiger() {
                 </UiButton>
 
                 <div className="pr-2 flex gap-1">
-                  <Button boneOnly icon={<FaUndoAlt />} />
+                  <Button boneOnly icon={<Undo2Icon />} />
                   <Button
                     boneOnly
                     icon={<TrashCanSvg />}

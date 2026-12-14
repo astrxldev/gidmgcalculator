@@ -1,7 +1,7 @@
+import { ChevronDownIcon } from "lucide-react";
 import { Button as UiButton } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useLayoutEffect, useRef, useState } from "react";
-import { FaCaretDown } from "react-icons/fa";
 import { CloseButton, clsx, LoadingSpin, StatsTable, VersatileSelect } from "@/components/domain";
 
 import type { AppCharacter } from "@/types";
@@ -106,7 +106,7 @@ export function TalentDetail({
         onMouseUp={() => clearInterval(intervalRef.current)}
         onMouseLeave={() => clearInterval(intervalRef.current)}
       >
-        <FaCaretDown className={isLevelUp ? "rotate-180" : ""} />
+        <ChevronDownIcon className={isLevelUp ? "rotate-180" : ""} />
       </UiButton>
     );
   };

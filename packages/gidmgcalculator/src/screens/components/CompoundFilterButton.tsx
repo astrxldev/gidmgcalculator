@@ -1,5 +1,5 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { FaFilter, FaTimes } from "react-icons/fa";
+import { FunnelIcon, XIcon } from "lucide-react";
 import { clsx } from "@/components/domain";
 
 type ComplexFilterButtonProps = {
@@ -19,7 +19,7 @@ export function CompoundFilterButton({ active, onClick, onClear }: ComplexFilter
         )}
         onClick={onClick}
       >
-        <FaFilter className="shrink-0" />
+        <FunnelIcon className="shrink-0" />
         <p className="font-bold">Filter</p>
       </UiButton>
 
@@ -28,7 +28,7 @@ export function CompoundFilterButton({ active, onClick, onClear }: ComplexFilter
           className="pl-2 pr-3 rounded-r-2xl text-foreground bg-secondary flex-center "
           onClick={onClear}
         >
-          <FaTimes />
+          <XIcon />
         </div>
       )}
     </div>

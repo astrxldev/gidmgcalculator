@@ -1,27 +1,32 @@
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-export type RadioProps = {
-  id?: string;
-  name?: string;
-  size?: "small" | "medium" | "large";
-  checked?: boolean;
-  disabled?: boolean;
-  onChange?: (checked: boolean) => void;
-  onClick?: React.MouseEventHandler<HTMLElement>;
+
+export const Radio = RadioGroupItem;
+
+type RadioListProps<T extends { ID: number }> = {
+  label: string;
+  options: T[];
+  selected?: T;
+  onSelect: (option: T) => void;
+  children: React.ReactNode;
 };
-export function Radio({ id, name, checked, disabled, onChange, onClick }: RadioProps) {
+
+export function RadioList<T extends { ID: number }>({
+  label,
+  options,
+  selected,
+  onSelect,
+  children,
+}: RadioListProps<T>) {
   return (
     <RadioGroup
-      name={name}
-      value={checked ? "selected" : ""}
-      onValueChange={() => onChange?.(true)}
-      disabled={disabled}
+      aria-label={label}
+      value={selected?.ID.toString() ?? ""}
+      onValueChange={(value) => {
+        const option = options.find(({ ID }) => String(ID) === value);
+        if (option) onSelect(option);
+      }}
     >
-      <RadioGroupItem
-        id={id}
-        value="selected"
-        aria-label={name || "Select item"}
-        onClick={onClick}
-      />
+      {children}
     </RadioGroup>
   );
 }

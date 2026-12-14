@@ -7,16 +7,12 @@ import { SavingCase, SavingCaseProps } from "./SavingCase";
 
 type CaseSameArtifactsProps = Pick<SavingCaseProps, "message" | "hint" | "withDivider"> & {
   sameArtifacts: RawArtifact[];
-  selectedArtifact?: RawArtifact;
   data: AppArtifact;
-  onSelectArtifact?: (artifact: RawArtifact) => void;
 };
 
 export function CaseSameArtifacts({
   sameArtifacts,
-  selectedArtifact,
   data,
-  onSelectArtifact,
   ...caseProps
 }: CaseSameArtifactsProps) {
   return (
@@ -33,8 +29,7 @@ export function CaseSameArtifacts({
             }
             artifact={createArtifact(item, data)}
             selectable
-            selected={selectedArtifact?.ID === item.ID}
-            onSelect={() => onSelectArtifact?.(item)}
+            optionLabel={`Artifact ${index + 1}`}
           />
         ))}
       </div>

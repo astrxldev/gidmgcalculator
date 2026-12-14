@@ -158,4 +158,4 @@ const TavernHall = ({
   );
 };
 
-export const Tavern = Modal.coreWrap(TavernHall, { preset: "large" });
+export const Tavern = Modal.coreWrap(TavernHall, { accessibleTitle: "Select a character", preset: "large" });

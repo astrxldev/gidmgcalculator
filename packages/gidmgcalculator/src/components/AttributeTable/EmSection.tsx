@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaCaretDown } from "react-icons/fa";
+import { ChevronDownIcon } from "lucide-react";
 import { round } from "ron-utils";
 import { clsx, CollapseSpace, StatsTable } from "@/components/domain";
 
@@ -26,7 +26,7 @@ export function EmSection({ value = 0 }: EmSectionProps) {
       >
         <Cell className="flex items-center">
           <p className="mr-1">Elemental Mastery</p>
-          <FaCaretDown
+          <ChevronDownIcon
             className={clsx(
               "duration-150 ease-linear",
               dropped ? "text-active" : "text-foreground rotate-90",

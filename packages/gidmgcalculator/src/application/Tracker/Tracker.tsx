@@ -1,4 +1,4 @@
-import { FaMinus } from "react-icons/fa";
+import { MinusIcon } from "lucide-react";
 import { Array_ } from "ron-utils";
 import { Button, CloseButton, Modal } from "@/components/domain";
 
@@ -19,14 +19,14 @@ export function Tracker() {
   };
 
   return (
-    <Modal.Core
+    <Modal.Core accessibleTitle="Tracking results"
       state={trackerState}
       preset="large"
       className="flex flex-col"
       onClose={() => setTrackerState("close")}
     >
       <div className="absolute top-1 right-1 flex">
-        <Button boneOnly icon={<FaMinus />} onClick={() => setTrackerState("hidden")} />
+        <Button boneOnly icon={<MinusIcon />} onClick={() => setTrackerState("hidden")} />
         <CloseButton boneOnly onClick={() => setTrackerState("close")} />
       </div>
 

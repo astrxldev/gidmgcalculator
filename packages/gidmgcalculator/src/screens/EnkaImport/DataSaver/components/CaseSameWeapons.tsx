@@ -5,14 +5,10 @@ import { WeaponSummary } from "./WeaponSummary";
 
 type CaseSameWeaponsProps = Pick<SavingCaseProps, "message" | "hint" | "withDivider"> & {
   sameWeapons: RawWeapon[];
-  selectedWeapon?: RawWeapon;
-  onSelectWeapon?: (weapon: RawWeapon) => void;
 };
 
 export function CaseSameWeapons({
   sameWeapons,
-  selectedWeapon,
-  onSelectWeapon,
   ...caseProps
 }: CaseSameWeaponsProps) {
   return (
@@ -29,8 +25,7 @@ export function CaseSameWeapons({
             }
             weapon={item}
             selectable
-            selected={selectedWeapon?.ID === item.ID}
-            onSelect={() => onSelectWeapon?.(item)}
+            optionLabel={`Weapon ${index + 1}`}
           />
         ))}
       </div>

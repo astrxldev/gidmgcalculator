@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaPlus } from "react-icons/fa";
+import { PlusIcon } from "lucide-react";
 import { Button, message } from "@/components/domain";
 
 import { WeaponForge } from "@/components/WeaponForge";
@@ -40,7 +40,7 @@ export function AddButton({ currentWeaponsCount }: AddButtonProps) {
 
   return (
     <>
-      <Button icon={<FaPlus />} onClick={handleClickAdd}>
+      <Button icon={<PlusIcon />} onClick={handleClickAdd}>
         Add
       </Button>
 

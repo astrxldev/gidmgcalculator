@@ -1,7 +1,7 @@
+import { Button as UiButton } from "@/components/ui/button";
 import { rarityBackground } from "@/lib/rarity";
 import { useEffect, useState } from "react";
-import { FaToolbox } from "react-icons/fa";
-import { GiAnvil } from "react-icons/gi";
+import { AnvilIcon, ToolboxIcon } from "lucide-react";
 import { Button, clsx, CollapseSpace, notification, PouchSvg } from "@/components/domain";
 
 import type { CalcSetupActions } from "@/logic/calculator";
@@ -219,10 +219,15 @@ export function SectionArtifacts() {
           const icon = piece?.icon || Artifact.iconOf(type);
 
           return (
-            <div
+            <UiButton
               key={type}
+              type="button"
+              size="icon"
+              variant="ghost"
+              aria-label={`${piece ? "View" : "Add"} ${type}`}
+              aria-expanded={piece ? type === activeArtifactType : undefined}
               className={clsx(
-                "w-1/5 border-2",
+                "aspect-square h-auto w-1/5 border-2",
                 type === activeArtifactType ? "border-border" : "border-transparent",
               )}
               onClick={() => handleClickTab(type)}
@@ -235,9 +240,9 @@ export function SectionArtifacts() {
                 title={piece?.data?.name}
                 src={icon}
                 fallbackCls={piece ? "p-3" : "p-1"}
-                imgType="unknown"
+                imgType="artifact"
               />
-            </div>
+            </UiButton>
           );
         })}
       </div>
@@ -261,7 +266,7 @@ export function SectionArtifacts() {
           /> */}
           <Button
             title="Loadout"
-            icon={<FaToolbox className="text-lg" />}
+            icon={<ToolboxIcon className="text-lg" />}
             onClick={handleRequestSelectArtifactLoadout}
           />
           <Button
@@ -271,7 +276,7 @@ export function SectionArtifacts() {
           />
           <Button
             title="New"
-            icon={<GiAnvil className="text-xl" />}
+            icon={<AnvilIcon className="text-xl" />}
             onClick={handleRequestArtifactForge}
           />
         </div>

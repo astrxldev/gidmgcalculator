@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { FaSave } from "react-icons/fa";
+import { SaveIcon } from "lucide-react";
 import { ClassValue, clsx } from "@/components/domain";
 
 import { useTranslation } from "@/hooks";
@@ -59,7 +59,7 @@ export function SectionDetail({ className }: SectionDetailProps) {
           actions={[
             {
               children: "Save",
-              icon: <FaSave />,
+              icon: <SaveIcon />,
               onClick: () => requestSave(selectedBuild, "WEAPON"),
             },
           ]}
@@ -75,7 +75,7 @@ export function SectionDetail({ className }: SectionDetailProps) {
           actions={[
             {
               children: "Save",
-              icon: <FaSave />,
+              icon: <SaveIcon />,
               onClick: () => requestSave(selectedBuild, detailType),
             },
           ]}

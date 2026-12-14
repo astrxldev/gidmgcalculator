@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { CollapseSpace } from "@/components/domain";
 
+import type { CalcResult } from "@/logic/calculator";
 import type { Character } from "@/models";
 import type { LevelableTalentType } from "@/types";
 
@@ -13,6 +14,7 @@ import { getTableKeys } from "./utils";
 
 export type FinalResultLayoutProps = {
   character: Character;
+  results: readonly CalcResult[];
   /** Default true */
   showTalentLv?: boolean;
   showWeaponCalc?: boolean;
@@ -25,6 +27,7 @@ export type FinalResultLayoutProps = {
 
 export function FinalResultLayout({
   character,
+  results,
   showTalentLv = true,
   showWeaponCalc,
   talentMutable,
@@ -37,13 +40,12 @@ export function FinalResultLayout({
   const [closedSections, setClosedSections] = useState<boolean[]>([]);
   const [lvlingSectionI, setLvlingSectionI] = useState(-1);
 
-  const tableKeys = useMemo(() => {
-    return getTableKeys(
-      character.data.calcList,
-      showWeaponCalc ? character.weapon.data.calcItems : undefined,
-      extraKeys,
-    );
-  }, [character.code, character.weapon.code, showWeaponCalc, extraKeys]);
+  const tableKeys = getTableKeys(
+    character.data.calcList,
+    showWeaponCalc ? character.weapon.data.calcItems : undefined,
+    extraKeys,
+    results,
+  );
 
   const toggleSection = (index: number, forcedClosed?: boolean) => {
     const newClosed = forcedClosed ?? !closedSections[index];
@@ -63,12 +65,6 @@ export function FinalResultLayout({
     }
   };
 
-  const labelByMainKey = {
-    WP: "Weapon",
-    RXN: "Reaction",
-    EXTRA: "Extra",
-  };
-
   return (
     <div className="flex flex-col gap-4">
       {tableKeys.map((tableKey, sectionIndex) => {
@@ -77,7 +73,7 @@ export function FinalResultLayout({
           case "RXN":
           case "EXTRA": {
             const isReactionDmg = tableKey.main === "RXN";
-            const sectionLabel = labelByMainKey[tableKey.main];
+            const sectionLabel = t(tableKey.main);
 
             if (tableKey.subs.length === 0) {
               return null;

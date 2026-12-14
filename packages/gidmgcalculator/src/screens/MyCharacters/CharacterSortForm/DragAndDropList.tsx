@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaSort } from "react-icons/fa";
+import { ChevronsUpDownIcon } from "lucide-react";
 
 import type { CharacterToBeSorted } from "./types";
 import { CharacterLabel } from "./CharacterLabel";
@@ -47,7 +47,7 @@ export function DragAndDropList({ characters, onChange }: DragAndDropListProps) 
             character={character}
             withEmptySlot={canShowEmptySlot && index === dropIndex}
             draggable
-            marker={<FaSort className="text-xl" />}
+            marker={<ChevronsUpDownIcon className="text-xl" />}
             onDragStart={handleDragStart}
             onDragOver={(e) => e.preventDefault()}
             onDragEnter={handleDragEnter}

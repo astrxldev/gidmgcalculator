@@ -1,19 +1,17 @@
-import type { IconType } from "react-icons";
-import { FaQuestion, FaUser } from "react-icons/fa";
-import { RiSwordFill } from "react-icons/ri";
+import { CircleHelpIcon, SwordIcon, UserIcon, type LucideIcon } from "lucide-react";
 import {
   ConfigProvider as RondConfigProvider,
   type DefaultImageFallbackProps,
 } from "@/components/domain";
 
-const ICONS_BY_TYPE: Record<string, IconType> = {
-  character: FaUser,
-  weapon: RiSwordFill,
-  artifact: FaQuestion,
+const ICONS_BY_TYPE: Record<string, LucideIcon> = {
+  character: UserIcon,
+  weapon: SwordIcon,
+  artifact: CircleHelpIcon,
 };
 
 function ImageFallback({ type, className }: DefaultImageFallbackProps) {
-  const Fallback = type in ICONS_BY_TYPE ? ICONS_BY_TYPE[type] : FaQuestion;
+  const Fallback = type in ICONS_BY_TYPE ? ICONS_BY_TYPE[type] : CircleHelpIcon;
   return (
     <div className={className}>
       <Fallback className="w-full h-full" />

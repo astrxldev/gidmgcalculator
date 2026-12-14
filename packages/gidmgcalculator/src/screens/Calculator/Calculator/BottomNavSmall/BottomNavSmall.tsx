@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { ChevronDownIcon } from "lucide-react";
 import { BottomSheet } from "@/components/domain";
 
 import { MobileBottomNav, MobileBottomNavProps } from "@/components/MobileBottomNav";
@@ -30,7 +30,7 @@ export function BottomNavSmall<T extends string>(props: BottomNavSmallProps<T>) 
               className="shrink-0 w-10 flex-center rotate-180"
               onClick={() => setManagerActive(true)}
             >
-              <FaChevronDown />
+              <ChevronDownIcon />
             </UiButton>
           </>
         }

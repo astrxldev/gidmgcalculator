@@ -1,4 +1,4 @@
-import { FaBalanceScaleLeft } from "react-icons/fa";
+import { ScaleIcon } from "lucide-react";
 import { Button, ButtonProps } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
@@ -22,7 +22,7 @@ export function ToggleCompareButton({
   return (
     <Button
       data-active={isCompared}
-      icon={<FaBalanceScaleLeft />}
+      icon={<ScaleIcon />}
       onClick={handleClick}
       {...props}
     />

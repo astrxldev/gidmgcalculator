@@ -177,4 +177,4 @@ function WeaponSmith({ forcedType, onForgeWeapon, onClose, ...templateProps }: W
   );
 }
 
-export const WeaponForge = Modal.coreWrap(WeaponSmith, { preset: "large" });
+export const WeaponForge = Modal.coreWrap(WeaponSmith, { accessibleTitle: "Configure weapon", preset: "large" });

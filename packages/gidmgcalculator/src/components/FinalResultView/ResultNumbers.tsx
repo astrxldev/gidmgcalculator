@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/hooks";
 import { resultReference, type ResultSource } from "./resultReference";
 import { createContext, Fragment, useContext, useState, type ReactNode } from "react";
 
@@ -15,16 +17,19 @@ export function ResultTransferProvider({ children }: { children: ReactNode }) {
 }
 
 export function ResultNumbers({ values, ...source }: { values: number[] } & ResultSource) {
+  const { t } = useTranslation();
   const transfer = useContext(ResultTransfer);
   if (!values.length) return "-";
   if (!transfer) return values.join(" + ");
   return values.map((value, index) => (
     <Fragment key={index}>
       {index > 0 && " + "}
-      <button
+      <Button
+        variant="ghost"
+        size="xs"
         type="button"
-        title="Link to selected spreadsheet cell"
-        className="cursor-pointer rounded px-0.5 underline-offset-4 hover:bg-muted hover:underline focus-visible:underline"
+        title={t("result.link")}
+        className="h-auto px-0.5 text-inherit underline-offset-4 hover:underline focus-visible:underline"
         onPointerDown={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -35,11 +40,13 @@ export function ResultNumbers({ values, ...source }: { values: number[] } & Resu
         }}
         onClick={(event) => {
           event.stopPropagation();
-          transfer.setPending({ reference: resultReference(source, index) });
+          transfer.setPending({
+            reference: resultReference(source, index),
+          });
         }}
       >
         {value}
-      </button>
+      </Button>
     </Fragment>
   ));
 }

@@ -11,6 +11,7 @@ import {
   SelectGroup,
   SelectItem,
 } from "@/components/ui/select";
+import { avatarSource } from "@/lib/game-image";
 import { getImgSrc } from "@/utils/getImgSrc";
 import { cn } from "@/lib/utils";
 import { characterRarityBackground } from "@/lib/rarity";
@@ -48,7 +49,7 @@ export function CharacterIntro({
     <div className={cn("flex flex-col gap-3", className)}>
       <div className="flex items-center gap-3">
         <Avatar size="lg" className={characterRarityBackground(data.code, data.rarity)}>
-          <AvatarImage src={getImgSrc(data.icon)} alt={data.name} />
+          <AvatarImage src={avatarSource(getImgSrc(data.icon))} alt={data.name} />
           <AvatarFallback>{data.name.slice(0, 2)}</AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
@@ -58,7 +59,7 @@ export function CharacterIntro({
             <Badge variant="outline">{data.vision}</Badge>
             {data.beta && (
               <Badge variant="secondary">
-                {data.betaVersion === "7.4 V0" ? "7.4 Beta" : "Beta"}
+                {data.betaVersion ? data.betaVersion.split(" ")[0] + " Beta" : "Beta"}
               </Badge>
             )}
             <EnhanceTag

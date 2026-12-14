@@ -1,5 +1,5 @@
+import { InfoIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { FaInfo } from "react-icons/fa";
 import { Button, CarouselSpace, clsx, type ClassValue } from "@/components/domain";
 
 import type { Character } from "@/models";
@@ -49,7 +49,7 @@ export function ConstellationList(props: ConstellationListProps) {
         }
       }}
     >
-      <div className="h-full hide-scrollbar flex flex-col flex flex-col gap-4">
+      <div className="h-full hide-scrollbar flex flex-col gap-4">
         {constellation.map((cons, i) => {
           const active = character.cons >= i + 1;
 
@@ -61,7 +61,8 @@ export function ConstellationList(props: ConstellationListProps) {
                   img={cons.image}
                   active={active}
                   vision={vision}
-                  onClick={() => props.onClickIcon?.(i)}
+                  label={`Constellation ${i + 1}`}
+                  onClick={mutable && props.onClickIcon ? () => props.onClickIcon?.(i) : undefined}
                 />
               </div>
               <div className="grow flex group" onClick={() => handleSeeDetail(i + 1)}>
@@ -71,7 +72,8 @@ export function ConstellationList(props: ConstellationListProps) {
                 <Button
                   className="mt-1 ml-auto shrink-0"
                   size="small"
-                  icon={<FaInfo />}
+                  aria-label={`Constellation ${i + 1} details`}
+                  icon={<InfoIcon />}
                 />
               </div>
             </div>

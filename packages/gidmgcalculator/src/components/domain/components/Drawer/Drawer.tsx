@@ -6,6 +6,7 @@ export type DrawerProps = Pick<
   OverlayProps,
   "active" | "transitionDuration" | "closable" | "closeOnMaskClick" | "getContainer" | "onClose"
 > & {
+  title: string;
   className?: ClassValue;
   style?: React.CSSProperties;
   position?: "right" | "left";
@@ -14,6 +15,7 @@ export type DrawerProps = Pick<
   children: React.ReactNode;
 };
 export function Drawer({
+  title,
   active,
   onClose,
   closable = true,
@@ -43,7 +45,7 @@ export function Drawer({
           if (!closable || !closeOnMaskClick) event.preventDefault();
         }}
       >
-        <SheetTitle className="sr-only">Calculator panel</SheetTitle>
+        <SheetTitle className="sr-only">{title}</SheetTitle>
         {children}
       </SheetContent>
     </Sheet>

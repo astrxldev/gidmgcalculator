@@ -1,5 +1,4 @@
-import { FaSkull } from "react-icons/fa";
-import { IoDocumentText } from "react-icons/io5";
+import { FileTextIcon, SkullIcon } from "lucide-react";
 import { Button, clsx, useScreenWatcher } from "@/components/domain";
 
 import { useSettingsStore } from "@Store/settings";
@@ -65,7 +64,7 @@ export function SetupManager() {
           <Button
             className="mx-auto"
             title="Setup Manager"
-            icon={<IoDocumentText className="text-xl" />}
+            icon={<FileTextIcon className="text-xl" />}
             onClick={() => updateUI({ setupDirectorActive: true })}
           />
         </div>
@@ -75,7 +74,7 @@ export function SetupManager() {
             <Button
               title="Target"
               boneOnly
-              icon={<FaSkull className="text-lg" />}
+              icon={<SkullIcon className="text-lg" />}
               onClick={() => {
                 updateTargetConfig({
                   active: true,

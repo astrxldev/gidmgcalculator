@@ -1,6 +1,5 @@
 import { RefCallback } from "react";
-import { FaAngleDoubleRight, FaPlus } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
+import { ChevronsRightIcon, PencilIcon, PlusIcon } from "lucide-react";
 
 import type { AppCharacter, RawCharacter } from "@/types";
 import type { CharacterSavingStep, SaveOutput } from "./types";
@@ -36,7 +35,7 @@ export function SaveCharacterStep({ step, ctaRef, onAction }: SaveCharacterStepP
         actions={[
           {
             children: "Add new",
-            icon: <FaPlus />,
+            icon: <PlusIcon />,
             refProp: ctaRef,
             onClick: () => {
               onAction?.({
@@ -64,7 +63,7 @@ export function SaveCharacterStep({ step, ctaRef, onAction }: SaveCharacterStepP
         actions={[
           {
             children: "Continue",
-            icon: <FaAngleDoubleRight />,
+            icon: <ChevronsRightIcon />,
             refProp: ctaRef,
             onClick: skip,
           },
@@ -83,7 +82,7 @@ export function SaveCharacterStep({ step, ctaRef, onAction }: SaveCharacterStepP
         {
           refProp: ctaRef,
           children: "Update",
-          icon: <MdEdit />,
+          icon: <PencilIcon />,
           onClick: () => {
             onAction?.({
               action: "UPDATE",
@@ -93,7 +92,7 @@ export function SaveCharacterStep({ step, ctaRef, onAction }: SaveCharacterStepP
         },
         {
           children: "Keep",
-          icon: <FaAngleDoubleRight />,
+          icon: <ChevronsRightIcon />,
           onClick: skip,
         },
       ]}

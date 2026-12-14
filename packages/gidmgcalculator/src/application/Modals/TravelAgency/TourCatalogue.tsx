@@ -1,4 +1,4 @@
-import { FaCaretRight } from "react-icons/fa";
+import { ChevronRightIcon } from "lucide-react";
 import { Button, Checkbox } from "@/components/domain";
 
 import type { TourKey } from "@/types";
@@ -32,7 +32,7 @@ export function TourCatalogue({ onStartTour }: TourCatalogueProps) {
             <Button
               size="small"
               className="ml-auto shrink-0 gap-0"
-              icon={<FaCaretRight className="text-lg" />}
+              icon={<ChevronRightIcon className="text-lg" />}
               onClick={() => onStartTour?.(tour.key)}
             >
               Start

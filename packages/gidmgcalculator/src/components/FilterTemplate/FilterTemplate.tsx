@@ -1,4 +1,4 @@
-import { FaEraser } from "react-icons/fa";
+import { EraserIcon } from "lucide-react";
 import { clsx, Button, type ClassValue } from "@/components/domain";
 
 type MessageType = "hint" | "error";
@@ -35,7 +35,7 @@ export function FilterTemplate(props: FilterTemplateProps) {
         <div className="whitespace-nowrap">{props.title}</div>
         <Button
           size="small"
-          icon={<FaEraser />}
+          icon={<EraserIcon />}
           disabled={props.clearAllDisabled}
           onClick={props.onClearAll}
         >

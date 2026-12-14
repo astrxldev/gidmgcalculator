@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FaPlus, FaSortAmountUpAlt } from "react-icons/fa";
+import { ArrowUpWideNarrowIcon, PlusIcon } from "lucide-react";
 import { Button, clsx, useChildListObserver, useIntersectionObserver } from "@/components/domain";
 
 import { getAppCharacter } from "@/services/app-data";
@@ -62,7 +62,7 @@ export function TopBar() {
             <Button
               className="mr-4"
               variant="primary"
-              icon={<FaSortAmountUpAlt />}
+              icon={<ArrowUpWideNarrowIcon />}
               onClick={modalCtrl.requestSortCharacters}
             />
           </div>
@@ -119,7 +119,7 @@ export function TopBar() {
             variant="custom"
             size="custom"
             className="size-15"
-            icon={<FaPlus className="text-2xl" />}
+            icon={<PlusIcon className="text-2xl" />}
             onClick={modalCtrl.requestAddCharacter}
           />
         </div>

@@ -1,3 +1,4 @@
+import { Input } from "@/components/ui/input";
 import { useRef, useState } from "react";
 import { cn, InputNumber, VersatileSelect } from "@/components/domain";
 
@@ -143,8 +144,8 @@ function RollInput({
   const [draft, setDraft] = useState<string | null>(null);
   const invalid = draft !== null && draft !== "" && parseRolls(draft, base) === undefined;
   return (
-    <input
-      className="h-full w-15 shrink-0 border-l text-center text-sm aria-invalid:text-destructive"
+    <Input
+      className="h-full w-15 shrink-0 px-1 text-center text-sm aria-invalid:text-destructive"
       aria-label={label + " KQMS rolls"}
       title={"Average roll: " + base + ". Enter a count or formula, e.g. 2x" + base}
       placeholder={String(base)}

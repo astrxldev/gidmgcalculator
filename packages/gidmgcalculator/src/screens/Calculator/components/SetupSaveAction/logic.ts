@@ -1,3 +1,4 @@
+import { planSetupInventory } from "@/logic/setupInventory";
 import { Array_ } from "ron-utils";
 
 import type { CalcSetup } from "@/logic/calculator";
@@ -35,30 +36,31 @@ export function validateTeammates(setup: CalcSetup, existedSetup: DbSetup | DbCo
   return errors;
 }
 
-export function validateFreeItemSlots(userdb: UserdbState) {
+export function validateFreeItemSlots(userdb: UserdbState, setup: CalcSetup) {
   const { userSetups, userWps, userArts } = userdb;
+  const { weapons, artifacts } = planSetupInventory(userdb, setup);
   const errors: ValidationError[] = [];
 
-  if (userSetups.filter((setup) => setup.type !== "complex").length + 1 > MAX_USER_SETUPS) {
-    errors.push({
-      code: "EXCESSIVE_SETUP",
-      message: `Too many saved setups. You need to free up at least 1 setup.`,
-    });
+  function checkSlots(
+    code: ValidationErrorCode,
+    item: string,
+    used: number,
+    added: number,
+    limit: number,
+  ) {
+    const missing = used + added - limit;
+    if (added && missing > 0) {
+      errors.push({
+        code,
+        message: `Free up ${missing} ${item} slot${missing === 1 ? "" : "s"} to save this setup.`,
+      });
+    }
   }
 
-  if (userWps.length + 1 > MAX_USER_WEAPONS) {
-    errors.push({
-      code: "EXCESSIVE_WEAPON",
-      message: `Too many saved weapons. You need to free up at least 1 weapon.`,
-    });
-  }
-
-  if (userArts.length + 5 > MAX_USER_ARTIFACTS) {
-    errors.push({
-      code: "EXCESSIVE_ARTIFACT",
-      message: `Too many saved artifacts. You need to free up at least 5 artifacts.`,
-    });
-  }
-
+  const setups = userSetups.filter((entry) => entry.type !== "complex");
+  const isNew = !setups.some((entry) => entry.ID === setup.ID);
+  checkSlots("EXCESSIVE_SETUP", "setup", setups.length, Number(isNew), MAX_USER_SETUPS);
+  checkSlots("EXCESSIVE_WEAPON", "weapon", userWps.length, weapons.additions.length, MAX_USER_WEAPONS);
+  checkSlots("EXCESSIVE_ARTIFACT", "artifact", userArts.length, artifacts.additions.length, MAX_USER_ARTIFACTS);
   return errors;
 }

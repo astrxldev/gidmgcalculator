@@ -8,6 +8,7 @@ export const WEAPON_TYPES = ["sword", "claymore", "catalyst", "polearm", "bow"] 
 
 export const ARTIFACT_TYPES = ["flower", "plume", "sands", "goblet", "circlet"] as const;
 
+export const MAX_BASE_TALENT_LEVEL = 10;
 export const LEVELABLE_TALENT_TYPES = ["NAs", "ES", "EB"] as const;
 
 export const TALENT_TYPES = [...LEVELABLE_TALENT_TYPES, "altSprint"] as const;

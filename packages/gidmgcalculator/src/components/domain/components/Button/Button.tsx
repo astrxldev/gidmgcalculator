@@ -44,14 +44,21 @@ export function Button({
         : "default"
     : size === "small"
       ? "icon-sm"
-      : "icon";
+      : size === "large" ? "icon-lg" : "icon";
   return (
     <Primitive
       ref={refProp}
       type="button"
       variant={mappedVariant}
       size={mappedSize}
-      className={cn(className)}
+      className={cn(
+        shape === "rounded" && "rounded-full",
+        shape === "square" && "rounded-none",
+        withShadow === true && "shadow-sm",
+        withShadow === false && "shadow-none",
+        className,
+      )}
+      aria-label={children == null ? rest.title : undefined}
       {...rest}
     >
       {icon && iconPosition === "start" && <span data-icon="inline-start">{icon}</span>}

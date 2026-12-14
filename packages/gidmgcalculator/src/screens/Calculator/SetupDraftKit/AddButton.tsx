@@ -1,4 +1,4 @@
-import { FaPlus } from "react-icons/fa";
+import { PlusIcon } from "lucide-react";
 import { Button, ButtonProps } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
@@ -14,7 +14,7 @@ export function AddButton({ className, onClick, children = "Add", ...props }: Bu
   return (
     <Button
       className={["", className]}
-      icon={<FaPlus />}
+      icon={<PlusIcon />}
       disabled={!canAddMoreSetup}
       onClick={handleClick}
       {...props}

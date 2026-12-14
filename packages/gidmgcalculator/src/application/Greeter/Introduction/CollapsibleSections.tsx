@@ -1,4 +1,4 @@
-import { FaBars, FaDiscord, FaPuzzlePiece } from "react-icons/fa";
+import { MenuIcon, MessagesSquareIcon, PuzzleIcon } from "lucide-react";
 import { Skeleton } from "@/components/domain";
 
 import { HighlightText } from "@/components/Text";
@@ -11,7 +11,7 @@ export const VersionRecap = (
         <li>Reduce options for artifact level to 0/4/8/12/16/20.</li>
         <li>Add name searching function for when selecting characters.</li>
         <li>
-          Introduction, Download, and Upload are put into <FaBars /> Menu along with Guides and
+          Introduction, Download, and Upload are put into <MenuIcon /> Menu along with Guides and
           Settings (old version is Configurations in Setups Manager). See more of Settings in
           Guides.
         </li>
@@ -52,7 +52,7 @@ export const VersionRecap = (
       <ul className="mt-1 pl-4 flex flex-col gap-1 list-disc">
         <li>Improve character sort in My Characters.</li>
         <li>
-          Add <FaPuzzlePiece /> icon on owner label below Weapon and Artifact cards to indicate that
+          Add <PuzzleIcon /> icon on owner label below Weapon and Artifact cards to indicate that
           the item is currently used in some saved setups, click/tap this icon to see what those
           setup are. You need to remove the item from those setups, or remove those setups, before
           removing the item itself.
@@ -78,7 +78,7 @@ export const Notes = (
 
 const CONTACTS = [
   {
-    Icon: FaDiscord,
+    Icon: MessagesSquareIcon,
     href: "https://discord.com/users/769038026608869387",
     text: "Ronqueroc#2674",
   },

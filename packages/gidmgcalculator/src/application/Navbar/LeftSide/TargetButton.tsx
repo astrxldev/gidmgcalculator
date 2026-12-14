@@ -1,5 +1,5 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { FaSkull } from "react-icons/fa";
+import { SkullIcon } from "lucide-react";
 
 import { updateUI, useUIStore } from "@Store/ui";
 
@@ -20,7 +20,7 @@ export function TargetButton() {
       className="w-8 h-8 flex-center"
       onClick={onClick}
     >
-      <FaSkull />
+      <SkullIcon />
     </UiButton>
   );
 }

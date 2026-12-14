@@ -1,3 +1,4 @@
+import { DialogTitle } from "@/components/ui/dialog";
 import type { ClassValue } from "clsx";
 import { cn } from "@/components/domain/utils";
 import { CloseButton } from "../Button";
@@ -43,10 +44,17 @@ const Modal = ({
   return (
     <ModalCore
       {...coreProps}
+      accessibleTitle={title ? false : coreProps.accessibleTitle}
       className={cn("flex flex-col", className)}
       closable={closable}
     >
-      <ModalHeader withDivider={withHeaderDivider}>{title}</ModalHeader>
+      <ModalHeader withDivider={withHeaderDivider}>
+        {title && (
+          <DialogTitle asChild>
+            <div>{title}</div>
+          </DialogTitle>
+        )}
+      </ModalHeader>
 
       <div className={cn("p-4 grow overflow-auto", bodyCls)}>
         {typeof children === "function" ? children() : children}
@@ -118,7 +126,7 @@ function withModal<T>(
 
 function withCoreModal<T>(
   Component: (props: T) => React.JSX.Element | null,
-  modalProps?: Partial<Pick<ModalCoreProps, "preset" | "className" | "style">>,
+  modalProps?: Partial<Pick<ModalCoreProps, "preset" | "className" | "style" | "accessibleTitle">>,
 ) {
   return (
     props: Pick<ModalProps, "active" | "closable" | "closeOnMaskClick" | "onClose"> & T,

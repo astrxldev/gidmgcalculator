@@ -47,7 +47,7 @@ function SetupSave({ setupId, onCancel }: SetupSaveProps) {
 
   const snapshot = useStoreSnapshot<Omit<State, "setup">>((state) => {
     const existedSetup = Array_.findById(state.userdb.userSetups, setupId);
-    const errors = validateFreeItemSlots(state.userdb);
+    const errors = validateFreeItemSlots(state.userdb, setup);
 
     if (existedSetup) {
       errors.push(...validateTeammates(setup, existedSetup));

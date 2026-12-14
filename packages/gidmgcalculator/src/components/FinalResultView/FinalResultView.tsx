@@ -3,7 +3,7 @@ import type { CalcResult } from "@/logic/calculator";
 
 import { useTranslation } from "@/hooks";
 import { attackCalcItemSubtitleParts, reactionCalcItemSubtitleParts } from "@/utils/ui.utils";
-import { displayResultItem } from "./utils";
+import { displayParts, resultParts, RESULT_ASPECTS } from "./utils";
 
 import { FinalResultLayout, type FinalResultLayoutProps } from "./FinalResultLayout";
 
@@ -20,19 +20,12 @@ export function FinalResultView({ calcResult, ...props }: FinalResultViewProps) 
   return (
     <FinalResultLayout
       {...props}
+      results={[calcResult]}
       showWeaponCalc
-      headerConfigs={[
-        {
-          content: "Non-crit",
-        },
-        {
-          content: "Crit",
-        },
-        {
-          content: "Avg.",
-          className: "text-primary",
-        },
-      ]}
+      headerConfigs={RESULT_ASPECTS.map(({ label, value }) => ({
+        content: t(value === "average" ? "result.shortAverage" : label),
+        className: value === "average" ? "text-primary" : undefined,
+      }))}
       getRowConfig={(mainKey, subKey) => {
         const result = calcResult[mainKey].get(subKey);
         let title: string | undefined;
@@ -58,48 +51,19 @@ export function FinalResultView({ calcResult, ...props }: FinalResultViewProps) 
           }
         }
 
-        const values = result ? displayResultItem(result) : null;
-
         return {
           title,
-          cells: [
-            {
-              value: values && (
-                <ResultNumbers
-                  group={mainKey}
-                  keyName={subKey}
-                  aspect="base"
-                  values={values.base}
-                />
-              ),
-              className: "text-right",
-            },
-            {
-              value: values && (
-                <ResultNumbers
-                  group={mainKey}
-                  keyName={subKey}
-                  aspect="crit"
-                  values={values.crit}
-                />
-              ),
-              className: "text-right",
-            },
-            {
-              value: values && (
-                <ResultNumbers
-                  group={mainKey}
-                  keyName={subKey}
-                  aspect="average"
-                  values={values.average}
-                />
-              ),
-              className: "text-right text-primary",
-            },
-          ],
-          onDoubleClick() {
-            console.info(result);
-          },
+          cells: RESULT_ASPECTS.map(({ value: aspect }) => ({
+            value: result && (
+              <ResultNumbers
+                group={mainKey}
+                keyName={subKey}
+                aspect={aspect}
+                values={displayParts(resultParts(result, aspect))}
+              />
+            ),
+            className: aspect === "average" ? "text-right text-primary" : "text-right",
+          })),
         };
       }}
     />

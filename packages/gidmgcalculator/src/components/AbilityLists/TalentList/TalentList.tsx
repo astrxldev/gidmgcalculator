@@ -1,11 +1,11 @@
+import { InfoIcon } from "lucide-react";
 import { useState } from "react";
-import { FaInfo } from "react-icons/fa";
 import { Button, CarouselSpace, type ClassValue, VersatileSelect } from "@/components/domain";
 
 import type { Character } from "@/models";
 import type { ElementType, LevelableTalentType } from "@/types";
 
-import { LEVELABLE_TALENT_TYPES } from "@/constants/global";
+import { MAX_BASE_TALENT_LEVEL, LEVELABLE_TALENT_TYPES } from "@/constants/global";
 import { genSequentialOptions } from "@/utils/ui.utils";
 import { NORMAL_ATTACK_ICONS } from "./config";
 
@@ -61,7 +61,7 @@ export function TalentList({
               className={"w-12 "}
               value={character[talentType]}
               transparent
-              options={genSequentialOptions(10)}
+              options={genSequentialOptions(MAX_BASE_TALENT_LEVEL)}
               onChange={(value) => onChangeTalentLevel?.(talentType, +value)}
             />
           ) : (
@@ -158,7 +158,7 @@ function TalentItem({
         <Button
           className="ml-auto shrink-0"
           size="small"
-          icon={<FaInfo />}
+          icon={<InfoIcon />}
           onClick={onSeeDetail}
         />
       </div>

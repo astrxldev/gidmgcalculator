@@ -1,6 +1,6 @@
 import { Input as UiInput } from "@/components/ui/input";
 import { ChangeEvent, useRef, useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { ChevronDownIcon } from "lucide-react";
 import { clsx } from "@/components/domain";
 
 import type { AppMonster } from "@/types";
@@ -56,7 +56,7 @@ export function ComboBox({ className, targetCode, targetTitle, onSelectMonster }
           onBlur={() => setKeyword("")}
           onChange={onChangeSearchInput}
         />
-        <FaChevronDown />
+        <ChevronDownIcon />
       </label>
 
       <div

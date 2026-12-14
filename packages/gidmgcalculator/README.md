@@ -67,11 +67,11 @@ The import validates required collections, unique entity codes, and character fi
 
 Ability descriptions are served by `/api/characters/[code]/descriptions` from the same local character records. Add optional `description` fields to active talents, passive talents, and constellations when maintaining data. Missing descriptions retain the existing placeholder.
 
-## Character images
+## Game images
 
 `src/data/character-images.json` maps calculator codes and original icon references to verified Lunaris portrait/side-image URLs. Aether and Lumine have separate mappings. `images:sync` reads Lunaris's released and latest catalogs and verifies each image before recording it. Inspect the `missing` list when adding new characters. There are no missing mappings in the initial snapshot.
 
-Character images load remotely from `api.lunaris.moe`; failed images use the app fallback. Weapon, artifact, and talent images retain their original sources. Lunaris is used for imagery, not damage calculation data.
+Next.js optimizes game icons from Lunaris, the Genshin Impact Wiki and local files in `public/game`. The remote path allowlist lives in `src/lib/game-image-sources.json`. Character portraits use Lunaris. Three weapon icons and ten artifact icons are stored locally. Their filenames follow the original artwork references, which may differ from calculator IDs. Data imports preserve these local overrides by item code and artifact slot.
 
 ## Enka
 

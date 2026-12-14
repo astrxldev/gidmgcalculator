@@ -1,4 +1,4 @@
-import { SiTarget } from "react-icons/si";
+import { TargetIcon } from "lucide-react";
 import { Button, ButtonProps } from "@/components/domain";
 
 import { MultiSetupChange } from "@Store/calculator/actions";
@@ -19,7 +19,7 @@ export function SelectStandardButton({
   return (
     <Button
       data-active={setup.ID === standardId}
-      icon={<SiTarget />}
+      icon={<TargetIcon />}
       disabled={!setup.isCompared || setups.length <= 1}
       onClick={handleClick}
       {...props}

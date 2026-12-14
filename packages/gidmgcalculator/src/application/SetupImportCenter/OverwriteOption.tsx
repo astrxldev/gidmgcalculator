@@ -1,4 +1,4 @@
-import { FaChevronRight } from "react-icons/fa";
+import { ChevronRightIcon } from "lucide-react";
 import { Checkbox, CollapseSpace, Table } from "@/components/domain";
 
 type OverwriteOptionProps = {
@@ -29,7 +29,7 @@ export function OverwriteOption({
         </Checkbox>
 
         <div className="flex items-center">
-          <FaChevronRight className={"text-xs" + (expanded ? " rotate-90" : "")} />
+          <ChevronRightIcon className={"text-xs" + (expanded ? " rotate-90" : "")} />
           <span
             className={
               "ml-1 text-sm cursor-pointer " + (expanded ? "text-bonus" : "text-foreground")

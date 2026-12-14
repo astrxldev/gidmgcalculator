@@ -15,6 +15,7 @@ export type ModalCoreProps = ModalControl &
     | "closeOnEscape"
     | "onTransitionEnd"
   > & {
+    accessibleTitle?: string | false;
     preset?: "small" | "large" | "custom";
     centered?: boolean;
     id?: string;
@@ -23,6 +24,7 @@ export type ModalCoreProps = ModalControl &
     children: React.ReactNode | (() => React.JSX.Element | null);
   };
 export function ModalCore({
+  accessibleTitle = "Calculator dialog",
   active,
   state,
   onClose,
@@ -68,7 +70,7 @@ export function ModalCore({
           if (!closable || !closeOnMaskClick) event.preventDefault();
         }}
       >
-        <DialogTitle className="sr-only">Calculator dialog</DialogTitle>
+        {accessibleTitle && <DialogTitle className="sr-only">{accessibleTitle}</DialogTitle>}
         {typeof children === "function" ? children() : children}
       </DialogContent>
     </Dialog>

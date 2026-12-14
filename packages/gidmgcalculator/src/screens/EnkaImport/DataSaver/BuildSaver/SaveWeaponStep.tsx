@@ -1,7 +1,6 @@
 import { RefCallback, useState } from "react";
-import { FaAngleDoubleRight, FaPlus } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
-import { ButtonProps, Checkbox, notification } from "@/components/domain";
+import { ChevronsRightIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { RadioList, ButtonProps, Checkbox, notification } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import type { RawWeapon } from "@/types";
@@ -81,7 +80,7 @@ export function SaveWeaponStep({ className, step, ctaRef, onAction }: SaveWeapon
       currentIsSelected
         ? {
             children: "Update",
-            icon: <MdEdit />,
+            icon: <PencilIcon />,
             hidden: !selectedWeapon,
             onClick: handleUpdate,
           }
@@ -111,13 +110,13 @@ export function SaveWeaponStep({ className, step, ctaRef, onAction }: SaveWeapon
       actions={actions.concat(
         {
           children: "Add new",
-          icon: <FaPlus />,
+          icon: <PlusIcon />,
           refProp: hasNoSameWeapons ? ctaRef : undefined,
           onClick: handleCreate,
         },
         {
           children: "Skip",
-          icon: <FaAngleDoubleRight />,
+          icon: <ChevronsRightIcon />,
           hidden: !currentWeapon,
           onClick: handleSkip,
         },
@@ -127,26 +126,29 @@ export function SaveWeaponStep({ className, step, ctaRef, onAction }: SaveWeapon
         <div className="grow custom-scrollbar">
           <CaseNewWeapon {...caseConfigs.toSaveCase} weapon={weapon} />
 
-          {currentWeapon && (
-            <CaseCurrentWeapon
-              currentWeapon={currentWeapon}
-              isOldVersion={
-                isSameWeapon(currentWeapon, weapon) && !isExactWeapon(currentWeapon, weapon)
-              }
-              selected={selectedWeapon?.ID === currentWeapon.ID}
-              onSelect={() => handleSelectWeapon(currentWeapon)}
-            />
-          )}
+          <RadioList
+            label="Saved weapons"
+            options={currentWeapon ? [currentWeapon, ...sameWeapons] : sameWeapons}
+            selected={selectedWeapon}
+            onSelect={handleSelectWeapon}
+          >
+            {currentWeapon && (
+              <CaseCurrentWeapon
+                currentWeapon={currentWeapon}
+                isOldVersion={
+                  isSameWeapon(currentWeapon, weapon) && !isExactWeapon(currentWeapon, weapon)
+                }
+              />
+            )}
 
-          {sameWeapons.length > 0 && (
-            <CaseSameWeapons
-              {...caseConfigs.sameCase}
-              withDivider
-              sameWeapons={sameWeapons}
-              selectedWeapon={selectedWeapon}
-              onSelectWeapon={handleSelectWeapon}
-            />
-          )}
+            {sameWeapons.length > 0 && (
+              <CaseSameWeapons
+                {...caseConfigs.sameCase}
+                withDivider
+                sameWeapons={sameWeapons}
+              />
+            )}
+          </RadioList>
         </div>
 
         {showUpdateCheckbox && (
@@ -164,15 +166,11 @@ export function SaveWeaponStep({ className, step, ctaRef, onAction }: SaveWeapon
 type CaseCurrentWeaponProps = {
   currentWeapon: Weapon;
   isOldVersion: boolean;
-  selected?: boolean;
-  onSelect?: () => void;
 };
 
 function CaseCurrentWeapon({
   currentWeapon,
   isOldVersion,
-  selected,
-  onSelect,
 }: CaseCurrentWeaponProps) {
   return (
     <SavingCase
@@ -189,8 +187,7 @@ function CaseCurrentWeapon({
         label={`Current: ${currentWeapon.data.name}`}
         weapon={currentWeapon}
         selectable={isOldVersion}
-        selected={selected}
-        onSelect={onSelect}
+        optionLabel="Currently equipped weapon"
       />
     </SavingCase>
   );

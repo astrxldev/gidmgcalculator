@@ -1,3 +1,5 @@
+import { Button as UiButton } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { rarityBackground } from "@/lib/rarity";
 import { useState } from "react";
 import { Badge, Button, PouchSvg, VersatileSelect } from "@/components/domain";
@@ -38,16 +40,19 @@ export function SectionWeapon() {
   };
 
   return (
-    <Section
-      className="flex items-start relative"
-      onDoubleClick={() => console.info(weapon)}
-    >
-      <div
-        className={["size-20 shrink-0 relative cursor-pointer rounded-md", rarityBackground(rarity)].filter(Boolean).join(" ")}
-        onClick={() => setModalType("MAKE_NEW_WEAPON")}
-      >
-        <GenshinImage src={icon} alt={name} imgType="weapon" />
-        <Badge active={beta} className="absolute -top-1 -left-1">
+    <Section className="relative flex items-start">
+      <div className="relative size-20 shrink-0">
+        <UiButton
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label={`Configure weapon: ${name}`}
+          className={cn("size-full", rarityBackground(rarity))}
+          onClick={() => setModalType("MAKE_NEW_WEAPON")}
+        >
+          <GenshinImage src={icon} alt={name} imgType="weapon" loading="eager" width={80} height={80} />
+        </UiButton>
+        <Badge active={beta} className="pointer-events-none absolute -top-1 -left-1">
           BETA
         </Badge>
       </div>

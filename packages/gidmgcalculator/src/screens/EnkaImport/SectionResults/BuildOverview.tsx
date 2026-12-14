@@ -1,4 +1,4 @@
-import { FaCalculator, FaSave } from "react-icons/fa";
+import { CalculatorIcon, SaveIcon } from "lucide-react";
 import { Button } from "@/components/domain";
 
 import type { GenshinUserBuild } from "@/services/enka";
@@ -33,8 +33,8 @@ export function BuildOverview({ build, onSave, onCalculate }: BuildOverviewProps
         </div>
 
         <div className="ml-auto flex gap-2">
-          <Button icon={<FaSave />} onClick={onSave} />
-          <Button icon={<FaCalculator />} onClick={onCalculate} />
+          <Button icon={<SaveIcon />} onClick={onSave} />
+          <Button icon={<CalculatorIcon />} onClick={onCalculate} />
         </div>
       </div>
 
@@ -83,8 +83,8 @@ export function BuildOverviewMobile({ build, onSave, onCalculate }: BuildOvervie
         </div>
 
         <div className="pt-2 pb-3 px-3 bg-card rounded-b-lg flex gap-2">
-          <Button icon={<FaSave />} onClick={onSave} />
-          <Button icon={<FaCalculator />} onClick={onCalculate} />
+          <Button icon={<SaveIcon />} onClick={onSave} />
+          <Button icon={<CalculatorIcon />} onClick={onCalculate} />
         </div>
 
         <div className="grow flex relative">

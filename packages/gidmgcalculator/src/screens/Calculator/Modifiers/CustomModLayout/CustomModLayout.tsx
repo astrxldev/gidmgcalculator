@@ -1,5 +1,5 @@
 import { ReactNode, useId, useState } from "react";
-import { FaPlus } from "react-icons/fa";
+import { PlusIcon } from "lucide-react";
 import {
   Button,
   CloseButton,
@@ -56,7 +56,7 @@ export function CustomModLayout({
         />
         <Button
           title="Add"
-          icon={<FaPlus />}
+          icon={<PlusIcon />}
           variant="primary"
           disabled={items.length > 9}
           onClick={() => setModalOn(true)}

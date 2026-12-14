@@ -1,4 +1,4 @@
-import { FaBars, FaCog } from "react-icons/fa";
+import { MenuIcon, SettingsIcon } from "lucide-react";
 import { CollapseList } from "@/components/domain";
 
 import { HighlightText } from "@/components/Text";
@@ -87,11 +87,11 @@ export function Guides() {
                 </p>
                 <p>
                   - Your calculator builds and spreadsheet save automatically in this browser.
-                  Database autosave is on by default. You can change it in <FaCog /> Settings.
+                  Database autosave is on by default. You can change it in <SettingsIcon /> Settings.
                   Clearing site data removes these local copies.
                 </p>
                 <p>
-                  - Open the <FaBars /> menu at the top right corner to{" "}
+                  - Open the <MenuIcon /> menu at the top right corner to{" "}
                   <HighlightText>download</HighlightText> and <HighlightText>upload</HighlightText>{" "}
                   your data.
                 </p>
@@ -108,7 +108,7 @@ export function Guides() {
             body: (
               <div className="flex flex-col gap-1 contains-inline-svg">
                 <p>
-                  - The App settings can be change via <FaCog /> Settings on the <FaBars /> Menu.
+                  - The App settings can be change via <SettingsIcon /> Settings on the <MenuIcon /> Menu.
                   These settings are saved in the browser's local storage.
                 </p>
                 <p>

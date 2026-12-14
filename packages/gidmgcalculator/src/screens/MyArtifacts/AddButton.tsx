@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaPlus } from "react-icons/fa";
+import { PlusIcon } from "lucide-react";
 import { Button, message } from "@/components/domain";
 
 import { MAX_USER_ARTIFACTS } from "@/constants";
@@ -41,7 +41,7 @@ export function AddButton({ currentArtifactsCount }: AddButtonProps) {
 
   return (
     <>
-      <Button icon={<FaPlus />} onClick={handleClickAdd}>
+      <Button icon={<PlusIcon />} onClick={handleClickAdd}>
         Add
       </Button>
 

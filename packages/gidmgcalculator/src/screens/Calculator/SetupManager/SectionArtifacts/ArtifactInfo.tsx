@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaSave, FaSyncAlt, FaToolbox } from "react-icons/fa";
+import { RefreshCwIcon, SaveIcon, ToolboxIcon } from "lucide-react";
 import { Button, PouchSvg, TrashCanSvg, VersatileSelect } from "@/components/domain";
 
 import { useTranslation } from "@/hooks";
@@ -106,12 +106,12 @@ export function ArtifactInfo({ artifact, onRemove, onRequestChange }: ArtifactIn
         <Button title="Remove" icon={<TrashCanSvg />} onClick={handleRemove} />
         <Button
           title="Save"
-          icon={<FaSave className="text-lg" />}
+          icon={<SaveIcon className="text-lg" />}
           onClick={() => setIsSaving(true)}
         />
         <Button
           title="Loadout"
-          icon={<FaToolbox className="text-lg" />}
+          icon={<ToolboxIcon className="text-lg" />}
           onClick={() => onRequestChange("LOADOUT")}
         />
         <Button
@@ -121,7 +121,7 @@ export function ArtifactInfo({ artifact, onRemove, onRequestChange }: ArtifactIn
         />
         <Button
           title="Switch"
-          icon={<FaSyncAlt className="text-lg" />}
+          icon={<RefreshCwIcon className="text-lg" />}
           onClick={() => onRequestChange("FORGE")}
         />
       </div>

@@ -1,4 +1,4 @@
-import { FaDownload } from "react-icons/fa";
+import { DownloadIcon } from "lucide-react";
 import { Button } from "@/components/domain";
 
 import { DOWNLOAD_DATA_VERSION } from "@/constants/config";
@@ -37,7 +37,7 @@ export function Download() {
 
   return (
     <div className="flex flex-col flex flex-col gap-4">
-      <Button className="mx-auto" variant="primary" icon={<FaDownload />} onClick={onClickDownload}>
+      <Button className="mx-auto" variant="primary" icon={<DownloadIcon />} onClick={onClickDownload}>
         Get File
       </Button>
 

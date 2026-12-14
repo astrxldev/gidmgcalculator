@@ -1,2 +1,2 @@
 export { default as EnkaLogo } from "./enka-logo.svg";
-export { default as EquipmentIcon } from "./equipment.svg";
+export { BackpackIcon as EquipmentIcon } from "lucide-react";

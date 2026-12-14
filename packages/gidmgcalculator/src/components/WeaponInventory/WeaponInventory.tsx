@@ -95,4 +95,4 @@ const WeaponInventoryCore = ({
   );
 };
 
-export const WeaponInventory = Modal.coreWrap(WeaponInventoryCore, { preset: "large" });
+export const WeaponInventory = Modal.coreWrap(WeaponInventoryCore, { accessibleTitle: "Weapon inventory", preset: "large" });

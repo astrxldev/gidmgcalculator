@@ -4,7 +4,7 @@
     "beta": true,
     "name": "Silverdawn",
     "type": "bow",
-    "icon": "https://gi.cdn.ronqueroc.com/weapons/255.png",
+    "icon": "/game/weapons/255.png",
     "rarity": 5,
     "mainStatScale": "48",
     "subStat": {
@@ -1929,7 +1929,7 @@
     "beta": true,
     "name": "Torrents of Spring",
     "type": "claymore",
-    "icon": "https://gi.cdn.ronqueroc.com/weapons/254.png",
+    "icon": "/game/weapons/254.png",
     "rarity": 5,
     "mainStatScale": "49",
     "subStat": {
@@ -6471,7 +6471,7 @@
     "beta": true,
     "name": "Blazing Lionfang",
     "type": "claymore",
-    "icon": "https://gi.cdn.ronqueroc.com/weapons/256.png",
+    "icon": "/game/weapons/256.png",
     "rarity": 4,
     "mainStatScale": "42",
     "subStat": {

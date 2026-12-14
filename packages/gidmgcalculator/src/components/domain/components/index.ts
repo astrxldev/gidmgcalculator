@@ -28,7 +28,7 @@ export { type ModalControl, type ModalProps, Modal } from "./Modal";
 export { type ModifierViewInputConfig, type ModifierViewProps, ModifierView } from "./ModifierView";
 export { OverflowWatcher } from "./OverflowWatcher";
 export { type PopoverProps } from "./Popover";
-export { Radio } from "./Radio";
+export { Radio, RadioList } from "./Radio";
 export { Rarity } from "./Rarity";
 export { RaritySelect } from "./RaritySelect";
 export {

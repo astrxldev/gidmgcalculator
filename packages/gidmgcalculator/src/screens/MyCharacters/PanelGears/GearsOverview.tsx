@@ -1,4 +1,4 @@
-import { FaInfo } from "react-icons/fa";
+import { InfoIcon } from "lucide-react";
 import { Button, CloseButton, clsx } from "@/components/domain";
 
 import type { EquipmentDisplayProps, EquipmentType } from "@/components/EquipmentDisplay";
@@ -85,7 +85,7 @@ export function GearsOverview({
             <Button
               className="ml-auto"
               size="small"
-              icon={<FaInfo />}
+              icon={<InfoIcon />}
             />
           )
         ) : null}
@@ -103,7 +103,7 @@ export function GearsOverview({
           <Button
             className="ml-auto"
             size="small"
-            icon={<FaInfo />}
+            icon={<InfoIcon />}
           />
         )}
       </div>

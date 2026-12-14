@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLayoutEffect } from "react";
-import { FaDiscord } from "react-icons/fa";
+import { MessagesSquareIcon } from "lucide-react";
 import { Button, Modal, Skeleton } from "@/components/domain";
 
 import { appDataQueryOptions } from "@/services/app-data";
@@ -74,7 +74,7 @@ export const Greeter = () => {
         )}
 
         <a href="https://discord.gg/gRxYCHqAAC" target="_blank">
-          <Button icon={<FaDiscord />}>Discord</Button>
+          <Button icon={<MessagesSquareIcon />}>Discord</Button>
         </a>
       </div>
     </Modal>

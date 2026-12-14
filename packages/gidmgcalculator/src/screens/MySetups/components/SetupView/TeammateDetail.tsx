@@ -1,4 +1,4 @@
-import { FaCalculator, FaSyncAlt } from "react-icons/fa";
+import { CalculatorIcon, RefreshCwIcon } from "lucide-react";
 import { Button } from "@/components/domain";
 
 import type { Teammate } from "@/models/Teammate";
@@ -41,7 +41,7 @@ export function TeammateDetail({
             <Button
               variant="primary"
               className="flex items-center"
-              icon={<FaSyncAlt />}
+              icon={<RefreshCwIcon />}
               onClick={onSwitch}
             >
               Switch
@@ -50,7 +50,7 @@ export function TeammateDetail({
             <Button
               variant="primary"
               className="flex items-center"
-              icon={<FaCalculator />}
+              icon={<CalculatorIcon />}
               onClick={onCalculate}
             >
               Calculate

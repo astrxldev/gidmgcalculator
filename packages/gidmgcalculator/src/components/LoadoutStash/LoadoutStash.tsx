@@ -82,4 +82,4 @@ export function LoadoutStashCore({ onSelect, onClose }: LoadoutStashProps) {
   );
 }
 
-export const LoadoutStash = Modal.coreWrap(LoadoutStashCore, { preset: "large" });
+export const LoadoutStash = Modal.coreWrap(LoadoutStashCore, { accessibleTitle: "Loadouts", preset: "large" });

@@ -1,5 +1,5 @@
+import { InfoIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { FaInfoCircle } from "react-icons/fa";
 import { ButtonGroup, FancyBackSvg, Modal, useValues } from "@/components/domain";
 
 import type { Artifact } from "@/models";
@@ -185,7 +185,7 @@ const ArtifactSmith = ({
     return (
       <div className="pt-4 px-1 border-t border-light-900">
         <div className="flex items-start">
-          <FaInfoCircle className="mr-1 text-muted-foreground text-lg" />
+          <InfoIcon className="mr-1 text-muted-foreground text-lg" />
 
           <div>
             <h5 className="text-muted-foreground text-sm font-semibold">Batch Forging</h5>
@@ -272,4 +272,4 @@ const ArtifactSmith = ({
   );
 };
 
-export const ArtifactForge = Modal.coreWrap(ArtifactSmith, { preset: "large" });
+export const ArtifactForge = Modal.coreWrap(ArtifactSmith, { accessibleTitle: "Configure artifact", preset: "large" });

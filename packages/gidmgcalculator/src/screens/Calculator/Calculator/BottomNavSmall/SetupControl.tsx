@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { FaArrowUp, FaSave, FaShareAlt } from "react-icons/fa";
+import { ArrowUpIcon, SaveIcon, Share2Icon } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/domain";
 
 import { SETUP_PORTER_MODAL_PROPS } from "@/components/SetupPorters";
@@ -33,7 +33,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
             <Button
               shape="square"
               variant={active ? "active" : "default"}
-              icon={<FaArrowUp />}
+              icon={<ArrowUpIcon />}
               onClick={onSelect}
             />
           )}
@@ -53,7 +53,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
           <Button
             {...ACTION_PROPS}
             className={[ACTION_PROPS.className, ""]}
-            icon={<FaShareAlt />}
+            icon={<Share2Icon />}
             disabled={setup.status !== "OLD"}
           />
         </ModalAction>
@@ -62,7 +62,7 @@ export function SetupControl({ setup, active, onSelect, ...props }: SetupControl
           <Button
             {...ACTION_PROPS}
             className={[ACTION_PROPS.className, ""]}
-            icon={<FaSave />}
+            icon={<SaveIcon />}
             disabled={setup.status !== "OLD"}
           />
         </SetupSaveAction>

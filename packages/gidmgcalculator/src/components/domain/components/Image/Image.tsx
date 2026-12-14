@@ -1,3 +1,5 @@
+import NextImage from "next/image";
+import { canOptimizeImage } from "@/lib/game-image";
 import type { ClassValue } from "clsx";
 import { useState } from "react";
 
@@ -9,6 +11,7 @@ import {
 
 export type ImageProps = {
   src?: string;
+  loading?: "lazy" | "eager";
   alt?: string;
   className?: ClassValue;
   style?: React.CSSProperties;
@@ -28,6 +31,7 @@ export type ImageProps = {
 
 export const Image = ({
   src,
+  loading,
   alt,
   className,
   style,
@@ -42,7 +46,10 @@ export const Image = ({
   title,
   onError,
 }: ImageProps) => {
-  const [isError, setIsError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const isError = !src || failedSrc === src;
+  // Game icons are square. CSS sizes on the wrapper can also be rem or percentages.
+  const pixels = typeof width === "number" && width > 0 ? Math.ceil(width) : 96;
   const { ImageFallback } = useRondConfig();
   const showFallback = isError && showFallbackOnError;
 
@@ -59,20 +66,25 @@ export const Image = ({
       {showFallback
         ? (fallback ?? <ImageFallback type="unknown" {...defaultFallbackProps} />)
         : null}
-      <img
-        src={src}
-        alt={alt}
-        className={cn("w-full h-auto align-middle", showFallback && "hidden", imgCls)}
-        style={imgStyle}
-        draggable={draggable}
-        onError={(e) => {
-          setIsError(true);
-          onError?.(e);
-        }}
-        onLoad={() => {
-          if (isError) setIsError(false);
-        }}
-      />
+      {src && !showFallback && (
+        <NextImage
+          key={src}
+          src={src}
+          loading={loading}
+          alt={alt ?? ""}
+          width={pixels}
+          height={typeof height === "number" && height > 0 ? Math.ceil(height) : pixels}
+          unoptimized={!canOptimizeImage(src)}
+          className={cn("h-auto w-full align-middle", imgCls)}
+          style={imgStyle}
+          draggable={draggable}
+          onError={(event) => {
+            setFailedSrc(src);
+            onError?.(event);
+          }}
+          onLoad={() => setFailedSrc(undefined)}
+        />
+      )}
     </div>
   );
 };

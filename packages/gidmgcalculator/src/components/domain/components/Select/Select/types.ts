@@ -25,7 +25,7 @@ export type SelectOption<
 
 export type SelectAction<TValue extends SelectValueType = SelectValueType> = Pick<
   ButtonProps,
-  "variant" | "icon" | "disabled"
+  "variant" | "icon" | "disabled" | "title"
 > & {
   onClick?: (value: TValue) => void;
 };

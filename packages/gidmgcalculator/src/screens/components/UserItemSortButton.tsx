@@ -1,4 +1,4 @@
-import { FaSortAmountUpAlt } from "react-icons/fa";
+import { ArrowUpWideNarrowIcon } from "lucide-react";
 import { Button } from "@/components/domain";
 
 import type { DbItemSortPayload } from "@Store/userdbSlice/types";
@@ -67,7 +67,7 @@ export function UserItemSortButton({ onSelectSort }: UserItemSortButtonProps) {
       )}
     >
       {(props) => (
-        <Button icon={<FaSortAmountUpAlt />} onClick={props.onClick}>
+        <Button icon={<ArrowUpWideNarrowIcon />} onClick={props.onClick}>
           Sort
         </Button>
       )}

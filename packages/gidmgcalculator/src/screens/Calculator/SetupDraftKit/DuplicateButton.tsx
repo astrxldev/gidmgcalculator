@@ -1,4 +1,4 @@
-import { FaCopy } from "react-icons/fa";
+import { CopyIcon } from "lucide-react";
 import { Button, ButtonProps } from "@/components/domain";
 
 import { useSetupDraftKit } from "./context";
@@ -11,5 +11,5 @@ export function DuplicateButton({ setupId, onClick, ...props }: ButtonProps & { 
     onClick?.(e);
   };
 
-  return <Button icon={<FaCopy />} disabled={!canAddMoreSetup} onClick={handleClick} {...props} />;
+  return <Button icon={<CopyIcon />} disabled={!canAddMoreSetup} onClick={handleClick} {...props} />;
 }

@@ -107,7 +107,7 @@ export function ItemSaver({ children }: { children: ReactNode }) {
     <ItemSaverContext.Provider value={requestSave}>
       {children}
 
-      <Modal.Core
+      <Modal.Core accessibleTitle="Save equipment"
         active={saveModalOpen}
         className="w-88 h-[90vh] max-h-[736px] rounded-lg "
         onClose={closeSaveModal}

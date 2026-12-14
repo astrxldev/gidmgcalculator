@@ -1,7 +1,6 @@
+import { CopyIcon, SaveIcon, ScaleIcon, Share2Icon, TargetIcon } from "lucide-react";
 import { Button as UiButton } from "@/components/ui/button";
 import { ComponentProps, useId, useState } from "react";
-import { FaBalanceScaleLeft, FaCopy, FaSave, FaShareAlt } from "react-icons/fa";
-import { SiTarget } from "react-icons/si";
 import { Array_, Object_ } from "ron-utils";
 import { ClassValue, clsx, ConfirmModal, TrashCanSvg } from "@/components/domain";
 
@@ -95,18 +94,18 @@ export function SetupSelect() {
             )}
           >
             <Action onClick={closeSelect}>
-              <FaShareAlt />
+              <Share2Icon />
             </Action>
           </ModalAction>
 
           <SetupSaveAction setupId={setup.ID}>
             <Action onClick={closeSelect}>
-              <FaSave />
+              <SaveIcon />
             </Action>
           </SetupSaveAction>
 
           <Action disabled={isAtMax} onClick={() => duplicateSetup(setup.ID)}>
-            <FaCopy />
+            <CopyIcon />
           </Action>
 
           <Action
@@ -115,7 +114,7 @@ export function SetupSelect() {
             disabled={setupManagers.length < 2}
             onClick={handleToggleCompared(setup.ID)}
           >
-            <FaBalanceScaleLeft />
+            <ScaleIcon />
           </Action>
 
           <Action
@@ -124,7 +123,7 @@ export function SetupSelect() {
             disabled={comparedIds.length < 2 || !comparedIds.includes(setup.ID)}
             onClick={handleSelectStandard(setup.ID)}
           >
-            <SiTarget />
+            <TargetIcon />
           </Action>
         </div>
       ),

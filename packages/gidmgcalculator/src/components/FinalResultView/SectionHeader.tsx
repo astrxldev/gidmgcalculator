@@ -1,6 +1,8 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { ReactNode } from "react";
-import { FaCaretRight } from "react-icons/fa";
+import { ChevronRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 type SectionHeaderProps = {
   title: string;
@@ -17,21 +19,14 @@ export function SectionHeader({ title, open, level, extra, onClickTitle }: Secti
         variant="secondary"
         type="button"
         className="gap-2 overflow-hidden"
+        aria-expanded={open}
         onClick={onClickTitle}
       >
-        <div className="py-1.5 flex items-center gap-1">
-          <FaCaretRight
-            className={"text-base duration-150 ease-linear" + (open ? " rotate-90" : "")}
-          />
-          <span>{title}</span>
-        </div>
-
-        {!level === false && (
-          <span className="px-1 rounded-sm bg-black/60 text-foreground text-sm">{level}</span>
-        )}
+        <ChevronRight data-icon="inline-start" className={cn("transition-transform", open && "rotate-90")} />
+        <span className="truncate">{title}</span>
+        {level !== undefined && <Badge variant="outline">{level}</Badge>}
       </UiButton>
-
-      <div className="flex">{extra}</div>
+      {extra && <div className="flex">{extra}</div>}
     </div>
   );
 }

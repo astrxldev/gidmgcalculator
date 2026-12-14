@@ -4,6 +4,7 @@ import { PlusIcon } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { avatarSource } from "@/lib/game-image";
 import { getImgSrc } from "@/utils/getImgSrc";
 import { characterRarityBackground } from "@/lib/rarity";
 import { getAppCharacter } from "@/services/app-data";
@@ -31,7 +32,7 @@ export function CharacterPortrait({
 }: Props) {
   const image = info ? (
     <Avatar size="lg" className={info.code === undefined ? undefined : characterRarityBackground(info.code, getAppCharacter(info.code)?.rarity)}>
-      <AvatarImage src={getImgSrc(info.icon)} alt={info.name} />
+      <AvatarImage src={avatarSource(getImgSrc(info.icon))} alt={info.name ?? ""} className={cn(imgCls)} />
       <AvatarFallback>{info.name?.slice(0, 2) ?? "?"}</AvatarFallback>
     </Avatar>
   ) : (

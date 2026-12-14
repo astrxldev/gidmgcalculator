@@ -1,7 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
-import { FaCaretRight, FaEraser } from "react-icons/fa";
-import { TbRectangleVerticalFilled } from "react-icons/tb";
+import { ChevronRightIcon, EraserIcon, RectangleVerticalIcon } from "lucide-react";
 import {
   Button,
   clsx,
@@ -120,7 +119,7 @@ export const ArtifactFilter = <T extends RawArtifact = RawArtifact>({
               <Button
                 size="custom"
                 className=""
-                icon={<FaEraser className="text-lg" />}
+                icon={<EraserIcon className="text-lg" />}
                 disabled={!artifactTypes.length}
                 onClick={() => updateArtifactTypes([])}
               />
@@ -202,9 +201,9 @@ function Title({
         onClick={() => onChange(index - 1)}
       >
         {index > min ? (
-          <FaCaretRight className="text-2xl rotate-180" />
+          <ChevronRightIcon className="text-2xl rotate-180" />
         ) : (
-          <TbRectangleVerticalFilled className="opacity-50" />
+          <RectangleVerticalIcon className="opacity-50" />
         )}
       </UiButton>
       <p className="w-25">{children}</p>
@@ -216,9 +215,9 @@ function Title({
         onClick={() => onChange(index + 1)}
       >
         {index < max ? (
-          <FaCaretRight className="text-2xl" />
+          <ChevronRightIcon className="text-2xl" />
         ) : (
-          <TbRectangleVerticalFilled className="opacity-50" />
+          <RectangleVerticalIcon className="opacity-50" />
         )}
       </UiButton>
     </div>

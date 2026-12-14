@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo } from "react";
-import { FaInfo } from "react-icons/fa";
+import { InfoIcon } from "lucide-react";
 import { Array_ } from "ron-utils";
 import {
   Button,
@@ -117,7 +117,7 @@ function MySetups() {
             bodyCls="grow custom-scrollbar"
             content={<Tips />}
           >
-            <Button size="small" icon={<FaInfo />} />
+            <Button size="small" icon={<InfoIcon />} />
           </ModalAction>
 
           <ModalAction

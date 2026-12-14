@@ -1,5 +1,4 @@
-import { FaMinus } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
+import { MinusIcon, PencilIcon } from "lucide-react";
 import { Button, InputNumber, VersatileSelect } from "@/components/domain";
 
 import { MAX_TARGET_LEVEL } from "@/constants/config";
@@ -29,12 +28,12 @@ export function SectionTarget({ onMinimize, onEdit }: SectionTargetProps) {
     >
       <div className="absolute top-2 bottom-0 right-2 flex flex-col text-xl text-muted-foreground">
         <Button
-          icon={<FaMinus className="text-lg" />}
+          icon={<MinusIcon className="text-lg" />}
           boneOnly
           title="Minimize"
           onClick={onMinimize}
         />
-        <Button icon={<MdEdit className="text-lg" />} boneOnly title="Edit" onClick={onEdit} />
+        <Button icon={<PencilIcon className="text-lg" />} boneOnly title="Edit" onClick={onEdit} />
       </div>
       <p className="text-sm text-destructive">Target</p>
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaCoffee, FaPaypal } from "react-icons/fa";
+import { CoffeeIcon, WalletIcon } from "lucide-react";
 import { Button, InputNumber } from "@/components/domain";
 
 export function Donate() {
@@ -9,7 +9,7 @@ export function Donate() {
     <div className="flex flex-col items-center flex flex-col gap-6">
       <div className="flex items-center gap-2">
         <a href={`https://www.paypal.com/paypalme/lathieuhuan/${usd}usd`} target="_blank">
-          <Button variant="primary" shape="square" icon={<FaPaypal />} disabled={!usd}>
+          <Button variant="primary" shape="square" icon={<WalletIcon />} disabled={!usd}>
             Paypal
           </Button>
         </a>
@@ -32,7 +32,7 @@ export function Donate() {
 
       <div className="pb-2">
         <a href="https://www.buymeacoffee.com/ronqueroc" target="_blank">
-          <Button icon={<FaCoffee />}>Buy me a coffee</Button>
+          <Button icon={<CoffeeIcon />}>Buy me a coffee</Button>
         </a>
       </div>
     </div>

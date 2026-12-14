@@ -1,6 +1,6 @@
 import { Input as UiInput } from "@/components/ui/input";
 import { useRef } from "react";
-import { FaUpload } from "react-icons/fa";
+import { UploadIcon } from "lucide-react";
 import { Button, notification } from "@/components/domain";
 
 import type { CurrentDatabaseData } from "@/migration/types/current";
@@ -95,7 +95,7 @@ export function FileUpload({ onSuccessUploadFile }: FileUploadProps) {
       <Button
         className="mx-auto"
         variant="primary"
-        icon={<FaUpload />}
+        icon={<UploadIcon />}
         onClick={() => inputRef.current?.click()}
       >
         Select File

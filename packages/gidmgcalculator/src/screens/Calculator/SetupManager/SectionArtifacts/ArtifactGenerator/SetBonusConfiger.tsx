@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useState } from "react";
-import { FaPlus, FaTimes } from "react-icons/fa";
+import { PlusIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/domain";
 
 import { ArtifactForge } from "@/components/ArtifactForge";
@@ -56,7 +56,7 @@ export function SetBonusConfiger() {
                   fallbackCls="p-2"
                 />
               ) : (
-                <FaPlus className="text-2xl" />
+                <PlusIcon className="text-2xl" />
               )}
             </UiButton>
 
@@ -64,7 +64,7 @@ export function SetBonusConfiger() {
               className="absolute -bottom-1 -right-1"
               size="small"
               hidden={!atf}
-              icon={<FaTimes />}
+              icon={<XIcon />}
               onClick={() => handleRemoveArtifact(index)}
             />
           </div>

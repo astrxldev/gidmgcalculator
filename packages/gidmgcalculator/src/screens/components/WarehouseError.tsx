@@ -1,5 +1,5 @@
 import { FallbackProps } from "react-error-boundary";
-import { FaDownload } from "react-icons/fa";
+import { DownloadIcon } from "lucide-react";
 import { Button, WarehouseLayout } from "@/components/domain";
 
 import { SystemError } from "@/logic/SystemError";
@@ -35,7 +35,7 @@ export function WarehouseError({ error, resetErrorBoundary }: FallbackProps) {
             troubleshooting.
           </p>
           <div className="mt-4 flex justify-center">
-            <Button onClick={openDownloadModal} icon={<FaDownload />}>
+            <Button onClick={openDownloadModal} icon={<DownloadIcon />}>
               Download
             </Button>
           </div>

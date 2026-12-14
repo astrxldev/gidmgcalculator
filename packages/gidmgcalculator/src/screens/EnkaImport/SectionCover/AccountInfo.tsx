@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FaCaretRight, FaRedoAlt } from "react-icons/fa";
+import { ChevronRightIcon, Redo2Icon } from "lucide-react";
 import { secondsToTimeString } from "ron-utils";
 import { Button, clsx, Skeleton } from "@/components/domain";
 
@@ -36,7 +36,7 @@ export function AccountInfo({ className }: AccountInfoProps) {
 
       {isMobile && !isError && (
         <Button
-          icon={<FaCaretRight className="text-2xl" />}
+          icon={<ChevronRightIcon className="text-2xl" />}
           onClick={() => goToSection("RESULTS")}
         />
       )}
@@ -81,7 +81,7 @@ export function RefreshButton() {
 
   return (
     <Button
-      icon={<FaRedoAlt />}
+      icon={<Redo2Icon />}
       disabled={seconds > 0 || isRefetching}
       onClick={() => void refetch()}
     >

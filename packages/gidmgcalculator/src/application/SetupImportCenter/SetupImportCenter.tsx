@@ -166,7 +166,7 @@ function ImportCenter({ meta, params }: SetupImportInfo) {
   switch (pendingCode) {
     case "INIT":
       return (
-        <Modal.Core active closeOnMaskClick={false}>
+        <Modal.Core accessibleTitle="Importing setup" active closeOnMaskClick={false}>
           <LoadingSpin size="large" />
         </Modal.Core>
       );

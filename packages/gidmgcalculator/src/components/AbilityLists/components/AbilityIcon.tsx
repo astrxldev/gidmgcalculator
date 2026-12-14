@@ -11,28 +11,34 @@ export const ABILITY_ICON_SIZE = "3.25rem";
 type AbilityImgProps = {
   className?: ClassValue;
   img?: string;
+  label?: string;
   vision: ElementType;
   active?: boolean;
   onClick?: () => void;
 };
 
-export function AbilityIcon({ className, img, vision, active = true, onClick }: AbilityImgProps) {
+export function AbilityIcon({ className, img, label, vision, active = true, onClick }: AbilityImgProps) {
+  const image = (
+    <GenshinImage
+      src={img}
+      width={ABILITY_ICON_SIZE}
+      height={ABILITY_ICON_SIZE}
+      className={clsx("shrink-0 transition-opacity", !active && "opacity-50", className)}
+      fallbackCls={clsx("rounded-full p-3", styles[vision])}
+    />
+  );
+  if (!onClick) return image;
   return (
     <UiButton
+      type="button"
       variant="ghost"
-      className={clsx(
-        "transition-opacity duration-150 ease-in-out",
-        !active && "",
-        className,
-      )}
+      size="icon"
+      className="size-auto"
+      aria-label={label}
+      aria-pressed={active}
       onClick={onClick}
     >
-      <GenshinImage
-        src={img}
-        width={ABILITY_ICON_SIZE}
-        height={ABILITY_ICON_SIZE}
-        fallbackCls={`p-3 rounded-full bg-${vision} ${styles[vision]}`}
-      />
+      {image}
     </UiButton>
   );
 }

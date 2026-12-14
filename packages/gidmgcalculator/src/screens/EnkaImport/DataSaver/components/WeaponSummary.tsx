@@ -22,8 +22,7 @@ type WeaponSummaryProps = {
   label: React.ReactNode;
   weapon: RawWeapon;
   selectable?: boolean;
-  selected?: boolean;
-  onSelect?: () => void;
+  optionLabel?: string;
 };
 
 export function WeaponSummary(props: WeaponSummaryProps) {
@@ -57,9 +56,8 @@ export function WeaponSummary(props: WeaponSummaryProps) {
       {props.selectable && (
         <div className="absolute top-4 right-4">
           <Radio
-            size="medium"
-            checked={props.selected}
-            onChange={props.onSelect}
+            value={String(weapon.ID)}
+            aria-label={props.optionLabel}
             onClick={handleClick}
           />
         </div>

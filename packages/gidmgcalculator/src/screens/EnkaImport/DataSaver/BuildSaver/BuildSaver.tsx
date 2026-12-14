@@ -39,7 +39,7 @@ export function BuildSaver({ children }: { children: ReactNode }) {
     <BuildSaverContext.Provider value={requestSave}>
       {children}
 
-      <Modal.Core
+      <Modal.Core accessibleTitle="Save character build"
         active={saveModalOpen}
         className="w-88 h-[90vh] max-h-[736px] rounded-lg "
         closeOnMaskClick={false}

@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { FaSave } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
-import { notification } from "@/components/domain";
+import { PencilIcon, SaveIcon } from "lucide-react";
+import { RadioList, notification } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { RawArtifact } from "@/types";
@@ -90,14 +89,14 @@ export function ArtifactSaver({ artifact, sameArtifacts, onComplete }: ArtifactS
           },
           {
             children: "Update",
-            icon: <MdEdit />,
+            icon: <PencilIcon />,
             hidden: hasNoSameArtifacts,
             disabled: !selectedArtifact || selectedIsSame,
             onClick: handleUpdate,
           },
           {
             children: "Add new",
-            icon: <FaSave />,
+            icon: <SaveIcon />,
             autoFocus: hasNoSameArtifacts,
             onClick: handleSave,
           },
@@ -107,16 +106,21 @@ export function ArtifactSaver({ artifact, sameArtifacts, onComplete }: ArtifactS
           <div className="grow custom-scrollbar">
             <CaseNewArtifact {...caseConfigs.toSaveCase} artifact={artifact} />
 
-            {sameArtifacts.length > 0 && (
-              <CaseSameArtifacts
-                {...caseConfigs.sameCase}
-                data={artifact.data}
-                withDivider
-                sameArtifacts={sameArtifacts}
-                selectedArtifact={selectedArtifact}
-                onSelectArtifact={setSelectedArtifact}
-              />
-            )}
+            <RadioList
+              label="Saved artifacts"
+              options={sameArtifacts}
+              selected={selectedArtifact}
+              onSelect={setSelectedArtifact}
+            >
+              {sameArtifacts.length > 0 && (
+                <CaseSameArtifacts
+                  {...caseConfigs.sameCase}
+                  data={artifact.data}
+                  withDivider
+                  sameArtifacts={sameArtifacts}
+                />
+              )}
+            </RadioList>
           </div>
 
           {selectedIsSame && (

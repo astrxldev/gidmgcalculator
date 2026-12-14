@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { FaTimes } from "react-icons/fa";
-import { VscDebugContinue } from "react-icons/vsc";
+import { StepForwardIcon, XIcon } from "lucide-react";
 import { ConfirmModal, Modal, ModalControl } from "@/components/domain";
 
 import type { TourKey } from "@/types";
@@ -89,11 +88,11 @@ function TravelAgency({ onClose }: ModalControl) {
         }
         confirmButtonProps={{
           children: "Yes",
-          icon: <VscDebugContinue className="text-lg" />,
+          icon: <StepForwardIcon className="text-lg" />,
         }}
         cancelButtonProps={{
           children: "No",
-          icon: <FaTimes className="text-base" />,
+          icon: <XIcon className="text-base" />,
         }}
         onConfirm={() => void startTour("CHAR_ENHANCE")}
         onClose={() => setModalType("TOUR_CATALOGUE")}

@@ -1,4 +1,4 @@
-import { FaBars, FaMapMarkedAlt } from "react-icons/fa";
+import { MapIcon, MenuIcon } from "lucide-react";
 import { Modal, ModalControl } from "@/components/domain";
 
 import type { TourType } from "@Store/ui/types";
@@ -46,11 +46,11 @@ function EnhanceNotice({ onClose }: ModalControl) {
         <div className="mt-4 text-sm text-muted-foreground contains-inline-svg">
           Finish the App Tour: <b>{CHAR_ENHANCE_TOUR.title}</b> in{" "}
           <span className="whitespace-nowrap">
-            <FaBars /> Menu
+            <MenuIcon /> Menu
           </span>{" "}
           /{" "}
           <span className="whitespace-nowrap">
-            <FaMapMarkedAlt /> App Tours
+            <MapIcon /> App Tours
           </span>{" "}
           to mute this notice.
         </div>

@@ -1,30 +1,28 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { useLayoutEffect } from "react";
-import { FaCaretRight } from "react-icons/fa";
-import { PiCaretLineRightFill } from "react-icons/pi";
-import { TbRectangleVerticalFilled } from "react-icons/tb";
+import { ChevronLastIcon, ChevronRightIcon, type LucideIcon } from "lucide-react";
 import { ClassValue, cn, InputNumber } from "@/components/domain";
 
 type JumpButtonProps = {
   disabled?: boolean;
   backward?: boolean;
-  Icon?: React.ComponentType<{ className: string }>;
+  Icon?: LucideIcon;
   onClick?: () => void;
 };
 
-function JumpButton({ disabled, backward, Icon = FaCaretRight, onClick }: JumpButtonProps) {
+function JumpButton({ disabled, backward, Icon = ChevronRightIcon, onClick }: JumpButtonProps) {
   return (
     <UiButton
       variant="ghost"
-      className="w-7 h-7 flex-center"
+      size="icon-sm"
+      type="button"
+      aria-label={Icon === ChevronLastIcon
+        ? backward ? "First page" : "Last page"
+        : backward ? "Previous page" : "Next page"}
       disabled={disabled}
       onClick={onClick}
     >
-      {disabled ? (
-        <TbRectangleVerticalFilled className="text-lg" />
-      ) : (
-        <Icon className={`text-2xl ${backward ? "rotate-180" : ""}`} />
-      )}
+      <Icon className={cn(backward && "rotate-180")} />
     </UiButton>
   );
 }
@@ -38,14 +36,14 @@ type PaginationProps = {
 };
 
 export function Pagination({ className, total, pageIndex, pageSize, onChange }: PaginationProps) {
-  const lastPageIndex = Math.ceil(total / pageSize) - 1;
+  const lastPageIndex = Math.max(0, Math.ceil(total / pageSize) - 1);
   const showFirstLast = lastPageIndex > 2;
 
   useLayoutEffect(() => {
     if (pageIndex > lastPageIndex) {
       onChange?.(lastPageIndex);
     }
-  }, [total]);
+  }, [pageIndex, lastPageIndex, onChange]);
 
   return (
     <div className={cn("h-7 flex items-center justify-between shrink-0", className)}>
@@ -55,7 +53,7 @@ export function Pagination({ className, total, pageIndex, pageSize, onChange }: 
         <div className="flex-center gap-2">
           {showFirstLast && (
             <JumpButton
-              Icon={PiCaretLineRightFill}
+              Icon={ChevronLastIcon}
               disabled={pageIndex <= 0}
               backward
               onClick={() => onChange?.(0)}
@@ -88,7 +86,7 @@ export function Pagination({ className, total, pageIndex, pageSize, onChange }: 
 
           {showFirstLast && (
             <JumpButton
-              Icon={PiCaretLineRightFill}
+              Icon={ChevronLastIcon}
               disabled={pageIndex >= lastPageIndex}
               onClick={() => onChange?.(lastPageIndex)}
             />

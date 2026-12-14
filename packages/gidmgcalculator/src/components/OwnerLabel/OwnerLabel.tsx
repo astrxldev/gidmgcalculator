@@ -1,5 +1,5 @@
 import { Button as UiButton } from "@/components/ui/button";
-import { FaPuzzlePiece } from "react-icons/fa";
+import { PuzzleIcon } from "lucide-react";
 import { cn } from "@/components/domain";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
@@ -46,7 +46,7 @@ export function OwnerLabel({ className, item, ...restProps }: OwnerLabelProps) {
               className="w-8 h-8 flex-center peer"
               onMouseDown={handleMouseDown}
             >
-              <FaPuzzlePiece className="w-5 h-5" />
+              <PuzzleIcon className="w-5 h-5" />
             </UiButton>
           </PopoverTrigger>
           <PopoverContent>

@@ -2,15 +2,15 @@ import type { AppModalType } from "@/store/ui/types";
 import type { ReactNode } from "react";
 
 import {
-  FaCog,
-  FaDownload,
-  FaInfoCircle,
-  FaMapMarkedAlt,
-  FaQuestionCircle,
-  FaUpload,
-  FaWrench,
-} from "react-icons/fa";
-import { TbVersionsFilled } from "react-icons/tb";
+  CircleHelpIcon,
+  DownloadIcon,
+  HistoryIcon,
+  InfoIcon,
+  MapIcon,
+  SettingsIcon,
+  UploadIcon,
+  WrenchIcon,
+} from "lucide-react";
 
 export type ModalOption = {
   label: string;
@@ -21,42 +21,42 @@ export type ModalOption = {
 export const MODAL_OPTIONS: ModalOption[] = [
   {
     label: "Introduction",
-    icon: <FaInfoCircle size="1.125rem" />,
+    icon: <InfoIcon size="1.125rem" />,
     modalType: "INTRO",
   },
   {
     label: "Guides",
-    icon: <FaQuestionCircle />,
+    icon: <CircleHelpIcon />,
     modalType: "GUIDES",
   },
   {
     label: "Versions",
-    icon: <TbVersionsFilled className="-mx-0.5 text-xl" />,
+    icon: <HistoryIcon className="-mx-0.5 text-xl" />,
     modalType: "VERSIONS",
   },
   {
     label: "App Tours",
-    icon: <FaMapMarkedAlt />,
+    icon: <MapIcon />,
     modalType: "TRAVEL_AGENCY",
   },
   {
     label: "Settings",
-    icon: <FaCog />,
+    icon: <SettingsIcon />,
     modalType: "SETTINGS",
   },
   {
     label: "Download",
-    icon: <FaDownload />,
+    icon: <DownloadIcon />,
     modalType: "DOWNLOAD",
   },
   {
     label: "Upload",
-    icon: <FaUpload />,
+    icon: <UploadIcon />,
     modalType: "UPLOAD",
   },
   {
     label: "Fix my data",
-    icon: <FaWrench />,
+    icon: <WrenchIcon />,
     modalType: "DATA_REPAIR",
   },
 ];

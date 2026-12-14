@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { FaSave } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
-import { notification, OverflowWatcher } from "@/components/domain";
+import { PencilIcon, SaveIcon } from "lucide-react";
+import { RadioList, notification, OverflowWatcher } from "@/components/domain";
 
 import type { Weapon } from "@/models";
 import type { RawWeapon } from "@/types";
@@ -90,14 +89,14 @@ export function WeaponSaver({ weapon, sameWeapons, onComplete }: WeaponSaverProp
           },
           {
             children: "Update",
-            icon: <MdEdit />,
+            icon: <PencilIcon />,
             hidden: hasNoSameWeapons,
             disabled: !selectedWeapon || selectedIsSame,
             onClick: handleUpdate,
           },
           {
             children: "Add new",
-            icon: <FaSave />,
+            icon: <SaveIcon />,
             autoFocus: hasNoSameWeapons,
             onClick: handleSave,
           },
@@ -107,15 +106,20 @@ export function WeaponSaver({ weapon, sameWeapons, onComplete }: WeaponSaverProp
           <OverflowWatcher className="grow custom-scrollbar" overflowedCls="pr-2">
             <CaseNewWeapon {...caseConfigs.toSaveCase} weapon={weapon} />
 
-            {sameWeapons.length > 0 && (
-              <CaseSameWeapons
-                {...caseConfigs.sameCase}
-                withDivider
-                sameWeapons={sameWeapons}
-                selectedWeapon={selectedWeapon}
-                onSelectWeapon={setSelectedWeapon}
-              />
-            )}
+            <RadioList
+              label="Saved weapons"
+              options={sameWeapons}
+              selected={selectedWeapon}
+              onSelect={setSelectedWeapon}
+            >
+              {sameWeapons.length > 0 && (
+                <CaseSameWeapons
+                  {...caseConfigs.sameCase}
+                  withDivider
+                  sameWeapons={sameWeapons}
+                />
+              )}
+            </RadioList>
           </OverflowWatcher>
 
           {selectedIsSame && (

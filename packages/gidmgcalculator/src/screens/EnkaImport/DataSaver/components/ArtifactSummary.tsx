@@ -16,8 +16,7 @@ type ArtifactSummaryProps = {
   label: React.ReactNode;
   artifact: Artifact;
   selectable?: boolean;
-  selected?: boolean;
-  onSelect?: () => void;
+  optionLabel?: string;
 };
 
 export function ArtifactSummary(props: ArtifactSummaryProps) {
@@ -71,9 +70,8 @@ export function ArtifactSummary(props: ArtifactSummaryProps) {
       {props.selectable && (
         <div className="absolute top-4 right-4">
           <Radio
-            size="medium"
-            checked={props.selected}
-            onChange={props.onSelect}
+            value={String(artifact.ID)}
+            aria-label={props.optionLabel}
             onClick={handleClick}
           />
         </div>

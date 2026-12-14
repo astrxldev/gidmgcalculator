@@ -1,6 +1,6 @@
 import { memo, useId, useState } from "react";
 import isEqual from "react-fast-compare";
-import { FaPlus, FaShareAlt, FaUnlink, FaWrench } from "react-icons/fa";
+import { PlusIcon, Share2Icon, UnlinkIcon, WrenchIcon } from "lucide-react";
 import { Button, ButtonGroup, CloseButton, Modal, TrashCanSvg } from "@/components/domain";
 
 import type { Teammate } from "@/models";
@@ -89,7 +89,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
               variant="custom"
               className=""
               boneOnly
-              icon={<FaUnlink />}
+              icon={<UnlinkIcon />}
               onClick={uncombine}
             />
           )}
@@ -99,9 +99,9 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
         </div>
 
         <div className="mt-2 lg:mt-0 pb-2 flex gap-3 justify-end">
-          <Button icon={<FaWrench />} onClick={onEditSetup} />
+          <Button icon={<WrenchIcon />} onClick={onEditSetup} />
 
-          <Button icon={<FaShareAlt />} onClick={() => openSetupModal("SHARE")} />
+          <Button icon={<Share2Icon />} onClick={() => openSetupModal("SHARE")} />
 
           {isOriginalSetup ? (
             <Button icon={<TrashCanSvg />} onClick={() => openSetupModal("REMOVE")} />
@@ -116,7 +116,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
                 <SetupCombineMoreForm id={combineFormId} onFinish={() => setOpen(false)} />
               )}
             >
-              <Button icon={<FaPlus />} disabled={!allIDs || Object.keys(allIDs).length >= 4} />
+              <Button icon={<PlusIcon />} disabled={!allIDs || Object.keys(allIDs).length >= 4} />
             </ModalAction>
           )}
         </div>
@@ -225,7 +225,7 @@ function SetupViewCore({ setup, complexSetup, onEditSetup, onCalcTeammateSetup }
         </div>
       </div>
 
-      <Modal.Core
+      <Modal.Core accessibleTitle="Teammate details"
         active={teammateDetail.open}
         className="rounded-lg "
         onClose={closeTeammateDetail}

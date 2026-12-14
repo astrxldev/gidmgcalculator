@@ -119,4 +119,4 @@ function SaveConfirm({ artifact, onClose }: SaveConfirmProps) {
   }
 }
 
-export const SaveConfirmModal = Modal.coreWrap(SaveConfirm, { preset: "small" });
+export const SaveConfirmModal = Modal.coreWrap(SaveConfirm, { accessibleTitle: "Confirm artifact changes", preset: "small" });

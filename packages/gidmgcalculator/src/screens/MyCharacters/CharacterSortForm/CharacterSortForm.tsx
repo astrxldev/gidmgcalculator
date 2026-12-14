@@ -1,6 +1,6 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { ChevronDownIcon } from "lucide-react";
 import { CarouselSpace } from "@/components/domain";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
@@ -100,7 +100,7 @@ export function CharacterSortForm({ id, onClose }: CharacterSortFormProps) {
           <PopoverTrigger asChild>
             <Button variant="outline">
               <span>Quick sort</span>
-              <FaChevronDown className="text-sm" />
+              <ChevronDownIcon className="text-sm" />
             </Button>
           </PopoverTrigger>
           <PopoverContent className="flex flex-col gap-1">

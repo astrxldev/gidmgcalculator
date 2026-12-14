@@ -1,7 +1,15 @@
+import { useTranslation } from "@/hooks";
 import { ResultNumbers } from "@/components/FinalResultView/ResultNumbers";
-import { useEffect, useRef, useState } from "react";
-import { FaLongArrowAltUp } from "react-icons/fa";
-import { Select, clsx, useScreenWatcher } from "@/components/domain";
+import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import {
+  comparisonPercent,
+  displayParts,
+  resultParts,
+  RESULT_ASPECTS,
+} from "@/components/FinalResultView/utils";
+import { clsx, useScreenWatcher } from "@/components/domain";
 
 import type { CalcAspect } from "@/logic/calculation";
 import type { CalcResultKey } from "@/logic/calculator";
@@ -13,24 +21,13 @@ import { useLayoutProps } from "./hooks/useLayoutProps";
 
 type CellConfig = ReturnType<FinalResultLayoutProps["getRowConfig"]>["cells"][number];
 
-type CalcAspectOption = {
-  label: string;
-  value: CalcAspect;
-};
-
-const CALC_ASPECT_OPTIONS: CalcAspectOption[] = [
-  { label: "Non-crit", value: "base" },
-  { label: "Crit", value: "crit" },
-  { label: "Average", value: "average" },
-];
-
 type FinalResultCompareProps = {
   comparedIds: number[];
   extraKeys?: string[];
 };
 
 export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompareProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
   const isMobile = !useScreenWatcher().isFromSize("md");
   const [focusedAspect, setFocusedAspect] = useState<CalcAspect>("average");
   const [activeDiffCell, setActiveDiffCell] = useState({
@@ -64,48 +61,9 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
 
   const parseResultItem = (setupId: number, mainKey: CalcResultKey, subKey: string) => {
     const item = setupsById[setupId].result[mainKey].get(subKey);
-    const values: number[] = [];
+    const values = resultParts(item, focusedAspect);
     const source = { group: mainKey, keyName: subKey, aspect: focusedAspect, setupId };
-    let view: React.ReactNode = "-";
-
-    if (item === undefined) {
-      return { values, view };
-    }
-
-    switch (item.type) {
-      case "attack":
-      case "reaction": {
-        const displayParts: number[] = [];
-        let total = 0;
-
-        for (const result of item.results) {
-          const aspectValue = result[focusedAspect];
-
-          total += aspectValue;
-          values.push(aspectValue);
-          displayParts.push(Math.round(aspectValue));
-        }
-
-        if (total > 0) {
-          view = <ResultNumbers {...source} values={displayParts} />;
-        }
-        break;
-      }
-      case "healing":
-      case "shield":
-      case "other": {
-        values.push(item.result);
-
-        if (item.result > 0 && focusedAspect !== "crit") {
-          view = <ResultNumbers {...source} values={[Math.round(item.result)]} />;
-        }
-        break;
-      }
-      default:
-        item satisfies never;
-    }
-
-    return { values, view };
+    return { values, view: <ResultNumbers {...source} values={displayParts(values)} /> };
   };
 
   const handleClickDiffCell = (setupId: number, subKey: string) => {
@@ -118,22 +76,27 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
   };
 
   return (
-    <div className="h-full flex flex-col" ref={containerRef}>
-      <div className="mb-4 flex">
-        <p className="mr-2">Choose a focus</p>
-        <Select
-          className="w-24 h-6 overflow-hidden"
-          dropdownCls="z-20"
-          transparent
-          options={CALC_ASPECT_OPTIONS}
-          value={focusedAspect}
-          onChange={(value) => setFocusedAspect(value)}
-          getPopupContainer={() => containerRef.current!}
-        />
-      </div>
+    <div className="flex h-full min-w-0 flex-col gap-3">
+      <ToggleGroup
+        type="single"
+        aria-label={t("result.focus")}
+        variant="outline"
+        spacing={0}
+        size="sm"
+        value={focusedAspect}
+        onValueChange={(value) => {
+          const option = RESULT_ASPECTS.find((item) => item.value === value);
+          if (option) setFocusedAspect(option.value);
+        }}
+      >
+        {RESULT_ASPECTS.map(({ label, value }) => (
+          <ToggleGroupItem key={value} value={value}>{t(label)}</ToggleGroupItem>
+        ))}
+      </ToggleGroup>
       <div className="grow hide-scrollbar">
         <FinalResultLayout
           {...layoutProps}
+          results={setupIds.map((id) => setupsById[id].result)}
           talentMutable
           showTalentLv={false}
           extraKeys={extraKeys}
@@ -147,7 +110,6 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
           }}
           getRowConfig={(mainKey, subKey) => {
             const standardRecord = parseResultItem(standardId, mainKey, subKey);
-            const standardValue = standardRecord.values[0];
 
             const cells = setupIds.map<CellConfig>((setupId, index) => {
               if (index === 0) {
@@ -158,12 +120,8 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
               }
 
               const record = parseResultItem(setupId, mainKey, subKey);
-              const diff = record.values[0] - standardValue;
-              const percenttDiff = standardValue
-                ? Math.round((Math.abs(diff) * 1000) / standardValue) / 10
-                : 0;
-
-              if (percenttDiff < 0.1) {
+              const diff = comparisonPercent(standardRecord.values, record.values);
+              if (diff === null) {
                 return {
                   value: record.view,
                   className: "text-right",
@@ -181,21 +139,21 @@ export function FinalResultCompare({ comparedIds, extraKeys }: FinalResultCompar
                 className: "min-w-20 pr-5 text-right relative group",
                 extra: (
                   <>
-                    <FaLongArrowAltUp
+                    <ArrowUp
                       className={clsx(
-                        "absolute top-1/2 right-1.5 -translate-y-1/2",
+                        "absolute size-4 top-1/2 right-1 -translate-y-1/2",
                         diff > 0 ? "text-bonus" : "text-destructive rotate-180",
                       )}
                     />
                     <span
                       className={clsx(
-                        "absolute bottom-1/2 right-5 z-10 mb-2.5 pt-1 px-2 pb-0.5 rounded font-semibold bg-black ",
+                        "absolute bottom-1/2 right-5 z-10 mb-2.5 rounded-md border bg-popover px-2 py-1 font-semibold shadow-sm",
                         diffCls,
                         diff > 0 ? "text-bonus" : "text-destructive",
                       )}
                     >
                       {diff > 0 ? "+" : "-"}
-                      {percenttDiff}%
+                      {Math.abs(diff)}%
                     </span>
                   </>
                 ),

@@ -1,16 +1,16 @@
-import { BiImport } from "react-icons/bi";
 import {
-  FaBalanceScaleLeft,
-  FaChevronDown,
-  FaCopy,
-  FaInfoCircle,
-  FaSave,
-  FaShareAlt,
-  FaSyncAlt,
-} from "react-icons/fa";
-import { IoDocumentText } from "react-icons/io5";
-import { MdMoreVert } from "react-icons/md";
-import { SiTarget } from "react-icons/si";
+  ChevronDownIcon,
+  CopyIcon,
+  EllipsisVerticalIcon,
+  FileTextIcon,
+  ImportIcon,
+  InfoIcon,
+  RefreshCwIcon,
+  SaveIcon,
+  ScaleIcon,
+  Share2Icon,
+  TargetIcon,
+} from "lucide-react";
 import { TrashCanSvg } from "@/components/domain";
 
 import { HighlightText, PositiveText } from "@/components/Text";
@@ -22,12 +22,12 @@ const LIST_DISC_CLS = "mt-1 list-disc list-inside flex flex-col gap-1";
 export function CalculatorGuide() {
   const quickActions = [
     { Icon: TrashCanSvg, desc: "Remove the setup" },
-    { Icon: FaShareAlt, desc: "Encode the setup to share it with others" },
-    { Icon: FaSave, desc: "Save the setup to My Setups" },
-    { Icon: FaCopy, desc: "Duplicate the setup" },
-    { Icon: FaBalanceScaleLeft, desc: "Toggle the setup for comparison" },
+    { Icon: Share2Icon, desc: "Encode the setup to share it with others" },
+    { Icon: SaveIcon, desc: "Save the setup to My Setups" },
+    { Icon: CopyIcon, desc: "Duplicate the setup" },
+    { Icon: ScaleIcon, desc: "Toggle the setup for comparison" },
     {
-      Icon: SiTarget,
+      Icon: TargetIcon,
       desc: "Select the standard setup, all other setups will be compared to this one.",
     },
   ];
@@ -43,11 +43,11 @@ export function CalculatorGuide() {
               <PositiveText>General information</PositiveText>:
               <ul className={LIST_DISC_CLS}>
                 <li>
-                  Change character: pressing <FaSyncAlt /> or the character's avatar.
+                  Change character: pressing <RefreshCwIcon /> or the character's avatar.
                 </li>
                 <li>
                   Change character's level and constellation: select in the respective dropdown{" "}
-                  <FaChevronDown />.
+                  <ChevronDownIcon />.
                 </li>
                 <li>
                   Toggle character's enhanced state (if available): press the label beside the
@@ -61,7 +61,7 @@ export function CalculatorGuide() {
             </li>
             <li>
               <PositiveText>Weapon</PositiveText>: change weapon level and refinement via their
-              respective dropdown <FaChevronDown />.
+              respective dropdown <ChevronDownIcon />.
             </li>
             <li>
               <PositiveText>Artifacts</PositiveText>: see the attributes summary and set bonuses.
@@ -71,7 +71,7 @@ export function CalculatorGuide() {
               <ul className={LIST_DISC_CLS}>
                 <li>Change constellation level by pressing their icons.</li>
                 <li>
-                  Read the constellation description by pressing its title or icon <FaInfoCircle />.
+                  Read the constellation description by pressing its title or icon <InfoIcon />.
                 </li>
               </ul>
             </li>
@@ -79,10 +79,10 @@ export function CalculatorGuide() {
               <PositiveText>Talents</PositiveText>:
               <ul className={LIST_DISC_CLS}>
                 <li>
-                  Change talent levels via dropdown selects <FaChevronDown />.
+                  Change talent levels via dropdown selects <ChevronDownIcon />.
                 </li>
                 <li>
-                  Read the talent description by pressing icon <FaInfoCircle />.
+                  Read the talent description by pressing icon <InfoIcon />.
                 </li>
               </ul>
             </li>
@@ -126,7 +126,7 @@ export function CalculatorGuide() {
             </li>
             <li>
               Switch setups and perform quick actions to setups, or open the full manager with{" "}
-              <IoDocumentText /> and do the management there. Icons meaning:
+              <FileTextIcon /> and do the management there. Icons meaning:
               <ul className="mt-1 pl-4 flex flex-col gap-1">
                 {quickActions.map((action, i) => {
                   return (
@@ -140,14 +140,14 @@ export function CalculatorGuide() {
             </li>
             <li>
               You can <HighlightText>import a setup</HighlightText> in 2 ways: (1) Open the full
-              manager, choose <BiImport /> Import then paste the code, choose Proceed. (2) Follow
+              manager, choose <ImportIcon /> Import then paste the code, choose Proceed. (2) Follow
               the link which contains the code.
             </li>
           </ul>
         </li>
         <li>
           <PositiveText>Calculation Results</PositiveText>. With the menu{" "}
-          <MdMoreVert className="text-xl" /> you can
+          <EllipsisVerticalIcon className="text-xl" /> you can
           <ul className={LIST_DISC_CLS}>
             <li>
               Call the <HighlightText>Tracker</HighlightText> to inspect the calculation details:

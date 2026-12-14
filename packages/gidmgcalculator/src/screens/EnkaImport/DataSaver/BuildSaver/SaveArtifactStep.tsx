@@ -1,7 +1,6 @@
 import { RefCallback, useState } from "react";
-import { FaAngleDoubleRight, FaPlus } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
-import { ButtonProps, Checkbox, notification } from "@/components/domain";
+import { ChevronsRightIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { RadioList, ButtonProps, Checkbox, notification } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { RawArtifact } from "@/types";
@@ -87,7 +86,7 @@ export function SaveArtifactStep({
       currentIsSelected
         ? {
             children: "Update",
-            icon: <MdEdit />,
+            icon: <PencilIcon />,
             hidden: !selectedArtifact,
             onClick: handleUpdate,
           }
@@ -117,13 +116,13 @@ export function SaveArtifactStep({
       actions={actions.concat(
         {
           children: "Add new",
-          icon: <FaPlus />,
+          icon: <PlusIcon />,
           refProp: hasNoSameWeapons ? ctaRef : undefined,
           onClick: handleCreate,
         },
         {
           children: "Skip",
-          icon: <FaAngleDoubleRight />,
+          icon: <ChevronsRightIcon />,
           onClick: handleSkip,
         },
       )}
@@ -132,28 +131,31 @@ export function SaveArtifactStep({
         <div className="grow custom-scrollbar">
           <CaseNewArtifact {...caseConfigs.toSaveCase} artifact={artifact} />
 
-          {currentArtifact && (
-            <CaseCurrentArtifact
-              currentArtifact={currentArtifact}
-              isOldVersion={
-                isSameArtifact(currentArtifact, artifact) &&
-                !isExactArtifact(currentArtifact, artifact)
-              }
-              selected={selectedArtifact?.ID === currentArtifact.ID}
-              onSelect={() => handleSelectArtifact(currentArtifact)}
-            />
-          )}
+          <RadioList
+            label="Saved artifacts"
+            options={currentArtifact ? [currentArtifact, ...sameArtifacts] : sameArtifacts}
+            selected={selectedArtifact}
+            onSelect={handleSelectArtifact}
+          >
+            {currentArtifact && (
+              <CaseCurrentArtifact
+                currentArtifact={currentArtifact}
+                isOldVersion={
+                  isSameArtifact(currentArtifact, artifact) &&
+                  !isExactArtifact(currentArtifact, artifact)
+                }
+              />
+            )}
 
-          {sameArtifacts.length > 0 && (
-            <CaseSameArtifacts
-              {...caseConfigs.sameCase}
-              data={artifact.data}
-              withDivider
-              sameArtifacts={sameArtifacts}
-              selectedArtifact={selectedArtifact}
-              onSelectArtifact={handleSelectArtifact}
-            />
-          )}
+            {sameArtifacts.length > 0 && (
+              <CaseSameArtifacts
+                {...caseConfigs.sameCase}
+                data={artifact.data}
+                withDivider
+                sameArtifacts={sameArtifacts}
+              />
+            )}
+          </RadioList>
         </div>
 
         {showUpdateCheckbox && (
@@ -171,15 +173,11 @@ export function SaveArtifactStep({
 type CaseCurrentArtifactProps = {
   currentArtifact: Artifact;
   isOldVersion: boolean;
-  selected?: boolean;
-  onSelect?: () => void;
 };
 
 function CaseCurrentArtifact({
   currentArtifact,
   isOldVersion,
-  selected,
-  onSelect,
 }: CaseCurrentArtifactProps) {
   return (
     <SavingCase
@@ -192,8 +190,7 @@ function CaseCurrentArtifact({
         label={`Current: ${currentArtifact.data.name}`}
         artifact={currentArtifact}
         selectable={isOldVersion}
-        selected={selected}
-        onSelect={onSelect}
+        optionLabel="Currently equipped artifact"
       />
     </SavingCase>
   );
