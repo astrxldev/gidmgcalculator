@@ -8,7 +8,16 @@ import {
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { reloadAccount, account, status, read, sync, type Action } from "./client";
+import {
+  databaseEnabled,
+  switchDestination,
+  reloadAccount,
+  account,
+  status,
+  read,
+  sync,
+  type Action,
+} from "./client";
 import type { Save } from "./save";
 
 function subscribe(callback: () => void) {
@@ -100,7 +109,12 @@ function AccountPanel() {
         disabled={pending}
         variant={key === "merge" ? "default" : "outline"}
         onClick={() => {
-          if (confirm(question + " The calculator will reload after applying changes."))
+          if (
+            confirm(
+              question +
+                (key === "push" ? "" : " The calculator will reload after applying changes."),
+            )
+          )
             void run(() => sync(key));
         }}
       >
@@ -128,7 +142,15 @@ function AccountPanel() {
       </DialogHeader>
       {account.id ? (
         <>
-          {preview && (
+          <Button variant="outline" disabled={pending} onClick={() => void run(switchDestination)}>
+            {databaseEnabled() ? "Switch to Local" : "Switch to Database"}
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            {databaseEnabled()
+              ? "Database mode loads your account save on startup."
+              : "Changes save locally first and back up to your account after 10 seconds of inactivity."}
+          </p>
+          {databaseEnabled() && preview && (
             <div className="grid gap-2">
               <table className="w-full text-left text-xs">
                 <thead>
@@ -159,14 +181,29 @@ function AccountPanel() {
               </p>
             </div>
           )}
-          <div className="grid gap-2">
-            {action(
-              "Merge local save",
-              "merge",
-              "Merge guest saves from this browser and account edits into your account? Cloud data wins conflicts.",
-            )}
-            {action("Load from database", "pull", "Discard unsynced edits on this device?")}
-          </div>
+          {databaseEnabled() && (
+            <div className="grid gap-2">
+              {action(
+                "Merge local save",
+                "merge",
+                "Merge guest saves from this browser and account edits into your account? Cloud data wins conflicts.",
+              )}
+            </div>
+          )}
+          {!databaseEnabled() && (
+            <div className="grid gap-2">
+              {action(
+                "Back up now",
+                "push",
+                "Replace the database save with the current local data?",
+              )}
+            </div>
+          )}
+          {action(
+            "Load from database",
+            "pull",
+            "Replace this browser’s current builds, spreadsheet and settings with the database save?",
+          )}
           <Button variant="ghost" disabled={pending} onClick={() => void run(() => auth())}>
             Sign out
           </Button>

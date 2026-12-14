@@ -6,7 +6,7 @@ import type { CalcSetup } from "@/logic/calculator";
 
 import { useStoreSnapshot } from "@/lib/dynamic-store";
 import { useCalcStore } from "@Store/calculator";
-import { selectSetup } from "@Store/calculator/selectors";
+
 import { validateFreeItemSlots, validateTeammates, ValidationError } from "./logic";
 
 import { ModalAction, ModalActionProps } from "@/components/ModalAction";
@@ -43,7 +43,7 @@ type SetupSaveProps = {
 
 function SetupSave({ setupId, onCancel }: SetupSaveProps) {
   const formId = useId();
-  const setup = useCalcStore(selectSetup);
+  const setup = useCalcStore((state) => state.setupsById[setupId]);
 
   const snapshot = useStoreSnapshot<Omit<State, "setup">>((state) => {
     const existedSetup = Array_.findById(state.userdb.userSetups, setupId);

@@ -1,5 +1,5 @@
-import { InfoIcon } from "lucide-react";
 import { useState } from "react";
+import { InfoIcon } from "lucide-react";
 import { Button, CarouselSpace, type ClassValue, VersatileSelect } from "@/components/domain";
 
 import type { Character } from "@/models";
@@ -10,15 +10,15 @@ import { genSequentialOptions } from "@/utils/ui.utils";
 import { NORMAL_ATTACK_ICONS } from "./config";
 
 // Component
+import { betaDetails } from "../betaDetails";
 import { AbilityIcon } from "../components/AbilityIcon";
 import { TalentDetail } from "./TalentDetail";
-
-// TODO: update logic, we no longer have 3 passives
 
 type TalentListProps = {
   className?: ClassValue;
   character: Character;
   /** Default true */
+  beta?: boolean;
   mutable?: boolean;
   onChangeTalentLevel?: (talentType: LevelableTalentType, newLevel: number) => void;
 };
@@ -26,13 +26,15 @@ type TalentListProps = {
 export function TalentList({
   className,
   character,
+  beta,
   mutable = true,
   onChangeTalentLevel,
 }: TalentListProps) {
   const [atDetail, setAtDetail] = useState(false);
   const [detailIndex, setDetailIndex] = useState(-1);
 
-  const { weaponType, vision, activeTalents, passiveTalents } = character.data;
+  const data = betaDetails(character.data, beta);
+  const { weaponType, vision, activeTalents, passiveTalents } = data;
   const { altSprint } = activeTalents;
   const elmtText = `text-${vision}`;
   const numOfActives = Object.keys(activeTalents).length;
@@ -85,13 +87,14 @@ export function TalentList({
           <TalentItem
             name={altSprint.name}
             imageSrc={altSprint.image}
+            onSeeDetail={() => onClickInfoSign(3)}
             vision={vision}
             levelNode={staticLevelNode}
           />
         )}
 
         {passiveTalents.map((talent, index) => {
-          const active = index === 2 || character.ascension >= (index === 0 ? 1 : 4);
+          const active = index >= 2 || character.ascension >= (index === 0 ? 1 : 4);
 
           return (
             <TalentItem
@@ -101,6 +104,7 @@ export function TalentList({
               vision={vision}
               levelNode={staticLevelNode}
               active={active}
+              onSeeDetail={() => onClickInfoSign(numOfActives + index)}
             />
           );
         })}
@@ -108,7 +112,7 @@ export function TalentList({
 
       {detailIndex !== -1 && detailIndex < numOfActives + passiveTalents.length ? (
         <TalentDetail
-          character={character.data}
+          character={data}
           detailIndex={detailIndex}
           onChangeDetailIndex={setDetailIndex}
           onClose={() => {
@@ -155,12 +159,7 @@ function TalentItem({
           </div>
         </div>
 
-        <Button
-          className="ml-auto shrink-0"
-          size="small"
-          icon={<InfoIcon />}
-          onClick={onSeeDetail}
-        />
+        <Button className="ml-auto shrink-0" size="small" icon={<InfoIcon />} onClick={onSeeDetail} />
       </div>
     </div>
   );

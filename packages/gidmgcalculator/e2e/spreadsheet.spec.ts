@@ -11,7 +11,8 @@ test("link calculator results in Univer formulas and recalculate when character 
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.setViewportSize({ width: 1440, height: 1100 });
+  // Keep columns A through E in view during the fixed-coordinate canvas clicks.
+  await page.setViewportSize({ width: 1680, height: 1100 });
   await openCalculator(page);
   await selectCharacter(page, "Albedo");
   const sheet = page

@@ -16,9 +16,6 @@ export function reloadAccount() {
   replacing = true;
   location.reload();
 }
-export function applyingCloudSave() {
-  return replacing;
-}
 let prefix = "",
   timer: number | undefined,
   busy = false,
@@ -28,6 +25,40 @@ const keys = {
   spreadsheet: "calculator-spreadsheet",
   settings: "storage:settings",
 };
+export function databaseEnabled() {
+  return !!prefix;
+}
+
+// Local workspace keys stay unchanged. Each account tracks its own backup revision.
+const ownerKey = "calculator-backup-owner";
+function syncKey(key: "dirty" | "revision") {
+  return databaseEnabled() ? scoped(key) : "local-backup:" + account.id + ":" + key;
+}
+
+function ownsLocalSave() {
+  const owner = localStorage.getItem(ownerKey);
+  return !owner || owner === account.id;
+}
+
+function prefersDatabase(id: string) {
+  return localStorage.getItem("save-destination:" + id) === "database";
+}
+
+export async function switchDestination() {
+  if (!account.id) return;
+  if (busy) throw Error("Sync in progress. Try again shortly.");
+  if (!window.dispatchEvent(new Event("flush-spreadsheet", { cancelable: true }))) {
+    throw Error("Save the spreadsheet before switching.");
+  }
+  if (databaseEnabled() && storage.getItem("dirty")) {
+    await sync("auto");
+    if (storage.getItem("dirty"))
+      throw Error("Database changes are pending. Resolve sync before switching.");
+  }
+  localStorage.setItem("save-destination:" + account.id, databaseEnabled() ? "local" : "database");
+  reloadAccount();
+}
+
 export function scoped(key: string) {
   return prefix + key;
 }
@@ -61,19 +92,39 @@ export function read(base = prefix): Save {
     spreadsheet: get(keys.spreadsheet),
   });
 }
-function install(data: Save) {
+function install(data: Save, revision: number) {
   const entries = Object.entries({
     ...check(data).database,
     _persist: { version: data.version, rehydrated: true },
   });
-  localStorage.setItem(
-    scoped("persist:database"),
-    JSON.stringify(Object.fromEntries(entries.map(([k, v]) => [k, JSON.stringify(v)]))),
-  );
+  const updates = new Map<string, string | null>([
+    [
+      scoped("persist:database"),
+      JSON.stringify(Object.fromEntries(entries.map(([k, v]) => [k, JSON.stringify(v)]))),
+    ],
+    [syncKey("revision"), String(revision)],
+    [syncKey("dirty"), null],
+  ]);
+  if (!databaseEnabled() && account.id) updates.set(ownerKey, account.id);
   for (const [k, key] of Object.entries(keys)) {
-    const value = data[k as keyof typeof keys];
-    if (value) localStorage.setItem(scoped(key), value);
-    else localStorage.removeItem(scoped(key));
+    updates.set(scoped(key), data[k as keyof typeof keys] ?? null);
+  }
+  // Undo partial restores if the browser runs out of space midway through.
+  const previous = new Map<string, string | null>();
+  function write(key: string, value: string | null) {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  }
+  try {
+    for (const [key, value] of updates) {
+      const before = localStorage.getItem(key);
+      write(key, value);
+      previous.set(key, before);
+    }
+    sessionStorage.removeItem(scoped(keys.spreadsheet));
+  } catch (error) {
+    for (const [key, value] of [...previous].reverse()) write(key, value);
+    throw error;
   }
 }
 async function fetchAccount(backup = false): Promise<Account> {
@@ -91,10 +142,30 @@ export async function prepare() {
       sessionStorage.removeItem("calculator-account");
       return;
     }
-    prefix = "account:" + account.id + ":";
     sessionStorage.setItem("calculator-account", account.id);
-    const dirty = localStorage.getItem(scoped("dirty"));
-    const rev = Number(localStorage.getItem(scoped("revision")));
+    if (!prefersDatabase(account.id)) {
+      const revision = Number(localStorage.getItem(syncKey("revision")));
+      if (!ownsLocalSave() || revision !== account.revision) {
+        paused = true;
+        announce("Local saves · backup paused · review in Account");
+        return;
+      }
+      const local = read();
+      const db = local.database;
+      const hasBuilds =
+        local.workspace ||
+        local.spreadsheet ||
+        db.userChars.length ||
+        db.userWps.length ||
+        db.userArts.length ||
+        db.userSetups.length;
+      if (localStorage.getItem(syncKey("dirty")) || (!revision && hasBuilds)) changed();
+      else announce(revision ? "Local saves · backed up" : "Local saves · backup ready");
+      return;
+    }
+    prefix = "account:" + account.id + ":";
+    const dirty = localStorage.getItem(syncKey("dirty"));
+    const rev = Number(localStorage.getItem(syncKey("revision")));
     if (dirty && rev !== account.revision) {
       paused = true;
       announce("Cloud changed · review in Account");
@@ -105,8 +176,7 @@ export async function prepare() {
       account.data &&
       (rev !== account.revision || !localStorage.getItem(scoped("persist:database")))
     ) {
-      install(account.data);
-      localStorage.setItem(scoped("revision"), String(account.revision));
+      install(account.data, account.revision);
     }
     announce(account.revision ? "Cloud saved" : "Cloud ready");
     if (dirty) changed();
@@ -118,8 +188,9 @@ export async function prepare() {
     }
     const id = sessionStorage.getItem("calculator-account");
     if (id) {
-      account = { id, revision: Number(localStorage.getItem("account:" + id + ":revision")) };
-      prefix = "account:" + id + ":";
+      if (prefersDatabase(id)) prefix = "account:" + id + ":";
+      account = { id, revision: 0 };
+      account.revision = Number(localStorage.getItem(syncKey("revision")));
     }
     announce("Cloud unavailable · saved locally");
   }
@@ -138,12 +209,12 @@ function uploadWhenIdle() {
     return;
   }
   timer = undefined;
-  if (localStorage.getItem(scoped("dirty"))) void sync("auto");
+  if (localStorage.getItem(syncKey("dirty"))) void sync("auto");
 }
 
 function changed() {
   if (!account.id) return;
-  localStorage.setItem(scoped("dirty"), String(Date.now()) + Math.random());
+  localStorage.setItem(syncKey("dirty"), String(Date.now()) + Math.random());
   if (paused) return;
   noteActivity();
   announce("Saved locally, sync pending");
@@ -171,17 +242,38 @@ export async function sync(action: Action) {
     return;
   }
   if (!account.id || (paused && action === "auto")) return;
+  if (action === "auto" && !databaseEnabled()) {
+    if (
+      !ownsLocalSave() ||
+      Number(localStorage.getItem(syncKey("revision"))) !== account.revision
+    ) {
+      paused = true;
+      announce("Local saves · backup paused · review in Account");
+      return;
+    }
+    localStorage.setItem(ownerKey, account.id);
+  }
   busy = true;
   window.clearTimeout(timer);
   timer = undefined;
   try {
-    const dirty = localStorage.getItem(scoped("dirty"));
+    if (
+      action !== "auto" &&
+      !window.dispatchEvent(new Event("flush-spreadsheet", { cancelable: true }))
+    ) {
+      throw Error("Could not save spreadsheet changes.");
+    }
+    const dirty = localStorage.getItem(syncKey("dirty"));
     if (action === "auto") announce("Syncing...");
     const current = action === "auto" ? account : await fetchAccount(action === "restore");
     if (current.id !== account.id) throw Error("Session changed. Reload to continue.");
     if (action === "pull") {
       if (!current.data) throw Error("No cloud save yet.");
-      check(current.data);
+      if (dirty !== localStorage.getItem(syncKey("dirty")))
+        throw Error("Local edits changed. Try again.");
+      install(current.data, current.revision);
+      reloadAccount();
+      return;
     } else {
       let data = read();
       if (action === "merge" || action === "combine") {
@@ -207,35 +299,41 @@ export async function sync(action: Action) {
         paused = true;
         throw Error("Cloud changed · review in Account");
       }
+      if (response.status === 401 || response.status === 403 || response.status === 413)
+        paused = true;
       if (!response.ok)
         throw Error(
           response.status === 413 ? "Save exceeds 8 MB" : "Sync failed · retry in Account",
         );
       const { revision } = await response.json();
+      if (!databaseEnabled()) localStorage.setItem(ownerKey, account.id);
       account = { ...account, data, revision, recoverable: revision > 1 };
     }
-    if (dirty !== localStorage.getItem(scoped("dirty"))) {
+    if (dirty !== localStorage.getItem(syncKey("dirty"))) {
       if (action !== "auto") {
         paused = true;
         throw Error("Local edits pending · review in Account");
       }
-      localStorage.setItem(scoped("revision"), String(account.revision));
+      localStorage.setItem(syncKey("revision"), String(account.revision));
       changed();
       return;
     }
-    localStorage.removeItem(scoped("dirty"));
+    localStorage.removeItem(syncKey("dirty"));
     if (action !== "auto" && action !== "push") {
-      localStorage.removeItem(scoped("revision"));
+      localStorage.removeItem(syncKey("revision"));
       paused = true;
       replacing = true;
       location.reload();
       return;
     }
-    localStorage.setItem(scoped("revision"), String(account.revision));
+    localStorage.setItem(syncKey("revision"), String(account.revision));
     paused = false;
-    announce("Cloud saved");
+    announce(databaseEnabled() ? "Cloud saved" : "Local saves · backed up");
   } catch (error) {
     announce(error instanceof Error ? error.message : "Sync failed");
+    if (!paused && localStorage.getItem(syncKey("dirty")) && timer === undefined) {
+      timer = window.setTimeout(uploadWhenIdle, 30000);
+    }
   } finally {
     busy = false;
   }
@@ -253,6 +351,6 @@ if (typeof window !== "undefined") {
     window.addEventListener(event, noteActivity, { capture: true, passive: true });
   }
   window.addEventListener("online", () => {
-    if (localStorage.getItem(scoped("dirty"))) changed();
+    if (localStorage.getItem(syncKey("dirty"))) changed();
   });
 }

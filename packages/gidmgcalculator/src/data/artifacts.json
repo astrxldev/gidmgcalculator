@@ -1,35 +1,34 @@
 [
   {
     "code": 58,
-    "beta": true,
     "name": "Epochal Advent",
     "variants": [
       4,
       5
     ],
     "flower": {
-      "name": "Flower",
+      "name": "Blossom of Grace",
       "icon": "/game/artifacts/58-flower.png"
     },
     "plume": {
-      "name": "Plume",
+      "name": "Pinion of Ordained Duty",
       "icon": "/game/artifacts/58-plume.png"
     },
     "sands": {
-      "name": "Sands",
+      "name": "Sundial of the Everfaithful",
       "icon": "/game/artifacts/58-sands.png"
     },
     "goblet": {
-      "name": "Goblet",
+      "name": "Chalice of Steadfastness",
       "icon": "/game/artifacts/58-goblet.png"
     },
     "circlet": {
-      "name": "Circlet",
+      "name": "Crown of Righteousness",
       "icon": "/game/artifacts/58-circlet.png"
     },
     "descriptions": [
       "{ATK}#[k] +{18%}#[v]",
-      "After using NA, ES, or EB, gains 1 Starspark, up to 2, loses 1 every 3s while on-field.\n\t\t\tWith atleast 1 Starspark, inceases {Cryo Crit Rate}#[k] by {20%}#[v],\n\t\t\t{Stellar Glimmer Cryo Crit Rate}#[k] by {40%}#[v]."
+      "A Normal Attack, Elemental Skill or Elemental Burst grants 1 Starspark, up to 2. The wearer loses 1 every 3s on-field. With at least 1 Starspark, Cryo DMG gains {20%}#[v] CRIT Rate. Cryo Stellar Glimmer reaction DMG gains an additional {20%}#[v] CRIT Rate."
     ],
     "setBonuses": [
       {
@@ -71,30 +70,29 @@
   },
   {
     "code": 57,
-    "beta": true,
     "name": "Empyrean Sojourn",
     "variants": [
       4,
       5
     ],
     "flower": {
-      "name": "Flower",
+      "name": "Blossom of the Ephemeral Dawn",
       "icon": "/game/artifacts/57-flower.png"
     },
     "plume": {
-      "name": "Plume",
+      "name": "Plume of the Crystal Rill",
       "icon": "/game/artifacts/57-plume.png"
     },
     "sands": {
-      "name": "Sands",
+      "name": "Sundial of the Lingering Hours",
       "icon": "/game/artifacts/57-sands.png"
     },
     "goblet": {
-      "name": "Goblet",
+      "name": "Goblet of Vernal Splendor",
       "icon": "/game/artifacts/57-goblet.png"
     },
     "circlet": {
-      "name": "Circlet",
+      "name": "Circlet of the Sunlit Firmament",
       "icon": "/game/artifacts/57-circlet.png"
     },
     "descriptions": [

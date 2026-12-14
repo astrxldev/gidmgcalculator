@@ -1,3 +1,4 @@
+import { talentAttributes } from "../betaDetails";
 import { useMemo } from "react";
 import { Array_, round } from "ron-utils";
 
@@ -12,7 +13,7 @@ type DetailedStat = {
   value: string | number;
 };
 
-type DetailedTalentType = TalentType | "A1" | "A4" | "utility";
+type DetailedTalentType = TalentType | "A1" | "A4" | "utility" | "enlightenment" | "stellar";
 
 type DetailedTalent = {
   name: string;
@@ -42,60 +43,71 @@ function processTalents(
     { name: EB.name, type: "EB", label: translate("EB"), stats: [] },
   ];
 
-  for (const attPatt of ATTACK_PATTERNS) {
-    const default_ = getTalentDefaultValues(character, attPatt);
-    const resultKey = attPatt === "ES" || attPatt === "EB" ? attPatt : "NAs";
-    const talent = result.find((item) => item.type === resultKey);
-    if (!talent) continue;
+  const attributes = talentAttributes(character);
+  if (attributes) {
+    attributes.forEach((rows, index) => {
+      result[index].stats = rows.map(({ name, values }) => ({
+        name,
+        value: values[level - 1] ?? values[0],
+      }));
+    });
+  } else {
+    for (const attPatt of ATTACK_PATTERNS) {
+      const default_ = getTalentDefaultValues(character, attPatt);
+      const resultKey = attPatt === "ES" || attPatt === "EB" ? attPatt : "NAs";
+      const talent = result.find((item) => item.type === resultKey);
+      if (!talent) continue;
 
-    for (const stat of character.calcList[attPatt]) {
-      const factors = Array_.toArray(stat.factor);
-      const { flatFactor } = stat;
-      const factorStrings = [];
+      for (const stat of character.calcList[attPatt]) {
+        const factors = Array_.toArray(stat.factor);
+        const { flatFactor } = stat;
+        const factorStrings = [];
 
-      if (factors.some((factor) => typeof factor !== "number" && factor.scale === 0)) {
-        continue;
-      }
-
-      for (const factor of factors) {
-        const {
-          root,
-          scale = default_.scale,
-          basedOn = default_.basedOn,
-        } = typeof factor === "number" ? { root: factor } : factor;
-
-        if (scale && root) {
-          const exact = typeof factor === "object" ? factor.levels?.[level - 1] : undefined;
-          let string = round(exact ?? root * Character.getTalentMult(scale, level), 2) + "%";
-
-          if (basedOn) {
-            string += ` ${translate(basedOn)}`;
-          }
-
-          factorStrings.push(string);
+        if (factors.some((factor) => typeof factor !== "number" && factor.scale === 0)) {
+          continue;
         }
+
+        for (const factor of factors) {
+          const {
+            root,
+            scale = default_.scale,
+            basedOn = default_.basedOn,
+          } = typeof factor === "number" ? { root: factor } : factor;
+
+          if (scale && root) {
+            const exact = typeof factor === "object" ? factor.levels?.[level - 1] : undefined;
+            let string = round(exact ?? root * Character.getTalentMult(scale, level), 2) + "%";
+
+            if (basedOn) {
+              string += ` ${translate(basedOn)}`;
+            }
+
+            factorStrings.push(string);
+          }
+        }
+
+        if (flatFactor) {
+          const { root, scale = default_.flatFactorScale } =
+            typeof flatFactor === "number" ? { root: flatFactor } : flatFactor;
+
+          const exact = typeof flatFactor === "object" ? flatFactor.levels?.[level - 1] : undefined;
+          factorStrings.push(
+            exact ?? Math.round(root * (scale ? Character.getTalentMult(scale, level) : 1)),
+          );
+        }
+
+        talent.stats.push({
+          name: stat.name,
+          value: factorStrings.join(" + "),
+        });
       }
-
-      if (flatFactor) {
-        const { root, scale = default_.flatFactorScale } =
-          typeof flatFactor === "number" ? { root: flatFactor } : flatFactor;
-
-        const exact = typeof flatFactor === "object" ? flatFactor.levels?.[level - 1] : undefined;
-        factorStrings.push(exact ?? Math.round(root * (scale ? Character.getTalentMult(scale, level) : 1)));
-      }
-
-      talent.stats.push({
-        name: stat.name,
-        value: factorStrings.join(" + "),
-      });
     }
+
+    result[2].stats.push({
+      name: "Energy cost",
+      value: character.EBcost,
+    });
   }
-
-  result[2].stats.push({
-    name: "Energy cost",
-    value: character.EBcost,
-  });
-
   if (altSprint) {
     result.push({
       name: altSprint.name,
@@ -105,8 +117,13 @@ function processTalents(
     });
   }
 
-  const passiveTypes = ["A1", "A4", "utility"] as const;
-  const passiveLabels = ["Ascension 1", "Ascension 4", "Utility"];
+  const stellar = character.passiveTalents[2]?.name.startsWith("Stellar Jubilee:");
+  const passiveTypes = stellar
+    ? (["A1", "A4", "stellar", "utility"] as const)
+    : (["A1", "A4", "utility", "enlightenment"] as const);
+  const passiveLabels = stellar
+    ? ["Ascension 1", "Ascension 4", "Stellar Jubilee", "Utility"]
+    : ["Ascension 1", "Ascension 4", "Utility", "Enlightenment"];
 
   result.push(
     ...character.passiveTalents.map<DetailedTalent>((talent, i) => {

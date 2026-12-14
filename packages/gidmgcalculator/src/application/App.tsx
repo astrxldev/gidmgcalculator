@@ -1,6 +1,4 @@
-import { applyingCloudSave } from "@/cloud/client";
 import { startWorkspaceAutosave } from "@Store/calculator/autosave";
-import { useSettingsStore } from "@Store/settings";
 import { selectAppReady, updateUI, useUIStore } from "@Store/ui";
 import { useLayoutEffect } from "react";
 
@@ -24,23 +22,6 @@ export function App() {
       return startWorkspaceAutosave();
     }
   }, [ready]);
-
-  useLayoutEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      const { askBeforeUnload } = useSettingsStore.getState();
-
-      if (askBeforeUnload && !applyingCloudSave()) {
-        e.preventDefault();
-        return (e.returnValue = "Are you sure you want to exit?");
-      }
-    };
-
-    window.addEventListener("beforeunload", handleBeforeUnload, { capture: true });
-
-    return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload, { capture: true });
-    };
-  }, []);
 
   return (
     <SidebarProvider className="App h-dvh min-h-0">

@@ -1,5 +1,18 @@
 [
   {
+    "patch": "3.71.3",
+    "date": "December 14th, 2026",
+    "content": [
+      "Open {Team Bonus}#[e] and enable {7.4 Beta rules}#[e] to preview the Liyue changes. Mark completed quests for two different characters covering Yin and Yang to unlock Accord. Each buff now explains its trigger and effect.",
+      "{Pingmo}#[e] adds Cleansing damage to on-field Normal, Charged and Plunging hits or off-field Skill and Burst hits. {Qingping}#[e] triggers a Capture for every four White Stones on her Game Board.",
+      "{Zhongli}#[e] gains pillar resonance and resistance reduction. {Yelan}#[e] can spend Breakthrough on coordinated hits. {Xiao}#[e] gains Feathered Flight hits, and {Xianyun}#[e] adds Plunge Quill bonuses.",
+      "{Keqing}#[e] can consume Storm Scar for an extra strike. {Hu Tao}#[e] gains stronger Normal and Charged Attacks during Paramita Papilio with Accord.",
+      "{Ganyu}#[e] gains different Burst effects based on the number of Cryo characters. {Shenhe}#[e] can boost Hydro hits, {Chongyun}#[e] can trigger Spirit Blades in his field, and {Yanfei}#[e] gains Sealed Verdict.",
+      "The two 7.4 polearms now explain their ATK, elemental damage and shield effects. With the 7.4 rules enabled, {Empyrean Sojourn}#[e] grants nearby Enlightened allies 30% All Elemental DMG for 10s after a Skill or Burst hit.",
+      "Updated the 7.3 release data for {Anastasya}#[e], {Danica}#[e], their weapons, {Epochal Advent}#[e] and {Empyrean Sojourn}#[e]. Anastasya’s C2 Honor multiplier is now 130% of original damage, up from 125%."
+    ]
+  },
+  {
     "patch": "3.71.2",
     "date": "December 7th, 2026",
     "content": [

@@ -1,3 +1,5 @@
+export const EMPYREAN_SOJOURN_CODE = 57;
+
 export const MAX_TARGET_LEVEL = 120;
 export const MAX_USER_WEAPONS = 200;
 export const MAX_USER_ARTIFACTS = 800;

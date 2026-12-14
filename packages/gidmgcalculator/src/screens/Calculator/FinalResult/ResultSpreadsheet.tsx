@@ -15,7 +15,7 @@ import "@univerjs/preset-sheets-core/lib/index.css";
 import { getTableKeys, RESULT_ASPECTS, resultParts } from "@/components/FinalResultView/utils";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks";
-import { useCalcStore, useShallowCalcStore } from "@Store/calculator";
+import { useWorkspace } from "@Store/calculator/calculatorStore";
 
 import { useCloudStatus } from "@/cloud/CloudSettings";
 import { account, storage, scoped } from "@/cloud/client";
@@ -35,58 +35,60 @@ function loadWorkbook() {
 
 function useResultRows() {
   const { t } = useTranslation();
-  const { activeId, comparedIds, setupManagers, setupsById } = useShallowCalcStore(
-    ({ activeId, comparedIds, setupManagers, setupsById }) => ({
-      activeId,
-      comparedIds,
-      setupManagers,
-      setupsById,
-    }),
-  );
-  const ids = comparedIds.length > 1 ? comparedIds : [activeId];
+  return () => {
+    const calculators = useWorkspace.getState().calculators;
+    return calculators.flatMap((calculator) => {
+      const { activeId, comparedIds, setupManagers, setupsById } = calculator.state;
+      if (!setupManagers.length) return [];
+      const ids = comparedIds.length > 1 ? comparedIds : [activeId];
 
-  return ids.flatMap((id) => {
-    const { main, result, calcItems } = setupsById[id];
-    const setup = setupManagers.find((info) => info.ID === id)?.name ?? "";
-    const keys = getTableKeys(
-      main.data.calcList,
-      main.weapon.data.calcItems,
-      calcItems.map((item) => item.name),
-      [result],
-    );
+      return ids.flatMap((id) => {
+        const { main, result, calcItems } = setupsById[id];
+        const setup = setupManagers.find((info) => info.ID === id)?.name ?? "";
+        const keys = getTableKeys(
+          main.data.calcList,
+          main.weapon.data.calcItems,
+          calcItems.map((item) => item.name),
+          [result],
+        );
 
-    return keys.flatMap(({ main: group, subs }) => {
-      const section = t(group);
-      return subs.flatMap((key) => {
-        const item = result[group].get(key);
-        if (!item) return [];
-        const label = group === "RXN" ? t(key) : key;
-        const columns = RESULT_ASPECTS.map(({ value: aspect }) => ({
-          aspect,
-          parts: resultParts(item, aspect),
-        }));
-        const hits = Math.max(...columns.map(({ parts }) => parts.length));
-        return Array.from({ length: hits }, (_, i) => ({
-          setup,
-          section,
-          name: hits > 1 ? label + " (" + (i + 1) + ")" : label,
-          values: columns.map(({ aspect, parts }) =>
-            Number.isFinite(parts[i])
-              ? resultReference({ group, keyName: key, aspect, setupId: id }, i)
-              : null,
-          ),
-        }));
+        return keys.flatMap(({ main: group, subs }) => {
+          const section = t(group);
+          return subs.flatMap((key) => {
+            const item = result[group].get(key);
+            if (!item) return [];
+            const label = group === "RXN" ? t(key) : key;
+            const columns = RESULT_ASPECTS.map(({ value: aspect }) => ({
+              aspect,
+              parts: resultParts(item, aspect),
+            }));
+            const hits = Math.max(...columns.map(({ parts }) => parts.length));
+            return Array.from({ length: hits }, (_, i) => ({
+              setup: calculators.length > 1 ? calculator.name + " / " + setup : setup,
+              section,
+              name: hits > 1 ? label + " (" + (i + 1) + ")" : label,
+              values: columns.map(({ aspect, parts }) =>
+                Number.isFinite(parts[i])
+                  ? resultReference({ group, keyName: key, aspect, setupId: id }, i, calculator)
+                  : null,
+              ),
+            }));
+          });
+        });
       });
     });
-  });
+  };
 }
 
 export default function ResultSpreadsheet() {
+  const { t } = useTranslation();
   const container = useRef<HTMLDivElement>(null);
   const workbook = useRef<FWorkbook | null>(null);
   const insertReference = useRef<(reference: string) => boolean>(() => false);
-  const { t } = useTranslation();
-  const rows = useResultRows();
+  const getRows = useResultRows();
+  const hasResults = useWorkspace((state) =>
+    state.calculators.some((calc) => calc.state.setupManagers.length),
+  );
   const cloudStatus = useCloudStatus();
   const [sheetStatus, setSheetStatus] = useState(() =>
     storage.getItem(storageKey) ? "Saved locally" : "Autosave on",
@@ -124,8 +126,8 @@ export default function ResultSpreadsheet() {
         segmentId: range.segmentId ?? "",
       });
     };
-    const unsubscribe = useCalcStore.subscribe((state, previous) => {
-      if (state.setupsById !== previous.setupsById || state.activeId !== previous.activeId) {
+    const unsubscribe = useWorkspace.subscribe((state, previous) => {
+      if (state.calculators !== previous.calculators) {
         formula.executeCalculation();
       }
     });
@@ -165,12 +167,18 @@ export default function ResultSpreadsheet() {
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pagehide", save);
+    function flush(event: Event) {
+      save();
+      if (pendingSave) event.preventDefault();
+    }
+    window.addEventListener("flush-spreadsheet", flush);
     return () => {
       changes.dispose();
       mutations.dispose();
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pagehide", save);
+      window.removeEventListener("flush-spreadsheet", flush);
       save();
       unsubscribe();
       insertReference.current = () => false;
@@ -198,6 +206,8 @@ export default function ResultSpreadsheet() {
   function importResults() {
     const book = workbook.current;
     if (!book) return;
+    const rows = getRows();
+    if (!rows.length) return;
     let index = 1;
     while (book.getSheetByName("Results " + index)) index++;
     const sheet = book.insertSheet("Results " + index);
@@ -225,17 +235,13 @@ export default function ResultSpreadsheet() {
   return (
     <div className="flex h-full flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" disabled={!rows.length} onClick={importResults}>
+        <Button size="sm" disabled={!hasResults} onClick={importResults}>
           Import all to new sheet
         </Button>
-        <span
-          className="text-xs text-muted-foreground"
-          data-testid="spreadsheet-save-status"
-          aria-live="polite"
-        >
+        <span className="sr-only" data-testid="spreadsheet-save-status" aria-live="polite">
           {sheetStatus === "Saved locally" && account.id ? cloudStatus : sheetStatus}
         </span>
-        <span className="text-xs text-muted-foreground" role="status">
+        <span className="sr-only" role="status">
           {status}
         </span>
       </div>

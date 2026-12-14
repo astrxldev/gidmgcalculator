@@ -1,3 +1,5 @@
+import { EMPYREAN_SOJOURN_CODE } from "@/constants/config";
+import type { BetaFieldKey } from "./beta74Descriptions";
 import tables from "@/data/beta74.json";
 import { ATTACK_ELEMENTS, ELEMENT_TYPES } from "@/constants/global";
 import type {
@@ -28,7 +30,7 @@ export const classifications: Record<string, string> = {
 export type ModifierSection = "team" | "element" | "self" | "teammates" | "weapon" | "artifact";
 type Field = {
   section: ModifierSection;
-  key: string;
+  key: BetaFieldKey;
   label: string;
   value: number;
   max?: number;
@@ -62,7 +64,7 @@ export function beta74(setup: CalcSetup) {
     hints.push({ section, group, text });
   }
   function field(
-    key: string,
+    key: BetaFieldKey,
     label: string,
     max?: number,
     initial = 0,
@@ -77,7 +79,7 @@ export function beta74(setup: CalcSetup) {
     fields.push({ section, key, label, value, max, min, group, choices });
     return value;
   }
-  const check = (key: string, label: string, initial = false) =>
+  const check = (key: BetaFieldKey, label: string, initial = false) =>
     !!field(key, label, undefined, +initial);
   function attr(toStat: AttributeStat, value: Amount, label = group) {
     (typeof value === "number" ? stats : late).push(() =>
@@ -114,8 +116,8 @@ export function beta74(setup: CalcSetup) {
   const fixed = (root: number, basedOn: "hp" | "atk" = "atk") => ({ root, basedOn, scale: 0 });
   const total = (key: AttributeStat) => main.attrCtrl.total(key);
   const hasSet =
-    main.atfGear.sets.some((s) => s.data.code === 57 && s.pieceCount === 4) ||
-    teammates.some((t) => t.artifact?.code === 57);
+    main.atfGear.sets.some((s) => s.data.code === EMPYREAN_SOJOURN_CODE && s.pieceCount === 4) ||
+    teammates.some((t) => t.artifact?.code === EMPYREAN_SOJOURN_CODE);
   const classified = party.filter((m) => classifications[m.data.name]);
   const signature = party.some((m) => [257, 258].includes(m.weapon.code));
   const available = !!classified.length || signature || hasSet;
@@ -127,7 +129,7 @@ export function beta74(setup: CalcSetup) {
     section = "team";
     const eligible = classified.filter((m) =>
       check(
-        "quest" + m.data.code,
+        `quest${m.data.code}`,
         m.data.name + " · " + classifications[m.data.name] + " · quest complete",
       ),
     );
@@ -164,22 +166,22 @@ export function beta74(setup: CalcSetup) {
       section = "weapon";
       group = who;
       const liyue = m.data.nation === "liyue";
-      const key = String(m.data.code);
+      const key = m.data.code;
       const { code, refi } = m.weapon;
       if (code === 257 && (self || liyue)) {
-        if (check("melody" + key, "Adeptal Melody · Skill/Burst within 20s"))
+        if (check(`melody${key}`, "Adeptal Melody · Skill/Burst within 20s"))
           attr("atk_", 15 + 5 * refi);
-        if (check("cadence" + key, "Adeptal Cadence · party NA/CA/Plunge hit within 4s")) {
+        if (check(`cadence${key}`, "Adeptal Cadence · party NA/CA/Plunge hit within 4s")) {
           elemental(13 + 7 * refi);
           note(who + " restores 2 Energy per trigger (2s CD).");
         }
       }
       if (code === 258) {
         if (self) attr("hp_", 12 + 4 * refi);
-        if ((self || !off) && check("geo" + key, "Geo Contract · shield created within 20s")) {
+        if ((self || !off) && check(`geo${key}`, "Geo Contract · shield created within 20s")) {
           const hp = self
             ? () => total("hp")
-            : field("geoHP" + key, "Wielder Max HP", Number.MAX_SAFE_INTEGER);
+            : field(`geoHP${key}`, "Wielder Max HP", Number.MAX_SAFE_INTEGER);
           bonus(
             "all",
             () => Math.min(40, resolve(hp) / 1000) * (0.7 + 0.175 * (refi - 1)) * (liyue ? 1.5 : 1),
@@ -194,7 +196,7 @@ export function beta74(setup: CalcSetup) {
         ? main.cons
         : ["Xiao", "Chongyun", "Yanfei"].includes(who)
           ? 0
-          : field("cons" + key, "Constellation", 6);
+          : field(`cons${key}`, "Constellation", 6);
       const asc = self ? main.ascension : 6;
       const controls = "buffCtrls" in m ? m.buffCtrls : setup.selfBuffCtrls;
       const active = (id: number) => controls.find((c) => c.id === id && c.activated);
@@ -328,7 +330,7 @@ export function beta74(setup: CalcSetup) {
           }
           if (asc >= 1 && (self || (g && enlightened))) {
             const unit = 4 * (cons >= 6 ? 1.5 : 1) * (self ? 1 : 0.75);
-            const count = (key: string, label: string) =>
+            const count = (key: BetaFieldKey, label: string) =>
               field(key, "Subtle Foresight · " + label, a ? 6 : 4);
             const dmg = count("forecast", "DMG"),
               crit = count("chance", "CRIT Rate"),

@@ -7,7 +7,6 @@ export type AppSettingsState = {
   isTabLayout: boolean;
   separateCharInfo: boolean;
   keepArtStatsOnSwitch: boolean;
-  askBeforeUnload: boolean;
   charLevel: Level;
   charCons: number;
   charNAs: number;

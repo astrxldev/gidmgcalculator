@@ -1,6 +1,6 @@
-import { CopyIcon, SaveIcon, ScaleIcon, Share2Icon, TargetIcon } from "lucide-react";
 import { Button as UiButton } from "@/components/ui/button";
 import { ComponentProps, useId, useState } from "react";
+import { CopyIcon, SaveIcon, ScaleIcon, Share2Icon, TargetIcon } from "lucide-react";
 import { Array_, Object_ } from "ron-utils";
 import { ClassValue, clsx, ConfirmModal, TrashCanSvg } from "@/components/domain";
 
@@ -16,7 +16,7 @@ import { CalcSetupExporter } from "../components/CalcSetupExporter";
 import { SetupSaveAction } from "../components/SetupSaveAction";
 
 type ModalState = {
-  type: "REMOVE_SETUP" | "";
+  type: "REMOVE_SETUP" | "SHARE" | "SAVE" | "";
   setupIndex: number;
 };
 
@@ -76,6 +76,7 @@ export function SetupSelect() {
       renderActions: ({ closeSelect }) => (
         <div className="ml-auto flex justify-end">
           <Action
+            title="Delete setup"
             danger
             disabled={setupManagers.length < 2}
             onClick={() => {
@@ -86,30 +87,39 @@ export function SetupSelect() {
             <TrashCanSvg />
           </Action>
 
-          <ModalAction
-            title={`Share "${setup.name}"`}
-            {...SETUP_PORTER_MODAL_PROPS}
-            content={(_, setOpen) => (
-              <CalcSetupExporter setupId={setup.ID} onCancel={() => setOpen(false)} />
-            )}
+          <Action
+            title="Share setup"
+            onClick={() => {
+              openModal("SHARE", i);
+              closeSelect();
+            }}
           >
-            <Action onClick={closeSelect}>
-              <Share2Icon />
-            </Action>
-          </ModalAction>
+            <Share2Icon />
+          </Action>
+          <Action
+            title="Save setup"
+            onClick={() => {
+              openModal("SAVE", i);
+              closeSelect();
+            }}
+          >
+            <SaveIcon />
+          </Action>
 
-          <SetupSaveAction setupId={setup.ID}>
-            <Action onClick={closeSelect}>
-              <SaveIcon />
-            </Action>
-          </SetupSaveAction>
-
-          <Action disabled={isAtMax} onClick={() => duplicateSetup(setup.ID)}>
+          <Action
+            title="Duplicate setup"
+            disabled={isAtMax}
+            onClick={() => {
+              duplicateSetup(setup.ID, true);
+              closeSelect();
+            }}
+          >
             <CopyIcon />
           </Action>
 
           <Action
             className="text-xl"
+            title="Compare setup"
             active={comparedIds.includes(setup.ID)}
             disabled={setupManagers.length < 2}
             onClick={handleToggleCompared(setup.ID)}
@@ -119,6 +129,7 @@ export function SetupSelect() {
 
           <Action
             className="text-xl"
+            title="Set comparison baseline"
             active={setup.ID === standardId}
             disabled={comparedIds.length < 2 || !comparedIds.includes(setup.ID)}
             onClick={handleSelectStandard(setup.ID)}
@@ -130,6 +141,7 @@ export function SetupSelect() {
     };
   });
 
+  const selected = setupManagers[modal.setupIndex];
   return (
     <>
       <ComplexSelect
@@ -139,6 +151,22 @@ export function SetupSelect() {
         onChange={handleClickSetupName}
       />
 
+      {selected && modal.type === "SHARE" && (
+        <ModalAction
+          {...SETUP_PORTER_MODAL_PROPS}
+          title={`Share "${selected.name}"`}
+          open
+          onOpenChange={closeModal}
+          content={<CalcSetupExporter setupId={selected.ID} onCancel={closeModal} />}
+        >
+          <span hidden />
+        </ModalAction>
+      )}
+      {selected && modal.type === "SAVE" && (
+        <SetupSaveAction setupId={selected.ID} open onOpenChange={closeModal}>
+          <span hidden />
+        </SetupSaveAction>
+      )}
       <ConfirmModal
         active={modal.type === "REMOVE_SETUP"}
         danger
@@ -166,10 +194,7 @@ function Action({ className, danger, active, ...rest }: ActionProps) {
     <UiButton
       variant={danger ? "destructive" : active ? "secondary" : "ghost"}
       type="button"
-      className={clsx(
-        "size-9 flex-center shrink-0",
-        className,
-      )}
+      className={clsx("size-9 flex-center shrink-0", className)}
       {...rest}
     />
   );

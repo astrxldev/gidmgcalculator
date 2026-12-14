@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks";
+import { CalculatorId, calculatorById } from "@Store/calculator/calculatorStore";
 import { resultReference, type ResultSource } from "./resultReference";
 import { createContext, Fragment, useContext, useState, type ReactNode } from "react";
 
@@ -18,6 +19,7 @@ export function ResultTransferProvider({ children }: { children: ReactNode }) {
 
 export function ResultNumbers({ values, ...source }: { values: number[] } & ResultSource) {
   const { t } = useTranslation();
+  const calculatorId = useContext(CalculatorId);
   const transfer = useContext(ResultTransfer);
   if (!values.length) return "-";
   if (!transfer) return values.join(" + ");
@@ -41,7 +43,7 @@ export function ResultNumbers({ values, ...source }: { values: number[] } & Resu
         onClick={(event) => {
           event.stopPropagation();
           transfer.setPending({
-            reference: resultReference(source, index),
+            reference: resultReference(source, index, calculatorById(calculatorId ?? undefined)),
           });
         }}
       >

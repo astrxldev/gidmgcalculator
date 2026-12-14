@@ -30,3 +30,34 @@ Gachabase identified these English beta pages as **7.3.50**, the internal revisi
 ## Scope
 
 The calculator previews individual hits. Enter current teammate stats including buffs. Teammates assume unlocked ascension passives. Select each quest separately. Tooltip 11420001 requires Yin and Yang. One dual unit alone remains unverified. Tooltip 11420002 leaves the skill/burst interval as Xs, so Grand Accord is manual. No automatic rotations, enemy movement, aura application, random Foresight rolls, resource timeline, cooldown simulation or DPS. Energy, defensive and non-damage events are shown as per-trigger values or notes. Independent attacks use the selected reaction scenario. Unchanged released rows keep the original calculator scaling. Full new unit coefficients use parameters from levels 1–15 multiplied by 100 for percentage fields. Sojourn retains set 57 and the original two static bonuses.
+
+## Character detail comparison on 2026-12-14
+
+REA opened the 12 character pages on each of Gachabase, Lunaris and Nanoka. Gachabase still listed 7.3.50 and all 12 character DTO hashes matched the table above. Nanoka also served 7.3.50. No V1 was confirmed.
+
+The calculator uses the English Lunaris 7.3.50 character records for the beta detail view. The source URL for each ID is `https://api.lunaris.moe/data/7.3.50/en/char/{id}.json`. The comparison used the embedded English character JSON from `https://gi.nanoka.cc/character/{id}/`. Differences below include wording and flavor text after removing color tags, links and whitespace. A difference does not necessarily indicate a mechanical change.
+
+| Character | Attribute rows | Text differing from Nanoka |
+| --- | ---: | --- |
+| Xiao | 17 | None |
+| Zhongli | 21 | Skill, C1, C2, C4, C6 |
+| Chongyun | 17 | C6 |
+| Ganyu | 20 | Burst, A4, C1, C2, C4, C6 |
+| Keqing | 18 | Normal, A4, C1, C2, C4, C6 |
+| Hu Tao | 23 | Burst, A1, A4, C1, C2, C4, C6 |
+| Yanfei | 17 | C6 |
+| Yelan | 17 | Normal, A4, C1, C2, C4, C6 |
+| Shenhe | 22 | Skill, A4, C1, C2, C4 |
+| Xianyun | 18 | A1, A4, C1, C2, C4, C6 |
+| Pingmo | 23 | Skill and Burst flavor text |
+| Qingping | 18 | Skill and Burst flavor text |
+
+For example, Ganyu C4 gains 15 percentage points every 3s up to 50% in Lunaris and Gachabase. Nanoka's embedded record gives 5 points up to 25%. The beta view follows Lunaris and Gachabase here.
+
+`src/data/beta74-details.json` stores the three active talents, four passives and six constellations per character. Attribute rows use the displayed values from levels 1–15, with identical values stored once. `src/data/beta74-terms.json` contains the eight linked definitions. Grand Accord still has an unspecified interval. These files supply the detail panels only. The damage engine retains its original precision and assumptions.
+
+## 7.3 release check on 2026-12-14
+
+Compared Lunaris English 7.2.54 with 7.3.0 for [Anastasya](https://api.lunaris.moe/data/7.3.0/en/char/10000149.json) and [Danica](https://api.lunaris.moe/data/7.3.0/en/char/10000147.json). Anastasya C2 Honor now grants 130% of original damage for 15s, up from 125%. The additive entry for original damage changed from 25 to 30 percentage points. Talent tables stayed the same. Both characters now have the full release descriptions, four passives and level 1–15 attribute tables.
+
+[Silverdawn](https://api.lunaris.moe/data/7.3.0/en/weapon/15517.json), [Torrents of Spring](https://api.lunaris.moe/data/7.3.0/en/weapon/12517.json) and [Blazing Lionfang](https://api.lunaris.moe/data/7.3.0/en/weapon/12438.json) retain their original calculator IDs and refinement scaling. Their passive descriptions use the released R1–5 text. The two characters and three weapons no longer carry beta badges.

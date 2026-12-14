@@ -1,3 +1,4 @@
+import { getTableKeys } from "@/components/FinalResultView/utils";
 import { restoreCalcSetup, toDbSetup } from "@/logic/setup.logic";
 import { gameData } from "@/server/game-data";
 import { queryClient } from "@/lib/react-query";
@@ -131,6 +132,14 @@ test("Xiao flight, Xianyun buffs and DEF", () => {
   expect(hit(s, "NAs", "High Plunge").baseMult).toBe(1.2);
   expect(hit(s, "ES", "Skill DMG").baseMult).toBe(1.5);
   expect(hit(s, "NAs", "Flight C6 · 3 hits").results).toHaveLength(3);
+  const plain = build("Xiao", ["Xianyun"], 0, { flight: 0 }, [0]);
+  const rows = (...results: CalcSetup["result"][]) =>
+    getTableKeys(s.main.data.calcList, undefined, undefined, results)[0].subs;
+  expect(rows(plain.result)).not.toContain("Feathered Flight");
+  for (const names of [rows(s.result), rows(plain.result, s.result, s.result)]) {
+    expect(names.filter((name) => name === "Feathered Flight")).toHaveLength(1);
+    expect(names).toContain("Flight C6 · 3 hits");
+  }
   expect(s.target.defReduceMult).toBeCloseTo(0.7);
   expect(s.main.attkBonusCtrl.get("cDmg_", "PA")).toBe(40);
 });

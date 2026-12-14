@@ -1,3 +1,5 @@
+import { talentAttributes } from "../betaDetails";
+import { BetaDescription } from "../BetaDescription";
 import { useQuery } from "@tanstack/react-query";
 import { CloseButton, LoadingSpin } from "@/components/domain";
 
@@ -21,10 +23,15 @@ export function ConstellationDetail({
   onChangeConsLv,
   onClose,
 }: ConstellationDetailProps) {
+  const hasLocalDetails = !!talentAttributes(character);
   const { vision, constellation } = character;
   const consInfo = constellation[consLv - 1] || {};
 
-  const { isLoading, error, data: descriptions } = useQuery(consQueryOptions(character.code));
+  const {
+    isLoading,
+    error,
+    data: descriptions,
+  } = useQuery({ ...consQueryOptions(character.code), enabled: !hasLocalDetails });
 
   return (
     <div className="h-full flex flex-col hide-scrollbar">
@@ -41,11 +48,17 @@ export function ConstellationDetail({
         Constellation Lv. <PositiveText bold>{consLv}</PositiveText>
       </p>
       <div className="mt-3 hide-scrollbar">
-        <p className={isLoading ? "py-4 flex justify-center" : "whitespace-pre-wrap"}>
-          <LoadingSpin active={isLoading} />
-          {error !== null && <HintText>{error.message}</HintText>}
-          {descriptions?.[consLv - 1]}
-        </p>
+        {hasLocalDetails ? (
+          <div className="mt-3">
+            <BetaDescription text={consInfo.description} />
+          </div>
+        ) : (
+          <p className={isLoading ? "py-4 flex justify-center" : "whitespace-pre-wrap"}>
+            <LoadingSpin active={isLoading} />
+            {error !== null && <HintText>{error.message}</HintText>}
+            {descriptions?.[consLv - 1]}
+          </p>
+        )}
       </div>
 
       <div className="mt-3">

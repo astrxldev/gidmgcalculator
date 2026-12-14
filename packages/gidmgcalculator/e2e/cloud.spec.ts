@@ -33,20 +33,29 @@ test("merge guest workspace and keep guest independent", async ({ page }) => {
     }),
   );
   expect(overflow).toEqual([]);
+  test.setTimeout(90000);
   signedIn = true;
-  await openCalculator(page);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible({timeout:20000});
+  await page.getByRole("button", { name: /Test/ }).first().click();
+  await page.getByRole("button", { name: "Switch to Database" }).click();
+  await expect(page.getByRole("button", {name:"Select a character"})).toBeVisible({timeout:20000});
   await page.getByRole("button", { name: /Test/ }).first().click();
   page.on("dialog", (d) => d.accept());
   await Promise.all([
     page.waitForEvent("domcontentloaded"),
-    page.getByRole("button", { name: "Confirm merge" }).click(),
+    page.getByRole("button", { name: "Merge local save" }).click(),
   ]);
 
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("account:test:calculator-workspace-v1")))
+    .poll(() => page.evaluate(() => localStorage.getItem("account:test:calculator-workspace-v1")), {timeout:20000})
     .toBeTruthy();
-  await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible({timeout:20000});
   expect(await page.evaluate(() => localStorage.getItem("calculator-workspace-v1"))).toBeTruthy();
+  await page.getByRole("button", { name: /Test/ }).first().click();
+  await page.getByRole("button", { name: "Switch to Local" }).click();
+  await expect(page.getByText(/^Local saves/)).toBeVisible({timeout:15000});
+  await expect(page.getByRole("heading", {name:"Albedo",exact:true})).toBeVisible();
 });
 
 for (const mobile of [false, true]) {

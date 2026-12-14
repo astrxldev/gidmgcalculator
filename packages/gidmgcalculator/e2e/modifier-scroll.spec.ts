@@ -17,6 +17,7 @@ test("Team Bonus grows when enabling beta controls in a short window", async ({ 
   await page.getByRole("checkbox", { name: "7.4 Beta rules" }).click();
   const quest = page.getByRole("checkbox", { name: /Hu Tao.*Quest complete/ });
   await expect(quest).toBeVisible();
+  await expect(content.getByText(/While the Paramita Papilio applied/)).toBeVisible();
   await expect.poll(() => content.evaluate((node) => node.scrollHeight - node.clientHeight))
     .toBeLessThanOrEqual(1);
   await quest.click();

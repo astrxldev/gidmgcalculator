@@ -16,7 +16,6 @@ const initialState: AppSettingsState = {
   isTabLayout: true,
   separateCharInfo: false,
   keepArtStatsOnSwitch: false,
-  askBeforeUnload: true,
   charLevel: "1/20",
   charCons: 0,
   charNAs: 1,

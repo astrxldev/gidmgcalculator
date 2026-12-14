@@ -3,7 +3,7 @@ import type { Character, Target } from "@/models";
 import type { AppCharacter } from "@/types";
 import { gameData } from "@/server/game-data";
 
-// Lunaris 7.2.54, en/char/10000147.json and 10000149.json
+// Lunaris 7.3.0, en/char/10000147.json and 10000149.json
 const characters = gameData.characters as unknown as AppCharacter[];
 
 test("Danica uses both published shield terms at skill level 10", () => {
@@ -23,7 +23,7 @@ test("Danica uses both published shield terms at skill level 10", () => {
 
 test("Anastasya uses the revised C2 Honor bonus and level 10 Stellar-Conduct hit", () => {
   const data = characters.find(c => c.name === "Anastasya")!;
-  expect(data.buffs?.find(buff => buff.id === 4)?.effects).toMatchObject({ value: 25 });
+  expect(data.buffs?.find(buff => buff.id === 4)?.effects).toMatchObject({ value: 30 });
   const hit = data.calcList.ES.find(item => item.name === "1-Hit SC")!;
   expect(hit.factor).toHaveProperty("levels.9", 78.01);
 });

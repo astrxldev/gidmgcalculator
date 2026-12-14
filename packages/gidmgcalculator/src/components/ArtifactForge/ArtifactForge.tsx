@@ -1,5 +1,6 @@
-import { InfoIcon } from "lucide-react";
+import { EMPYREAN_SOJOURN_CODE } from "@/constants/config";
 import { useMemo, useState } from "react";
+import { InfoIcon } from "lucide-react";
 import { ButtonGroup, FancyBackSvg, Modal, useValues } from "@/components/domain";
 
 import type { Artifact } from "@/models";
@@ -91,7 +92,11 @@ const ArtifactSmith = ({
 
     if (forFeature === "TEAMMATE_MODIFIERS") {
       artifacts = artifacts.filter(
-        (set) => set.buffs?.some((buff) => buff.affect !== "SELF") || set.debuffs?.length,
+        // Empyrean Sojourn's team buff is handled by the beta rules, outside set.buffs.
+        (set) =>
+          set.code === EMPYREAN_SOJOURN_CODE ||
+          set.buffs?.some((buff) => buff.affect !== "SELF") ||
+          set.debuffs?.length,
       );
     }
 

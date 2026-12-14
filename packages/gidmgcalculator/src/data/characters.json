@@ -1632,7 +1632,6 @@
   },
   {
     "code": 131,
-    "beta": true,
     "name": "Anastasya",
     "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Anastasya.webp",
     "sideIcon": "",
@@ -2237,9 +2236,9 @@
         "src": "Constellation 2",
         "affect": "SELF",
         "grantedAt": "C2",
-        "description": "Under Honor Blessing [~ES], after Anastasya use ES, increases {DMG}#[k] of her\n\t\t\tNA, The Evernight Yields to Dawn [EB], and Palestar Edict: Doom to {1.25}#[v] times for 15s.",
+        "description": "Under Honor Blessing [~ES], after Anastasya use ES, increases {DMG}#[k] of her\n\t\t\tNA, The Evernight Yields to Dawn [EB], and Palestar Edict: Doom to {1.30}#[v] times for 15s.",
         "effects": {
-          "value": 25,
+          "value": 30,
           "target": {
             "module": [
               "NA",
@@ -2296,50 +2295,62 @@
     ],
     "activeTalents": {
       "NAs": {
-        "name": "The Dawn Beyond the Everwinter"
+        "name": "The Dawn Beyond the Everwinter",
+        "description": "Normal Attack\nPerforms up to 5 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, Cryo will accumulate on the arrowhead. A fully charged Cryo arrow will deal Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, hitting opponents along the path and dealing AoE DMG upon impact."
       },
       "ES": {
-        "name": "Polestar's Divine Judgment"
+        "name": "Polestar's Divine Judgment",
+        "description": "Reveals the true nature of Transcendence, dealing AoE Cryo DMG and unleashing her power in different ways and gaining different Blessings depending on whether the skill is tapped or held.\n\nTap\nGains the Blessing of Love and summons the Palestar Crown, an heirloom of the imperial court.\nThe Palestar Crown follows the active character and deals 2 instances of AoE Cryo DMG to nearby opponents every 2s.\nRadiance: Stellar Glimmer: The second instance of DMG dealt by each Palestar Crown attack becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\nHold\nGains the Blessing of Honor and demonstrates the consummate skill at arms passed down by the imperial court.\nIn this mode, Anastasya's Normal Attacks are replaced by a sequence of up to 5 attacks with the Blessed Spear: Dolgomernoye, dealing AoE Cryo DMG that cannot be overridden by other Elemental Infusions. She cannot perform Charged Attacks in this mode, and gains increased interruption resistance along with the ability to move over water.\nRadiance: Stellar Glimmer: The final instance of DMG from each Normal Attack performed with the Blessed Spear becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\n\n\"Let sorrow shine brighter than the sun. Once more, and once more again, let the heart burn — let it love, for the heart cannot help but love.\""
       },
       "EB": {
-        "name": "To the New World"
+        "name": "To the New World",
+        "description": "Anastasya's current Blessing determines which Elemental Burst she can use and how she wields the power of Sealing.\n\nTo the New World\nCan be used while Anastasya holds the Blessing of Love. Deals AoE Cryo DMG and pauses the Palestar Crown's duration timer.\nDuring this time, all nearby party members deal increased Stellar Glimmer reaction DMG, and the Palestar Crown deals 1 additional instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG with each attack. Anastasya also Seals herself when she switches off-field during this time. When her Sealed state ends, she can use the special Unsealing Elemental Skill Palestar Edict: Triumph.\n\nThe Evernight Yields to Dawn\nCan be used while Anastasya holds the Blessing of Honor. Unleashes the power of the Blessed Spear, dealing AoE Cryo DMG considered Stellar-Conduct reaction DMG, and pauses the Blessing's duration timer.\nAnastasya also Seals up to 3 other party members. When the Sealed state ends, Anastasya can use the special unsealing Elemental Skill Palestar Edict: Doom.\n\nRadiance: Stellar Glimmer: All Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\n\nBlood, tears, lies, greed, betrayal — day after day of bitter winter, day after day of senseless death, day after day of suffering.\n—Yet who can stop the dawn from breaking?"
       }
     },
     "passiveTalents": [
       {
-        "name": "The Radiant Reign of Night"
+        "name": "The Radiant Reign of Night",
+        "description": "All party members gain Accolades for 20s after Anastasya uses her Elemental Skill Polestar's Divine Judgment, increasing their CRIT DMG by 12%.\nWhen a party member is Sealed, their Accolades are temporarily divided equally among party members who are not Sealed until 8s after that character's Sealed state ends."
       },
       {
-        "name": "Lament for the Lost"
+        "name": "Lament for the Lost",
+        "description": "While Anastasya is in the party, Stellar Glimmer reactions triggered by any party member gain the following effects:\n·Stellar-Conduct: The Polestar Field will be further enhanced each time it grants a buff, and creating a Starlight Prism will cause the Field to generate a buff instantly;\n·Stellar Swirl: Newly created Stellar Vortices and Drifting Vortices are also immediately raised to Level 2. This level increase can trigger once every 1s. Stellar Swirl's base reaction multiplier is increased by 10%."
       },
       {
-        "name": "Immaculate Return"
+        "name": "Stellar Jubilee: Immaculate Return",
+        "description": "Anastasya will be in the Radiance: Stellar-Conduct state while within a Polestar Field, and in the Radiance: Stellar Swirl state for 8s after a party member triggers a Stellar Swirl reaction nearby.\nParty members trigger Stellar-Conduct/Stellar Swirl reactions instead of Superconduct/Cryo Swirl reactions, respectively. Anastasya also increases party members' Stellar-Conduct and Stellar Swirl base DMG by 0.7% for every 100 ATK she has, up to a maximum increase of 14%."
       },
       {
-        "name": "The Falling Snow's Favor"
+        "name": "The Falling Snow's Favor",
+        "description": "Party members gradually restore HP while out of combat in Snezhnaya (excluding Nod-Krai). This does not take effect in Domains, Trounce Domains, or the Spiral Abyss.\nAdditionally, while Anastasya is in the party, the Eye of Graeae does not lose energy, and its energy is immediately replenished to 30% if it is below 30%."
       }
     ],
     "constellation": [
       {
-        "name": "To Years Past, To Hearts Still Alight"
+        "name": "To Years Past, To Hearts Still Alight",
+        "description": "The Ascension Passive The Radiant Reign of Night is enhanced: Accolades also increase the ATK of Cryo characters by 15% and the Elemental Mastery of characters of other Elemental Types by 60.\nAdditionally, when a character is Sealed, the equal division of Accolades will not cause the sharing characters' Accolades to be dispelled. When Anastasya is Sealed, the Accolades split equally between each of the other characters will provide 300% of their original bonuses."
       },
       {
-        "name": "To Winter, All Who Taste Its Bite"
+        "name": "To Winter, All Who Taste Its Bite",
+        "description": "After Anastasya uses her Elemental Skill, Polestar's Divine Judgment, the following effects apply based on her current Blessing:\n·Love: The CRIT DMG of Stellar Glimmer Reaction DMG dealt by all nearby party members is increased by 50% for 30s;\n·Honor: DMG dealt by Anastasya's Normal Attacks, Elemental Burst The Evernight Yields to Dawn, and special Unsealing Elemental Skill Palestar Edict: Doom is increased to 130% of the original for 15s.\n\nAdditionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is Elevated by 5%."
       },
       {
-        "name": "To White Nights, Set Our Grief Afire"
+        "name": "To White Nights, Set Our Grief Afire",
+        "description": "Increases the Level of the Elemental Burst To the New World by 3.\nMaximum upgrade level is 15."
       },
       {
-        "name": "To Tyrants, Sing The Rebel's Choir"
+        "name": "To Tyrants, Sing The Rebel's Choir",
+        "description": "Enhances Accolades, increasing CRIT DMG, ATK, and Elemental Mastery bonuses to 130% of their original values."
       },
       {
-        "name": "March On, Till Rot's Last Ember Dies"
+        "name": "March On, Till Rot's Last Ember Dies",
+        "description": "Increases the Level of Polestar's Divine Judgment by 3.\nMaximum upgrade level is 15."
       },
       {
-        "name": "Look Up, a Dawn Unstained Shall Rise"
+        "name": "Look Up, a Dawn Unstained Shall Rise",
+        "description": "After Anastasya uses her Elemental Skill, Polestar's Divine Judgment, the following effects apply based on her current Blessing:\n·Love: The next time another character is switched onto the field, an effect equivalent to Palestar Edict: Triumph will be triggered, dealing 200% of its original DMG. Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is Elevated by 10%;\n·Honor: The next time the Elemental Skill is tapped, an effect equivalent to the third attack of Palestar Edict: Doom will be triggered, dealing 250% of its original DMG. If the other party members are not Sealed, Anastasya is considered to possess the Accolades of all party members for this attack. The above effects are removed when other party members' Sealed status ends. Additionally, Stellar Glimmer Reaction DMG dealt by Anastasya is Elevated by 20%.\n\nThe above effects last for 30s and can be triggered once every 15s."
       }
     ],
-    "betaVersion": "7.2.54",
     "ascensionSteps": [0, 0, 1, 2, 2, 3, 4]
   },
   {
@@ -8155,7 +8166,6 @@
   },
   {
     "code": 130,
-    "beta": true,
     "name": "Danica",
     "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Danica.webp",
     "sideIcon": "",
@@ -8675,47 +8685,62 @@
     ],
     "activeTalents": {
       "NAs": {
-        "name": "Canon of Cleanliness"
+        "name": "Canon of Cleanliness",
+        "description": "Normal Attack\nPerforms up to 4 consecutive strikes.\n\nCharged Attack\nDrains Stamina over time to perform continuous slashes.\nAt the end of the sequence, performs a more powerful slash.\n\nPlunging Attack\nPlunges from mid-air to strike the ground, damaging opponents along the path and dealing AoE DMG upon impact."
       },
       "ES": {
-        "name": "Scouring Anchor"
+        "name": "Scouring Anchor",
+        "description": "Swings her chain and anchor to deal AoE Electro DMG to nearby opponents and summon a Storm Anchor, an indispensable tool for any maid.\nThe Storm Anchor follows your own active character and assists in combat in different ways depending on whether or not Danica is on the field. If Danica is:\n·Off field: The Storm Anchor performs a coordinated attack that deals AoE Electro DMG when your active character's Electro or Cryo attacks hit an opponent. This effect can be triggered once every 1.5s;\n·On field: Danica uses the Storm Anchor for her Normal Attacks, dealing Electro DMG that cannot be overridden by any other elemental infusion. She cannot perform Charged or Plunging Attacks.\n\nAdditionally, Danica can accumulate the special resource Will to Cleanse while the Storm Anchor is present. She gains this resource when another active character in your party hits an opponent with an Electro or Cryo attack, or when her own Normal Attacks using the Storm Anchor hit an opponent.\nOnce Will to Cleanse reaches its maximum, Danica can consume all her Will to Cleanse to use a special Elemental Skill based on whether or not she is on the field. If Danica is:\n·Off field: Switching to Danica unleashes the special Elemental Skill Will to Protect, creating a Royal Aegis and causing her to enter Maid: Royal Guard form;\n·On field: Danica can use the special Elemental Skill Will to Purge and enter Maid: Cleaner form.\n\nUsing Danica's Elemental Skill again while her Storm Anchor is active will not refresh the existing Storm Anchor's duration.\n\n\nDifferent jobs call for different approaches. No one understands this better than the head maid, a master of efficiency."
       },
       "EB": {
-        "name": "Rite to Cleanse the World"
+        "name": "Rite to Cleanse the World",
+        "description": "Takes command of the battlefield as befits the Tsaritsa's trusted retainer, unleashing 5 consecutive attacks that each deal AoE Electro DMG.\n\nRadiance: Stellar-Conduct:\n·The first and fifth attacks deal additional AoE Electro DMG that is considered Stellar-Conduct reaction DMG;\n·For 20s after using her Elemental Burst, Danica also gains additional enhancements while in an Attendant Form, depending on the form she is in. If Danica is in:\nMaid: Royal Guard form: Increases the ATK of all party members based on Danica's ATK;\nMaid: Cleaner form: Fills Danica's Will to Cleanse to its maximum and increases the DMG dealt by the special Elemental Skill Will to Purge.\nThe corresponding enhancements are removed when Danica leaves her Attendant Form.\n\n\nPerhaps the oath has never passed her lips, but she knows she will do everything in her power to protect her master, stopping at nothing to sweep all obstacles from her path."
       }
     },
     "passiveTalents": [
       {
-        "name": "Hymn of Ancient Waves"
+        "name": "Hymn of Ancient Waves",
+        "description": "The Storm Anchor also reduces nearby opponents' Electro RES by 15%.\nRadiance: Stellar-Conduct: Opponents near the Storm Anchor have their Electro RES reduced by an additional 15% and their Cryo RES reduced by 30%."
       },
       {
-        "name": "Time to Clean House"
+        "name": "Time to Clean House",
+        "description": "After using Will to Purge, Danica gains 20% ATK SPD, and her Normal Attacks using the Storm Anchor grant her an additional 25 Will to Cleanse when they hit an opponent. The above effects can stack up to 3 times.\nDanica gains 20% ATK after using Will to Protect.\nEach of these effects lasts until its corresponding Attendant Form ends."
       },
       {
-        "name": "Nothing Overlooked"
+        "name": "Stellar Jubilee: Nothing Overlooked",
+        "description": "When party members trigger Superconduct, it will be changed to Stellar-Conduct, and party members' Base Stellar-Conduct DMG will be increased based on Danica's ATK: Every 100 ATK she has increases the Base Stellar-Conduct DMG by 0.7%. The maximum increase that can be gained this way is 14%.\nAdditionally, when Danica is within a Polestar Field, she will enter the Radiance: Stellar-Conduct state."
+      },
+      {
+        "name": "Unbothered by Frost and Snow",
+        "description": "Your own party members gain the Swift Stride effect in Sheer Cold environments: Movement SPD is increased by 10% while Stamina Consumption is decreased by 10%. Does not take effect in Domains, Trounce Domains, or Spiral Abyss. Swift Stride does not stack with itself."
       }
     ],
     "constellation": [
       {
-        "name": "Service in the Frozen Palace"
+        "name": "Service in the Frozen Palace",
+        "description": "Danica regenerates 20 Elemental Energy when she uses the special Elemental Skill Will to Purge or Will to Protect. This effect can be triggered once every 14s.\nAdditionally, using the Elemental Burst Rite to Cleanse the World increases the enhancements for Maid: Cleaner form by 120% and the enhancements for Maid: Royal Guard form by 100%."
       },
       {
-        "name": "Stillness Amid Searing Sands"
+        "name": "Stillness Amid Searing Sands",
+        "description": "Danica can immediately use the special Elemental Skill Will to Protect when she enters combat.\nDanica gains Cleansing Edict for 6s after using her special Elemental Skill in this way. For the duration, she can hold the Normal Attack button to use the special Elemental Skill Will to Purge, dealing 150% of its original DMG and switching to Maid: Cleaner form. Cleansing Edict is removed when Danica leaves the field.\nThe above effects will not be triggered again while Storm Anchor is active.\n\nDanica also grants 10 stacks of Raise a Chorus to all nearby party members when she summons Storm Anchor.\nCharacters with this effect consume 1 stack of Raise a Chorus when dealing Stellar-Conduct reaction DMG, increasing that DMG by an amount equal to 80% of Danica's ATK.\nAdditionally, Danica can consume up to 2 stacks of Raise a Chorus when she deals Stellar-Conduct reaction DMG in Maid: Cleaner form, increasing that DMG by an amount equal to 500% of her ATK.\nResetting Storm Anchor's duration or using the special Elemental Skill Will to Purge by holding the Normal Attack button resets the number of Raise a Chorus stacks held by all nearby party members."
       },
       {
-        "name": "Shadow in a Forest of Blades"
+        "name": "Shadow in a Forest of Blades",
+        "description": "Increases the Level of Rite to Cleanse the World by 3.\nMaximum upgrade level is 15."
       },
       {
-        "name": "Shield in the Bitter Cold"
+        "name": "Shield in the Bitter Cold",
+        "description": "Other nearby party members regenerate 3 Elemental Energy when the active character protected by Royal Aegis deals Stellar-Conduct reaction DMG to an opponent. This effect can be triggered once every 3.5s.\nDanica also creates a Royal Aegis when she enters Maid: Cleaner form. This shield lasts until she leaves this form or leaves the field."
       },
       {
-        "name": "Mediation Amid Discord"
+        "name": "Mediation Amid Discord",
+        "description": "Increases the Level of Scouring Anchor by 3.\nMaximum upgrade level is 15."
       },
       {
-        "name": "The Star That Wakes Ere Dawn Breaks"
+        "name": "The Star That Wakes Ere Dawn Breaks",
+        "description": "Nearby party members' Stellar-Conduct reaction DMG is elevated by 15% while the Storm Anchor is present.\nAdditionally, Danica's Attendant Forms gain the following enhancements:\nMaid: Royal Guard form: Increases the Stellar-Conduct reaction DMG dealt by the active party member by 10% for every 1000 ATK Danica has, up to a maximum increase of 40%;\nMaid: Cleaner form: Danica's special Elemental Skill Will to Purge gains 2.5% CRIT Rate and 25% CRIT DMG for every 500 ATK she has. These bonuses are capped at 10% CRIT Rate and 100% CRIT DMG.\nThese form-specific enhancements last until Danica leaves the corresponding Attendant Form."
       }
     ],
-    "betaVersion": "7.2.54",
     "ascensionSteps": [0, 0, 1, 2, 2, 3, 4]
   },
   {

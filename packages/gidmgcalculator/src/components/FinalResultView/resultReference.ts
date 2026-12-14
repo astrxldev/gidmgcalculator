@@ -1,6 +1,6 @@
 import type { CalcAspect } from "@/logic/calculation";
 import type { CalcResultKey } from "@/logic/calculator";
-import { useCalcStore } from "@Store/calculator";
+import { calculatorById } from "@Store/calculator/calculatorStore";
 
 export type ResultSource = {
   group: CalcResultKey;
@@ -12,6 +12,7 @@ export type ResultSource = {
 export function resultReference(
   { group, keyName: key, aspect, setupId }: ResultSource,
   index: number,
+  calculator = calculatorById()!,
 ) {
   const args = [
     '"' + group + '"',
@@ -19,10 +20,11 @@ export function resultReference(
     '"' + aspect + '"',
     index + 1,
   ];
-  const { activeId, setupManagers } = useCalcStore.getState();
+  const { activeId, setupManagers } = calculator.state;
   const id = setupId ?? activeId;
   // Keep the primary setup portable across sessions, which generate fresh IDs.
-  if (id !== setupManagers[0]?.ID) args.push(id);
+  if (calculator.id !== 1) args.push(id, calculator.id);
+  else if (id !== setupManagers[0]?.ID) args.push(id);
   return "GIRESULT(" + args.join(",") + ")";
 }
 
@@ -32,8 +34,11 @@ export function readResult(
   aspect: unknown,
   hit: unknown,
   setupId?: unknown,
+  calculatorId: unknown = 1,
 ) {
-  const { setupManagers, setupsById } = useCalcStore.getState();
+  const calculator = calculatorById(Number(calculatorId));
+  if (!calculator) return "#N/A";
+  const { setupManagers, setupsById } = calculator.state;
   const setup = setupsById[typeof setupId === "number" ? setupId : setupManagers[0]?.ID];
   if (
     !setup ||

@@ -1,30 +1,16 @@
-import { CalculatorTabs } from "./CalculatorTabs";
-import { ResultTransferProvider } from "@/components/FinalResultView/ResultNumbers";
-import { useState } from "react";
-
-import { TOUR_STEP_ID } from "@/constants/ui";
-import { useCalcStore } from "@Store/calculator";
 import { useSettingsStore } from "@Store/settings";
+import { CalculatorWorkspace, type PanelName as CalculatorPanelType } from "./CalculatorLarge";
+import { useWorkspace } from "@Store/calculator/calculatorStore";
+import { useState } from "react";
+import { TOUR_STEP_ID } from "@/constants/ui";
 import { updateUI } from "@Store/ui";
-
-// Components
-import { SetupURLImporter } from "../SetupURLImporter";
-import { TargetConfig } from "../TargetConfig";
 import { BottomNavSmall, BottomNavSmallProps } from "./BottomNavSmall";
-import {
-  ModifiersCard,
-  OverviewCard,
-  ResultsCard,
-  SetupCard,
-  SpreadsheetCard,
-} from "./CardComponents";
-
-type CalculatorPanelType = "OVERVIEW" | "MODIFIERS" | "SETUP" | "RESULTS" | "SPREADSHEET";
 
 export function CalculatorSmall() {
-  const touched = useCalcStore((state) => state.setupManagers.length !== 0);
-  const isTabLayout = useSettingsStore((state) => state.isTabLayout);
-
+  const tabs = useSettingsStore((state) => state.isTabLayout);
+  const touched = useWorkspace((state) =>
+    state.calculators.some((calc) => calc.state.setupManagers.length),
+  );
   const [activePanel, setActivePanel] = useState<CalculatorPanelType>("OVERVIEW");
 
   const handleSelectPanel = (type: CalculatorPanelType) => {
@@ -52,52 +38,18 @@ export function CalculatorSmall() {
     { label: "Sheet", value: "SPREADSHEET" },
   ];
 
-  const activeIndex = panelOptions.findIndex((option) => option.value === activePanel) ?? 0;
-
   return (
-    <ResultTransferProvider>
-      <div className="flex h-full min-h-0 flex-col">
-        <div className="min-h-0 flex-1">
-          {isTabLayout ? (
-            <div className="h-full flex flex-col border-t border-border [&_[data-slot=tabs-trigger]]:px-0.5 [&_[data-slot=tabs-trigger]]:text-xs">
-              <div className="grow overflow-hidden relative">
-                <div
-                  className="h-full flex absolute inset-0"
-                  style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-                >
-                  <OverviewCard touched={touched} />
-                  <ModifiersCard touched={touched} />
-                  <SetupCard touched={touched} />
-                  <ResultsCard touched={touched} />
-                  <SpreadsheetCard touched={touched} />
-                </div>
-              </div>
-
-              {touched && (
-                <BottomNavSmall
-                  value={activePanel}
-                  options={panelOptions}
-                  onSelect={(option) => handleSelectPanel(option.value)}
-                />
-              )}
-            </div>
-          ) : (
-            <div
-              id={TOUR_STEP_ID.scrollCalculator}
-              className="h-full flex hide-scrollbar border-t border-border relative snap-x snap-mandatory"
-            >
-              <OverviewCard touched={touched} />
-              <ModifiersCard touched={touched} />
-              <SetupCard touched={touched} />
-              <ResultsCard touched={touched} />
-              <SpreadsheetCard touched={touched} />
-            </div>
-          )}
-        </div>
-        <CalculatorTabs />
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="relative min-h-0 flex-1">
+        <CalculatorWorkspace panel={tabs ? (touched ? activePanel : "OVERVIEW") : "SWIPE"} />
       </div>
-      <TargetConfig />
-      <SetupURLImporter />
-    </ResultTransferProvider>
+      {tabs && touched && (
+        <BottomNavSmall
+          value={activePanel}
+          options={panelOptions}
+          onSelect={(option) => handleSelectPanel(option.value)}
+        />
+      )}
+    </div>
   );
 }

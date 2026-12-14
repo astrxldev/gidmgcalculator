@@ -1,0 +1,3997 @@
+{
+  "Xiao": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Whirlwind Thrust",
+        "description": "Normal Attack\nPerforms up to 6 consecutive spear strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to perform an upward thrust.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.\nXiao does not take DMG from performing Plunging Attacks."
+      },
+      "ES": {
+        "name": "Lemniscatic Wind Cycling",
+        "description": "Xiao lunges forward, dealing Anemo DMG to opponents in his path.\nCan be used in mid-air.\nStarts with 2 charges.\n\nAccording to the legends of another land, the world will someday be crushed by two great wind wheels. Xiao's mastery over polearms is transcendent, ripping his foes apart like those legendary wind wheels."
+      },
+      "EB": {
+        "name": "Bane of All Evil",
+        "description": "Xiao dons the Yaksha Mask that set gods and demons trembling millennia ago.\n\nYaksha's Mask\n·Greatly increases Xiao's jumping ability.\n·Increases his attack AoE and attack DMG.\n·Converts attack DMG into Anemo DMG, which cannot be overridden by any other elemental infusion.\n\nIn this state, Xiao will continuously lose HP.\nThe effects of this skill end when Xiao leaves the field.\n\nDonning the Mask of the Yaksha, Xiao takes the terrifying, demon-conquering form of the Vigilant Yaksha. But this great power has also brought him great suffering. Some call him \"The Bane of All Evil.\""
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Conqueror of Evil: Tamer of Demons",
+        "description": "While under the effects of Bane of All Evil, all DMG dealt by Xiao increases by an additional 5% for every 3s the ability persists.\nWhile Bane of All Evil is active, when Xiao hits an opponent with a Plunging Attack or his Elemental Skill Lemniscatic Wind Cycling, his DMG increases by an additional 5%. This effect can be triggered once every 0.1s.\nThe maximum DMG Bonus that can be gained through the aforementioned effect is 25%."
+      },
+      {
+        "name": "Dissolution Eon: Heaven Fall",
+        "description": "Using the Elemental Skill Lemniscatic Wind Cycling increases the DMG of subsequent uses of Lemniscatic Wind Cycling by 15%; this effect lasts for 7s, and has a maximum of 3 stacks. Gaining a new stack refreshes the effect's duration.\nAdditionally, the Elemental Skill Lemniscatic Wind Cycling deals 150% of its original DMG."
+      },
+      {
+        "name": "Transcension: Gravity Defier",
+        "description": "Decreases climbing Stamina consumption for your own party members by 20%.\nNot stackable with Passive Talents that provide the exact same effects."
+      },
+      {
+        "name": "Enlightenment: Lazuli",
+        "description": "Seal of Accord: The ground impact of Xiao's Plunging Attacks deal 120% of their original DMG. After using his Elemental Skill Lemniscatic Wind Cycling or Elemental Burst Bane of All Evil, Xiao will obtain 1 Feathered Fight stack for 12s. Mas 3 stacks. When the ground impact of Xiao's Anemo DMG-dealing Plunging Attacks hits an opponent, 1 Feathered Fight stack will be consumed to additionally deal 450% ATK as AoE Anemo DMG. This DMG is considerd DMG dealt by a Plunging Attack.\n\nGrand Accord:\nXiao will restore 50 Energy upon obtaining this effect. This can trigger once every time he enters a Combat state."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Dissolution Eon: Destroyer of Worlds",
+        "description": "The Elemental Skill Lemniscatic Wind Cycling gains 1 usage.\nAdditionally, Xiao will also restore 30 Energy when consuming Feathered Fight stacks from the enhanced Talent Enlightenment: Lazuli. This effect can be triggered once every 15s."
+      },
+      {
+        "name": "Annihilation Eon: Blossom of Kaleidos",
+        "description": "When in the party and not on the field, Xiao's Energy Recharge is increased by 25%.\nWhen on the field, Xiao will gain 25% CRIT DMG for 15s every time he takes DMG. Max 3 stacks."
+      },
+      {
+        "name": "Conqueror of Evil: Wrath Deity",
+        "description": "Increases the Level of Lemniscatic Wind Cycling by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Transcension: Extinction of Suffering",
+        "description": "Xiao gains 100% DEF when his HP is less than 50%.\nAdditionally, Xiao takes 50% decreased DMG when he is in the Bane of All Evil state; In this state, Xiao's DMG taken is further decreased by 20% when his HP is less than 50%."
+      },
+      {
+        "name": "Evolution Eon: Origin of Ignorance",
+        "description": "Increases the Level of Bane of All Evil by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Conqueror of Evil: Guardian Yaksha",
+        "description": "While under the effects of Bane of All Evil, hitting at least 2 opponents with Xiao's Plunging Attack or upon triggering the consumption of Feathered Fight from his enhanced Talent Enlightenment: Lazuli will immediately grant him 1 charge of Lemniscatic Wind Cycling, and for the next 1s, he may use Lemniscatic Wind Cycling while ignoring its CD.\n\nAdditionally, the enhanced Talent Enlightenment: Lazuli is further enhanced: Plunging Attack ground impacts will consume all Feathered Fight stacks upon hitting an opponent instead. Each stack consumed will deal an additional 180% of ATK as AoE Anemo DMG."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "27.54%+27.54%",
+            "29.42%+29.42%",
+            "31.3%+31.3%",
+            "33.8%+33.8%",
+            "35.68%+35.68%",
+            "37.87%+37.87%",
+            "40.69%+40.69%",
+            "43.51%+43.51%",
+            "46.32%+46.32%",
+            "49.14%+49.14%",
+            "51.96%+51.96%",
+            "54.77%+54.77%",
+            "57.59%+57.59%",
+            "60.41%+60.41%",
+            "63.23%+63.23%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "56.94%",
+            "60.82%",
+            "64.7%",
+            "69.88%",
+            "73.76%",
+            "78.29%",
+            "84.11%",
+            "89.93%",
+            "95.76%",
+            "101.58%",
+            "107.4%",
+            "113.22%",
+            "119.05%",
+            "124.87%",
+            "130.69%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "68.55%",
+            "73.23%",
+            "77.9%",
+            "84.13%",
+            "88.81%",
+            "94.26%",
+            "101.27%",
+            "108.28%",
+            "115.29%",
+            "122.3%",
+            "129.31%",
+            "136.33%",
+            "143.34%",
+            "150.35%",
+            "157.36%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "37.66%+37.66%",
+            "40.23%+40.23%",
+            "42.8%+42.8%",
+            "46.22%+46.22%",
+            "48.79%+48.79%",
+            "51.79%+51.79%",
+            "55.64%+55.64%",
+            "59.49%+59.49%",
+            "63.34%+63.34%",
+            "67.2%+67.2%",
+            "71.05%+71.05%",
+            "74.9%+74.9%",
+            "78.75%+78.75%",
+            "82.6%+82.6%",
+            "86.46%+86.46%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "71.54%",
+            "76.42%",
+            "81.3%",
+            "87.8%",
+            "92.68%",
+            "98.37%",
+            "105.69%",
+            "113.01%",
+            "120.32%",
+            "127.64%",
+            "134.96%",
+            "142.27%",
+            "149.59%",
+            "156.91%",
+            "164.23%"
+          ]
+        },
+        {
+          "name": "6-Hit DMG",
+          "values": [
+            "95.83%",
+            "102.37%",
+            "108.9%",
+            "117.61%",
+            "124.15%",
+            "131.77%",
+            "141.57%",
+            "151.37%",
+            "161.17%",
+            "170.97%",
+            "180.77%",
+            "190.58%",
+            "200.38%",
+            "210.18%",
+            "219.98%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "121.09%",
+            "129.34%",
+            "137.6%",
+            "148.61%",
+            "156.86%",
+            "166.5%",
+            "178.88%",
+            "191.26%",
+            "203.65%",
+            "216.03%",
+            "228.42%",
+            "240.8%",
+            "253.18%",
+            "265.57%",
+            "277.95%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "81.83%",
+            "88.49%",
+            "95.16%",
+            "104.67%",
+            "111.33%",
+            "118.94%",
+            "129.41%",
+            "139.88%",
+            "150.35%",
+            "161.76%",
+            "173.18%",
+            "184.6%",
+            "196.02%",
+            "207.44%",
+            "218.86%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "163.63%/204.39%",
+            "176.95%/221.02%",
+            "190.27%/237.66%",
+            "209.3%/261.42%",
+            "222.62%/278.06%",
+            "237.84%/297.07%",
+            "258.77%/323.21%",
+            "279.7%/349.36%",
+            "300.63%/375.5%",
+            "323.46%/404.02%",
+            "346.29%/432.54%",
+            "369.12%/461.06%",
+            "391.96%/489.57%",
+            "414.79%/518.09%",
+            "437.62%/546.61%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "252.8%",
+            "271.76%",
+            "290.72%",
+            "316%",
+            "334.96%",
+            "353.92%",
+            "379.2%",
+            "404.48%",
+            "429.76%",
+            "455.04%",
+            "480.32%",
+            "505.6%",
+            "537.2%",
+            "568.8%",
+            "600.4%"
+          ]
+        },
+        { "name": "CD", "values": ["10s"] }
+      ],
+      [
+        {
+          "name": "Normal/Charged/Plunging Attack DMG Bonus",
+          "values": [
+            "58.45%",
+            "61.95%",
+            "65.45%",
+            "70%",
+            "73.5%",
+            "77%",
+            "81.55%",
+            "86.1%",
+            "90.65%",
+            "95.2%",
+            "99.75%",
+            "104.3%",
+            "108.85%",
+            "113.4%",
+            "117.95%"
+          ]
+        },
+        {
+          "name": "Life Drain",
+          "values": [
+            "3% Current HP Per Second",
+            "3% Current HP Per Second",
+            "3% Current HP Per Second",
+            "2.5% Current HP Per Second",
+            "2.5% Current HP Per Second",
+            "2.5% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second",
+            "2% Current HP Per Second"
+          ]
+        },
+        { "name": "Duration", "values": ["15s"] },
+        { "name": "CD", "values": ["18s"] },
+        { "name": "Energy Cost", "values": ["70"] }
+      ]
+    ]
+  },
+  "Zhongli": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Rain of Stone",
+        "description": "Normal Attack\nPerforms up to 6 consecutive spear strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to lunge forward, causing stone spears to fall along his path.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Dominus Lapidis",
+        "description": "Every mountain, rock and inch of land is filled with the power of Geo, but those who can wield such powers freely are few and far between.\n\nPress\nCommands the power of earth to create a Stone Stele.\n\nHold\nCauses nearby Geo energy to explode, causing the following effects:\n·If their maximum number hasn't been reached, creates a Stone Stele.\n·Creates a shield of jade. The shield's DMG Absorption scales based on Zhongli's Max HP.\n·Deals AoE Geo DMG.\n·If there are nearby targets with the Geo element, it will drain a large amount of Geo element from a maximum of 2 such targets. This effect does not cause DMG.\n\nStone Stele\nWhen created, deals AoE Geo DMG.\nAdditionally, it will intermittently resonate with other nearby Geo constructs, dealing Geo DMG to nearby opponents.\nThe Stone Stele is considered a Geo construct that can both be climbed and used to block attacks.\nOnly one Stele created by Zhongli himself may initially exist at any one time.\n\nJade Shield\nPossesses 150% DMG Absorption against all Elemental and Physical DMG.\nCharacters protected by the Jade Shield will decrease the Elemental RES and Physical RES of opponents in a small AoE by 20%. This effect cannot be stacked.\n\nA true master of stone may carve jade and shape gold."
+      },
+      "EB": {
+        "name": "Planet Befall",
+        "description": "Brings a falling meteor down to earth, dealing massive Geo DMG to opponents caught in its AoE and applying the Petrification status to them.\n\nPetrification\nOpponents affected by the Petrification status cannot move.\n\nThe falling meteor punishes the unjust."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Resonant Waves",
+        "description": "When the Jade Shield takes DMG, it will Fortify:\n·Fortified characters have 5% increased Shield Strength.\nCan stack up to 5 times, and lasts until the Jade Shield disappears."
+      },
+      {
+        "name": "Dominance of Earth",
+        "description": "Zhongli deals bonus DMG based on his Max HP:\n·Normal Attack, Charged Attack, and Plunging Attack DMG is increased by 1.39% of Max HP.\n·Dominus Lapidis' Stone Stele, resonance, and hold DMG is increased by 1.9% of Max HP.\n·Planet Befall's DMG is increased by 33% of Max HP."
+      },
+      {
+        "name": "Arcanum of Crystal",
+        "description": "Refunds 15% of the ore used when crafting Polearm-type weapons."
+      },
+      {
+        "name": "Enlightenment: Empyrean",
+        "description": "Accord:\nAll Stone Steles created by Zhongli are enhanced:\n· When a Stone Stele is destroyed by an opponent, a Stone Stele: Outcrop will be created at that location.\nA Stone Stele: Outcrop is not considered a Geo Construct, and additionally, it has the following specialties in common with Stone Steles:\n· Active characters near to a Stone Stele will gain the Lithic Unity effect.\n· When the Stone Stele resonates, characters affected by Lithic Unity will trigger a special Empyrean Resonance once, dealing 25.9% of Zhongli's Max HP to nearby opponents as AoE Geo DMG. This effect can trigger once every 1.8s. When Empyrean Resonance's attacks hit an opponent, it will also decrease said opponent's All Elemental and Physical RES by 0.25% for every 1,000 points of Zhongli's Max HP (Max 10%) for 6s.\n\nGrand Accord:\nShield Strength of characters affected by Lithic Unity is increased by 25%."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Rock, the Backbone of Earth",
+        "description": "Up to 2 Stone Steles created by Dominus Lapidis can exist simultaneously. Increases the number of Elemental Skill charges by 1.\nAccord: When characters affected by Lithic Unity are being affected by 2 Stone Steles, Empyrean Resonance deals 130% of its original DMG."
+      },
+      {
+        "name": "Stone, the Cradle of Jade",
+        "description": "When Planet Befall lands, it will grant nearby active characters a Jade Shield.\nAccord: Characters protected by Jade Shields deal 50% increased DMG to opponents."
+      },
+      {
+        "name": "Jade, Shimmering through Darkness",
+        "description": "Increases the Level of Dominus Lapidis by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Topaz, Unbreakable and Fearless",
+        "description": "Planet Befall's AoE is increased by 20%. Its Petrification effects are extended by 2s, and its DMG is increased by 200%.\nAdditionally, after using the Elemental Burst Planet Befall, Zhongli's HP is increased by 50% for 15s."
+      },
+      {
+        "name": "Lazuli, Herald of the Order",
+        "description": "Increases the Level of Planet Befall by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Chrysos, Bounty of Dominator",
+        "description": "When Jade Shields take DMG, it will heal the active character for 40% of the DMG done.\nA single instance of healing cannot restore more than 8% of the character's Max HP.\nAccord: When a Stone Stele resonates, characters affected by Lithic Unity will gain  the Splendorous Heavens effect: The next time you hit an opponent, this effect will be consumed to summon a plummeting stone spear that deals 59% of Zhongli's HP as AoE Geo DMG. This can be triggered once every 3.8s."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "30.77%",
+            "33.27%",
+            "35.78%",
+            "39.36%",
+            "41.86%",
+            "44.72%",
+            "48.66%",
+            "52.59%",
+            "56.53%",
+            "60.82%",
+            "65.74%",
+            "71.53%",
+            "77.31%",
+            "83.1%",
+            "89.41%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "31.15%",
+            "33.69%",
+            "36.22%",
+            "39.85%",
+            "42.38%",
+            "45.28%",
+            "49.26%",
+            "53.25%",
+            "57.23%",
+            "61.58%",
+            "66.56%",
+            "72.42%",
+            "78.27%",
+            "84.13%",
+            "90.52%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "38.58%",
+            "41.72%",
+            "44.86%",
+            "49.34%",
+            "52.48%",
+            "56.07%",
+            "61%",
+            "65.94%",
+            "70.87%",
+            "76.26%",
+            "82.42%",
+            "89.68%",
+            "96.93%",
+            "104.18%",
+            "112.1%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "42.94%",
+            "46.43%",
+            "49.93%",
+            "54.92%",
+            "58.42%",
+            "62.41%",
+            "67.9%",
+            "73.4%",
+            "78.89%",
+            "84.88%",
+            "91.74%",
+            "99.82%",
+            "107.89%",
+            "115.97%",
+            "124.77%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "10.75%x4",
+            "11.63%x4",
+            "12.5%x4",
+            "13.75%x4",
+            "14.62%x4",
+            "15.62%x4",
+            "17%x4",
+            "18.38%x4",
+            "19.75%x4",
+            "21.25%x4",
+            "22.97%x4",
+            "24.99%x4",
+            "27.01%x4",
+            "29.03%x4",
+            "31.24%x4"
+          ]
+        },
+        {
+          "name": "6-Hit DMG",
+          "values": [
+            "54.5%",
+            "58.93%",
+            "63.37%",
+            "69.7%",
+            "74.14%",
+            "79.21%",
+            "86.18%",
+            "93.15%",
+            "100.12%",
+            "107.73%",
+            "116.44%",
+            "126.69%",
+            "136.93%",
+            "147.18%",
+            "158.36%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "111.03%",
+            "120.06%",
+            "129.1%",
+            "142.01%",
+            "151.05%",
+            "161.37%",
+            "175.58%",
+            "189.78%",
+            "203.98%",
+            "219.47%",
+            "237.22%",
+            "258.1%",
+            "278.97%",
+            "299.85%",
+            "322.62%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "63.93%",
+            "69.14%",
+            "74.34%",
+            "81.77%",
+            "86.98%",
+            "92.93%",
+            "101.1%",
+            "109.28%",
+            "117.46%",
+            "126.38%",
+            "135.3%",
+            "144.22%",
+            "153.14%",
+            "162.06%",
+            "170.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "127.84%/159.68%",
+            "138.24%/172.67%",
+            "148.65%/185.67%",
+            "163.51%/204.24%",
+            "173.92%/217.23%",
+            "185.81%/232.09%",
+            "202.16%/252.51%",
+            "218.51%/272.93%",
+            "234.86%/293.36%",
+            "252.7%/315.64%",
+            "270.54%/337.92%",
+            "288.38%/360.2%",
+            "306.22%/382.48%",
+            "324.05%/404.76%",
+            "341.89%/427.04%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Stone Stele/Resonance DMG",
+          "values": [
+            "16%/32%",
+            "17.2%/34.4%",
+            "18.4%/36.8%",
+            "20%/40%",
+            "21.2%/42.4%",
+            "22.4%/44.8%",
+            "24%/48%",
+            "25.6%/51.2%",
+            "27.2%/54.4%",
+            "28.8%/57.6%",
+            "30.4%/60.8%",
+            "32%/64%",
+            "34%/68%",
+            "36%/72%",
+            "38%/76%"
+          ]
+        },
+        { "name": "Press CD", "values": ["4s"] },
+        {
+          "name": "Hold DMG",
+          "values": [
+            "80%",
+            "86%",
+            "92%",
+            "100%",
+            "106%",
+            "112%",
+            "120%",
+            "128%",
+            "136%",
+            "144%",
+            "152%",
+            "160%",
+            "170%",
+            "180%",
+            "190%"
+          ]
+        },
+        {
+          "name": "Shield Base Absorption",
+          "values": [
+            "1232",
+            "1356",
+            "1489",
+            "1633",
+            "1787",
+            "1951",
+            "2126",
+            "2311",
+            "2506",
+            "2712",
+            "2927",
+            "3153",
+            "3389",
+            "3636",
+            "3893"
+          ]
+        },
+        {
+          "name": "Additional Shield Absorption",
+          "values": [
+            "12.8% Max HP",
+            "13.76% Max HP",
+            "14.72% Max HP",
+            "16% Max HP",
+            "16.96% Max HP",
+            "17.92% Max HP",
+            "19.2% Max HP",
+            "20.48% Max HP",
+            "21.76% Max HP",
+            "23.04% Max HP",
+            "24.32% Max HP",
+            "25.6% Max HP",
+            "27.2% Max HP",
+            "28.8% Max HP",
+            "30.4% Max HP"
+          ]
+        },
+        { "name": "Shield Duration", "values": ["20s"] },
+        { "name": "Hold CD", "values": ["12s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "401.08%",
+            "444.44%",
+            "487.8%",
+            "542%",
+            "590.78%",
+            "639.56%",
+            "704.6%",
+            "769.64%",
+            "834.68%",
+            "899.72%",
+            "964.76%",
+            "1029.8%",
+            "1084%",
+            "1138.2%",
+            "1192.4%"
+          ]
+        },
+        {
+          "name": "Petrification Duration",
+          "values": [
+            "3.1s",
+            "3.2s",
+            "3.3s",
+            "3.4s",
+            "3.5s",
+            "3.6s",
+            "3.7s",
+            "3.8s",
+            "3.9s",
+            "4s",
+            "4s",
+            "4s",
+            "4s",
+            "4s",
+            "4s"
+          ]
+        },
+        { "name": "CD", "values": ["12s"] },
+        { "name": "Energy Cost", "values": ["40"] }
+      ]
+    ]
+  },
+  "Chongyun": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Demonbane",
+        "description": "Normal Attack\nPerforms up to 4 consecutive strikes.\n\nCharged Attack\nDrains Stamina over time to perform continuous spinning attacks against all nearby opponents.\nAt the end of the sequence, performs a more powerful slash. \n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Spirit Blade: Chonghua's Layered Frost",
+        "description": "Chongyun strikes the ground with his greatsword, causing a Cryo explosion in a circular AoE in front of him that deals Cryo DMG.\nAfter a short delay, the cold air created by the Cryo explosion will coalesce into a Chonghua Frost Field, within which all Sword, Claymore and Polearm-wielding characters' weapons will be infused with Cryo.\n\n\"A crystal-clear ring, and all is silent. The rivers move not, and the clouds are heavy with frost. The altar gates open, and evil is banished.\""
+      },
+      "EB": {
+        "name": "Spirit Blade: Cloud-Parting Star",
+        "description": "Performing the secret hand seals, Chongyun summons 3 giant spirit blades in mid-air that fall to the earth one by one after a short delay, exploding as they hit the ground.\nWhen the spirit blades explode, they will deal AoE Cryo DMG and launch opponents.\n\n\"As ice doth give the biting frost birth, My transcendent blade shakes heaven and earth. Heed my summons and come hence!\""
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Steady Breathing",
+        "description": "Sword, Claymore, or Polearm-wielding characters within the field created by Spirit Blade: Chonghua's Layered Frost have their Normal ATK SPD increased by 8%."
+      },
+      {
+        "name": "Rimechaser Blade",
+        "description": "When the field created by Spirit Blade: Chonghua's Layered Frost disappears, another spirit blade will be summoned to strike nearby opponents, dealing 100% of Chonghua's Layered Frost's Skill DMG as AoE Cryo DMG. Opponents hit by this blade will have their Cryo RES decreased by 10% for 8s."
+      },
+      {
+        "name": "Gallant Journey",
+        "description": "When dispatched on an expedition in Liyue, time consumed is reduced by 25%."
+      },
+      {
+        "name": "Enlightenment: Overbalanced",
+        "description": "Accord: While the condensed field created by Elemental Skill Spirit Blade: Chonghua's Layered Frost is active, his Normal and Charged Attacks will also summon Spirit Blades to perform Coordinated Attacks on nearby opponents when they hit opponents. These blades deal an additional 40% of the Cryo explosion DMG from his Elemental Skill Spirit Blade: Chonghua's Layered Frost. This effect can trigger once every 3s. You must first unlock the Ascension Talent Rimechaser Blade.\nGrand Accord: While the condensed field created by Elemental Skill Spirit Blade: Chonghua's Layered Frost is active, Chongyun deals 100% increased Elemental Skill DMG."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Ice Unleashed",
+        "description": "The last attack of Chongyun's Normal Attack combo releases 3 ice blades. Each blade deals 50% of Chongyun's ATK as Cryo DMG to all opponents in its path."
+      },
+      {
+        "name": "Atmospheric Revolution",
+        "description": "Elemental Skills and Elemental Bursts cast within the Frost Field created by Spirit Blade: Chonghua's Layered Frost have their CD time decreased by 15%."
+      },
+      {
+        "name": "Cloudburst",
+        "description": "Increases the Level of Spirit Blade: Cloud-Parting Star by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Frozen Skies",
+        "description": "Chongyun regenerates 1 Energy every time he hits an opponent affected by Cryo.\nThis effect can only occur once every 2s."
+      },
+      {
+        "name": "The True Path",
+        "description": "Increases the Level of Spirit Blade: Chonghua's Layered Frost by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Rally of Four Blades",
+        "description": "Spirit Blade: Cloud-Parting Star deals 15% more DMG to opponents with a lower percentage of their Max HP remaining than Chongyun.\nThis skill will also summon 1 additional spirit blade.\nAccord: Chongyun's CRIT DMG is increased by 60% for 12s upon using Spirit Blade: Chonghua's Layered Frost or Spirit Blade: Cloud-Parting Star."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "70%",
+            "75.7%",
+            "81.4%",
+            "89.54%",
+            "95.24%",
+            "101.75%",
+            "110.7%",
+            "119.66%",
+            "128.61%",
+            "138.38%",
+            "148.15%",
+            "157.92%",
+            "167.68%",
+            "177.45%",
+            "187.22%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "63.12%",
+            "68.26%",
+            "73.4%",
+            "80.74%",
+            "85.88%",
+            "91.75%",
+            "99.82%",
+            "107.9%",
+            "115.97%",
+            "124.78%",
+            "133.59%",
+            "142.4%",
+            "151.2%",
+            "160.01%",
+            "168.82%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "80.32%",
+            "86.86%",
+            "93.4%",
+            "102.74%",
+            "109.28%",
+            "116.75%",
+            "127.02%",
+            "137.3%",
+            "147.57%",
+            "158.78%",
+            "169.99%",
+            "181.2%",
+            "192.4%",
+            "203.61%",
+            "214.82%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "101.22%",
+            "109.46%",
+            "117.7%",
+            "129.47%",
+            "137.71%",
+            "147.13%",
+            "160.07%",
+            "173.02%",
+            "185.97%",
+            "200.09%",
+            "214.21%",
+            "228.34%",
+            "242.46%",
+            "256.59%",
+            "270.71%"
+          ]
+        },
+        {
+          "name": "Charged Attack Cyclic DMG",
+          "values": [
+            "56.29%",
+            "60.87%",
+            "65.45%",
+            "71.99%",
+            "76.57%",
+            "81.81%",
+            "89.01%",
+            "96.21%",
+            "103.41%",
+            "111.26%",
+            "119.12%",
+            "126.97%",
+            "134.82%",
+            "142.68%",
+            "150.53%"
+          ]
+        },
+        {
+          "name": "Charged Attack Final DMG",
+          "values": [
+            "101.78%",
+            "110.07%",
+            "118.35%",
+            "130.18%",
+            "138.47%",
+            "147.94%",
+            "160.96%",
+            "173.97%",
+            "186.99%",
+            "201.2%",
+            "215.4%",
+            "229.6%",
+            "243.8%",
+            "258%",
+            "272.2%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["40/s"] },
+        { "name": "Max Duration", "values": ["5s"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "74.59%",
+            "80.66%",
+            "86.73%",
+            "95.4%",
+            "101.47%",
+            "108.41%",
+            "117.95%",
+            "127.49%",
+            "137.03%",
+            "147.44%",
+            "157.85%",
+            "168.26%",
+            "178.66%",
+            "189.07%",
+            "199.48%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "149.14%/186.29%",
+            "161.28%/201.45%",
+            "173.42%/216.62%",
+            "190.77%/238.28%",
+            "202.91%/253.44%",
+            "216.78%/270.77%",
+            "235.86%/294.6%",
+            "254.93%/318.42%",
+            "274.01%/342.25%",
+            "294.82%/368.25%",
+            "315.63%/394.24%",
+            "336.44%/420.23%",
+            "357.25%/446.23%",
+            "378.06%/472.22%",
+            "398.87%/498.21%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "172.04%",
+            "184.94%",
+            "197.85%",
+            "215.05%",
+            "227.95%",
+            "240.86%",
+            "258.06%",
+            "275.26%",
+            "292.47%",
+            "309.67%",
+            "326.88%",
+            "344.08%",
+            "365.58%",
+            "387.09%",
+            "408.59%"
+          ]
+        },
+        {
+          "name": "Infusion Duration",
+          "values": [
+            "2s",
+            "2.1s",
+            "2.2s",
+            "2.3s",
+            "2.4s",
+            "2.5s",
+            "2.6s",
+            "2.7s",
+            "2.8s",
+            "2.9s",
+            "3s",
+            "3s",
+            "3s",
+            "3s",
+            "3s"
+          ]
+        },
+        { "name": "Field Duration", "values": ["10s"] },
+        { "name": "CD", "values": ["15s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "142.4%",
+            "153.08%",
+            "163.76%",
+            "178%",
+            "188.68%",
+            "199.36%",
+            "213.6%",
+            "227.84%",
+            "242.08%",
+            "256.32%",
+            "270.56%",
+            "284.8%",
+            "302.6%",
+            "320.4%",
+            "338.2%"
+          ]
+        },
+        { "name": "CD", "values": ["12s"] },
+        { "name": "Energy Cost", "values": ["40"] }
+      ]
+    ]
+  },
+  "Ganyu": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Liutian Archery",
+        "description": "Normal Attack\nPerforms up to 6 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, an icy aura will accumulate on the arrowhead before the arrow is fired. Has different effects based on how long the energy has been charged:\n·Charge Level 1: Fires off an icy arrow that deals Cryo DMG.\n·Charge Level 2: Fires off a Frostflake Arrow that deals Cryo DMG. The Frostflake Arrow blooms after hitting its target, dealing AoE Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Trail of the Qilin",
+        "description": "Leaving a single Ice Lotus behind, Ganyu dashes backward, shunning all impurity and dealing AoE Cryo DMG.\n\nIce Lotus\n·Continuously taunts surrounding opponents, attracting them to attack it.\n·Endurance scales based on Ganyu's Max HP.\n·Blooms profusely when destroyed or once its duration ends, dealing AoE Cryo DMG.\n\n\"You saw me, you say? You must be mistaken. I was working overtime then.\""
+      },
+      "EB": {
+        "name": "Celestial Shower",
+        "description": "Coalesces atmospheric frost and snow to summon a Sacred Cryo Pearl that exorcises evil.\nDuring its ability duration, the Sacred Cryo Pearl will continuously rain down shards of ice, striking opponents within an AoE and dealing Cryo DMG.\n\nAdditionally, when the party contains only 1 Cryo character, the Sacred Cryo Pearl will rain giant ice shards down instead: The ice shard rain rate is decreased and ice shard DMG is increased.\nWhen the party contains at least 2 Cryo characters, the Sacred Cryo Pearl's ice shard DMG will increase every 3s it is active.\n\nGanyu can bring down sweet rains as a matter of course. But against demons and heretics, they become bitter, freezing snow."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Undivided Heart",
+        "description": "After firing a Frostflake Arrow, the CRIT Rate of subsequent Frostflake Arrows and their resulting bloom effects is increased by 20% for 5s."
+      },
+      {
+        "name": "Harmony Between Heaven and Earth",
+        "description": "Celestial Shower grants a 20% Cryo DMG Bonus to all party members in the AoE. All party members who have activated the Liyue Passive Contract also again a 20% Elemental DMG Bonus."
+      },
+      {
+        "name": "Preserved for the Hunt",
+        "description": "Refunds 15% of the ore used when crafting Bow-type weapons."
+      },
+      {
+        "name": "Enlightenment: Dawnhorn",
+        "description": "Accord: The Elemental Skill Trail of the Qilin gains 1 usage. When the party has at least 2 Cryo characters in it, each use of Trail of the Qilin will also grant Ganyu 1 Sagefrost Codex stack. Max 2 stacks. The next time she fires a Frostflake Arrow and hits an opponet with it, she will consume 1 Sagefrost Codex stack an trigger another effect identical to her frost-flake burst, dealing 200% of its original DMG. When the party has only 1 Cryo character in it, if an Ice Lotus created by Trail of the Qilin is nearby when she fires a Frostflake Arrow, then the frost-flake burst of the Frostflake Arrow fired this time deals 300% of its original DMG.\nGrand Accord: Ganyu's CRIT DMG increases by 40%."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Dew-Drinker",
+        "description": "Charge Level 2 Frostflake Arrows or Frostflake Arrow Blooms decrease opponents' Cryo RES by 15% for 6s upon hit. Frost-flake bursts deal 60% increased DMG to opponents within the Celestial Shower\nA hit also regenerates 2 Energy for Ganyu. This effect can only occur once per Charge Level 2 Frostflake Arrow, regardless if Frostflake Arrow itself or its Bloom hits the target."
+      },
+      {
+        "name": "The Auspicious",
+        "description": "The Elemental Skill Trail of the Qilin gains 1 charge.\nAccord: Ganyu will also gain the Discernment effect upon using Trail of the Qilin: ATK increases by 50% for 10s. Additionally, the Sagefrost Codex effect of the enhanced Talent Enlightenment: Dawnhorn can have a maximum of 3 stacks."
+      },
+      {
+        "name": "Cloud-Strider",
+        "description": "Increases the Level of Celestial Shower by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Westward Sojourn",
+        "description": "Opponents standing within the AoE of Celestial Shower take increased DMG. This effect strengthens over time.\nIncreased DMG taken begins at 5% and increases by 15% every 3s, up to a maximum of 50%.\nThe effect lingers for 3s after the opponent leaves the AoE."
+      },
+      {
+        "name": "The Merciful",
+        "description": "Increases the Level of Trail of the Qilin by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "The Clement",
+        "description": "Using the Elemental Skill Trail of the Qilin causes the next Frostflake Arrow shot within 30s to not require charging.\nAccord: The CRIT DMG of the first aforementioned Frostflake Arrow and the frost-flake burst it triggers is increased by 60%."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "31.73%",
+            "34.32%",
+            "36.9%",
+            "40.59%",
+            "43.17%",
+            "46.13%",
+            "50.18%",
+            "54.24%",
+            "58.3%",
+            "62.73%",
+            "67.8%",
+            "73.77%",
+            "79.74%",
+            "85.7%",
+            "92.21%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "35.6%",
+            "38.5%",
+            "41.4%",
+            "45.54%",
+            "48.44%",
+            "51.75%",
+            "56.3%",
+            "60.86%",
+            "65.41%",
+            "70.38%",
+            "76.07%",
+            "82.77%",
+            "89.46%",
+            "96.16%",
+            "103.46%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "45.49%",
+            "49.2%",
+            "52.9%",
+            "58.19%",
+            "61.89%",
+            "66.12%",
+            "71.94%",
+            "77.76%",
+            "83.58%",
+            "89.93%",
+            "97.2%",
+            "105.76%",
+            "114.31%",
+            "122.87%",
+            "132.2%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "45.49%",
+            "49.2%",
+            "52.9%",
+            "58.19%",
+            "61.89%",
+            "66.12%",
+            "71.94%",
+            "77.76%",
+            "83.58%",
+            "89.93%",
+            "97.2%",
+            "105.76%",
+            "114.31%",
+            "122.87%",
+            "132.2%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "48.25%",
+            "52.17%",
+            "56.1%",
+            "61.71%",
+            "65.64%",
+            "70.13%",
+            "76.3%",
+            "82.47%",
+            "88.64%",
+            "95.37%",
+            "103.08%",
+            "112.16%",
+            "121.23%",
+            "130.3%",
+            "140.19%"
+          ]
+        },
+        {
+          "name": "6-Hit DMG",
+          "values": [
+            "57.62%",
+            "62.31%",
+            "67%",
+            "73.7%",
+            "78.39%",
+            "83.75%",
+            "91.12%",
+            "98.49%",
+            "105.86%",
+            "113.9%",
+            "123.11%",
+            "133.95%",
+            "144.78%",
+            "155.61%",
+            "167.43%"
+          ]
+        },
+        {
+          "name": "Aimed Shot",
+          "values": [
+            "43.86%",
+            "47.43%",
+            "51%",
+            "56.1%",
+            "59.67%",
+            "63.75%",
+            "69.36%",
+            "74.97%",
+            "80.58%",
+            "86.7%",
+            "92.82%",
+            "98.94%",
+            "105.06%",
+            "111.18%",
+            "117.3%"
+          ]
+        },
+        {
+          "name": "Aimed Shot Charge Level 1",
+          "values": [
+            "124%",
+            "133.3%",
+            "142.6%",
+            "155%",
+            "164.3%",
+            "173.6%",
+            "186%",
+            "198.4%",
+            "210.8%",
+            "223.2%",
+            "235.6%",
+            "248%",
+            "263.5%",
+            "279%",
+            "294.5%"
+          ]
+        },
+        {
+          "name": "Frostflake Arrow DMG",
+          "values": [
+            "128%",
+            "137.6%",
+            "147.2%",
+            "160%",
+            "169.6%",
+            "179.2%",
+            "192%",
+            "204.8%",
+            "217.6%",
+            "230.4%",
+            "243.2%",
+            "256%",
+            "272%",
+            "288%",
+            "304%"
+          ]
+        },
+        {
+          "name": "Frostflake Arrow Bloom DMG",
+          "values": [
+            "217.6%",
+            "233.92%",
+            "250.24%",
+            "272%",
+            "288.32%",
+            "304.64%",
+            "326.4%",
+            "348.16%",
+            "369.92%",
+            "391.68%",
+            "413.44%",
+            "435.2%",
+            "462.4%",
+            "489.6%",
+            "516.8%"
+          ]
+        },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "56.83%",
+            "61.45%",
+            "66.08%",
+            "72.69%",
+            "77.31%",
+            "82.6%",
+            "89.87%",
+            "97.14%",
+            "104.41%",
+            "112.34%",
+            "120.27%",
+            "128.2%",
+            "136.12%",
+            "144.05%",
+            "151.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "113.63%/141.93%",
+            "122.88%/153.49%",
+            "132.13%/165.04%",
+            "145.35%/181.54%",
+            "154.59%/193.1%",
+            "165.16%/206.3%",
+            "179.7%/224.45%",
+            "194.23%/242.61%",
+            "208.77%/260.76%",
+            "224.62%/280.57%",
+            "240.48%/300.37%",
+            "256.34%/320.18%",
+            "272.19%/339.98%",
+            "288.05%/359.79%",
+            "303.9%/379.59%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Inherited HP",
+          "values": [
+            "120%",
+            "129%",
+            "138%",
+            "150%",
+            "159%",
+            "168%",
+            "180%",
+            "192%",
+            "204%",
+            "216%",
+            "228%",
+            "240%",
+            "255%",
+            "270%",
+            "285%"
+          ]
+        },
+        {
+          "name": "Skill DMG",
+          "values": [
+            "132%",
+            "141.9%",
+            "151.8%",
+            "165%",
+            "174.9%",
+            "184.8%",
+            "198%",
+            "211.2%",
+            "224.4%",
+            "237.6%",
+            "250.8%",
+            "264%",
+            "280.5%",
+            "297%",
+            "313.5%"
+          ]
+        },
+        { "name": "Duration", "values": ["6s"] },
+        { "name": "CD", "values": ["10s"] }
+      ],
+      [
+        {
+          "name": "Ice Shard DMG",
+          "values": [
+            "70.27%",
+            "75.54%",
+            "80.81%",
+            "87.84%",
+            "93.11%",
+            "98.38%",
+            "105.41%",
+            "112.44%",
+            "119.46%",
+            "126.49%",
+            "133.52%",
+            "140.54%",
+            "149.33%",
+            "158.11%",
+            "166.9%"
+          ]
+        },
+        { "name": "Duration", "values": ["15s"] },
+        { "name": "CD", "values": ["15s"] },
+        { "name": "Energy Cost", "values": ["60"] }
+      ]
+    ]
+  },
+  "Keqing": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Yunlai Swordsmanship",
+        "description": "Normal Attack\nPerforms up to 5 rapid strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\nSeal of Accord: If an opponent affected by Stormscar is nearby, Keqing will dispel the Stormscar on her target and unleash 1 Sublime Starslash against said opponent, dealing Electro DMG.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Stellar Restoration",
+        "description": "Hurls a Lightning Stiletto that annihilates her opponents like the swift thunder.\nWhen the Stiletto hits its target, it deals Electro DMG to opponents in a small AoE, and places a Stiletto Mark on the spot hit.\n\nHold\nHold to adjust the direction in which the Stiletto shall be thrown.\nStilettos thrown by the Hold attack mode can be suspended in mid-air, allowing Keqing to jump to them when using Stellar Restoration a second time.\n\nLightning Stiletto\n If Keqing uses Stellar Restoration again or uses a Charged Attack while its duration lasts, it will clear the Stiletto Mark and produce different effects:\n·If she uses Stellar Restoration again, she will blink to the location of the Mark and unleash one slashing attack that deals AoE Electro DMG. When blinking to a Stiletto that was thrown from a Holding attack, Keqing can leap across obstructing terrain.\n·If Keqing uses a Charged Attack, she will ignite a series of thundering cuts at the Mark's location, dealing AoE Electro DMG.\n\n\"Humans are like moths, endlessly chasing the flame we call gods and adepti. But this light that I have here is my own.\""
+      },
+      "EB": {
+        "name": "Starward Sword",
+        "description": "Keqing unleashes the power of lightning, dealing Electro DMG in an AOE.\nShe then blends into the shadow of her blade, striking a series of thunderclap-blows to nearby opponents simultaneously that deal multiple instances of Electro DMG. The final attack deals massive AoE Electro DMG.\n\nThe swiftest technique in Keqing's personal arsenal is fast enough to bring stars crashing down."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Thundering Penance",
+        "description": "After recasting Stellar Restoration while a Lightning Stiletto is present, Keqing's weapon gains an Electro Infusion for 5s."
+      },
+      {
+        "name": "Aristocratic Dignity",
+        "description": "When casting Starward Sword, Keqing's CRIT Rate is increased by 15%, her Elemental Mastery by 80, and her Energy Recharge by 15%. This effect lasts for 8s."
+      },
+      {
+        "name": "Land's Overseer",
+        "description": "When dispatched on an expedition in Liyue, time consumed is reduced by 25%."
+      },
+      {
+        "name": "Enlightenment: Jademorn",
+        "description": "Accord: The Lightning Stiletto from Keqing's Elemental Skill Stellar Restoration also applies Thunderbrand for 10s to opponents it hits. When the final strike of her Elemental Burst Starward Sword hits an opponent affected by Thunderbrand, she unleashes a Sublime Starslash attack against them, dealing Electro DMG equal to 280% of her ATK. This DMG is considered Elemental Skill DMG. If the opponent is not affected by Thunderbrand, the final strike applies Thunderbrand to them instead.\nGreater Accord: Keqing's Normal and Charged Attacks deal 115% of their original DMG. Her Elemental Skill and Elemental Burst deal 125% of their original DMG."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Thundering Might",
+        "description": "Recasting the Elemental Skill Stellar Restoration while a Lightning Stiletto is present causes Keqing to deal 50% of her ATK as AoE Electro DMG at the start point and terminus of her Blink.\nAfter Keqing applies Thunderbrand to an opponent, she gains 15% Electro DMG Bonus for 10s."
+      },
+      {
+        "name": "Keen Extraction",
+        "description": "When Keqing's Normal and Charged Attacks hit an opponent affected by Electro, there is a 100% chance of generating a Elemental Particle. This effect can trigger once every 5s.\nAdditionally, when the first strike of the Elemental Burst Starward Sword hits an opponent, if that opponent is affected by Thunderbrand, Keqing will use 1 instance of Sublime Starslash on this opponent. If the opponent is not affected by Thunderbrand, she will instead apply Thunderbrand to them."
+      },
+      {
+        "name": "Foreseen Reformation",
+        "description": "Increases the Level of Starward Sword by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Attunement",
+        "description": "Keqing ATK increases by 25% within 10s after she triggers a Electro-related reaction.\nAfter an off-field character's attacks hit an opponent affected by Thunderbrand, Keqing's Normal and Charged Attack DMG increases by 20% for 10s.\nAccord: All Enlightened party members' Elemental Skill and Elemental Burst DMG is increased by 20%."
+      },
+      {
+        "name": "Beckoning Stars",
+        "description": "Increases the Level of Stellar Restoration by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Tenacious Star",
+        "description": "When initiating a Normal Attack, a Charged Attack, Elemental Skill or Elemental Burst, Keqing gains a 6% Electro DMG Bonus and 6% CRIT DMG increase for 8s.\nEffects triggered by Normal Attacks, Charged Attacks, Elemental Skills and Elemental Bursts are considered independent entities."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "41.02%",
+            "44.36%",
+            "47.7%",
+            "52.47%",
+            "55.81%",
+            "59.62%",
+            "64.87%",
+            "70.12%",
+            "75.37%",
+            "81.09%",
+            "86.81%",
+            "92.54%",
+            "98.26%",
+            "103.99%",
+            "109.71%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "41.02%",
+            "44.36%",
+            "47.7%",
+            "52.47%",
+            "55.81%",
+            "59.62%",
+            "64.87%",
+            "70.12%",
+            "75.37%",
+            "81.09%",
+            "86.81%",
+            "92.54%",
+            "98.26%",
+            "103.99%",
+            "109.71%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "54.44%",
+            "58.87%",
+            "63.3%",
+            "69.63%",
+            "74.06%",
+            "79.12%",
+            "86.09%",
+            "93.05%",
+            "100.01%",
+            "107.61%",
+            "115.21%",
+            "122.8%",
+            "130.4%",
+            "137.99%",
+            "145.59%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "31.48%+34.4%",
+            "34.04%+37.2%",
+            "36.6%+40%",
+            "40.26%+44%",
+            "42.82%+46.8%",
+            "45.75%+50%",
+            "49.78%+54.4%",
+            "53.8%+58.8%",
+            "57.83%+63.2%",
+            "62.22%+68%",
+            "66.61%+72.8%",
+            "71%+77.6%",
+            "75.4%+82.4%",
+            "79.79%+87.2%",
+            "84.18%+92%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "66.99%",
+            "72.45%",
+            "77.9%",
+            "85.69%",
+            "91.14%",
+            "97.37%",
+            "105.94%",
+            "114.51%",
+            "123.08%",
+            "132.43%",
+            "141.78%",
+            "151.13%",
+            "160.47%",
+            "169.82%",
+            "179.17%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "76.8%+86%",
+            "83.05%+93%",
+            "89.3%+100%",
+            "98.23%+110%",
+            "104.48%+117%",
+            "111.63%+125%",
+            "121.45%+136%",
+            "131.27%+147%",
+            "141.09%+158%",
+            "151.81%+170%",
+            "162.53%+182%",
+            "173.24%+194%",
+            "183.96%+206%",
+            "194.67%+218%",
+            "205.39%+230%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["20"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "63.93%",
+            "69.14%",
+            "74.34%",
+            "81.77%",
+            "86.98%",
+            "92.93%",
+            "101.1%",
+            "109.28%",
+            "117.46%",
+            "126.38%",
+            "135.3%",
+            "144.22%",
+            "153.14%",
+            "162.06%",
+            "170.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "127.84%/159.68%",
+            "138.24%/172.67%",
+            "148.65%/185.67%",
+            "163.51%/204.24%",
+            "173.92%/217.23%",
+            "185.81%/232.09%",
+            "202.16%/252.51%",
+            "218.51%/272.93%",
+            "234.86%/293.36%",
+            "252.7%/315.64%",
+            "270.54%/337.92%",
+            "288.38%/360.2%",
+            "306.22%/382.48%",
+            "324.05%/404.76%",
+            "341.89%/427.04%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Lightning Stiletto DMG",
+          "values": [
+            "50.4%",
+            "54.18%",
+            "57.96%",
+            "63%",
+            "66.78%",
+            "70.56%",
+            "75.6%",
+            "80.64%",
+            "85.68%",
+            "90.72%",
+            "95.76%",
+            "100.8%",
+            "107.1%",
+            "113.4%",
+            "119.7%"
+          ]
+        },
+        {
+          "name": "Slashing DMG",
+          "values": [
+            "168%",
+            "180.6%",
+            "193.2%",
+            "210%",
+            "222.6%",
+            "235.2%",
+            "252%",
+            "268.8%",
+            "285.6%",
+            "302.4%",
+            "319.2%",
+            "336%",
+            "357%",
+            "378%",
+            "399%"
+          ]
+        },
+        {
+          "name": "Thunderclap Slash DMG",
+          "values": [
+            "84%x2",
+            "90.3%x2",
+            "96.6%x2",
+            "105%x2",
+            "111.3%x2",
+            "117.6%x2",
+            "126%x2",
+            "134.4%x2",
+            "142.8%x2",
+            "151.2%x2",
+            "159.6%x2",
+            "168%x2",
+            "178.5%x2",
+            "189%x2",
+            "199.5%x2"
+          ]
+        },
+        { "name": "CD", "values": ["7.5s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "88%",
+            "94.6%",
+            "101.2%",
+            "110%",
+            "116.6%",
+            "123.2%",
+            "132%",
+            "140.8%",
+            "149.6%",
+            "158.4%",
+            "167.2%",
+            "176%",
+            "187%",
+            "198%",
+            "209%"
+          ]
+        },
+        {
+          "name": "Consecutive Slash DMG",
+          "values": [
+            "24%x8",
+            "25.8%x8",
+            "27.6%x8",
+            "30%x8",
+            "31.8%x8",
+            "33.6%x8",
+            "36%x8",
+            "38.4%x8",
+            "40.8%x8",
+            "43.2%x8",
+            "45.6%x8",
+            "48%x8",
+            "51%x8",
+            "54%x8",
+            "57%x8"
+          ]
+        },
+        {
+          "name": "Last Attack DMG",
+          "values": [
+            "188.8%",
+            "202.96%",
+            "217.12%",
+            "236%",
+            "250.16%",
+            "264.32%",
+            "283.2%",
+            "302.08%",
+            "320.96%",
+            "339.84%",
+            "358.72%",
+            "377.6%",
+            "401.2%",
+            "424.8%",
+            "448.4%"
+          ]
+        },
+        { "name": "CD", "values": ["12s"] },
+        { "name": "Energy Cost", "values": ["40"] }
+      ]
+    ]
+  },
+  "Hu Tao": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Secret Spear of Wangsheng",
+        "description": "Normal Attack\nPerforms up to 6 consecutive spear strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to lunge forward, dealing damage to opponents along the way.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Guide to Afterlife",
+        "description": "Only an unwavering flame can cleanse the impurities of this world.\nHu Tao consumes a set portion of her HP to knock the surrounding enemies back and enter the Paramita Papilio state.\n\nParamita Papilio\n·Increases Hu Tao's ATK based on her Max HP at the time of entering this state. ATK Bonus gained this way cannot exceed 400% of Hu Tao's Base ATK.\n·Converts attack DMG to Pyro DMG, which cannot be overridden by any other elemental infusion.\n·Charged Attacks apply the Blood Blossom effect to the enemies hit.\n·Increases Hu Tao's resistance to interruption.\n\nBlood Blossom\nEnemies affected by Blood Blossom will take Pyro DMG every 4s. This DMG is considered Elemental Skill DMG.\nEach enemy can be affected by only one Blood Blossom effect at a time, and its duration may only be refreshed by Hu Tao herself.\n\nParamita Papilio ends when its duration is over, or Hu Tao has left the battlefield or fallen.\n\nHu Tao's Secret Spear technique is based on several rules, the first of which is: \"The spear opens the path to the afterlife, and the butterflies bridge this world and the next.\""
+      },
+      "EB": {
+        "name": "Spirit Soother",
+        "description": "Commands a blazing spirit to attack, dealing Pyro DMG in a large AoE.\nUpon striking the enemy, regenerates a percentage of Hu Tao's Max HP. This effect can be triggered up to 5 times, based on the number of enemies hit.\nIf Hu Tao's HP is below or equal to 50% when the enemy is hit, both the DMG and HP Regeneration are increased. When the Liyue Passive Contract is active: This Talent heals for 200% of the original amount when it hits only 1 target.\n\nSupernatural activity by those who have already left this world is a source of great anxiety for the Wangsheng Funeral Parlor. In such cases, cremation always lets Hu Tao find peace of mind. The more anxious she feels, the stronger the flame."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Flutter By",
+        "description": "When a Paramita Papilio state activated by her Elemental Skill Guide to Afterlife ends, all other party members will have their CRIT Rate increased by 12% for 8s.\nAll Enlightened party members also gain the above effect while Paramita Papilio is active."
+      },
+      {
+        "name": "Sanguine Rouge",
+        "description": "When Hu Tao's HP is less than 50%, she gains 44% Pyro DMG Bonus. When her HP is less than 75%, she gains 33% Pyro DMG Bonus instead.\nThe 44% Pyro DMG Bonus persists for 8s after Hu Tao's HP is restored from 50% or below to above 50%."
+      },
+      {
+        "name": "The More the Merrier",
+        "description": "When Hu Tao cooks a dish perfectly, she has an 18% chance to receive an additional \"Suspicious\" dish of the same type."
+      },
+      {
+        "name": "Enlightenment: Scatterbloom",
+        "description": "Accord: While the Paramita Papilio applied by the Elemental Skill Guide to Afterlife is active, Hu Tao's Normal and Charged Attacks will deal 175%/110% of their original DMG respectively.\nGrand Accord: Hu Tao's CRIT DMG is increased by 40%."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Crimson Bouquet",
+        "description": "When in the Paramita Papilio state imposed by the Elemental Skill Guide to Afterlife, Hu Tao's Charged Attacks will not consume Stamina.\nAccord: When Paramita Papilio is active, Hu Tao's Normal and Charged Attack DMG is increased by 33%. Also, she will gain 1 Umbra Papilionis stack after every Normal Attack: Upon using a Charged Attack, she consumes all her Umbra Papilionis stacks. Each stack consumed causes this Charged Attack to deal additional DMG equal to 30% of her ATK. If she consumes 4 Umbra Papilionis stacks, this Charged Attack instance will further increase DMG by 380% of her ATK. Max 4 stacks. You will stop gaining Umbra Papilionis after performing 3 Charged Attacks within 1 instance of Paramita Papilio."
+      },
+      {
+        "name": "Ominous Rainfall",
+        "description": "Increases the Blood Blossom DMG by an amount equal to 10% of Hu Tao's Max HP at the time the effect is applied.\nAdditionally, Spirit Soother will also apply the Blood Blossom effect.\nAccord: While Hu Tao is in the Paramita Papilio state imposed by the Elemental Skill Guide to Afterlife, Hu Tao's Normal Attacks will also apply Blood Blossom to opponents they hit. When Hu Tao's Normal and Charged Attacks hit opponents affected by Blood Blossom, their DMG is increased by 3.33%/3% of the Max HP Hu Tao had when she applied the Blood Blossom."
+      },
+      {
+        "name": "Lingering Carmine",
+        "description": "Increases the Level of Guide to Afterlife by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Garden of Eternal Rest",
+        "description": "Upon defeating an enemy affected by a Blood Blossom that Hu Tao applied herself, all other nearby party members will have their CRIT Rate increased by 12% for 15s.\nAdditionally, the Elemental Burst Spirit Soother deals an additional 450% of ATK as AoE Pyro DMG."
+      },
+      {
+        "name": "Floral Incense",
+        "description": "Increases the Level of Spirit Soother by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Butterfly's Embrace",
+        "description": "Triggers when Hu Tao's HP drops below 25%, or when she suffers a lethal strike:\nHu Tao will not fall as a result of the DMG sustained. Additionally, for the next 10s, her All Elemental and Physical RES is increased by 200%, her CRIT Rate is increased by 100%, and her resistance to interruption is greatly increased.\nThis effect triggers automatically when Hu Tao has 1 HP left.\nCan only occur once every 60s.\n\nAccord\nThe aforementioned effect is enhanced: When Hu Tao's HP is decreased to 50% or less (but not 25% or less), she will gain 200% All Elemental and Physical RES, 100% CRIT Rate, and immense interruption resistance for 10s. This effect can only be triggered once every 30s. During this time, every 1% CRIT Rate Hu Tao has over 100% will grant her 150% CRIT DMG. The maximum amount of CRIT DMG she can gain this way is 150%.\nAdditionally, when Hu Tao takes fatal DMG, she will restore HP equal to 40% of her Max HP. This effect can occur once every 60s."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "46.89%",
+            "50.08%",
+            "53.28%",
+            "57.54%",
+            "60.74%",
+            "64.47%",
+            "69.26%",
+            "74.06%",
+            "78.85%",
+            "83.65%",
+            "88.44%",
+            "93.24%",
+            "98.04%",
+            "102.83%",
+            "107.63%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "48.25%",
+            "51.54%",
+            "54.83%",
+            "59.22%",
+            "62.51%",
+            "66.35%",
+            "71.28%",
+            "76.22%",
+            "81.15%",
+            "86.09%",
+            "91.02%",
+            "95.96%",
+            "100.89%",
+            "105.83%",
+            "110.76%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "61.05%",
+            "65.21%",
+            "69.38%",
+            "74.92%",
+            "79.09%",
+            "83.94%",
+            "90.19%",
+            "96.43%",
+            "102.67%",
+            "108.92%",
+            "115.16%",
+            "121.41%",
+            "127.65%",
+            "133.89%",
+            "140.14%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "65.64%",
+            "70.12%",
+            "74.59%",
+            "80.56%",
+            "85.03%",
+            "90.26%",
+            "96.97%",
+            "103.68%",
+            "110.4%",
+            "117.11%",
+            "123.82%",
+            "130.54%",
+            "137.25%",
+            "143.96%",
+            "150.68%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "33.27%+35.2%",
+            "35.54%+37.6%",
+            "37.81%+40%",
+            "40.84%+43.2%",
+            "43.1%+45.6%",
+            "45.75%+48.4%",
+            "49.15%+52%",
+            "52.56%+55.6%",
+            "55.96%+59.2%",
+            "59.36%+62.8%",
+            "62.77%+66.4%",
+            "66.17%+70%",
+            "69.57%+73.6%",
+            "72.98%+77.2%",
+            "76.38%+80.8%"
+          ]
+        },
+        {
+          "name": "6-Hit DMG",
+          "values": [
+            "85.96%",
+            "91.82%",
+            "97.68%",
+            "105.49%",
+            "111.36%",
+            "118.19%",
+            "126.98%",
+            "135.78%",
+            "144.57%",
+            "153.36%",
+            "162.15%",
+            "170.94%",
+            "179.73%",
+            "188.52%",
+            "197.31%"
+          ]
+        },
+        {
+          "name": "Charged Attack",
+          "values": [
+            "135.96%",
+            "145.23%",
+            "154.5%",
+            "166.86%",
+            "176.13%",
+            "186.94%",
+            "200.85%",
+            "214.76%",
+            "228.66%",
+            "242.56%",
+            "256.47%",
+            "270.37%",
+            "284.28%",
+            "298.18%",
+            "312.09%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "65.42%",
+            "69.88%",
+            "74.34%",
+            "80.29%",
+            "84.75%",
+            "89.95%",
+            "96.64%",
+            "103.33%",
+            "110.02%",
+            "116.71%",
+            "123.4%",
+            "130.1%",
+            "136.79%",
+            "143.48%",
+            "150.17%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "130.81%/163.39%",
+            "139.73%/174.53%",
+            "148.65%/185.67%",
+            "160.54%/200.52%",
+            "169.46%/211.66%",
+            "179.86%/224.66%",
+            "193.24%/241.37%",
+            "206.62%/258.08%",
+            "220%/274.79%",
+            "233.38%/291.5%",
+            "246.76%/308.21%",
+            "260.13%/324.92%",
+            "273.51%/341.63%",
+            "286.89%/358.34%",
+            "300.27%/375.05%"
+          ]
+        }
+      ],
+      [
+        { "name": "Activation Cost", "values": ["30% Current HP"] },
+        {
+          "name": "ATK Increase",
+          "values": [
+            "3.84% Max HP",
+            "4.07% Max HP",
+            "4.3% Max HP",
+            "4.6% Max HP",
+            "4.83% Max HP",
+            "5.06% Max HP",
+            "5.36% Max HP",
+            "5.66% Max HP",
+            "5.96% Max HP",
+            "6.26% Max HP",
+            "6.55% Max HP",
+            "6.85% Max HP",
+            "7.15% Max HP",
+            "7.45% Max HP",
+            "7.75% Max HP"
+          ]
+        },
+        {
+          "name": "Blood Blossom DMG",
+          "values": [
+            "64%",
+            "68.8%",
+            "73.6%",
+            "80%",
+            "84.8%",
+            "89.6%",
+            "96%",
+            "102.4%",
+            "108.8%",
+            "115.2%",
+            "121.6%",
+            "128%",
+            "136%",
+            "144%",
+            "152%"
+          ]
+        },
+        { "name": "Blood Blossom Duration", "values": ["8s"] },
+        { "name": "Duration", "values": ["9s"] },
+        { "name": "CD", "values": ["16s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "303.27%",
+            "321.43%",
+            "339.59%",
+            "363.2%",
+            "381.36%",
+            "399.52%",
+            "423.13%",
+            "446.74%",
+            "470.34%",
+            "493.95%",
+            "517.56%",
+            "541.17%",
+            "564.78%",
+            "588.38%",
+            "611.99%"
+          ]
+        },
+        {
+          "name": "Low HP Skill DMG",
+          "values": [
+            "379.09%",
+            "401.79%",
+            "424.49%",
+            "454%",
+            "476.7%",
+            "499.4%",
+            "528.91%",
+            "558.42%",
+            "587.93%",
+            "617.44%",
+            "646.95%",
+            "676.46%",
+            "705.97%",
+            "735.48%",
+            "764.99%"
+          ]
+        },
+        {
+          "name": "Skill HP Regeneration",
+          "values": [
+            "6.26% Max HP",
+            "6.64% Max HP",
+            "7.01% Max HP",
+            "7.5% Max HP",
+            "7.87% Max HP",
+            "8.25% Max HP",
+            "8.74% Max HP",
+            "9.22% Max HP",
+            "9.71% Max HP",
+            "10.2% Max HP",
+            "10.69% Max HP",
+            "11.17% Max HP",
+            "11.66% Max HP",
+            "12.15% Max HP",
+            "12.64% Max HP"
+          ]
+        },
+        {
+          "name": "Low HP Skill Regeneration",
+          "values": [
+            "8.35% Max HP",
+            "8.85% Max HP",
+            "9.35% Max HP",
+            "10% Max HP",
+            "10.5% Max HP",
+            "11% Max HP",
+            "11.65% Max HP",
+            "12.3% Max HP",
+            "12.95% Max HP",
+            "13.6% Max HP",
+            "14.25% Max HP",
+            "14.9% Max HP",
+            "15.55% Max HP",
+            "16.2% Max HP",
+            "16.85% Max HP"
+          ]
+        },
+        { "name": "CD", "values": ["15s"] },
+        { "name": "Energy Cost", "values": ["60"] },
+        { "name": "Additional Skill Healing When Hitting a Single Target", "values": ["100%"] }
+      ]
+    ]
+  },
+  "Yanfei": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Seal of Approval",
+        "description": "Normal Attack\nShoots fireballs that deal up to three counts of Pyro DMG.\nWhen Yanfei's Normal Attacks hit enemies, they will grant her a single Scarlet Seal. Yanfei may possess a maximum of 3 Scarlet Seals, and each time this effect is triggered, the duration of currently possessed Scarlet Seals will refresh.\nEach Scarlet Seal will decrease Yanfei's Stamina consumption and will disappear when she leaves the field.\n\nCharged Attack\nConsumes Stamina and all Scarlet Seals before dealing AoE Pyro DMG to opponents after a short casting time.\nThis Charged Attack's AoE and DMG will increase according to the amount of Scarlet Seals consumed.\n\nPlunging Attack\nGathering the power of Pyro, Yanfei plunges towards the ground from mid-air, damaging all opponents in her path. Deals AoE Pyro DMG upon impact with the ground."
+      },
+      "ES": {
+        "name": "Signed Edict",
+        "description": "Summons blistering flames that deal AoE Pyro DMG.\nOpponents hit by the flames will grant Yanfei the maximum number of Scarlet Seals.\n\nApart from their legal uses, Yanfei's seals also come with her customized additional terms and conditions. Well, it's not as if the Ministry of Civil Affairs can change the laws of nature."
+      },
+      "EB": {
+        "name": "Done Deal",
+        "description": "Triggers a spray of intense flames that rush at nearby opponents, dealing AoE Pyro DMG, granting Yanfei the maximum number of Scarlet Seals, and applying Brilliance to her.\n\nBrilliance\nHas the following effects:\n·Grants Yanfei a Scarlet Seal at fixed intervals.\n·Increases the DMG dealt by her Charged Attacks.\nThe effects of Brilliance will end if Yanfei leaves the field or falls in battle.\n\n\"Here are the full terms for this matter of life and death — by which I mean my life and your death!\""
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Proviso",
+        "description": "When Yanfei consumes Scarlet Seals by using a Charged Attack, each Scarlet Seal will increase Yanfei's Pyro DMG Bonus by 5%. This effect lasts for 6s. When a Charged Attack is used again during the effect's duration, it will dispel the previous effect."
+      },
+      {
+        "name": "Blazing Eye",
+        "description": "When Yanfei's Charged Attack deals a CRIT Hit to opponents, she will deal an additional instance of AoE Pyro DMG equal to 80% of her ATK. This DMG counts as Charged Attack DMG."
+      },
+      {
+        "name": "Encyclopedic Expertise",
+        "description": "Displays the location of nearby resources unique to Liyue on the mini-map."
+      },
+      {
+        "name": "Enlightenment: Oathflame",
+        "description": "Liyue Passive Contract: Charged Attacks deal 240% of their original DMG.\nAdditionally, Yanfei gains the Sealed Verdict effect when she reaches the maximum number of Scarlet Seals: Her next Charged Attack gains a 20% Pyro DMG Bonus.\nGrand Accord: Gain a 30% Pyro DMG Bonus."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "The Law Knows No Kindness",
+        "description": "When Yanfei uses her Charged Attack, each existing Scarlet Seal additionally reduces the stamina cost of this Charged Attack by 10% and increases resistance against interruption during its release."
+      },
+      {
+        "name": "Right of Final Interpretation",
+        "description": "Increases Yanfei's Charged Attack CRIT Rate by 20% against enemies below 50% HP."
+      },
+      {
+        "name": "Samadhi Fire-Forged",
+        "description": "Increases the Level of Signed Edict by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Supreme Amnesty",
+        "description": "When Done Deal is used:\nCreates a shield that absorbs up to 45% of Yanfei's Max HP for 15s.\nThis shield absorbs Pyro DMG 250% more effectively."
+      },
+      {
+        "name": "Abiding Affidavit",
+        "description": "Increases the Level of Done Deal by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Extra Clause",
+        "description": "Yanfei can hold 1 additional maximum Scarlet Seal.\nIf she does not have any Scarlet Seals, when she hits an opponent with a Normal Attack or when the Brilliance effect grants her a Scarlet Seal, she will gain an additional Scarlet Seal.\nAdditionally, each Scarlet Seal consumed will increase this Charged Attack's CRIT Rate by 5%."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "58.34%",
+            "62.72%",
+            "67.09%",
+            "72.93%",
+            "77.3%",
+            "81.68%",
+            "87.51%",
+            "93.35%",
+            "99.18%",
+            "105.01%",
+            "110.85%",
+            "116.68%",
+            "123.98%",
+            "131.27%",
+            "138.56%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "52.13%",
+            "56.04%",
+            "59.94%",
+            "65.16%",
+            "69.07%",
+            "72.98%",
+            "78.19%",
+            "83.4%",
+            "88.61%",
+            "93.83%",
+            "99.04%",
+            "104.25%",
+            "110.77%",
+            "117.28%",
+            "123.8%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "76.01%",
+            "81.71%",
+            "87.41%",
+            "95.02%",
+            "100.72%",
+            "106.42%",
+            "114.02%",
+            "121.62%",
+            "129.22%",
+            "136.82%",
+            "144.42%",
+            "152.03%",
+            "161.53%",
+            "171.03%",
+            "180.53%"
+          ]
+        },
+        {
+          "name": "Charged Attack",
+          "values": [
+            "98.23%/115.56%/132.9%/150.23%/167.57%",
+            "104.11%/122.48%/140.86%/159.23%/177.6%",
+            "109.99%/129.4%/148.81%/168.23%/187.64%",
+            "117.64%/138.4%/159.16%/179.92%/200.68%",
+            "123.52%/145.32%/167.12%/188.92%/210.71%",
+            "129.4%/152.24%/175.08%/197.91%/220.75%",
+            "137.05%/161.24%/185.42%/209.61%/233.79%",
+            "144.7%/170.23%/195.77%/221.3%/246.84%",
+            "152.34%/179.23%/206.11%/233%/259.88%",
+            "159.99%/188.22%/216.46%/244.69%/272.92%",
+            "167.64%/197.22%/226.8%/256.39%/285.97%",
+            "175.28%/206.22%/237.15%/268.08%/299.01%",
+            "182.93%/215.21%/247.49%/279.78%/312.06%",
+            "190.58%/224.21%/257.84%/291.47%/325.1%",
+            "198.22%/233.2%/268.18%/303.17%/338.15%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["50"] },
+        { "name": "Scarlet Seal Stamina Consumption Decrease", "values": ["15% Per Seal"] },
+        { "name": "Scarlet Seal Duration", "values": ["10s"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "56.83%",
+            "61.45%",
+            "66.08%",
+            "72.69%",
+            "77.31%",
+            "82.6%",
+            "89.87%",
+            "97.14%",
+            "104.41%",
+            "112.34%",
+            "120.27%",
+            "128.2%",
+            "136.12%",
+            "144.05%",
+            "151.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "113.63%/141.93%",
+            "122.88%/153.49%",
+            "132.13%/165.04%",
+            "145.35%/181.54%",
+            "154.59%/193.1%",
+            "165.16%/206.3%",
+            "179.7%/224.45%",
+            "194.23%/242.61%",
+            "208.77%/260.76%",
+            "224.62%/280.57%",
+            "240.48%/300.37%",
+            "256.34%/320.18%",
+            "272.19%/339.98%",
+            "288.05%/359.79%",
+            "303.9%/379.59%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "169.6%",
+            "182.32%",
+            "195.04%",
+            "212%",
+            "224.72%",
+            "237.44%",
+            "254.4%",
+            "271.36%",
+            "288.32%",
+            "305.28%",
+            "322.24%",
+            "339.2%",
+            "360.4%",
+            "381.6%",
+            "402.8%"
+          ]
+        },
+        { "name": "CD", "values": ["9s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "182.4%",
+            "196.08%",
+            "209.76%",
+            "228%",
+            "241.68%",
+            "255.36%",
+            "273.6%",
+            "291.84%",
+            "310.08%",
+            "328.32%",
+            "346.56%",
+            "364.8%",
+            "387.6%",
+            "410.4%",
+            "433.2%"
+          ]
+        },
+        { "name": "Scarlet Seal Grant Interval", "values": ["1s"] },
+        {
+          "name": "Charged Attack DMG Bonus",
+          "values": [
+            "33.4%",
+            "35.4%",
+            "37.4%",
+            "40%",
+            "42%",
+            "44%",
+            "46.6%",
+            "49.2%",
+            "51.8%",
+            "54.4%",
+            "57%",
+            "59.6%",
+            "62.2%",
+            "64.8%",
+            "67.4%"
+          ]
+        },
+        { "name": "Duration", "values": ["15s"] },
+        { "name": "CD", "values": ["20s"] },
+        { "name": "Energy Cost", "values": ["80"] }
+      ]
+    ]
+  },
+  "Yelan": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Stealthy Bowshot",
+        "description": "Normal Attack\nPerforms up to 4 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, flowing water will accumulate on the arrowhead. A fully charged torrential arrow will deal Hydro DMG.\n\nBreakthrough\nYelan will enter a \"Breakthrough\" state after 4 seconds of not being affected by Breakthrough, which will cause her next Charged Aimed Shot to have 80% decreased charge time, and once charged, she can fire a \"Breakthrough Barb\" that will deal AoE Hydro DMG based on Yelan's Max HP.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Lingering Lifeline",
+        "description": "Fires off a Lifeline that allows her to move rapidly, entangling and marking opponents along its path.\nWhen this rapid movement ends, the Lifeline will explode, dealing Hydro DMG to the marked opponents based on Yelan's Max HP.\n\nTap\nMoves a certain distance forward swiftly.\n\nHold\nEngages in continuous, swift movement, during which Yelan's resistance to interruption is increased.\nDuring this time, Yelan can control this rapid movement and end it by using this Skill again.\n\nAdditionally, each opponent marked by the Lifeline when it explodes grants Yelan a 34% chance to reset her Breakthrough state.\n\nNot until she begins to tug on the strings do evildoers, crooks, and scheming villains alike know that there is no escape."
+      },
+      "EB": {
+        "name": "Depth-Clarion Dice",
+        "description": "Deals AoE Hydro DMG and creates an \"Exquisite Throw,\" which aids her in battle.\n\nExquisite Throw\nFollows the character around and will initiate a coordinated attack under the following circumstances, dealing Hydro DMG based on Yelan's Max HP:\n·Can occur once every second when your active character uses a Normal Attack.\n·Will occur each time Yelan's Lifeline explodes and hits opponents.\n\n\"A gambling addiction is going to do you no good. I mean, let me just do the math for you as the dealer. What do you think your odds of beating me are, when I have seven dice and you, only one?\""
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Turn Control",
+        "description": "When the party has 1/2/3/4 Elemental Types, Yelan's Max HP is increased by 6%/12%/18%/30%."
+      },
+      {
+        "name": "Adapt With Ease",
+        "description": "So long as an Exquisite Throw is in play, your own active character deals 1% more DMG. This increases by a further 3.5% DMG every second. The maximum increase to DMG dealt is 50%.\nThe pre-existing effect will be dispelled if Depth-Clarion Dice is recast during its duration.\nAccord: Characters will receive the above DMG increase while off-field at 60% effectiveness."
+      },
+      {
+        "name": "Necessary Calculation",
+        "description": "Gains 25% more rewards when dispatched on a Liyue Expedition for 20 hours."
+      },
+      {
+        "name": "Enlightenment: Jadecaster",
+        "description": "Accord: An Exquisite Breakthrough Barb is fired at an opponent and Yelan's Breakthrough is consumed when Exquisite Throw performs a coordinated attack while Yelan has Breakthrough. This barb deals AoE Hydro DMG equal to 8% of Yelan's Max HP and is considered Elemental Burst DMG.\nGrand Accord: DMG dealt by Breakthrough Barb and Exquisite Breakthrough Barb increases by 60%."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Enter the Plotters",
+        "description": "Lingering Lifeline gains 1 additional charge.\nAfter Yelan's Elemental Skill hits an opponent, all nearby party members' Elemental Mastery is increased by 80 for 15s."
+      },
+      {
+        "name": "Taking All Comers",
+        "description": "When Exquisite Throw conducts a coordinated attack, it will fire an additional water arrow that will deal 14% of Yelan's Max HP as Hydro DMG.\nThis effect can trigger once every 1.8s.\nAccord: The water arrow fired is considered an Exquisite Breakthrough Barb from the Enhancement Talent Enlightened: Jadecaster. Each time Breakthrough Barbs and Exquisite Breakthrough Barbs deal DMG to opponents, both the DMG bonus granted by the Ascension Talent Adapt With Ease and its cap increase by 4%. Both can be increased to a max of 40%."
+      },
+      {
+        "name": "Beware the Trickster's Dice",
+        "description": "Increases the Level of Depth-Clarion Dice by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Bait-and-Switch",
+        "description": "Increases all party members' Max HP by 15% for 25s for every opponent marked by Lifeline when the Lifeline explodes. A maximum increase of 60% Max HP can be attained in this manner."
+      },
+      {
+        "name": "Dealer's Sleight",
+        "description": "Increases the Level of Lingering Lifeline by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Winner Takes All",
+        "description": "After using Depth-Clarion Dice, Yelan will enter the Mastermind state.\nIn this state, all of Yelan's Normal Attacks will be special Breakthrough Barbs. These Breakthrough Barbs will have similar abilities to normal ones and the DMG dealt will be considered Charged Attack DMG, dealing 156% of a normal Breakthrough Barb's DMG.\n\nThe Mastermind state lasts 20s and will be cleared after Yelan fires 5 arrows.\nAccord: The CRIT DMG of Breakthrough Barb and Exquisite Breakthrough Barb increases by 100%."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "40.68%",
+            "43.99%",
+            "47.3%",
+            "52.03%",
+            "55.34%",
+            "59.13%",
+            "64.33%",
+            "69.53%",
+            "74.73%",
+            "80.41%",
+            "86.09%",
+            "91.76%",
+            "97.44%",
+            "103.11%",
+            "108.79%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "39.04%",
+            "42.22%",
+            "45.4%",
+            "49.94%",
+            "53.12%",
+            "56.75%",
+            "61.74%",
+            "66.74%",
+            "71.73%",
+            "77.18%",
+            "82.63%",
+            "88.08%",
+            "93.52%",
+            "98.97%",
+            "104.42%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "51.6%",
+            "55.8%",
+            "60%",
+            "66%",
+            "70.2%",
+            "75%",
+            "81.6%",
+            "88.2%",
+            "94.8%",
+            "102%",
+            "109.2%",
+            "116.4%",
+            "123.6%",
+            "130.8%",
+            "138%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "32.51%+32.51%",
+            "35.15%+35.15%",
+            "37.8%+37.8%",
+            "41.58%+41.58%",
+            "44.23%+44.23%",
+            "47.25%+47.25%",
+            "51.41%+51.41%",
+            "55.57%+55.57%",
+            "59.72%+59.72%",
+            "64.26%+64.26%",
+            "68.8%+68.8%",
+            "73.33%+73.33%",
+            "77.87%+77.87%",
+            "82.4%+82.4%",
+            "86.94%+86.94%"
+          ]
+        },
+        {
+          "name": "Aimed Shot",
+          "values": [
+            "43.86%",
+            "47.43%",
+            "51%",
+            "56.1%",
+            "59.67%",
+            "63.75%",
+            "69.36%",
+            "74.97%",
+            "80.58%",
+            "86.7%",
+            "92.82%",
+            "98.94%",
+            "105.06%",
+            "111.18%",
+            "117.3%"
+          ]
+        },
+        {
+          "name": "Fully-Charged Aimed Shot",
+          "values": [
+            "124%",
+            "133.3%",
+            "142.6%",
+            "155%",
+            "164.3%",
+            "173.6%",
+            "186%",
+            "198.4%",
+            "210.8%",
+            "223.2%",
+            "235.6%",
+            "248%",
+            "263.5%",
+            "279%",
+            "294.5%"
+          ]
+        },
+        {
+          "name": "Breakthrough Barb DMG",
+          "values": [
+            "11.58% Max HP",
+            "12.44% Max HP",
+            "13.31% Max HP",
+            "14.47% Max HP",
+            "15.34% Max HP",
+            "16.21% Max HP",
+            "17.36% Max HP",
+            "18.52% Max HP",
+            "19.68% Max HP",
+            "20.84% Max HP",
+            "21.99% Max HP",
+            "23.15% Max HP",
+            "24.6% Max HP",
+            "26.05% Max HP",
+            "27.49% Max HP"
+          ]
+        },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "56.83%",
+            "61.45%",
+            "66.08%",
+            "72.69%",
+            "77.31%",
+            "82.6%",
+            "89.87%",
+            "97.14%",
+            "104.41%",
+            "112.34%",
+            "120.27%",
+            "128.2%",
+            "136.12%",
+            "144.05%",
+            "151.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "113.63%/141.93%",
+            "122.88%/153.49%",
+            "132.13%/165.04%",
+            "145.35%/181.54%",
+            "154.59%/193.1%",
+            "165.16%/206.3%",
+            "179.7%/224.45%",
+            "194.23%/242.61%",
+            "208.77%/260.76%",
+            "224.62%/280.57%",
+            "240.48%/300.37%",
+            "256.34%/320.18%",
+            "272.19%/339.98%",
+            "288.05%/359.79%",
+            "303.9%/379.59%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "22.61% Max HP",
+            "24.31% Max HP",
+            "26.01% Max HP",
+            "28.27% Max HP",
+            "29.96% Max HP",
+            "31.66% Max HP",
+            "33.92% Max HP",
+            "36.18% Max HP",
+            "38.44% Max HP",
+            "40.7% Max HP",
+            "42.97% Max HP",
+            "45.23% Max HP",
+            "48.05% Max HP",
+            "50.88% Max HP",
+            "53.71% Max HP"
+          ]
+        },
+        { "name": "Max Duration (Hold)", "values": ["3s"] },
+        { "name": "CD", "values": ["10s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "7.31% Max HP",
+            "7.86% Max HP",
+            "8.4% Max HP",
+            "9.13% Max HP",
+            "9.68% Max HP",
+            "10.23% Max HP",
+            "10.96% Max HP",
+            "11.69% Max HP",
+            "12.42% Max HP",
+            "13.15% Max HP",
+            "13.89% Max HP",
+            "14.62% Max HP",
+            "15.53% Max HP",
+            "16.44% Max HP",
+            "17.36% Max HP"
+          ]
+        },
+        {
+          "name": "Exquisite Throw DMG",
+          "values": [
+            "4.87% Max HP x3",
+            "5.24% Max HP x3",
+            "5.6% Max HP x3",
+            "6.09% Max HP x3",
+            "6.46% Max HP x3",
+            "6.82% Max HP x3",
+            "7.31% Max HP x3",
+            "7.8% Max HP x3",
+            "8.28% Max HP x3",
+            "8.77% Max HP x3",
+            "9.26% Max HP x3",
+            "9.74% Max HP x3",
+            "10.35% Max HP x3",
+            "10.96% Max HP x3",
+            "11.57% Max HP x3"
+          ]
+        },
+        { "name": "Duration", "values": ["15s"] },
+        { "name": "CD", "values": ["18s"] },
+        { "name": "Energy Cost", "values": ["70"] }
+      ]
+    ]
+  },
+  "Shenhe": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Dawnstar Piercer",
+        "description": "Normal Attack\nPerforms up to 5 consecutive spear strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to lunge forward, dealing damage to opponents along the way.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Spring Spirit Summoning",
+        "description": "The frosted dew, silvery and dense, shall exorcise all demons.\nGrants all nearby party members the Icy Quill effect and deals Cryo DMG in different ways based on whether it is pressed or held.\n\nPress\nRushes forward together with a Talisman Spirit, dealing Cryo DMG to opponents along the path.\n\nHold\nCommands the Talisman Spirit to deal AoE Cryo DMG.\n\nIcy Quill\nWhen Normal, Charged, and Plunging Attacks, Elemental Skills, and Elemental Bursts deal Cryo DMG to opponents, the DMG dealt is increased based on Shenhe's current ATK.\n\nThe Icy Quill's effects will be cleared once its duration ends or after being triggered a certain number of times. When held rather than pressed, the Icy Quill's effect lasts longer and can be triggered more times.\nWhen one Cryo DMG instance strikes multiple opponents, the effect is triggered multiple times based on the number of opponents hit. The number of times the effect is triggered is calculated independently for each party member with the Icy Quill.\n\nThe power of the spirits is no falsehood. Burdened with her orders, the divine maiden hurries on!"
+      },
+      "EB": {
+        "name": "Divine Maiden's Deliverance",
+        "description": "Unleashes the power of the Talisman Spirit, allowing it to roam free in this plane, dealing AoE Cryo DMG.\nThe Talisman Spirit then creates a field that decreases the Cryo RES and Physical RES of opponents within it. It also deals periodic Cryo DMG to opponents within the field.\n\nThe way of the adepti is not defined only by the mysterious and fantastical. Only by observing the changes in the heavens and the earth, and understanding the laws of cause and effect in this realm, may its essence be understood."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Deific Embrace",
+        "description": "An active character within the field created by Divine Maiden's Deliverance gains 15% Cryo DMG Bonus."
+      },
+      {
+        "name": "Spirit Communion Seal",
+        "description": "After Shenhe uses Spring Spirit Summoning, she will grant all nearby party members the following effects:\n· Press: Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, and Elemental Burst DMG increases by 15% for 10s.\n· Hold: Normal, Charged, Plunging Attack, Elemental Skill, and Elemental Burst DMG increases by 15% for 15s."
+      },
+      {
+        "name": "Precise Comings and Goings",
+        "description": "Gains 25% more rewards when dispatched on a Liyue Expedition for 20 hours."
+      },
+      {
+        "name": "Enlightenment: Sigilspeaker",
+        "description": "Accord: Enlightened characters also trigger Icy Quills when their Normal Attack, Charged Attack, Elemental Skill, or Elemental Burst deals Hydro DMG to an opponent, increases the DMG dealt and counting towards the trigger quota.\nGrand Accord: Shenhe's ATK is increased by 30%."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Clarity of Heart",
+        "description": "The Elemental Skill Spring Spirit Summoning gains 1 additional charge.\nIn addition, Icy Quills created by Tapping/Holding Spring Spirit Summoning can be triggered an additional 2/3 times respectively."
+      },
+      {
+        "name": "Centered Spirit",
+        "description": "Increases the duration of her Elemental Burst Divine Maiden's Deliverance by 6s. The CRIT DMG of Cryo DMG dealt by the current active character within the Talisman Spirit's field increases by 15%.\nAccord: The Ascension Talent Spirit Communion Seal is enhanced: The DMG dealt by nearby party members' Normal Attacks, Charged Attacks, Plunging Attacks, Elemental Skills, and Elemental Bursts increases by 60% after Shenhe uses her Elemental Skill Spring Spirit Summoning. This effect lasts for 10/15s for the Tap/Hold versions, respectively."
+      },
+      {
+        "name": "Seclusion",
+        "description": "Increases the Level of Spring Spirit Summoning by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Insight",
+        "description": "When characters under the effect of Icy Quill applied by Shenhe trigger its DMG Bonus effects, Shenhe will gain a Skyfrost Mantra stack:\n· When Shenhe uses her Elemental Skill Spring Spirit Summoning, she will consume all stacks of Skyfrost Mantra, increasing the DMG of that Spring Spirit Summoning by 5% for each stack consumed.\n· Max 50 stacks. Stacks last for 60s.\n· Her Elemental Skill Spring Spirit Summoning gains 100% increased CRIT Rate for that usage if at least 10 Skyfrost Mantra stacks are consumed."
+      },
+      {
+        "name": "Divine Attainment",
+        "description": "Increases the Level of Divine Maiden's Deliverance by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Mystical Abandon",
+        "description": "When characters trigger Icy Quill's effects using Normal and Charged Attack DMG, it does not count toward the Trigger Quota."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "43.26%",
+            "46.78%",
+            "50.3%",
+            "55.33%",
+            "58.85%",
+            "62.88%",
+            "68.41%",
+            "73.94%",
+            "79.47%",
+            "85.51%",
+            "91.55%",
+            "97.58%",
+            "103.62%",
+            "109.65%",
+            "115.69%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "40.25%",
+            "43.52%",
+            "46.8%",
+            "51.48%",
+            "54.76%",
+            "58.5%",
+            "63.65%",
+            "68.8%",
+            "73.94%",
+            "79.56%",
+            "85.18%",
+            "90.79%",
+            "96.41%",
+            "102.02%",
+            "107.64%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "53.32%",
+            "57.66%",
+            "62%",
+            "68.2%",
+            "72.54%",
+            "77.5%",
+            "84.32%",
+            "91.14%",
+            "97.96%",
+            "105.4%",
+            "112.84%",
+            "120.28%",
+            "127.72%",
+            "135.16%",
+            "142.6%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "26.32%+26.32%",
+            "28.46%+28.46%",
+            "30.6%+30.6%",
+            "33.66%+33.66%",
+            "35.8%+35.8%",
+            "38.25%+38.25%",
+            "41.62%+41.62%",
+            "44.98%+44.98%",
+            "48.35%+48.35%",
+            "52.02%+52.02%",
+            "55.69%+55.69%",
+            "59.36%+59.36%",
+            "63.04%+63.04%",
+            "66.71%+66.71%",
+            "70.38%+70.38%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "65.62%",
+            "70.96%",
+            "76.3%",
+            "83.93%",
+            "89.27%",
+            "95.38%",
+            "103.77%",
+            "112.16%",
+            "120.55%",
+            "129.71%",
+            "138.87%",
+            "148.02%",
+            "157.18%",
+            "166.33%",
+            "175.49%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "110.67%",
+            "119.68%",
+            "128.69%",
+            "141.56%",
+            "150.57%",
+            "160.86%",
+            "175.02%",
+            "189.17%",
+            "203.33%",
+            "218.77%",
+            "234.22%",
+            "249.66%",
+            "265.1%",
+            "280.54%",
+            "295.99%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "63.93%",
+            "69.14%",
+            "74.34%",
+            "81.77%",
+            "86.98%",
+            "92.93%",
+            "101.1%",
+            "109.28%",
+            "117.46%",
+            "126.38%",
+            "135.3%",
+            "144.22%",
+            "153.14%",
+            "162.06%",
+            "170.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "127.84%/159.68%",
+            "138.24%/172.67%",
+            "148.65%/185.67%",
+            "163.51%/204.24%",
+            "173.92%/217.23%",
+            "185.81%/232.09%",
+            "202.16%/252.51%",
+            "218.51%/272.93%",
+            "234.86%/293.36%",
+            "252.7%/315.64%",
+            "270.54%/337.92%",
+            "288.38%/360.2%",
+            "306.22%/382.48%",
+            "324.05%/404.76%",
+            "341.89%/427.04%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Press Skill DMG",
+          "values": [
+            "139.2%",
+            "149.64%",
+            "160.08%",
+            "174%",
+            "184.44%",
+            "194.88%",
+            "208.8%",
+            "222.72%",
+            "236.64%",
+            "250.56%",
+            "264.48%",
+            "278.4%",
+            "295.8%",
+            "313.2%",
+            "330.6%"
+          ]
+        },
+        {
+          "name": "Hold Skill DMG",
+          "values": [
+            "188.8%",
+            "202.96%",
+            "217.12%",
+            "236%",
+            "250.16%",
+            "264.32%",
+            "283.2%",
+            "302.08%",
+            "320.96%",
+            "339.84%",
+            "358.72%",
+            "377.6%",
+            "401.2%",
+            "424.8%",
+            "448.4%"
+          ]
+        },
+        {
+          "name": "DMG Bonus",
+          "values": [
+            "45.66% ATK",
+            "49.08% ATK",
+            "52.5% ATK",
+            "57.07% ATK",
+            "60.49% ATK",
+            "63.92% ATK",
+            "68.48% ATK",
+            "73.05% ATK",
+            "77.62% ATK",
+            "82.18% ATK",
+            "86.75% ATK",
+            "91.31% ATK",
+            "97.02% ATK",
+            "102.73% ATK",
+            "108.43% ATK"
+          ]
+        },
+        { "name": "Press/Hold Duration", "values": ["10s/15s"] },
+        { "name": "Press/Hold Trigger Quota", "values": ["5/7"] },
+        { "name": "Press CD", "values": ["10s"] },
+        { "name": "Hold CD", "values": ["15s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "100.8%",
+            "108.36%",
+            "115.92%",
+            "126%",
+            "133.56%",
+            "141.12%",
+            "151.2%",
+            "161.28%",
+            "171.36%",
+            "181.44%",
+            "191.52%",
+            "201.6%",
+            "214.2%",
+            "226.8%",
+            "239.4%"
+          ]
+        },
+        {
+          "name": "RES Decrease",
+          "values": [
+            "6%",
+            "7%",
+            "8%",
+            "9%",
+            "10%",
+            "11%",
+            "12%",
+            "13%",
+            "14%",
+            "15%",
+            "15%",
+            "15%",
+            "15%",
+            "15%",
+            "15%"
+          ]
+        },
+        {
+          "name": "DoT",
+          "values": [
+            "33.12%",
+            "35.6%",
+            "38.09%",
+            "41.4%",
+            "43.88%",
+            "46.37%",
+            "49.68%",
+            "52.99%",
+            "56.3%",
+            "59.62%",
+            "62.93%",
+            "66.24%",
+            "70.38%",
+            "74.52%",
+            "78.66%"
+          ]
+        },
+        { "name": "Duration", "values": ["12s"] },
+        { "name": "CD", "values": ["20s"] },
+        { "name": "Energy Cost", "values": ["80"] }
+      ]
+    ]
+  },
+  "Xianyun": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Word of Wind and Flower",
+        "description": "Normal Attack\nSummons swirling winds to perform up to 4 attacks, dealing Anemo DMG.\n\nCharged Attack\nConsumes a certain amount of Stamina and launches a Breeze Bolt in a straight line that deals Anemo DMG to opponents along its path.\n\nPlunging Attack\nGathers the power of Anemo and plunges towards the ground from mid-air, damaging all opponents in her path. Deals AoE Anemo DMG upon impact with the ground."
+      },
+      "ES": {
+        "name": "White Clouds at Dawn",
+        "description": "Xianyun enters the Cloud Transmogrification state, in which she will not take Fall DMG, and uses Skyladder once.\nIn this state, her Plunging Attack will be converted into Driftcloud Wave instead, which deals AoE Anemo DMG and ends the Cloud Transmogrification state. This DMG is considered Plunging Attack DMG.\nEach use of Skyladder while in this state increases the DMG and AoE of the next Driftcloud Wave used.\n\nSkyladder\nCan be used while in mid-air. Xianyun leaps forward, dealing Anemo DMG to targets along her path.\nDuring each Cloud Transmogrification state Xianyun enters, Skyladder may be used up to 3 times and only 1 instance of Skyladder DMG can be dealt to any one opponent.\nIf Skyladder is not used again in a short period, the Cloud Transmogrification state will be canceled.\n\nIf Xianyun does not use Driftcloud Wave while in this state, the next CD of White Clouds at Dawn will be decreased by 3s.\n\nDo not shake Cloud Retainer's hand too tightly; cranes are quite adept at gripping."
+      },
+      "EB": {
+        "name": "Stars Gather at Dusk",
+        "description": "Brings forth a sacred breeze that deals AoE Anemo DMG and heals all nearby characters based on Xianyun's ATK. It will also summon the \"Starwicker\" mechanism.\n\nStarwicker\n·Continuously follows the active character and periodically heals all nearby party members based on Xianyun's ATK.\n·Starts with 8 stacks of Adeptal Assistance. While Adeptal Assistance is active, nearby active characters in the party will have their jump height increased.\n·When the active character completes a Plunging Attack, Starwicker will consume 1 stack of Adeptal Assistance and deal AoE Anemo DMG.\nOnly 1 Starwicker can exist simultaneously.\n\nThis is the newest invention in the \"Lunastar Artifices\" series, of which previous creations include the Supreme Cuisine Machine, the Snowdrift Mechanism, the Supreme Housekeeping Machine, the Floating Toting Device, and the Bloom Pruner. This series was intended for young humans Cloud Retainer held in great esteem, and so was not designed with a certain half-adeptus in mind. However, when offered Starwicker, a certain female disciple of hers had these emotionless words to say: \"No thank you.\"\nCloud Retainer thus had no choice but to keep it herself."
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Galefeather Pursuit",
+        "description": "Each opponent hit by Driftcloud Waves from White Clouds at Dawn will grant all nearby party members 1 stack of Storm Pinion for 20s. Max 4 stacks. These will cause the characters' Plunging Attack CRIT Rate and CRIT DMG to increase by 4%/6%/8%/10% and 28%/32%/36%/40% respectively.\nEach Storm Pinion created by hitting an opponent has an independent duration."
+      },
+      {
+        "name": "Consider, the Adeptus in Her Realm",
+        "description": "When the Starwicker created by Stars Gather at Dusk has Adeptal Assistance stacks, nearby active characters' Plunging Attack shockwave DMG will be increased by 200% of Xianyun's ATK. The maximum DMG increase that can be achieved this way is 9,000.\nEach Plunging Attack shockwave DMG instance can only apply this increased DMG effect to a single opponent. Each character can trigger this effect once every 0.4s.\nIn addition, if the above effect was triggered twice when the current active character finishes performing a Plunging Attack, Starwicker will consume an extra stack of Adeptal Assistance to deal an additional instance of Anemo DMG."
+      },
+      {
+        "name": "Crane Form",
+        "description": "Increases gliding SPD for your own party members by 15%.\nNot stackable with Passive Talents that provide the exact same effects."
+      },
+      {
+        "name": "Enlightenment: Nimbusrest",
+        "description": "Accord: Extends the duration of Stars Gather at Dusk by 4s.Grand Accord: For 30s after the effect is gained, Starwicker attacks decrease the Elemental RES of opponents by 40% for 4.5s when they hit. The type of RES decreased matches the current active party member's Elemental Type."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Purifying Wind",
+        "description": "The Elemental Skill White Clouds at Dawn gains 1 additional charge.\nEnhances the Ascension Talent Galefeather Pursuit: All nearby party members gain 1 additional stack of Storm Pinion when a Driftcloud Wave hits an opponent and generates a stack. This effect can be triggered once every 0.5s. You must first unlock the Ascension Talent Galefeather Pursuit."
+      },
+      {
+        "name": "Aloof From the World",
+        "description": "After using a Skyladder from White Clouds at Dawn, Xianyun's ATK will be increased by 20% for 15s. Accord: The ATK of other Enlightened party members increases by 50% for the duration.\nAdditionally, the effects of the Ascension Talent \"Consider, the Adeptus in Her Realm\" will be enhanced: When the Starwicker created by Stars Gather at Dusk has Adeptal Assistance stacks, nearby active characters' Plunging Attack shockwave DMG will be increased by 400% of Xianyun's ATK. The maximum DMG increase that can be achieved this way is 18,000.\nEach Plunging Attack shockwave DMG instance can only apply this increased DMG effect to a single opponent. Each character can trigger this effect once every 0.4s.\nIf the above effect was triggered twice when the current active character finishes performing a Plunging Attack, Starwicker will consume an extra stack of Adeptal Assistance to deal an additional instance of Anemo DMG.\nYou must first unlock the Ascension Talent \"Consider, the Adeptus in Her Realm.\""
+      },
+      {
+        "name": "Creations of Star and Moon",
+        "description": "Increases the Level of Stars Gather at Dusk by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Mystery Millet Gourmet",
+        "description": "After using Skyladder 1/2/3 times during one White Clouds at Dawn Cloud Transmogrification state, when a Driftcloud Wave unleashed during that instance hits an opponent, it will heal all nearby party members for 50%/80%/150% of Xianyun's ATK. This effect can be triggered once every 5s.\nWhen Driftcloud Waves hit at least one opponent, Starwicker will recover 1 stack of Adeptal Assistance. Each Starwicker can recover up to 2 stacks of Adeptal Assistance this way."
+      },
+      {
+        "name": "Astride Rose-Colored Clouds",
+        "description": "Increases the Level of White Clouds at Dawn by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "They Call Her Cloud Retainer",
+        "description": "After Xianyun uses 1/2/3 Skyladders within one Cloud Transmogrification caused by White Clouds at Dawn, the CRIT DMG of a Driftcloud Wave created in this instance of Cloud Transmogrification will be increased by 15%/35%/70%.\nWithin 16s after Xianyun has used Stars Gather at Dusk, White Clouds at Dawn will not enter CD. This effect will be canceled once she has used White Clouds at Dawn 8 times.\nAccord: Driftcloud Waves will also decrease opponents' DEF by 30% for 16s."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "40.3%",
+            "43.33%",
+            "46.35%",
+            "50.38%",
+            "53.4%",
+            "56.42%",
+            "60.45%",
+            "64.48%",
+            "68.51%",
+            "72.54%",
+            "76.57%",
+            "80.6%",
+            "85.64%",
+            "90.68%",
+            "95.72%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "38.86%",
+            "41.77%",
+            "44.68%",
+            "48.57%",
+            "51.48%",
+            "54.4%",
+            "58.28%",
+            "62.17%",
+            "66.05%",
+            "69.94%",
+            "73.82%",
+            "77.71%",
+            "82.57%",
+            "87.42%",
+            "92.28%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "48.88%",
+            "52.54%",
+            "56.21%",
+            "61.1%",
+            "64.76%",
+            "68.43%",
+            "73.32%",
+            "78.2%",
+            "83.09%",
+            "87.98%",
+            "92.87%",
+            "97.76%",
+            "103.86%",
+            "109.97%",
+            "116.08%"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "64.92%",
+            "69.79%",
+            "74.65%",
+            "81.15%",
+            "86.01%",
+            "90.88%",
+            "97.38%",
+            "103.87%",
+            "110.36%",
+            "116.85%",
+            "123.34%",
+            "129.83%",
+            "137.95%",
+            "146.06%",
+            "154.18%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "123.12%",
+            "132.35%",
+            "141.59%",
+            "153.9%",
+            "163.13%",
+            "172.37%",
+            "184.68%",
+            "196.99%",
+            "209.3%",
+            "221.62%",
+            "233.93%",
+            "246.24%",
+            "261.63%",
+            "277.02%",
+            "292.41%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["50"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "56.83%",
+            "61.45%",
+            "66.08%",
+            "72.69%",
+            "77.31%",
+            "82.6%",
+            "89.87%",
+            "97.14%",
+            "104.41%",
+            "112.34%",
+            "120.27%",
+            "128.2%",
+            "136.12%",
+            "144.05%",
+            "151.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "113.63%/141.93%",
+            "122.88%/153.49%",
+            "132.13%/165.04%",
+            "145.35%/181.54%",
+            "154.59%/193.1%",
+            "165.16%/206.3%",
+            "179.7%/224.45%",
+            "194.23%/242.61%",
+            "208.77%/260.76%",
+            "224.62%/280.57%",
+            "240.48%/300.37%",
+            "256.34%/320.18%",
+            "272.19%/339.98%",
+            "288.05%/359.79%",
+            "303.9%/379.59%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "24.8%",
+            "26.66%",
+            "28.52%",
+            "31%",
+            "32.86%",
+            "34.72%",
+            "37.2%",
+            "39.68%",
+            "42.16%",
+            "44.64%",
+            "47.12%",
+            "49.6%",
+            "52.7%",
+            "55.8%",
+            "58.9%"
+          ]
+        },
+        {
+          "name": "Driftcloud Wave DMG",
+          "values": [
+            "116%/148%/337.6%",
+            "124.7%/159.1%/362.92%",
+            "133.4%/170.2%/388.24%",
+            "145%/185%/422%",
+            "153.7%/196.1%/447.32%",
+            "162.4%/207.2%/472.64%",
+            "174%/222%/506.4%",
+            "185.6%/236.8%/540.16%",
+            "197.2%/251.6%/573.92%",
+            "208.8%/266.4%/607.68%",
+            "220.4%/281.2%/641.44%",
+            "232%/296%/675.2%",
+            "246.5%/314.5%/717.4%",
+            "261%/333%/759.6%",
+            "275.5%/351.5%/801.8%"
+          ]
+        },
+        { "name": "CD", "values": ["12s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "108%",
+            "116.1%",
+            "124.2%",
+            "135%",
+            "143.1%",
+            "151.2%",
+            "162%",
+            "172.8%",
+            "183.6%",
+            "194.4%",
+            "205.2%",
+            "216%",
+            "229.5%",
+            "243%",
+            "256.5%"
+          ]
+        },
+        {
+          "name": "Starwicker DMG",
+          "values": [
+            "39.2%",
+            "42.14%",
+            "45.08%",
+            "49%",
+            "51.94%",
+            "54.88%",
+            "58.8%",
+            "62.72%",
+            "66.64%",
+            "70.56%",
+            "74.48%",
+            "78.4%",
+            "83.3%",
+            "88.2%",
+            "93.1%"
+          ]
+        },
+        {
+          "name": "Healing",
+          "values": [
+            "92.16% ATK+578",
+            "99.07% ATK+636",
+            "105.98% ATK+698",
+            "115.2% ATK+766",
+            "122.11% ATK+838",
+            "129.02% ATK+915",
+            "138.24% ATK+997",
+            "147.46% ATK+1083",
+            "156.67% ATK+1175",
+            "165.89% ATK+1271",
+            "175.1% ATK+1372",
+            "184.32% ATK+1478",
+            "195.84% ATK+1589",
+            "207.36% ATK+1705",
+            "218.88% ATK+1825"
+          ]
+        },
+        {
+          "name": "Continuous Healing",
+          "values": [
+            "43.01% ATK+270",
+            "46.23% ATK+297",
+            "49.46% ATK+326",
+            "53.76% ATK+357",
+            "56.99% ATK+391",
+            "60.21% ATK+427",
+            "64.51% ATK+465",
+            "68.81% ATK+506",
+            "73.11% ATK+548",
+            "77.41% ATK+593",
+            "81.72% ATK+640",
+            "86.02% ATK+690",
+            "91.39% ATK+742",
+            "96.77% ATK+795",
+            "102.14% ATK+852"
+          ]
+        },
+        { "name": "Duration", "values": ["16s"] },
+        { "name": "CD", "values": ["18s"] },
+        { "name": "Energy Cost", "values": ["70"] }
+      ]
+    ]
+  },
+  "Pingmo": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Cleansing Whispers",
+        "description": "Normal Attack\nPerforms up to 5 consecutive spear strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to lunge forward, dealing damage to opponents along the way.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact."
+      },
+      "ES": {
+        "name": "Sanctifying Strains",
+        "description": "Using adeptal arts, Pingmo designates a set AoE to be a Sub-Space Creation realm that follows the current active character around. During this time, she will create Enigmas near opponents at intervals, with which to create different mind constructs.\n\nEnigma\n· When the current active party member hits an opponent with a Normal, Charged, or Plunging Attack, a nearby Enigma will manifest as a Lake Lotus. This effect can trigger once every 3s. \n· When a party member hits an opponent with their Elemental Skill or Burst, a nearby Enigma will manifest as a Mountain Pavilion. This effect can trigger once every 4s.\n· When an Enigma manifests, it will apply Hydro to nearby opponents, and grant Pingmo 1 Cleansing stack.\n\n\n\"The wicked are reduced to dust, the evil shall rejoin the just. Do as I command!\""
+      },
+      "EB": {
+        "name": "Threefold Heart-Strings",
+        "description": "Uses the zither's song to manifest the true shape of the \"Alignment of Spheres,\" designating an AoE as a Sub-Space Epiphany realm that follows the current active character around, dealing AoE Hydro DMG and granting Pingmo 3 Cleansing stacks. If there is already a Sub-Space Creation realm created by Pingmo on the field, it will be upgraded to a Sub-Space Epiphany realm, and its duration will be refreshed.\n\nA Sub-Space Epiphany realm has the various traits of a Sub-Space Creation realm, and has the following additional traits:\n· Creates 1 additional Enigma near opponents, manifesting it as an Arbored Zithersong.\n· When Enigmas manifest, they will instead deal AoE Hydro DMG to nearby opponents, and grant Pingmo 1 Cleansing stack.\n\n\n\"That which takes from in the realm within are simply manifestations of the heart. In other words, my heart is the universe itself.\""
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Cloudborne Grandeur",
+        "description": "For each party member from Liyue apart from Pingmo, all Enigma has its creation interval decreased by 0.4s and its manifestation trigger CD decreased by 0.4s. This effect can have a maximum of 2 stacks."
+      },
+      {
+        "name": "The Grand View Shines Upon All",
+        "description": "When an Enigma manifests, if all 3 different manifestation types have been triggered within the last 6s (including this manifestation), Pingmo will gain Preserved Panorama for 10s: All nearby party members gain 1.6% All Elemental DMG Bonus for every 100 ATK points Pingmo has, up to a maximum of 40% Elemental DMG Bonus to be gained this way.\n\nAdditionally, using the Elemental Burst Threefold Heart-Strings will be viewed as having manifested 3 different sceneries, which will grant Pingmo Preserved Panorama for 10s."
+      },
+      {
+        "name": "Vistas of the Realm",
+        "description": "When Pingmo crafts Landscape, Building, and Outdoor-type Furnishings, she has a 100% chance to refund a portion of the materials used."
+      },
+      {
+        "name": "Enlightenment: Baneward",
+        "description": "After completing the quest \"Annals of Enlightenment: Chasing Waves,\" Pingmo will be viewed as both Radiant Yang and Profound Yin simultaneously.\n\nAccord: When Pingmo gains Cleansing, she will also grant other Enlightened party members an identical number of Cleansing stacks.\nGrand Accord: Pingo and all Enlightened party members gain 30% ATK."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Walking the Earth to Map the Heavens",
+        "description": "The max DMG increase granted by Cleansing is increased to 3,000.\nAdditionally, Enigma manifestation will also increase Pingmo's ATK by 10% for 6s. Max 3 stacks. Each manifested scenery can grant Pingmo 1 stack at most.\nAfter unlocking the Ascension Talent The Grand View Shines Upon All, Preserved Panorama will also grant Pingmo an additional 20% ATK."
+      },
+      {
+        "name": "In Deep Contemplation to Cross the Stars",
+        "description": "The DMG increase effect of Cleansing is now 150% of the original.\nAccord: When Pingmo gains Cleansing, she will also grant all other party members (not just Enlightened characters) the same number of Cleansing stacks."
+      },
+      {
+        "name": "Amidst the Flowers, Returning Clouds Know Me Not",
+        "description": "Increases the Level of Sanctifying Strains by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Winds Rippling Through Lush Waters",
+        "description": "Enigmas will also decrease nearby opponents' DEF by 30% for 6s when they manifest."
+      },
+      {
+        "name": "Through Shifting Eons Unbound I Remain",
+        "description": "Increases the Level of Threefold Heart-Strings by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Sun and Moon Keeping Watch Over Past and Present",
+        "description": "Within 3s after a party member gains Cleansing, their CRIT DMG is increased by 100%. Within 8s after using the Elemental Burst Threefold Heart-Strings, Pingmo gains a Hydro infusion while her Normal Attacks deal increased DMG to opponnets equal to 360% of her ATK. This effect will be dispelled after Pingmo's Normal Attacks deal DMG to opponents 7 times."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "42.64%",
+            "46.11%",
+            "49.58%",
+            "54.54%",
+            "58.01%",
+            "61.98%",
+            "67.43%",
+            "72.89%",
+            "78.34%",
+            "84.29%",
+            "90.24%",
+            "96.19%",
+            "102.14%",
+            "108.09%",
+            "114.04%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "42.94%",
+            "46.43%",
+            "49.93%",
+            "54.92%",
+            "58.41%",
+            "62.41%",
+            "67.9%",
+            "73.39%",
+            "78.88%",
+            "84.88%",
+            "90.87%",
+            "96.86%",
+            "102.85%",
+            "108.84%",
+            "114.83%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "17.09%x3",
+            "18.48%x3",
+            "19.87%x3",
+            "21.86%x3",
+            "23.25%x3",
+            "24.84%x3",
+            "27.02%x3",
+            "29.21%x3",
+            "31.39%x3",
+            "33.78%x3",
+            "36.16%x3",
+            "38.55%x3",
+            "40.93%x3",
+            "43.32%x3",
+            "45.7%x3"
+          ]
+        },
+        {
+          "name": "4-Hit DMG",
+          "values": [
+            "59.66%",
+            "64.52%",
+            "69.38%",
+            "76.31%",
+            "81.17%",
+            "86.72%",
+            "94.35%",
+            "101.98%",
+            "109.61%",
+            "117.94%",
+            "126.26%",
+            "134.59%",
+            "142.91%",
+            "151.24%",
+            "159.56%"
+          ]
+        },
+        {
+          "name": "5-Hit DMG",
+          "values": [
+            "73.77%",
+            "79.77%",
+            "85.78%",
+            "94.36%",
+            "100.36%",
+            "107.22%",
+            "116.66%",
+            "126.1%",
+            "135.53%",
+            "145.82%",
+            "156.12%",
+            "166.41%",
+            "176.7%",
+            "187%",
+            "197.29%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "103.89%",
+            "112.34%",
+            "120.8%",
+            "132.88%",
+            "141.34%",
+            "151%",
+            "164.29%",
+            "177.58%",
+            "190.86%",
+            "205.36%",
+            "219.86%",
+            "234.35%",
+            "248.85%",
+            "263.34%",
+            "277.84%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "63.93%",
+            "69.14%",
+            "74.34%",
+            "81.77%",
+            "86.98%",
+            "92.93%",
+            "101.1%",
+            "109.28%",
+            "117.46%",
+            "126.38%",
+            "135.3%",
+            "144.22%",
+            "153.14%",
+            "162.06%",
+            "170.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "127.84%/159.68%",
+            "138.24%/172.67%",
+            "148.65%/185.67%",
+            "163.51%/204.24%",
+            "173.92%/217.23%",
+            "185.81%/232.09%",
+            "202.16%/252.51%",
+            "218.51%/272.93%",
+            "234.86%/293.36%",
+            "252.7%/315.64%",
+            "270.54%/337.92%",
+            "288.38%/360.2%",
+            "306.22%/382.48%",
+            "324.05%/404.76%",
+            "341.89%/427.04%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "98.4%",
+            "105.78%",
+            "113.16%",
+            "123%",
+            "130.38%",
+            "137.76%",
+            "147.6%",
+            "157.44%",
+            "167.28%",
+            "177.12%",
+            "186.96%",
+            "196.8%",
+            "209.1%",
+            "221.4%",
+            "233.7%"
+          ]
+        },
+        { "name": "Fashioned Field Duration", "values": ["20s"] },
+        {
+          "name": "Normal/Charged/Plunging Attack DMG Bonus",
+          "values": [
+            "72.96% ATK",
+            "78.43% ATK",
+            "83.9% ATK",
+            "91.2% ATK",
+            "96.67% ATK",
+            "102.14% ATK",
+            "109.44% ATK",
+            "116.74% ATK",
+            "124.03% ATK",
+            "131.33% ATK",
+            "138.62% ATK",
+            "145.92% ATK",
+            "155.04% ATK",
+            "164.16% ATK",
+            "173.28% ATK"
+          ]
+        },
+        {
+          "name": "Off-Field Elemental Skill & Burst DMG Increase",
+          "values": [
+            "32.4% ATK",
+            "34.83% ATK",
+            "37.26% ATK",
+            "40.5% ATK",
+            "42.93% ATK",
+            "45.36% ATK",
+            "48.6% ATK",
+            "51.84% ATK",
+            "55.08% ATK",
+            "58.32% ATK",
+            "61.56% ATK",
+            "64.8% ATK",
+            "68.85% ATK",
+            "72.9% ATK",
+            "76.95% ATK"
+          ]
+        },
+        { "name": "ATK Used in Cleansing", "values": ["2500"] },
+        { "name": "Transfixing Truth Creation Interval", "values": ["3.2s"] },
+        { "name": "CD", "values": ["15s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "212%",
+            "227.9%",
+            "243.8%",
+            "265%",
+            "280.9%",
+            "296.8%",
+            "318%",
+            "339.2%",
+            "360.4%",
+            "381.6%",
+            "402.8%",
+            "424%",
+            "450.5%",
+            "477%",
+            "503.5%"
+          ]
+        },
+        {
+          "name": "Type 1 On-Field Vista Trigger DMG",
+          "values": [
+            "126%",
+            "135.45%",
+            "144.9%",
+            "157.5%",
+            "166.95%",
+            "176.4%",
+            "189%",
+            "201.6%",
+            "214.2%",
+            "226.8%",
+            "239.4%",
+            "252%",
+            "267.75%",
+            "283.5%",
+            "299.25%"
+          ]
+        },
+        {
+          "name": "Type 2 Off-Field Vista Trigger DMG",
+          "values": [
+            "126%",
+            "135.45%",
+            "144.9%",
+            "157.5%",
+            "166.95%",
+            "176.4%",
+            "189%",
+            "201.6%",
+            "214.2%",
+            "226.8%",
+            "239.4%",
+            "252%",
+            "267.75%",
+            "283.5%",
+            "299.25%"
+          ]
+        },
+        {
+          "name": "Type 3 Pingmo Vista Trigger DMG",
+          "values": [
+            "154%",
+            "165.55%",
+            "177.1%",
+            "192.5%",
+            "204.05%",
+            "215.6%",
+            "231%",
+            "246.4%",
+            "261.8%",
+            "277.2%",
+            "292.6%",
+            "308%",
+            "327.25%",
+            "346.5%",
+            "365.75%"
+          ]
+        },
+        { "name": "Arbored Zithersong", "values": ["3.4s"] },
+        { "name": "CD", "values": ["18s"] },
+        { "name": "Energy Cost", "values": ["55"] }
+      ]
+    ]
+  },
+  "Qingping": {
+    "activeTalents": {
+      "NAs": {
+        "name": "Initiative Seized",
+        "description": "Normal Attack\nPerforms up to 3 attacks using Cryo-forged weiqi pieces that deal Cryo DMG to opponents in front.\n\nCharged Attack\nConsumes a certain amount of Stamina to deal AoE Cryo DMG to opponents in front after a short charge-up.\n\nPlunging Attack\nCalling upon the might of Cryo, plunges towards the ground from mid-air, damaging all opponents along the path. Deals AoE Cryo DMG upon impact with the ground."
+      },
+      "ES": {
+        "name": "Battle for the Throne",
+        "description": "Carves a pattern of nineteen rows and columns along the ground, dealing AoE Cryo DMG, designating the nearby area as a Game Board.\n\n\n\"Caution is the way of weiqi. The highly placed take the center, those lower dominate edges, and the middling occupy the edges. This is the Zhulu School's path.\""
+      },
+      "EB": {
+        "name": "Phoenix-Wing Formation",
+        "description": "Makes a play akin to a phoenix spreading its wings, culling the black stones and dealing AoE Cryo DMG. If there is a Game Board nearby, it will also let fall a number of White Stones upon said board.\n\n\n\"Start orthodox, then win in an unconventional way. A textbook example of a sacrificial play!\""
+      }
+    },
+    "passiveTalents": [
+      {
+        "name": "Subtle Foresight",
+        "description": "When Qingping drops White Stones, she will randomly gain 1 of the following 3 buff types until the Game Board expires:\n· DMG dealt increased by 4%.\n· CRIT Rate increased by 4%.\n· Energy Recharge increased by 4%.\nEach of the 3 types have a maximum of 4 stacks. A buff that has already reached 4 stacks cannot be gained on White Stone drop."
+      },
+      {
+        "name": "Wake-Up Call",
+        "description": "After using the Elemental Burst Phoenix-Wing Formation, the next time the Capture effect of the White Stones is used, this attack will deal increased DMG equal to 444% of Qingping's ATK."
+      },
+      {
+        "name": "The Way of Weiqi",
+        "description": "When Qingping crafts Character Talent Materials, she has a 10% chance to receive double the product."
+      },
+      {
+        "name": "Enlightenment: Counsel",
+        "description": "After completing \"Annals of Enlightenment: Seeking a Match,\" Qingping will be considered an Enlightened: Profound Yin character.\n\nAccord: The Ascension Talent Subtle Foresight's various buffs now have a maximum of 6 stacks each.\n\nGrand Accord: While Subtle Foresight buffs are active, all other Enlightened party members will obtain 75% of their effects."
+      }
+    ],
+    "constellation": [
+      {
+        "name": "Precise Perception",
+        "description": "When using the Elemental Skill Battle for the Throne, Game Board's duration is extended by 6s.\nAdditionally, while Game Board is active, Qingping will drop 1 additional White Stone on the field every 3s."
+      },
+      {
+        "name": "Strategic Superiority",
+        "description": "When triggering the Capture effect of White Stones, the DMG dealt is increased by 25% until the Game Board expires. This effect can gain a maximum of 3 stacks after a Game Board is created."
+      },
+      {
+        "name": "Circumstantial Calculus",
+        "description": "Increases the Level of Battle for the Throne by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Solid Self-Knowledge",
+        "description": "Dropping a White Stone will also restore 5 Energy for Qingping. This effect can trigger once every 6s."
+      },
+      {
+        "name": "All-Angle Approach",
+        "description": "Increases the Level of Phoenix-Wing Formation by 3.\nMaximum upgrade level is 15."
+      },
+      {
+        "name": "Facts and Fabrications",
+        "description": "The Ascension Talent Subtle Foresight is enhanced: All buffs now perform at 150% of their original effect.\nYou must first unlock the Ascension Talent Subtle Foresight."
+      }
+    ],
+    "attributes": [
+      [
+        {
+          "name": "1-Hit DMG",
+          "values": [
+            "44.61%",
+            "47.96%",
+            "51.31%",
+            "55.77%",
+            "59.11%",
+            "62.46%",
+            "66.92%",
+            "71.38%",
+            "75.84%",
+            "80.3%",
+            "84.77%",
+            "89.23%",
+            "94.8%",
+            "100.38%",
+            "105.96%"
+          ]
+        },
+        {
+          "name": "2-Hit DMG",
+          "values": [
+            "36.88%",
+            "39.64%",
+            "42.41%",
+            "46.1%",
+            "48.86%",
+            "51.63%",
+            "55.32%",
+            "59.01%",
+            "62.69%",
+            "66.38%",
+            "70.07%",
+            "73.76%",
+            "78.37%",
+            "82.98%",
+            "87.59%"
+          ]
+        },
+        {
+          "name": "3-Hit DMG",
+          "values": [
+            "59.23%",
+            "63.67%",
+            "68.11%",
+            "74.04%",
+            "78.48%",
+            "82.92%",
+            "88.84%",
+            "94.77%",
+            "100.69%",
+            "106.61%",
+            "112.53%",
+            "118.46%",
+            "125.86%",
+            "133.26%",
+            "140.67%"
+          ]
+        },
+        {
+          "name": "Charged Attack DMG",
+          "values": [
+            "132.24%",
+            "142.16%",
+            "152.08%",
+            "165.3%",
+            "175.22%",
+            "185.14%",
+            "198.36%",
+            "211.58%",
+            "224.81%",
+            "238.03%",
+            "251.26%",
+            "264.48%",
+            "281.01%",
+            "297.54%",
+            "314.07%"
+          ]
+        },
+        { "name": "Charged Attack Stamina Cost", "values": ["50"] },
+        {
+          "name": "Plunge DMG",
+          "values": [
+            "56.83%",
+            "61.45%",
+            "66.08%",
+            "72.69%",
+            "77.31%",
+            "82.6%",
+            "89.87%",
+            "97.14%",
+            "104.41%",
+            "112.34%",
+            "120.27%",
+            "128.2%",
+            "136.12%",
+            "144.05%",
+            "151.98%"
+          ]
+        },
+        {
+          "name": "Low/High Plunge DMG",
+          "values": [
+            "113.63%/141.93%",
+            "122.88%/153.49%",
+            "132.13%/165.04%",
+            "145.35%/181.54%",
+            "154.59%/193.1%",
+            "165.16%/206.3%",
+            "179.7%/224.45%",
+            "194.23%/242.61%",
+            "208.77%/260.76%",
+            "224.62%/280.57%",
+            "240.48%/300.37%",
+            "256.34%/320.18%",
+            "272.19%/339.98%",
+            "288.05%/359.79%",
+            "303.9%/379.59%"
+          ]
+        }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "76.8%",
+            "82.56%",
+            "88.32%",
+            "96%",
+            "101.76%",
+            "107.52%",
+            "115.2%",
+            "122.88%",
+            "130.56%",
+            "138.24%",
+            "145.92%",
+            "153.6%",
+            "163.2%",
+            "172.8%",
+            "182.4%"
+          ]
+        },
+        {
+          "name": "Invigorate DMG",
+          "values": [
+            "120%",
+            "129%",
+            "138%",
+            "150%",
+            "159%",
+            "168%",
+            "180%",
+            "192%",
+            "204%",
+            "216%",
+            "228%",
+            "240%",
+            "255%",
+            "270%",
+            "285%"
+          ]
+        },
+        {
+          "name": "Blackstone DMG Bonus",
+          "values": [
+            "224%",
+            "240.8%",
+            "257.6%",
+            "280%",
+            "296.8%",
+            "313.6%",
+            "336%",
+            "358.4%",
+            "380.8%",
+            "403.2%",
+            "425.6%",
+            "448%",
+            "476%",
+            "504%",
+            "532%"
+          ]
+        },
+        { "name": "Active Character Whitestone Drop Interval", "values": ["1.5s"] },
+        { "name": "Off-Field Character Whitestone Drop Interval", "values": ["1s"] },
+        { "name": "Duration", "values": ["15s"] },
+        { "name": "CD", "values": ["15s"] }
+      ],
+      [
+        {
+          "name": "Skill DMG",
+          "values": [
+            "196.8%",
+            "211.56%",
+            "226.32%",
+            "246%",
+            "260.76%",
+            "275.52%",
+            "295.2%",
+            "314.88%",
+            "334.56%",
+            "354.24%",
+            "373.92%",
+            "393.6%",
+            "418.2%",
+            "442.8%",
+            "467.4%"
+          ]
+        },
+        {
+          "name": "White Stones Dropped",
+          "values": ["1", "1", "1", "2", "2", "2", "3", "3", "3", "4", "4", "4", "4", "4", "4"]
+        },
+        { "name": "CD", "values": ["18s"] },
+        { "name": "Energy Cost", "values": ["60"] }
+      ]
+    ]
+  }
+}

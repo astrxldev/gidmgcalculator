@@ -1,3 +1,4 @@
+import { describeBetaField } from "@/logic/calculator/calculateSetup/beta74Descriptions";
 import { GenshinModifierView } from "@/components/GenshinModifierView";
 import type { ModifierSection } from "@/logic/calculator/calculateSetup/beta74";
 import { useShallowCalcStore } from "@Store/calculator";
@@ -111,10 +112,17 @@ export function BetaModifiers({ section }: { section: ModifierSection }) {
       {fields.map(({ key, label, value, max, min, choices, group }, i) => {
         const [title, ...details] = label.split(" · ");
         const showOwner = section === "teammates" || section === "weapon";
-        const description =
-          key === "enabled"
-            ? "Use unofficial V0 calculations. Select quest unlocks and conditional effects individually."
-            : details.join(" · ");
+        const description = (
+          <span className="whitespace-pre-line">
+            {key.startsWith("quest") && (
+              <strong>
+                {details[0]}
+                {"\n"}
+              </strong>
+            )}
+            {describeBetaField(key, title)}
+          </span>
+        );
         const set = (n: number) => update(key, Math.min(max ?? 1, Math.max(min, n)));
         return (
           <div key={key}>
@@ -132,14 +140,14 @@ export function BetaModifiers({ section }: { section: ModifierSection }) {
                       ? title + " · Quest complete"
                       : title
                 }
-                description={key.startsWith("quest") ? details[0] : description}
+                description={description}
                 onToggle={() => set(value ? 0 : 1)}
               />
             ) : (
               <GenshinModifierView
                 mutable
                 headingVariant="custom"
-                heading={title}
+                heading={label}
                 description={description}
                 inputs={[value]}
                 inputConfigs={[

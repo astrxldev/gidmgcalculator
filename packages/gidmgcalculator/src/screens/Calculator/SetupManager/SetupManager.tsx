@@ -1,7 +1,6 @@
 import { FileTextIcon, SkullIcon } from "lucide-react";
-import { Button, clsx, useScreenWatcher } from "@/components/domain";
+import { Button, clsx } from "@/components/domain";
 
-import { useSettingsStore } from "@Store/settings";
 import { updateUI, useUIStore } from "@Store/ui";
 
 // Component
@@ -12,9 +11,7 @@ import { SectionWeapon } from "./SectionWeapon";
 import { SetupSelect } from "./SetupSelect";
 
 export function SetupManager() {
-  const screenWatcher = useScreenWatcher();
   const targetConfig = useUIStore((state) => state.targetConfig);
-  const isTabLayout = useSettingsStore((state) => state.isTabLayout);
 
   const updateTargetConfig = (newState: { active: boolean; overviewed: boolean }) => {
     updateUI({ targetConfig: newState });
@@ -44,10 +41,6 @@ export function SetupManager() {
       )}
     </div>
   );
-
-  if (!screenWatcher.isFromSize("sm") && isTabLayout) {
-    return renderMainContent("h-full");
-  }
 
   return (
     <div className="w-full h-full flex flex-col relative overflow-hidden">

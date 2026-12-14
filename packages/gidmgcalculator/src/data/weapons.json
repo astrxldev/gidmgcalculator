@@ -1,7 +1,6 @@
 [
   {
     "code": 256,
-    "beta": true,
     "name": "Silverdawn",
     "type": "bow",
     "icon": "/game/weapons/255.png",
@@ -12,8 +11,7 @@
       "scale": "9.6%b"
     },
     "descriptions": [
-      "Gains White Crown's Bequest for 6s after using ES or EB: increases {ATK}#[k] by {28^12%}#[v]\n\t\t\tand {Stellar Glimmer CRIT DMG}#[k] by {28^12%}#[v].",
-      "Triggering a Stellar Glimmer reaction or dealing Stellar Glimmer reaction DMG extends White Crown's Bequest by 3s, up to once every 0.1s and 8 times per activation. The wielder also regenerates {9.5^0.5} Energy on these triggers, up to once every 18s. Both effects can trigger off-field."
+      "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by {40|52|64|76|88}#[v]% and Stellar Glimmer reaction CRIT DMG by {40|52|64|76|88}#[v]%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates {10|10.5|11|11.5|12}#[v] Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
     ],
     "buffs": [
       {
@@ -1926,7 +1924,6 @@
   },
   {
     "code": 254,
-    "beta": true,
     "name": "Torrents of Spring",
     "type": "claymore",
     "icon": "/game/weapons/254.png",
@@ -1937,8 +1934,7 @@
       "scale": "3.6%"
     },
     "descriptions": [
-      "Increases {ATK}#[k] by {12^%}#[v].",
-      "When the wielder hits an opponent with an Electro attack, the active character gains {15^%}#[v] {Stellar-Conduct DMG}#[k] for 15s. During this time, a hit from the wielder that triggers Stellar-Conduct or deals Stellar-Conduct DMG grants the wielder another {12^%}#[v] {ATK}#[k] and the active character another {15^%}#[v] {Stellar-Conduct DMG}#[k]. Both effects can trigger off-field."
+      "The equipping character's ATK is increased by {16|20|24|28|32}#[v]%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by {20|25|30|35|40}#[v]%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional {16|20|24|28|32}#[v]% ATK and the active party member an additional {20|25|30|35|40}#[v]% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
     ],
     "bonuses": [
       {
@@ -6468,7 +6464,6 @@
   },
   {
     "code": 255,
-    "beta": true,
     "name": "Blazing Lionfang",
     "type": "claymore",
     "icon": "/game/weapons/256.png",
@@ -6479,8 +6474,7 @@
       "scale": "10%"
     },
     "descriptions": [
-      "After the wielder has been off-field for 5s, increases {ATK}#[k] by {15^%}#[v] until they have\n\t\t\tbeen taken the field for 10s.",
-      "When the wielder take the field while in combat, deal AoE DMG equal to {210^}% of ATK, trigger\n\t\t\tCD is 14s."
+      "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by {20|25|30|35|40}#[v]%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to {280|350|420|490|560}#[v]% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
     ],
     "buffs": [
       {

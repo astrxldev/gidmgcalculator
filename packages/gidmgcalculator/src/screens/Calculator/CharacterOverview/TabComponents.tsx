@@ -7,6 +7,7 @@ import { useCalcStore, useShallowCalcStore } from "@Store/calculator";
 import { updateMain, updateSetup } from "@Store/calculator/actions";
 import { selectActiveMain, selectSetup } from "@Store/calculator/selectors";
 
+import { beta74 } from "@/logic/calculator/calculateSetup/beta74";
 import { ConstellationList, TalentList } from "@/components/AbilityLists";
 import { AttributeTable } from "@/components/AttributeTable";
 import { SetBonusesView } from "@/components/SetBonusesView";
@@ -85,9 +86,11 @@ export function ArtifactsTab() {
 
 export function ConstellationTab() {
   const main = useCalcStore(selectActiveMain);
+  const beta = useCalcStore((state) => beta74(selectSetup(state)).enabled);
 
   return (
     <ConstellationList
+      beta={beta}
       character={main}
       onClickIcon={(i) => updateMain({ cons: main.cons === i + 1 ? i : i + 1 })}
     />
@@ -96,10 +99,12 @@ export function ConstellationTab() {
 
 export function TalentsTab() {
   const main = useCalcStore(selectActiveMain);
+  const beta = useCalcStore((state) => beta74(selectSetup(state)).enabled);
 
   return (
     <TalentList
-      key={main.data.name}
+      key={main.data.name + beta}
+      beta={beta}
       character={main}
       onChangeTalentLevel={(type, level) => updateMain({ [type]: level })}
     />

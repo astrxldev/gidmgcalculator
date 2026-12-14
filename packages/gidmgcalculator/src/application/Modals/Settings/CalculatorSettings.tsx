@@ -7,7 +7,7 @@ import { OnSettingChange } from "./types";
 type CalculatorSettingsProps = {
   initialValues: AppSettingsState;
   onChange?: OnSettingChange<
-    "separateCharInfo" | "keepArtStatsOnSwitch" | "isTabLayout" | "askBeforeUnload"
+    "separateCharInfo" | "keepArtStatsOnSwitch" | "isTabLayout"
   >;
 };
 
@@ -41,15 +41,6 @@ export function CalculatorSettings({ initialValues, onChange }: CalculatorSettin
       controlProps: {
         defaultChecked: initialValues.isTabLayout,
         onChange: (value) => onChange?.("isTabLayout", value),
-      },
-    },
-    {
-      key: "askBeforeUnload",
-      label: "Confirm before leaving the site",
-      type: "CHECK",
-      controlProps: {
-        defaultChecked: initialValues.askBeforeUnload,
-        onChange: (value) => onChange?.("askBeforeUnload", value),
       },
     },
   ];

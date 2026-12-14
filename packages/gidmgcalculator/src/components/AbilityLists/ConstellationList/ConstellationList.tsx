@@ -1,10 +1,11 @@
-import { InfoIcon } from "lucide-react";
 import { useEffect, useState } from "react";
+import { InfoIcon } from "lucide-react";
 import { Button, CarouselSpace, clsx, type ClassValue } from "@/components/domain";
 
 import type { Character } from "@/models";
 
 // Conponent
+import { betaDetails } from "../betaDetails";
 import { AbilityIcon } from "../components/AbilityIcon";
 import { ConstellationDetail } from "./ConstellationDetail";
 
@@ -12,13 +13,15 @@ type ConstellationListProps = {
   className?: ClassValue;
   character: Character;
   /** Default true */
+  beta?: boolean;
   mutable?: boolean;
   onClickIcon?: (index: number) => void;
 };
 
 export function ConstellationList(props: ConstellationListProps) {
   const { character, mutable = true } = props;
-  const { vision, constellation } = character.data;
+  const data = betaDetails(character.data, props.beta);
+  const { vision, constellation } = data;
   const [detailConsLv, setDetailConsLv] = useState<number | null>(null);
   const [atDetail, setAtDetail] = useState(false);
 
@@ -69,12 +72,7 @@ export function ConstellationList(props: ConstellationListProps) {
                 <p className={clsx("px-2 text-lg font-bold", !active && "opacity-50")}>
                   {cons.name}
                 </p>
-                <Button
-                  className="mt-1 ml-auto shrink-0"
-                  size="small"
-                  aria-label={`Constellation ${i + 1} details`}
-                  icon={<InfoIcon />}
-                />
+                <Button className="mt-1 ml-auto shrink-0" size="small" aria-label={`Constellation ${i + 1} details`} icon={<InfoIcon />} />
               </div>
             </div>
           );
@@ -82,7 +80,7 @@ export function ConstellationList(props: ConstellationListProps) {
       </div>
       {detailConsLv !== null && (
         <ConstellationDetail
-          character={character.data}
+          character={data}
           consLv={detailConsLv}
           onChangeConsLv={setDetailConsLv}
           onClose={() => setAtDetail(false)}

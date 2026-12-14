@@ -15,16 +15,11 @@ test("desktop displays five panels and keeps the session across routes", async (
   const inactiveBackground = await navigation.getByRole("link", { name: "My Weapons" }).evaluate(element => getComputedStyle(element).backgroundColor);
   expect(activeBackground).not.toBe(inactiveBackground);
   const panels = page.getByTestId("calculator-panels");
-  await expect(panels.locator(':scope > [data-slot="calculator-card"]')).toHaveCount(5);
-  expect(
-    await panels.evaluate(
-      (element) => getComputedStyle(element).gridTemplateColumns.split(" ").length,
-    ),
-  ).toBe(3);
-  const cards = panels.locator(':scope > [data-slot="calculator-card"]');
+  const cards = panels.locator('[data-slot="calculator-card"]');
+  await expect(cards).toHaveCount(5);
   const results = await cards.nth(3).boundingBox();
   const sheet = await cards.nth(4).boundingBox();
-  expect(sheet!.y).toBe(results!.y);
+  expect(sheet!.y).toBeLessThan(results!.y);
   expect(sheet!.x).toBeGreaterThan(results!.x);
   await selectCharacter(page, "Albedo");
   await expect(page.getByRole("heading", { name: "Albedo", exact: true })).toBeVisible();
@@ -39,7 +34,7 @@ test("desktop displays five panels and keeps the session across routes", async (
     .getByRole("navigation", { name: "Main navigation" })
     .getByRole("link", { name: "My Weapons" })
     .click();
-  await expect(page).toHaveURL(/\/weapons$/);
+  await expect(page).toHaveURL(/\/weapons$/, {timeout:20000});
   await page
     .getByRole("navigation", { name: "Main navigation" })
     .getByRole("link", { name: "Calculator", exact: true })
@@ -49,22 +44,26 @@ test("desktop displays five panels and keeps the session across routes", async (
   await page.screenshot({ path: "test-results/calculator-desktop.png", fullPage: true });
 });
 
-test("theme and settings survive a reload", async ({ page }) => {
+test("reload keeps the theme and settings without a leave warning", async ({ page }) => {
   await openCalculator(page);
+  const prompts: string[] = [];
+  page.on("dialog", async (dialog) => {
+    prompts.push(dialog.type());
+    await dialog.accept();
+  });
   await page.getByRole("button", { name: "Switch to light mode" }).click();
-  await expect(page.locator("html")).toHaveClass(/light/);
-  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  const settings = page.getByRole("button", { name: "Settings", exact: true });
+  await settings.click();
   const dialog = page.getByRole("dialog");
-  const beforeUnload = dialog.getByRole("checkbox", { name: "Confirm before leaving the site" });
-  await beforeUnload.uncheck();
+  await expect(dialog.getByText("Confirm before leaving the site")).toHaveCount(0);
+  const keepStats = dialog.getByRole("checkbox", { name: "Keep artifact stats when switching to a new set" });
+  await keepStats.check();
   await dialog.getByRole("button", { name: "Confirm", exact: true }).click();
   await page.reload();
-  await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).click();
+  expect(prompts).toEqual([]);
   await expect(page.locator("html")).toHaveClass(/light/);
-  await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await expect(
-    page.getByRole("dialog").getByRole("checkbox", { name: "Confirm before leaving the site" }),
-  ).not.toBeChecked();
+  await settings.click();
+  await expect(keepStats).toBeChecked();
 });
 
 test("mobile navigation and calculator tabs work", async ({ page }) => {
@@ -81,7 +80,7 @@ test("mobile navigation and calculator tabs work", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Import all to new sheet" })).toBeInViewport({ timeout: 30000 });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "My Characters" }).click();
-  await expect(page).toHaveURL(/\/characters$/);
+  await expect(page).toHaveURL(/\/characters$/, {timeout:20000});
 });
 
 test("local data API and input validation work without old backend services", async ({

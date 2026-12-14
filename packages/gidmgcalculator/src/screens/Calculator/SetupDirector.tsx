@@ -1,9 +1,11 @@
-import { DownloadIcon } from "lucide-react";
+import { useContext } from "react";
+import { CalculatorId, useWorkspace } from "@Store/calculator/calculatorStore";
 import { Button, CloseButton, CollapseSpace, Modal } from "@/components/domain";
 
 import { updateUI, useUIStore } from "@Store/ui";
 
 // Component
+import { DownloadIcon } from "lucide-react";
 import { Card } from "./components/Card";
 import { SetupImportAction } from "./components/SetupImportAction";
 import {
@@ -81,11 +83,13 @@ function SetupDirectorCore() {
 }
 
 export function SetupDirector() {
+  const id = useContext(CalculatorId);
+  const active = useWorkspace(state => state.active);
   const setupDirectorActive = useUIStore((state) => state.setupDirectorActive);
 
   return (
     <CollapseSpace
-      active={setupDirectorActive}
+      active={setupDirectorActive && (id === null || id === active)}
       className="absolute bottom-0 left-0 right-0 bg-secondary z-30 rounded-[inherit]"
       activeHeight="100%"
       moveDuration={200}

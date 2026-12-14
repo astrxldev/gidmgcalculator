@@ -1,7 +1,9 @@
-import { ChevronDownIcon } from "lucide-react";
+import { talentAttributes } from "../betaDetails";
+import { BetaDescription } from "../BetaDescription";
 import { Button as UiButton } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useLayoutEffect, useRef, useState } from "react";
+import { ChevronDownIcon } from "lucide-react";
 import { CloseButton, clsx, LoadingSpin, StatsTable, VersatileSelect } from "@/components/domain";
 
 import type { AppCharacter } from "@/types";
@@ -33,6 +35,7 @@ export function TalentDetail({
 }: TalentDetailProps) {
   const { t } = useTranslation();
   const { weaponType, vision, activeTalents, passiveTalents } = character;
+  const hasLocalDetails = !!talentAttributes(character);
   const { ES, EB, altSprint } = activeTalents;
   const isPassiveTalent = detailIndex > Object.keys(activeTalents).length - 1;
   const images = [NORMAL_ATTACK_ICONS[`${weaponType}_${vision}`] || "", ES.image, EB.image];
@@ -47,7 +50,7 @@ export function TalentDetail({
     data: descriptions,
   } = useQuery({
     ...talentQueryOptions(character.code),
-    enabled: tab === "description",
+    enabled: !hasLocalDetails && tab === "description",
   });
 
   if (altSprint) {
@@ -97,10 +100,7 @@ export function TalentDetail({
     return (
       <UiButton
         variant="ghost"
-        className={
-          "w-7 h-7 flex-center " +
-          (disabled ? "" : "")
-        }
+        className={"w-7 h-7 flex-center " + (disabled ? "" : "")}
         disabled={disabled}
         onMouseDown={() => onMouseDownLevelButton(isLevelUp)}
         onMouseUp={() => clearInterval(intervalRef.current)}
@@ -183,6 +183,12 @@ export function TalentDetail({
               })}
             </StatsTable>
           </div>
+        ) : hasLocalDetails ? (
+          <div className="mt-3">
+            <BetaDescription
+              text={[...Object.values(activeTalents), ...passiveTalents][detailIndex]?.description}
+            />
+          </div>
         ) : (
           <p className={isLoading ? "py-4 flex justify-center" : "mt-4 whitespace-pre-wrap"}>
             <LoadingSpin active={isLoading} />
@@ -208,10 +214,7 @@ function Tab({
     <UiButton
       variant="ghost"
       type="button"
-      className={clsx(
-        "w-1/2 flex-center",
-        active ? "" : "",
-      )}
+      className={clsx("w-1/2 flex-center", active ? "" : "")}
       {...restProps}
     />
   );
