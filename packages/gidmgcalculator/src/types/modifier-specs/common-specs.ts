@@ -16,6 +16,7 @@ export type BonusAttributeScalingSpec =
        * When this bonus is from teammate, this is input's index to get value.
        * On characters. Default 0
        */
+      stateId?: number;
       altIndex?: number;
       /** Default true. */
       isDynamic?: boolean;
@@ -26,6 +27,7 @@ export type BonusAttributeScalingSpec =
 
 export type TalentLevelIncrementBaseSpec = {
   talent: LevelableTalentType;
+  stateId?: number;
   /** When this bonus is from teammate, this is input's index to check granted. Default 0 */
   altIndex?: number;
 };

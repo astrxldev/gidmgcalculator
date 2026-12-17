@@ -1,7 +1,7 @@
 import { CalculatorDialog } from "../components/CalculatorDialog";
-import { CalculatorIcon, Trash2Icon } from "lucide-react";
+import { CalculatorIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { deleteWorkspace, openWorkspace, useSavedWorkspaces } from "@Store/calculator/autosave";
+import { deleteWorkspace, openWorkspace, renameWorkspace, useSavedWorkspaces } from "@Store/calculator/autosave";
 
 export function SavedWorkspaces() {
   const items = useSavedWorkspaces((state) => state.items);
@@ -10,9 +10,9 @@ export function SavedWorkspaces() {
     <section className="max-h-48 shrink-0 overflow-auto rounded-lg border p-3">
       <h2 className="text-sm font-semibold">Saved calculators</h2>
       {items.map((item) => (
-        <div key={item.name} className="flex items-center gap-2 py-1">
+        <div key={item.name} className="flex flex-wrap items-center gap-2 py-1">
           <CalculatorIcon aria-hidden="true" className="size-4 shrink-0" />
-          <span className="min-w-0 flex-1 truncate" title={item.name}>
+          <span className="min-w-24 flex-1 truncate" title={item.name}>
             {item.name}
           </span>
           <span className="text-xs text-muted-foreground">
@@ -25,6 +25,18 @@ export function SavedWorkspaces() {
             onConfirm={() => openWorkspace(item)}
           >
             <Button size="sm">Open</Button>
+          </CalculatorDialog>
+          <CalculatorDialog
+            title="Rename saved calculator"
+            description="Choose a new name for this saved calculator in My Setups."
+            initialName={item.name}
+            action="Rename"
+            onConfirm={(name) => renameWorkspace(item, name)}
+          >
+            <Button size="sm" variant="outline">
+              <PencilIcon aria-hidden="true" data-icon="inline-start" />
+              Rename
+            </Button>
           </CalculatorDialog>
           <CalculatorDialog
             title="Delete saved calculator?"

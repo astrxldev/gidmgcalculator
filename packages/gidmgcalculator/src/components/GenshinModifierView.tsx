@@ -29,6 +29,18 @@ export function GenshinModifierView({
     const configOptions = config.options;
 
     switch (config.type) {
+      case "CONSTELLATION":
+      case "ASCENSION": {
+        const cons = config.type === "CONSTELLATION";
+        return {
+          type: "select",
+          label: cons ? "Constellation" : "Ascension",
+          options: Array.from({ length: 7 }, (_, value) => ({
+            value,
+            label: (cons ? "C" : "A") + value,
+          })),
+        };
+      }
       case "TEXT":
         return { type: "text", label, max: config.max };
       case "LEVEL":

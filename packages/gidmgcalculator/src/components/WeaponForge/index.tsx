@@ -54,19 +54,16 @@ function WeaponSmith({ forcedType, onForgeWeapon, onClose, ...templateProps }: W
   );
 
   const weaponOptions = useMemo(() => {
-    const weapons = getAppWeapons();
-
-    if (forcedType) {
-      return weapons.reduce<WeaponOption[]>((accumulator, weapon) => {
-        if (weapon.type === forcedType) {
-          accumulator.push(weaponToOption(weapon));
-        }
-        return accumulator;
-      }, []);
-    }
-
-    return weapons.map(weaponToOption);
-  }, []);
+    return getAppWeapons()
+      .filter((weapon) => !forcedType || weapon.type === forcedType)
+      .map(weaponToOption)
+      .sort(
+        (a, b) =>
+          b.rarity - a.rarity ||
+          a.type.localeCompare(b.type, "en") ||
+          Number(!!b.beta) - Number(!!a.beta),
+      );
+  }, [forcedType]);
 
   const [selectReady, setSelectReady] = useState(!!forcedType);
   const [weaponConfig, setWeaponConfig] = useState<Weapon>();

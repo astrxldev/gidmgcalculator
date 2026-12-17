@@ -123,7 +123,7 @@ export function SectionTeammates() {
           return (
             <div key={`empty-${tmIndex}`} className="h-21 flex justify-center pt-3">
               <CharacterPortrait
-                className="size-10 rounded-full border-dashed"
+                className="size-16 rounded-full border-dashed"
                 recruitable
                 onClick={() => handleShowTavern(teammates.length)}
               />

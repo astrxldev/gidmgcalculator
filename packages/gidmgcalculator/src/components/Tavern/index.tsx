@@ -103,7 +103,7 @@ const TavernHall = ({
         break;
     }
 
-    return options;
+    return options.sort((a, b) => a.name.localeCompare(b.name, "en"));
   }, []);
 
   const [hiddenCodes, setHiddenCodes] = useState(new Set<number>());

@@ -175,6 +175,20 @@ export function saveWorkspace(name: string) {
   }
 }
 
+export function renameWorkspace(saved: SavedWorkspace, name: string) {
+  const { items } = useSavedWorkspaces.getState();
+  if (!name || name === saved.name) return;
+  if (items.some((item) => item.name === name)) {
+    toast.error("A saved calculator already has that name.");
+    return;
+  }
+  try {
+    writeLibrary(items.map((item) => (item === saved ? { ...item, name } : item)));
+  } catch {
+    toast.error("Could not rename saved calculator.");
+  }
+}
+
 export function deleteWorkspace(saved: SavedWorkspace) {
   try {
     writeLibrary(useSavedWorkspaces.getState().items.filter((item) => item !== saved));

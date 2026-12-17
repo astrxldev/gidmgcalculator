@@ -12,6 +12,7 @@ import {
   databaseEnabled,
   switchDestination,
   reloadAccount,
+  retrySignInCheck,
   account,
   status,
   read,
@@ -135,6 +136,10 @@ function AccountPanel() {
               <br />
               {state}
             </>
+          ) : account.accountsEnabled === false ? (
+            "This server uses local saves. Cloud sign-in is disabled."
+          ) : account.accountsEnabled === undefined ? (
+            "Couldn?t reach the sign-in service. Your saves are still on this device."
           ) : (
             "Sync builds across devices and import your local saves."
           )}
@@ -264,7 +269,9 @@ function AccountPanel() {
               </div>
             </form>
           ) : (
-            <p className="text-muted-foreground">Cloud sign-in is unavailable on this server.</p>
+            <Button variant="outline" disabled={pending} onClick={() => void run(retrySignInCheck)}>
+              {pending ? "Checking?" : "Check again"}
+            </Button>
           )}
         </>
       )}

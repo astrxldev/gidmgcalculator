@@ -23,7 +23,7 @@ export function TeammateSlot({
   onRequestChange,
 }: TeammateSlotProps) {
   const { data } = teammate;
-  const buttonClass = clsx("w-10 h-10 ", active ? "flex-center" : "hidden");
+  const buttonClass = clsx("size-8 p-0", active ? "flex-center" : "hidden");
 
   return (
     <div className="h-21 flex flex-col items-center">
@@ -43,6 +43,7 @@ export function TeammateSlot({
       </div>
 
       <CharacterPortrait
+        className="relative z-10 size-16 rounded-full [&>[data-slot=avatar]]:size-full"
         id={TOUR_STEP_ID.teammateSlot(data.code)}
         info={data}
         withColorBg

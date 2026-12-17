@@ -83,3 +83,20 @@ for (const mobile of [false, true]) {
     }
   });
 }
+
+test("sign-in distinguishes disabled accounts from a failed check and recovers", async ({ page }) => {
+  let checks = 0;
+  await page.route("**/api/save", (route) => {
+    checks++;
+    if (checks === 1) return route.abort();
+    return route.fulfill({ json: { accountsEnabled: checks > 2 } });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Sign in \/ Register/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("reach the sign-in service");
+  await dialog.getByText("Check again").click();
+  await expect(dialog).toContainText("Cloud sign-in is disabled");
+  await dialog.getByText("Check again").click();
+  await expect(dialog.getByLabel("Email")).toBeVisible();
+});

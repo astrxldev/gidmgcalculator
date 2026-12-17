@@ -15,7 +15,15 @@ export function SimpleTooltip({
 } & Omit<ComponentProps<typeof Tooltip>, "children">) {
   return (
     <Tooltip disableHoverableContent {...props}>
-      <TooltipTrigger asChild>
+      <TooltipTrigger
+        asChild
+        onFocus={(event) => {
+          // A menu can restore focus to its button after a pointer click.
+          if (event.target instanceof Element && !event.target.matches(":focus-visible")) {
+            event.preventDefault();
+          }
+        }}
+      >
         <span className="inline-flex">{children}</span>
       </TooltipTrigger>
       <TooltipContent side={side} sideOffset={5}>{text}</TooltipContent>

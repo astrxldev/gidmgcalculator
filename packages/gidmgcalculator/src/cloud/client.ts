@@ -135,6 +135,13 @@ async function fetchAccount(backup = false): Promise<Account> {
   if (!response.ok) throw Error("Cloud unavailable");
   return response.json();
 }
+export async function retrySignInCheck() {
+  const current = await fetchAccount();
+  if (current.id) return reloadAccount();
+  account = current;
+  announce("Local saves");
+}
+
 export async function prepare() {
   try {
     account = await fetchAccount();

@@ -20,7 +20,7 @@ test("manual calculators share one sheet and retain separate builds", async ({ p
   await selectCharacter(page, "Amber");
   await expect(rows).toHaveCount(2);
   const number = rows.nth(1).getByTitle("Link to selected spreadsheet cell").first();
-  await expect(page.locator('canvas[id^="univer-sheet-main"]')).toHaveCount(1);
+  await expect(page.locator('canvas[id^="univer-sheet-main"]')).toHaveCount(1, { timeout: 30000 });
   await number.click();
   const value = Number(await number.textContent());
   const cell = () =>
@@ -102,6 +102,8 @@ test("setup menu opens dialogs and manages comparison", async ({ page }) => {
 test("switching characters preserves the selected setup and its siblings", async ({ page }) => {
   await selectCharacter(page, "Albedo");
   await page.getByTitle("Add setup").click();
+  await page.getByLabel("Setup name").fill("Setup 2");
+  await page.getByRole("dialog").getByRole("button", { name: "Add", exact: true }).click();
   const chooser = page.getByRole("combobox").filter({ hasText: /Setup/ });
   const copy = await chooser.innerText();
   await page.getByRole("button", { name: "Switch character", exact: true }).click();
@@ -117,6 +119,8 @@ test("My Setups reopens a named workspace with its active setup", async ({ page 
   test.setTimeout(90000);
   await selectCharacter(page, "Albedo");
   await page.getByTitle("Add setup").click();
+  await page.getByLabel("Setup name").fill("Setup 2");
+  await page.getByRole("dialog").getByRole("button", { name: "Add", exact: true }).click();
   const chooser = page.getByRole("combobox").filter({ hasText: /Setup/ });
   const copy = await chooser.innerText();
   await page.getByRole("button", { name: "Save all calculator" }).click();
@@ -128,7 +132,16 @@ test("My Setups reopens a named workspace with its active setup", async ({ page 
   await page.goto("/setups");
   const saved = page.locator("section").filter({ hasText: "My builds" }).last();
   await expect(saved).toBeVisible({ timeout: 30000 });
-  await saved.getByRole("button", { name: "Open", exact: true }).click();
+  await saved.getByRole("button", { name: "Rename", exact: true }).click();
+  await expect(dialog.getByLabel("Calculator name")).toHaveValue("My builds");
+  await dialog.getByLabel("Calculator name").fill("Geo builds");
+  await dialog.getByRole("button", { name: "Rename", exact: true }).click();
+  await expect(page.getByTitle("Geo builds")).toBeVisible();
+  await page.reload();
+  const renamed = page.locator("section").filter({ hasText: "Geo builds" }).last();
+  await expect(renamed).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTitle("My builds")).toHaveCount(0);
+  await renamed.getByRole("button", { name: "Open", exact: true }).click();
   await dialog.getByRole("button", { name: "Open", exact: true }).click();
   await expect(page).toHaveURL("/");
   await expect(chooser).toHaveText(copy, { timeout: 30000 });
@@ -182,6 +195,8 @@ test("setup and calculator copies preserve HP, ATK and DEF immediately", async (
   expect(original).toHaveLength(3);
   for (const value of original) expect(Number(value)).toBeGreaterThan(0);
   await page.getByTitle("Add setup").click();
+  await page.getByLabel("Setup name").fill("Setup 2");
+  await page.getByRole("dialog").getByRole("button", { name: "Add", exact: true }).click();
   await expect(totals(0)).toHaveText(original);
   await page.getByRole("button", { name: "Duplicate", exact: true }).click();
   await expect(totals(1)).toHaveText(original);
@@ -202,4 +217,53 @@ test("Polestar Field hints at the limit without applying it", async ({ page }) =
   await expect(stacks).toHaveAttribute("placeholder", "12");
   await stacks.fill("5");
   await expect(stacks).toHaveValue("5");
+});
+
+test("resize, zoom and clear the shared workbook", async ({ page }) => {
+  test.setTimeout(120000);
+  const disposedCommands: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("CommandService is disposed")) disposedCommands.push(message.text());
+  });
+  await selectCharacter(page, "Albedo");
+  await page.getByTitle("Add setup").click();
+  await page.getByLabel("Setup name").fill("Cancelled");
+  await page.getByRole("dialog").getByText("Cancel").click();
+  await expect(page.getByRole("combobox").filter({ hasText: "Setup 1" })).toBeVisible();
+  await page.getByTitle("Add setup").click();
+  await page.getByLabel("Setup name").fill("Crystal");
+  await page.getByRole("dialog").getByText("Add", { exact: true }).click();
+  const divider = page.getByRole("separator", { name: "Resize spreadsheet" });
+  const before = (await divider.boundingBox())!;
+  await page.mouse.move(before.x + 6, before.y + 30);
+  await page.mouse.down();
+  await page.mouse.move(before.x - 70, before.y + 30, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => (await divider.boundingBox())!.x).toBeLessThan(before.x);
+  const zoom = page.getByRole("button", { name: "Zoom in", exact: true });
+  await page.getByText("Import all to new sheet").click();
+  await zoom.click();
+  await expect(zoom).toHaveAttribute("title", "110%");
+  const zoomOut = page.getByRole("button", { name: "Zoom out", exact: true });
+  await expect(zoomOut.locator("svg.lucide-minus")).toBeVisible();
+  await zoomOut.click();
+  await expect(zoomOut).toHaveAttribute("title", "100%");
+  expect(disposedCommands).toEqual([]);
+  const clear = page.getByRole("button", { name: "Clear all sheets", exact: true });
+  await clear.click();
+  await page.getByRole("dialog").getByText("Cancel").click();
+  await clear.click();
+  await page.getByRole("dialog").getByRole("button", { name: "Clear all sheets" }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => JSON.parse(localStorage.getItem("calculator-spreadsheet")!).sheetOrder.length,
+      ),
+    )
+    .toBe(1);
+  await page.reload();
+  await expect(page.getByRole("combobox").filter({ hasText: "Crystal" })).toBeVisible({
+    timeout: 30000,
+  });
+  await expect.poll(async () => (await divider.boundingBox())!.x).toBeLessThan(before.x);
 });

@@ -43,7 +43,7 @@ export function renameSetup(id: number, name: string) {
   });
 }
 
-export const duplicateSetup = (sourceId: number, activate = false) => {
+export const duplicateSetup = (sourceId: number, activate = false, name?: string) => {
   useCalcStore.setState((state) => {
     const { comparedIds, setupManagers, setupsById } = state;
 
@@ -57,7 +57,7 @@ export const duplicateSetup = (sourceId: number, activate = false) => {
 
       setupManagers.push({
         ID: setupID,
-        name: setupName || "New Setup",
+        name: name || setupName || "New Setup",
         type: "original",
       });
       setupsById[setupID] = setupsById[sourceId].deepClone(setupID);

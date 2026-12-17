@@ -28,7 +28,7 @@ export function TeammateItems({
 }: TeammateItemsProps) {
   const { weapon } = teammate;
   const weaponData = weapon.data;
-  const { name: artifactSetName, flower } = teammate.artifact?.data || {};
+  const { name: artifactSetName, flower, variants } = teammate.artifact?.data || {};
   const { icon: artifactSetIcon } = flower || {};
 
   return (
@@ -36,7 +36,7 @@ export function TeammateItems({
       <div className="flex gap-2">
         <UiButton
           variant="ghost"
-          className={["size-14 rounded shrink-0", rarityBackground(weaponData.rarity)].filter(Boolean).join(" ")}
+          className={cn("size-14 shrink-0 rounded p-0", rarityBackground(weaponData.rarity))}
           disabled={!mutable}
           onClick={onClickWeapon}
         >
@@ -76,12 +76,12 @@ export function TeammateItems({
       <div className="flex items-start gap-2">
         <UiButton
           variant="ghost"
-          className="w-14 h-14 shrink-0"
+          className={cn("size-14 shrink-0 rounded p-0", rarityBackground(variants?.at(-1)) ?? "bg-secondary")}
           disabled={!mutable}
           onClick={onClickArtifact}
         >
           <GenshinImage
-            className={clsx("bg-secondary rounded", !artifactSetIcon && "p-1")}
+            className={clsx("size-full rounded", !artifactSetIcon && "p-1")}
             src={artifactSetIcon || "https://api.lunaris.moe/data/assets/icons/Icon_Flower_of_Life.webp"}
             alt="artifact"
             fallbackCls="p-2"

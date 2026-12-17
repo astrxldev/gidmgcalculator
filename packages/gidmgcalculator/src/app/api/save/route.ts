@@ -1,4 +1,4 @@
-import { accounts, accountsEnabled, authURL } from "@/server/accounts";
+import { accounts, accountsEnabled, authOrigins } from "@/server/accounts";
 import { readSave } from "@/server/save-input";
 import { loadSave, writeSave } from "@/server/saves";
 
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   return json({ id: user.id, name: user.name, revision: 0, ...save });
 }
 export async function PUT(request: Request) {
-  if (!accountsEnabled || request.headers.get("origin") !== new URL(authURL!).origin)
+  if (!accountsEnabled || !authOrigins.includes(request.headers.get("origin") ?? ""))
     return json({}, 403);
   const user = (await session(request))?.user;
   if (!user) return json({}, 401);

@@ -8414,7 +8414,7 @@
         "src": "State",
         "affect": "TEAMMATE",
         "isDefault": true,
-        "description": "Danica's state",
+        "description": "Enter Danica?s ATK, Burst talent level and Constellation. Guard Burst grants party ATK based on these values. C1 doubles the bonus. Anchor uses her ATK and Constellation too.",
         "inputConfigs": [
           {
             "type": "TEXT",
@@ -8454,32 +8454,35 @@
               "compareValue": 2,
               "comparison": "MIN"
             },
-            "items": [
-              {
-                "value": 0.8,
-                "basedOn": {
-                  "field": "atk",
-                  "stateId": 101,
-                  "altIndex": 0
-                },
-                "target": {
-                  "module": "stellarConduct",
-                  "path": "flat"
-                }
-              },
-              {
-                "forCharacters": [
-                  130
-                ],
-                "checkInput": 2,
-                "value": 4.2,
-                "basedOn": "atk",
-                "target": {
-                  "module": "stellarConduct",
-                  "path": "flat"
-                }
-              }
-            ]
+            "value": 0.8,
+            "basedOn": {
+              "field": "atk",
+              "stateId": 101,
+              "altIndex": 0
+            },
+            "target": {
+              "module": "stellarConduct",
+              "path": "flat"
+            }
+          },
+          {
+            "grantedAt": {
+              "value": "C2",
+              "stateId": 101,
+              "altIndex": 2,
+              "compareValue": 2,
+              "comparison": "MIN"
+            },
+            "forCharacters": [
+              130
+            ],
+            "checkInput": 2,
+            "value": 4.2,
+            "basedOn": "atk",
+            "target": {
+              "module": "stellarConduct",
+              "path": "flat"
+            }
           },
           {
             "grantedAt": {
@@ -8488,29 +8491,31 @@
               "altIndex": 2,
               "compareValue": 6
             },
-            "items": [
-              {
-                "value": 15,
-                "target": {
-                  "module": "stellarConduct",
-                  "path": "elvMult_"
-                }
-              },
-              {
-                "checkInput": 1,
-                "value": 0.01,
-                "basedOn": {
-                  "field": "atk",
-                  "stateId": 101,
-                  "altIndex": 0
-                },
-                "max": 40,
-                "target": {
-                  "module": "stellarConduct",
-                  "path": "pct_"
-                }
-              }
-            ]
+            "value": 15,
+            "target": {
+              "module": "stellarConduct",
+              "path": "elvMult_"
+            }
+          },
+          {
+            "grantedAt": {
+              "value": "C6",
+              "stateId": 101,
+              "altIndex": 2,
+              "compareValue": 6
+            },
+            "checkInput": 1,
+            "value": 0.01,
+            "basedOn": {
+              "field": "atk",
+              "stateId": 101,
+              "altIndex": 0
+            },
+            "max": 40,
+            "target": {
+              "module": "stellarConduct",
+              "path": "pct_"
+            }
           },
           {
             "forCharacters": [
@@ -8519,24 +8524,26 @@
             "grantedAt": "C6",
             "checkInput": 2,
             "basedOn": "atk",
-            "items": [
-              {
-                "value": 0.005,
-                "max": 10,
-                "target": {
-                  "module": "id.1",
-                  "path": "cRate_"
-                }
-              },
-              {
-                "value": 0.05,
-                "max": 100,
-                "target": {
-                  "module": "id.1",
-                  "path": "cDmg_"
-                }
-              }
-            ]
+            "value": 0.005,
+            "max": 10,
+            "target": {
+              "module": "id.1",
+              "path": "cRate_"
+            }
+          },
+          {
+            "forCharacters": [
+              130
+            ],
+            "grantedAt": "C6",
+            "checkInput": 2,
+            "basedOn": "atk",
+            "value": 0.05,
+            "max": 100,
+            "target": {
+              "module": "id.1",
+              "path": "cDmg_"
+            }
           }
         ]
       },

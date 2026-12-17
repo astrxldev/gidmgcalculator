@@ -45,7 +45,18 @@ function getTeammateModifierElmts<TModCtrl extends AbilityBuffCtrl | AbilityDebu
             <GenshinModifierView
               key={`${teammate.code}-${ctrl.id}`}
               mutable={props.mutable}
+              headingVariant={data.isDefault ? "custom" : undefined}
               heading={data.src}
+              headingSuffix={
+                ctrl.activated &&
+                data.src === "Elemental Burst" &&
+                teammate.data.name === "Danica" &&
+                !teammate.stateInputs(101)[0] ? (
+                  <span role="status" className="text-xs text-amber-400">
+                    Enter Danica?s ATK above to apply this buff.
+                  </span>
+                ) : undefined
+              }
               description={renderDesc(ctrl)}
               checked={ctrl.activated}
               inputs={ctrl.inputs}

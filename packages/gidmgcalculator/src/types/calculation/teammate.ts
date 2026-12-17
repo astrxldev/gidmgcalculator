@@ -11,6 +11,7 @@ import type {
 import type { EffectPerformableConditionSpecs } from "../modifier-specs";
 
 export type TeamMember = {
+  stateInputs?(id: number): number[];
   code: number;
   enhanced: boolean;
   data: AppCharacter;

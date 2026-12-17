@@ -71,6 +71,9 @@ export class Teammate implements TeammateData, TeamMember {
 
   // ===== CALCULATION =====
 
+  stateInputs(id: number) {
+    return this.buffCtrls.find((ctrl) => ctrl.id === id)?.inputs ?? [];
+  }
   canPerformEffect(condition?: EffectPerformableConditionSpecs, inputs: number[] = []) {
     if (!condition) {
       return true;
@@ -82,7 +85,13 @@ export class Teammate implements TeammateData, TeamMember {
       const { altIndex = undefined, compareValue = 1, comparison = "EQUAL" } = grantedAt;
       const granted =
         altIndex === undefined ||
-        isPassedComparison(inputs[altIndex] ?? 0, compareValue, comparison);
+        isPassedComparison(
+          (grantedAt.stateId === undefined ? inputs : this.stateInputs(grantedAt.stateId))[
+            altIndex
+          ] ?? 0,
+          compareValue,
+          comparison,
+        );
 
       if (!granted) {
         return false;

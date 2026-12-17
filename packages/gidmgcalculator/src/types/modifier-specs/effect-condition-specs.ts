@@ -50,6 +50,7 @@ type SelfMilestoneConditionSpec =
   | {
       value: CharacterMilestone;
       /** When this bonus is from teammate, this is input's index to check granted. */
+      stateId?: number;
       altIndex?: number;
       /** Default 1, or checked */
       compareValue?: number;

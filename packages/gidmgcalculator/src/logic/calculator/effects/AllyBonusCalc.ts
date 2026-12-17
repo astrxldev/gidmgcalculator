@@ -7,9 +7,21 @@ import type {
 import { AbstractBonusCalc } from "./AbstractBonusCalc";
 
 export class AllyBonusCalc extends AbstractBonusCalc {
+  private readInput(stateId?: number, index = 0) {
+    return stateId === undefined
+      ? this.getInput(index)
+      : (this.performer.stateInputs?.(stateId)[index] ?? 0);
+  }
   protected getBasedOn(config: BonusAttributeScalingSpec) {
-    const { field, altIndex, baseline = 0, isDynamic = true, max } = this.parseBasedOn(config);
-    let basedOnValue = this.getInput(altIndex);
+    const {
+      field,
+      stateId,
+      altIndex,
+      baseline = 0,
+      isDynamic = true,
+      max,
+    } = this.parseBasedOn(config);
+    let basedOnValue = this.readInput(stateId, altIndex);
 
     if (max) {
       basedOnValue = Math.min(basedOnValue, max);
@@ -23,7 +35,7 @@ export class AllyBonusCalc extends AbstractBonusCalc {
   }
 
   protected getTalentLevel(config: TalentLevelIncrementBaseSpec) {
-    return this.getInput(config.altIndex);
+    return this.readInput(config.stateId, config.altIndex);
   }
 
   protected getInputIndex(stack: InputStackSpec) {

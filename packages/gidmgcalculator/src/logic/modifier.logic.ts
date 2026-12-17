@@ -34,6 +34,8 @@ function getDefaultInitValue(inputType: ModInputType) {
     case "DENDROABLE":
     case "CHECK":
     case "ELEMENTAL":
+    case "CONSTELLATION":
+    case "ASCENSION":
     case "TEXT":
       return 0;
     default:
@@ -78,7 +80,7 @@ export function createModCtrl(forSelf: boolean) {
 
     return {
       id: mod.id,
-      activated: false,
+      activated: mod.isDefault ?? false,
       data: mod,
       ...(inputs.length ? { inputs } : null),
     };

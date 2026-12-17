@@ -139,6 +139,7 @@ export abstract class AbstractBonusCalc<
       this.applyExtra(bonus, extra);
     }
 
+    if (spec.mult && this.isEffectPerformable(spec.mult)) bonus.value *= spec.mult.value;
     return bonus;
   }
 }

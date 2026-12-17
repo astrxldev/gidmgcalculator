@@ -1,3 +1,5 @@
+import { MinusIcon, PlusIcon } from "lucide-react";
+import { CalculatorDialog } from "../../components/CalculatorDialog";
 import { readResult, resultReference } from "@/components/FinalResultView/resultReference";
 import { ResultTransfer } from "@/components/FinalResultView/ResultNumbers";
 import { toast } from "sonner";
@@ -93,20 +95,64 @@ export default function ResultSpreadsheet() {
   const [sheetStatus, setSheetStatus] = useState(() =>
     storage.getItem(storageKey) ? "Saved locally" : "Autosave on",
   );
+  const [zoom, setZoom] = useState(100);
+  function adjustZoom(delta: number) {
+    const sheet = workbook.current?.getActiveSheet();
+    if (sheet)
+      sheet.zoom(Math.min(400, Math.max(10, Math.round(sheet.getZoom() * 100) + delta)) / 100);
+  }
+  function clearSheets() {
+    const book = workbook.current;
+    if (!book) return;
+    const previous = book.getSheets();
+    const blank = book.insertSheet();
+    book.setActiveSheet(blank);
+    for (const sheet of previous)
+      if (!book.deleteSheet(sheet)) {
+        toast.error("Could not remove every sheet.");
+        return;
+      }
+    blank.setName("Sheet1");
+    window.dispatchEvent(new Event("flush-spreadsheet", { cancelable: true }));
+    setStatus("All sheets cleared");
+  }
   const [status, setStatus] = useState("");
 
+  // Strict Mode replays effects before the first microtask. Avoid starting
+  // Univer's async formula engine for a mount that is immediately discarded.
+  const [ready, setReady] = useState(false);
   useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     const host = document.createElement("div");
     host.className = "h-full w-full";
     container.current!.append(host);
     const { univer, univerAPI } = createUniver({
       locale: LocaleType.EN_US,
       locales: { [LocaleType.EN_US]: enUS },
-      presets: [UniverSheetsCorePreset({ container: host })],
+      presets: [
+        UniverSheetsCorePreset({
+          container: host,
+          footer: { zoomSlider: false, menus: false, statisticBar: false },
+        }),
+      ],
     });
     const formula = univerAPI.getFormula();
     formula.registerFunction("GIRESULT", readResult, "Live calculator result");
     const book = univerAPI.createWorkbook(loadWorkbook());
+    const updateZoom = () => setZoom(Math.round(book.getActiveSheet().getZoom() * 100));
+    updateZoom();
+    const zoomChange = univerAPI.addEvent(univerAPI.Event.SheetZoomChanged, updateZoom);
+    const tabChange = univerAPI.addEvent(univerAPI.Event.ActiveSheetChanged, updateZoom);
     const editors = univer.__getInjector().get(IEditorService);
     insertReference.current = (reference) => {
       const editor = book.isCellEditing() ? editors.getFocusEditor() : null;
@@ -173,6 +219,8 @@ export default function ResultSpreadsheet() {
     }
     window.addEventListener("flush-spreadsheet", flush);
     return () => {
+      zoomChange.dispose();
+      tabChange.dispose();
       changes.dispose();
       mutations.dispose();
       window.clearTimeout(timer);
@@ -187,11 +235,11 @@ export default function ResultSpreadsheet() {
       // Univer owns a separate React root. Unmount it after this React commit.
       queueMicrotask(() => univer.dispose());
     };
-  }, []);
+  }, [ready]);
 
   const { pending, setPending } = useContext(ResultTransfer)!;
   useEffect(() => {
-    if (!pending) return;
+    if (!ready || !pending) return;
     const book = workbook.current!;
     const cell = book.getActiveCell() ?? book.getActiveSheet().getRange("A1");
     const inserted = insertReference.current(pending.reference);
@@ -201,7 +249,7 @@ export default function ResultSpreadsheet() {
     setStatus(message);
     toast.success(message, { id: "spreadsheet-copy", duration: 1500 });
     setPending(null);
-  }, [pending, setPending]);
+  }, [ready, pending, setPending]);
 
   function importResults() {
     const book = workbook.current;
@@ -238,6 +286,17 @@ export default function ResultSpreadsheet() {
         <Button size="sm" disabled={!hasResults} onClick={importResults}>
           Import all to new sheet
         </Button>
+        <CalculatorDialog
+          title="Clear all sheets?"
+          description="All tabs, formulas and formatting in this workbook will be removed. One blank sheet will remain. Your calculator setups will be kept."
+          action="Clear all sheets"
+          destructive
+          onConfirm={clearSheets}
+        >
+          <Button variant="outline" size="sm">
+            Clear all sheets
+          </Button>
+        </CalculatorDialog>
         <span className="sr-only" data-testid="spreadsheet-save-status" aria-live="polite">
           {sheetStatus === "Saved locally" && account.id ? cloudStatus : sheetStatus}
         </span>
@@ -245,10 +304,27 @@ export default function ResultSpreadsheet() {
           {status}
         </span>
       </div>
-      <div
-        className="min-h-0 flex-1 overflow-hidden rounded-lg border bg-white text-black"
-        ref={container}
-      />
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg border bg-white text-black">
+        <div ref={container} className="h-full [&_[data-u-comp=sheet-bar-scroll-buttons]]:mr-14" />
+        <div className="absolute bottom-1 right-1 flex bg-white text-lg text-black">
+          {[-10, 10].map((delta) => (
+            <button
+              key={delta}
+              type="button"
+              className="grid size-6 place-items-center rounded hover:bg-gray-200"
+              aria-label={delta < 0 ? "Zoom out" : "Zoom in"}
+              title={zoom + "%"}
+              onClick={() => adjustZoom(delta)}
+            >
+              {delta < 0 ? (
+                <MinusIcon aria-hidden="true" className="size-4" />
+              ) : (
+                <PlusIcon aria-hidden="true" className="size-4" />
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

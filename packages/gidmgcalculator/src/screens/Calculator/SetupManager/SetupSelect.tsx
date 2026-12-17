@@ -40,7 +40,7 @@ import { SetupImportAction } from "../components/SetupImportAction";
 import { SetupSaveAction } from "../components/SetupSaveAction";
 
 type ModalState = {
-  type: "IMPORT" | "RENAME" | "REMOVE_SETUP" | "SHARE" | "SAVE" | "";
+  type: "ADD" | "IMPORT" | "RENAME" | "REMOVE_SETUP" | "SHARE" | "SAVE" | "";
   setupIndex: number;
 };
 
@@ -220,10 +220,9 @@ export function SetupSelect() {
           variant="outline"
           disabled={isAtMax}
           title="Add setup"
-          onClick={() => {
-            updateSettings({ separateCharInfo: true });
-            duplicateSetup(activeId, true);
-          }}
+          onClick={() =>
+            openModal("ADD", setupManagers.findIndex((item) => item.ID === activeId))
+          }
         >
           + Add
         </UiButton>
@@ -234,22 +233,31 @@ export function SetupSelect() {
           <span hidden />
         </SetupImportAction>
       )}
-      {selected && modal.type === "RENAME" && (
+      {selected && (modal.type === "RENAME" || modal.type === "ADD") && (
         <Dialog open onOpenChange={(open) => !open && closeModal()}>
           <DialogContent aria-describedby={undefined}>
-            <DialogTitle>Rename setup</DialogTitle>
+            <DialogTitle>{modal.type === "ADD" ? "Add setup" : "Rename setup"}</DialogTitle>
             <form
               className="space-y-4"
               onSubmit={(event) => {
                 event.preventDefault();
-                renameSetup(selected.ID, String(new FormData(event.currentTarget).get("name")));
+                const name = String(new FormData(event.currentTarget).get("name")).trim();
+                if (!name) return;
+                if (modal.type === "ADD") {
+                  if (isAtMax) return;
+                  updateSettings({ separateCharInfo: true });
+                  duplicateSetup(selected.ID, true, name);
+                } else {
+                  renameSetup(selected.ID, name);
+                }
                 closeModal();
               }}
             >
               <Input
                 name="name"
                 aria-label="Setup name"
-                defaultValue={selected.name}
+                placeholder="Setup name"
+                defaultValue={modal.type === "ADD" ? "" : selected.name}
                 maxLength={20}
                 required
                 pattern=".*\S.*"
@@ -261,7 +269,7 @@ export function SetupSelect() {
                     Cancel
                   </UiButton>
                 </DialogClose>
-                <UiButton type="submit">Rename</UiButton>
+                <UiButton type="submit">{modal.type === "ADD" ? "Add" : "Rename"}</UiButton>
               </DialogFooter>
             </form>
           </DialogContent>

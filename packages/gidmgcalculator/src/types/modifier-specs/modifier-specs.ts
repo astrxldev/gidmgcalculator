@@ -9,6 +9,8 @@ export type ModAffectType =
   | "ACTIVE_UNIT"; // "ACTIVE_FIELD"
 
 export type ModInputType =
+  | "CONSTELLATION"
+  | "ASCENSION"
   | "LEVEL"
   | "TEXT"
   | "CHECK"
@@ -33,6 +35,7 @@ export type ModInputSpec = {
 
 export type ModifierBaseSpec = {
   id: number;
+  isDefault?: boolean;
   inputConfigs?: ModInputSpec[];
   teamBuffId?: number;
 };

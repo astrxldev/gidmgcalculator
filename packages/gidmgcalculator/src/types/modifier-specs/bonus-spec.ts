@@ -24,6 +24,7 @@ export type BonusOutsourceSpec = {
 export type BonusCoreSpec = {
   id?: string;
   monoId?: string;
+  mult?: EffectPerformableConditionSpecs & { value: number };
   value: EffectValueSpec;
   /**
    * Incre based on character talent level.
@@ -51,11 +52,7 @@ export type BonusCoreSpec = {
 };
 
 export type AttributeTargetPath =
-  | "INP_ELMT"
-  | "OWN_ELMT"
-  | "P/H/E/C"
-  | AttributeStat
-  | BaseAttributeStat;
+  "INP_ELMT" | "OWN_ELMT" | "P/H/E/C" | AttributeStat | BaseAttributeStat;
 
 type AttributeTargetSpec = {
   module: "ATTR";

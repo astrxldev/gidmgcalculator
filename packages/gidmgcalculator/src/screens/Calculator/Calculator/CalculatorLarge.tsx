@@ -1,11 +1,6 @@
+import { Divider, PanelGrid, useLayout } from "./Layout";
 import { CalculatorDialog } from "../../components/CalculatorDialog";
-import {
-  CalculatorIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  PencilIcon,
-  Trash2Icon,
-} from "lucide-react";
+import { CalculatorIcon, ChevronDownIcon, CopyIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { ResultTransferProvider } from "@/components/FinalResultView/ResultNumbers";
 import { memo, useEffect, useRef, useState } from "react";
 import { TOUR_STEP_ID } from "@/constants/ui";
@@ -44,10 +39,12 @@ export type PanelName = "OVERVIEW" | "MODIFIERS" | "SETUP" | "RESULTS" | "SPREAD
 
 const CalculatorRow = memo(function CalculatorRow({
   calc,
+  layout,
   removable,
   panel,
 }: {
   calc: Calculator;
+  layout: ReturnType<typeof useLayout>;
   removable: boolean;
   panel?: PanelName | "SWIPE";
 }) {
@@ -120,13 +117,7 @@ const CalculatorRow = memo(function CalculatorRow({
         </header>
         {!collapsed && (
           <>
-            <div
-              className={
-                panel
-                  ? "flex h-[max(30rem,calc(100dvh-14rem))] overflow-x-auto snap-x snap-mandatory"
-                  : "grid grid-cols-1 grid-rows-4 h-[124rem] gap-3 @min-[62rem]:grid-cols-2 @min-[62rem]:grid-rows-2 @min-[62rem]:h-[max(62rem,calc(100dvh-11rem))] @min-[98rem]:grid-cols-4 @min-[98rem]:grid-rows-1 @min-[98rem]:h-[max(30rem,calc(100dvh-11rem))]"
-              }
-            >
+            <PanelGrid layout={layout} mobile={!!panel}>
               {visible && (
                 <>
                   {(all || !touched || panel === "OVERVIEW") && <OverviewCard touched={touched} />}
@@ -137,7 +128,7 @@ const CalculatorRow = memo(function CalculatorRow({
                   {(all || (touched && panel === "RESULTS")) && <ResultsCard touched={touched} />}
                 </>
               )}
-            </div>
+            </PanelGrid>
           </>
         )}
       </section>
@@ -146,13 +137,15 @@ const CalculatorRow = memo(function CalculatorRow({
 });
 
 export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) {
+  const layout = useLayout(!!panel);
   const calculators = useWorkspace((state) => state.calculators);
   const touched = calculators.some((calc) => calc.state.setupManagers.length);
   return (
     <ResultTransferProvider>
       <div
+        ref={layout.root}
         data-testid="calculator-panels"
-        className="@container flex h-full min-h-0 gap-3 p-2 overflow-x-auto snap-x snap-mandatory"
+        className="@container flex h-full min-h-0 gap-0 p-2 overflow-x-auto snap-x snap-mandatory"
       >
         <div
           id={TOUR_STEP_ID.scrollCalculator}
@@ -167,6 +160,7 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
           {calculators.map((calc) => (
             <CalculatorRow
               key={calc.id}
+              layout={layout}
               calc={calc}
               removable={calculators.length > 1}
               panel={panel}
@@ -176,6 +170,11 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
             <Button variant="outline" className="flex-1" onClick={() => append()}>
               + Add Calculator
             </Button>
+            {!panel && (
+              <Button variant="outline" onClick={layout.reset}>
+                Reset layout
+              </Button>
+            )}{" "}
             {touched && (
               <CalculatorDialog
                 title="Save all calculator"
@@ -192,13 +191,33 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
             )}
           </div>
         </div>
+        {!panel && (
+          <Divider
+            label="Resize spreadsheet"
+            move={(delta) => {
+              const width = layout.root.current!.clientWidth - 28;
+              layout.change({
+                ...layout.sizes,
+                sheet: Math.max(
+                  30000 / width,
+                  Math.min(100 - 28000 / width, layout.sizes.sheet - (delta * 100) / width),
+                ),
+              });
+            }}
+          />
+        )}
         <div
+          style={
+            panel
+              ? undefined
+              : { width: layout.sizes.sheet + "%", minWidth: 300, maxWidth: "calc(100% - 292px)" }
+          }
           className={
             panel
               ? panel === "SPREADSHEET" || panel === "SWIPE"
                 ? "w-full shrink-0 snap-center"
                 : "invisible absolute -left-[200vw] h-full w-full"
-              : "w-[42%] @min-[70rem]:w-[44%] @min-[98rem]:w-[32%] min-w-0"
+              : "shrink-0"
           }
         >
           <SpreadsheetCard touched={touched} className="h-full" />

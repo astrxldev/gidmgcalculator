@@ -67,6 +67,8 @@ test("link calculator results in Univer formulas and recalculate when character 
   await page.keyboard.press("Enter");
   await expect.poll(async () => (await cells())[4]?.v).toBe(value + 1);
   await page.getByTitle("Add setup").click();
+  await page.getByLabel("Setup name").fill("Setup 2");
+  await page.getByRole("dialog").getByRole("button", { name: "Add", exact: true }).click();
   await grid.click({ position: { x: 350, y: 35 }, force: true });
   await number.click();
   await expect.poll(async () => (await cells())[3]?.v).toBe(value);
