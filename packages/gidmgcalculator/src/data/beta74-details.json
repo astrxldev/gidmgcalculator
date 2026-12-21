@@ -29,7 +29,7 @@
       },
       {
         "name": "Enlightenment: Lazuli",
-        "description": "Seal of Accord: The ground impact of Xiao's Plunging Attacks deal 120% of their original DMG. After using his Elemental Skill Lemniscatic Wind Cycling or Elemental Burst Bane of All Evil, Xiao will obtain 1 Feathered Fight stack for 12s. Mas 3 stacks. When the ground impact of Xiao's Anemo DMG-dealing Plunging Attacks hits an opponent, 1 Feathered Fight stack will be consumed to additionally deal 450% ATK as AoE Anemo DMG. This DMG is considerd DMG dealt by a Plunging Attack.\n\nGrand Accord:\nXiao will restore 50 Energy upon obtaining this effect. This can trigger once every time he enters a Combat state."
+        "description": "Xiao will count as an Enlightened: Radiant Yang character after completing \"Annals of Enlightenment: Listening to the Wind.\"\n\nAccord: The ground impact of Xiao's Plunging Attacks deal 120% of their original DMG. After using his Elemental Skill Lemniscatic Wind Cycling or Elemental Burst Bane of All Evil, Xiao will obtain 1 Feathered Flight stack for 12s. Max 3 stacks. When the ground impact of Xiao's Anemo DMG-dealing Plunging Attacks hits an opponent, 1 Feathered Flight stack will be consumed to additionally deal 450% ATK as AoE Anemo DMG. This DMG is considered DMG dealt by a Plunging Attack.\n\nGrand Accord: Xiao will restore 50 Energy upon obtaining this effect. This can trigger once every time he enters a Combat state."
       }
     ],
     "constellation": [
@@ -39,7 +39,7 @@
       },
       {
         "name": "Annihilation Eon: Blossom of Kaleidos",
-        "description": "When in the party and not on the field, Xiao's Energy Recharge is increased by 25%.\nWhen on the field, Xiao will gain 25% CRIT DMG for 15s every time he takes DMG. Max 3 stacks."
+        "description": "When in the party and not on the field, Xiao's Energy Recharge is increased by 25%.\nWhen on the field, Xiao will gain 25% CRIT DMG for 15s every time he loses HP. Max 3 stacks."
       },
       {
         "name": "Conqueror of Evil: Wrath Deity",
@@ -200,7 +200,12 @@
             "277.95%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "25"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -263,7 +268,12 @@
             "600.4%"
           ]
         },
-        { "name": "CD", "values": ["10s"] }
+        {
+          "name": "CD",
+          "values": [
+            "10s"
+          ]
+        }
       ],
       [
         {
@@ -306,9 +316,24 @@
             "2% Current HP Per Second"
           ]
         },
-        { "name": "Duration", "values": ["15s"] },
-        { "name": "CD", "values": ["18s"] },
-        { "name": "Energy Cost", "values": ["70"] }
+        {
+          "name": "Duration",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "18s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "70"
+          ]
+        }
       ]
     ]
   },
@@ -342,7 +367,7 @@
       },
       {
         "name": "Enlightenment: Empyrean",
-        "description": "Accord:\nAll Stone Steles created by Zhongli are enhanced:\n· When a Stone Stele is destroyed by an opponent, a Stone Stele: Outcrop will be created at that location.\nA Stone Stele: Outcrop is not considered a Geo Construct, and additionally, it has the following specialties in common with Stone Steles:\n· Active characters near to a Stone Stele will gain the Lithic Unity effect.\n· When the Stone Stele resonates, characters affected by Lithic Unity will trigger a special Empyrean Resonance once, dealing 25.9% of Zhongli's Max HP to nearby opponents as AoE Geo DMG. This effect can trigger once every 1.8s. When Empyrean Resonance's attacks hit an opponent, it will also decrease said opponent's All Elemental and Physical RES by 0.25% for every 1,000 points of Zhongli's Max HP (Max 10%) for 6s.\n\nGrand Accord:\nShield Strength of characters affected by Lithic Unity is increased by 25%."
+        "description": "Zhongli will simultaneously count as a Radiant Yang and Profound Yin character after completing \"Annals of Enlightenment: Overcoming Oneself.\"\n\nAccord: All Stone Steles created by Zhongli are enhanced:\n· When a Stone Stele is destroyed by an opponent, a Stone Stele: Outcrop will be created at that location.\nA Stone Stele: Outcrop is not considered a Geo Construct, and additionally, it has the following specialties in common with Stone Steles:\n· Active characters near to a Stone Stele will gain the Lithic Unity effect.\n· When the Stone Stele resonates, characters affected by Lithic Unity will trigger a special Empyrean Resonance once, dealing 25.9% of Zhongli's Max HP to nearby opponents as AoE Geo DMG. This effect can trigger once every 1.8s. When Empyrean Resonance's attacks hit an opponent, it will also decrease said opponent's All Elemental and Physical RES by 0.25% for every 1,000 points of Zhongli's Max HP (Max 10%) for 6s.\n\nGrand Accord: Shield Strength of characters affected by Lithic Unity is increased by 25%."
       }
     ],
     "constellation": [
@@ -513,7 +538,12 @@
             "322.62%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "25"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -576,7 +606,12 @@
             "38%/76%"
           ]
         },
-        { "name": "Press CD", "values": ["4s"] },
+        {
+          "name": "Press CD",
+          "values": [
+            "4s"
+          ]
+        },
         {
           "name": "Hold DMG",
           "values": [
@@ -637,8 +672,18 @@
             "30.4% Max HP"
           ]
         },
-        { "name": "Shield Duration", "values": ["20s"] },
-        { "name": "Hold CD", "values": ["12s"] }
+        {
+          "name": "Shield Duration",
+          "values": [
+            "20s"
+          ]
+        },
+        {
+          "name": "Hold CD",
+          "values": [
+            "12s"
+          ]
+        }
       ],
       [
         {
@@ -681,8 +726,18 @@
             "4s"
           ]
         },
-        { "name": "CD", "values": ["12s"] },
-        { "name": "Energy Cost", "values": ["40"] }
+        {
+          "name": "CD",
+          "values": [
+            "12s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "40"
+          ]
+        }
       ]
     ]
   },
@@ -716,7 +771,7 @@
       },
       {
         "name": "Enlightenment: Overbalanced",
-        "description": "Accord: While the condensed field created by Elemental Skill Spirit Blade: Chonghua's Layered Frost is active, his Normal and Charged Attacks will also summon Spirit Blades to perform Coordinated Attacks on nearby opponents when they hit opponents. These blades deal an additional 40% of the Cryo explosion DMG from his Elemental Skill Spirit Blade: Chonghua's Layered Frost. This effect can trigger once every 3s. You must first unlock the Ascension Talent Rimechaser Blade.\nGrand Accord: While the condensed field created by Elemental Skill Spirit Blade: Chonghua's Layered Frost is active, Chongyun deals 100% increased Elemental Skill DMG."
+        "description": "Chongyun will count as an Enlightened: Radiant Yang character after completing \"Annals of Enlightenment: Probing the Strange.\"\n\nAccord: While the condensed field created by Elemental Skill Spirit Blade: Chonghua's Layered Frost is active, his Normal and Charged Attacks will also summon Spirit Blades to perform Coordinated Attacks on nearby opponents when they hit opponents. These blades deal an additional 40% of the Cryo explosion DMG from his Elemental Skill Spirit Blade: Chonghua's Layered Frost as AoE Cryo DMG. This effect can trigger once every 3s. You must first unlock the Ascension Talent Rimechaser Blade.\nGrand Accord: While the condensed field created by Elemental Skill Spirit Blade: Chonghua's Layered Frost is active, Chongyun deals 100% increased Elemental Skill DMG."
       }
     ],
     "constellation": [
@@ -867,8 +922,18 @@
             "272.2%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["40/s"] },
-        { "name": "Max Duration", "values": ["5s"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "40/s"
+          ]
+        },
+        {
+          "name": "Max Duration",
+          "values": [
+            "5s"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -951,8 +1016,18 @@
             "3s"
           ]
         },
-        { "name": "Field Duration", "values": ["10s"] },
-        { "name": "CD", "values": ["15s"] }
+        {
+          "name": "Field Duration",
+          "values": [
+            "10s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "15s"
+          ]
+        }
       ],
       [
         {
@@ -975,8 +1050,18 @@
             "338.2%"
           ]
         },
-        { "name": "CD", "values": ["12s"] },
-        { "name": "Energy Cost", "values": ["40"] }
+        {
+          "name": "CD",
+          "values": [
+            "12s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "40"
+          ]
+        }
       ]
     ]
   },
@@ -1002,7 +1087,7 @@
       },
       {
         "name": "Harmony Between Heaven and Earth",
-        "description": "Celestial Shower grants a 20% Cryo DMG Bonus to all party members in the AoE. All party members who have activated the Liyue Passive Contract also again a 20% Elemental DMG Bonus."
+        "description": "Celestial Shower grants a 20% Cryo DMG Bonus to all party members in the AoE. Additionally, all Enlightened characters gain a 20% Elemental DMG Bonus."
       },
       {
         "name": "Preserved for the Hunt",
@@ -1010,7 +1095,7 @@
       },
       {
         "name": "Enlightenment: Dawnhorn",
-        "description": "Accord: The Elemental Skill Trail of the Qilin gains 1 usage. When the party has at least 2 Cryo characters in it, each use of Trail of the Qilin will also grant Ganyu 1 Sagefrost Codex stack. Max 2 stacks. The next time she fires a Frostflake Arrow and hits an opponet with it, she will consume 1 Sagefrost Codex stack an trigger another effect identical to her frost-flake burst, dealing 200% of its original DMG. When the party has only 1 Cryo character in it, if an Ice Lotus created by Trail of the Qilin is nearby when she fires a Frostflake Arrow, then the frost-flake burst of the Frostflake Arrow fired this time deals 300% of its original DMG.\nGrand Accord: Ganyu's CRIT DMG increases by 40%."
+        "description": "Ganyu will count as an Enlightened: Radiant Yang character after completing \"Annals of Enlightenment: Catching Rain.\"\n\nAccord: The Elemental Skill Trail of the Qilin gains 1 charge. When your party has only 1 Cryo character in it, if you fire a Frostflake Arrow while an Ice Lotus created by Trail of the Qilin is nearby, an Ice Lotus will be consumed to cause the frost-flake burst of the Frostflake Arrow to deal 300% of its original DMG. When the party contains at least 2 Cryo characters, Ganyu will also gain 1 stack of Sagefrost Codex each time Trail of the Qilin is used. Max 2 stacks. The next time a Frostflake Arrow hits an opponent, 1 Sagefrost Codex stack will be consumed to additionally trigger an effect equivalent to Frostflake Arrow Bloom, dealing 200% of its original DMG.\nGrand Accord: Ganyu's CRIT DMG is increased by 40%."
       }
     ],
     "constellation": [
@@ -1323,8 +1408,18 @@
             "313.5%"
           ]
         },
-        { "name": "Duration", "values": ["6s"] },
-        { "name": "CD", "values": ["10s"] }
+        {
+          "name": "Duration",
+          "values": [
+            "6s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "10s"
+          ]
+        }
       ],
       [
         {
@@ -1347,9 +1442,64 @@
             "166.9%"
           ]
         },
-        { "name": "Duration", "values": ["15s"] },
-        { "name": "CD", "values": ["15s"] },
-        { "name": "Energy Cost", "values": ["60"] }
+        {
+          "name": "Duration",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "Giant Ice Shard DMG",
+          "values": [
+            "421.6%",
+            "453.22%",
+            "484.84%",
+            "527%",
+            "558.62%",
+            "590.24%",
+            "632.4%",
+            "674.56%",
+            "716.72%",
+            "758.88%",
+            "801.04%",
+            "843.2%",
+            "895.9%",
+            "948.6%",
+            "1001.3%"
+          ]
+        },
+        {
+          "name": "Ice Shard DMG Increase",
+          "values": [
+            "1%",
+            "2%",
+            "3%",
+            "4%",
+            "5%",
+            "6%",
+            "7%",
+            "8%",
+            "9%",
+            "10%",
+            "11%",
+            "12%",
+            "13%",
+            "14%",
+            "15%"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "60"
+          ]
+        }
       ]
     ]
   },
@@ -1383,7 +1533,7 @@
       },
       {
         "name": "Enlightenment: Jademorn",
-        "description": "Accord: The Lightning Stiletto from Keqing's Elemental Skill Stellar Restoration also applies Thunderbrand for 10s to opponents it hits. When the final strike of her Elemental Burst Starward Sword hits an opponent affected by Thunderbrand, she unleashes a Sublime Starslash attack against them, dealing Electro DMG equal to 280% of her ATK. This DMG is considered Elemental Skill DMG. If the opponent is not affected by Thunderbrand, the final strike applies Thunderbrand to them instead.\nGreater Accord: Keqing's Normal and Charged Attacks deal 115% of their original DMG. Her Elemental Skill and Elemental Burst deal 125% of their original DMG."
+        "description": "Keqing will be considered an Enlightened: Radiant Yang character after completing \"Annals of Enlightenment: Treading the Earth.\"\n\nAccord: The Lightning Stiletto from Keqing's Elemental Skill Stellar Restoration also applies Thunderbrand for 10s to opponents it hits. When the final strike of her Elemental Burst Starward Sword hits an opponent affected by Thunderbrand, she unleashes a Sublime Starslash attack against them, dealing Electro DMG equal to 280% of her ATK. This DMG is considered Elemental Skill DMG. If the opponent is not affected by Thunderbrand, the final strike applies Thunderbrand to them instead.\nGrand Accord: Keqing's Normal and Charged Attacks deal 115% of their original DMG. Her Elemental Skill and Elemental Burst deal 125% of their original DMG."
       }
     ],
     "constellation": [
@@ -1534,7 +1684,12 @@
             "205.39%+230%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["20"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "20"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -1637,7 +1792,12 @@
             "199.5%x2"
           ]
         },
-        { "name": "CD", "values": ["7.5s"] }
+        {
+          "name": "CD",
+          "values": [
+            "7.5s"
+          ]
+        }
       ],
       [
         {
@@ -1700,8 +1860,18 @@
             "448.4%"
           ]
         },
-        { "name": "CD", "values": ["12s"] },
-        { "name": "Energy Cost", "values": ["40"] }
+        {
+          "name": "CD",
+          "values": [
+            "12s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "40"
+          ]
+        }
       ]
     ]
   },
@@ -1717,7 +1887,7 @@
       },
       "EB": {
         "name": "Spirit Soother",
-        "description": "Commands a blazing spirit to attack, dealing Pyro DMG in a large AoE.\nUpon striking the enemy, regenerates a percentage of Hu Tao's Max HP. This effect can be triggered up to 5 times, based on the number of enemies hit.\nIf Hu Tao's HP is below or equal to 50% when the enemy is hit, both the DMG and HP Regeneration are increased. When the Liyue Passive Contract is active: This Talent heals for 200% of the original amount when it hits only 1 target.\n\nSupernatural activity by those who have already left this world is a source of great anxiety for the Wangsheng Funeral Parlor. In such cases, cremation always lets Hu Tao find peace of mind. The more anxious she feels, the stronger the flame."
+        "description": "Commands a blazing spirit to attack, dealing Pyro DMG in a large AoE.\nUpon striking the enemy, regenerates a percentage of Hu Tao's Max HP. This effect can be triggered up to 5 times, based on the number of enemies hit.\nIf Hu Tao's HP is below or equal to 50% when the enemy is hit, both the DMG and HP Regeneration are increased.\nAccord: This Talent heals a certain percentage of the original amount when it hits only 1 opponent.\n\nSupernatural activity by those who have already left this world is a source of great anxiety for the Wangsheng Funeral Parlor. In such cases, cremation always lets Hu Tao find peace of mind. The more anxious she feels, the stronger the flame."
       }
     },
     "passiveTalents": [
@@ -1735,7 +1905,7 @@
       },
       {
         "name": "Enlightenment: Scatterbloom",
-        "description": "Accord: While the Paramita Papilio applied by the Elemental Skill Guide to Afterlife is active, Hu Tao's Normal and Charged Attacks will deal 175%/110% of their original DMG respectively.\nGrand Accord: Hu Tao's CRIT DMG is increased by 40%."
+        "description": "Hu Tao will be considered an Enlightened: Radiant Yang character after completing \"Annals of Enlightenment: Watching Butterflies.\"\n\nAccord: While the Paramita Papilio applied by the Elemental Skill Guide to Afterlife is active, Hu Tao's Normal and Charged Attacks will deal 175%/110% of their original DMG respectively.\nGrand Accord: Hu Tao's CRIT DMG is increased by 40%."
       }
     ],
     "constellation": [
@@ -1745,7 +1915,7 @@
       },
       {
         "name": "Ominous Rainfall",
-        "description": "Increases the Blood Blossom DMG by an amount equal to 10% of Hu Tao's Max HP at the time the effect is applied.\nAdditionally, Spirit Soother will also apply the Blood Blossom effect.\nAccord: While Hu Tao is in the Paramita Papilio state imposed by the Elemental Skill Guide to Afterlife, Hu Tao's Normal Attacks will also apply Blood Blossom to opponents they hit. When Hu Tao's Normal and Charged Attacks hit opponents affected by Blood Blossom, their DMG is increased by 3.33%/3% of the Max HP Hu Tao had when she applied the Blood Blossom."
+        "description": "Increases the Blood Blossom DMG by an amount equal to 10% of Hu Tao's current Max HP.\nAdditionally, Spirit Soother will also apply the Blood Blossom effect.\nAccord: While Hu Tao is in the Paramita Papilio state imposed by the Elemental Skill Guide to Afterlife, Hu Tao's Normal Attacks will also apply Blood Blossom to opponents they hit. When Hu Tao's Normal and Charged Attacks hit opponents affected by Blood Blossom, their DMG is increased by 3%/3.33% of Hu Tao's Max HP."
       },
       {
         "name": "Lingering Carmine",
@@ -1753,7 +1923,7 @@
       },
       {
         "name": "Garden of Eternal Rest",
-        "description": "Upon defeating an enemy affected by a Blood Blossom that Hu Tao applied herself, all other nearby party members will have their CRIT Rate increased by 12% for 15s.\nAdditionally, the Elemental Burst Spirit Soother deals an additional 450% of ATK as AoE Pyro DMG."
+        "description": "Upon defeating an enemy affected by a Blood Blossom that Hu Tao applied herself, all other nearby party members will have their CRIT Rate increased by 12% for 15s.\nAdditionally, the Elemental Burst Spirit Soother deals increased DMG equal to 450% of Hu Tao's ATK."
       },
       {
         "name": "Floral Incense",
@@ -1761,7 +1931,7 @@
       },
       {
         "name": "Butterfly's Embrace",
-        "description": "Triggers when Hu Tao's HP drops below 25%, or when she suffers a lethal strike:\nHu Tao will not fall as a result of the DMG sustained. Additionally, for the next 10s, her All Elemental and Physical RES is increased by 200%, her CRIT Rate is increased by 100%, and her resistance to interruption is greatly increased.\nThis effect triggers automatically when Hu Tao has 1 HP left.\nCan only occur once every 60s.\n\nAccord\nThe aforementioned effect is enhanced: When Hu Tao's HP is decreased to 50% or less (but not 25% or less), she will gain 200% All Elemental and Physical RES, 100% CRIT Rate, and immense interruption resistance for 10s. This effect can only be triggered once every 30s. During this time, every 1% CRIT Rate Hu Tao has over 100% will grant her 150% CRIT DMG. The maximum amount of CRIT DMG she can gain this way is 150%.\nAdditionally, when Hu Tao takes fatal DMG, she will restore HP equal to 40% of her Max HP. This effect can occur once every 60s."
+        "description": "Triggers when Hu Tao's HP drops below 25%, or when she suffers a lethal strike:\nHu Tao will not fall as a result of the DMG sustained. Additionally, for the next 10s, her All Elemental and Physical RES is increased by 200%, her CRIT Rate is increased by 100%, and her resistance to interruption is greatly increased.\nThis effect triggers automatically when Hu Tao has 1 HP left.\nCan only occur once every 60s.\n\nAccord\nThe aforementioned effect is enhanced: When Hu Tao's HP is decreased to 50% or less (but not 25% or less), she will gain 200% All Elemental and Physical RES, 100% CRIT Rate, and immense interruption resistance for 10s. This effect can only be triggered once every 30s. During this time, every 1% CRIT Rate Hu Tao has over 100% will grant her 1.5% CRIT DMG. The maximum amount of CRIT DMG she can gain this way is 150%.\nAdditionally, when Hu Tao takes fatal DMG, she will restore HP equal to 40% of her Max HP. This effect can occur once every 60s."
       }
     ],
     "attributes": [
@@ -1906,7 +2076,12 @@
             "312.09%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "25"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -1949,7 +2124,12 @@
         }
       ],
       [
-        { "name": "Activation Cost", "values": ["30% Current HP"] },
+        {
+          "name": "Activation Cost",
+          "values": [
+            "30% Current HP"
+          ]
+        },
         {
           "name": "ATK Increase",
           "values": [
@@ -1990,9 +2170,24 @@
             "152%"
           ]
         },
-        { "name": "Blood Blossom Duration", "values": ["8s"] },
-        { "name": "Duration", "values": ["9s"] },
-        { "name": "CD", "values": ["16s"] }
+        {
+          "name": "Blood Blossom Duration",
+          "values": [
+            "8s"
+          ]
+        },
+        {
+          "name": "Duration",
+          "values": [
+            "9s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "16s"
+          ]
+        }
       ],
       [
         {
@@ -2075,9 +2270,24 @@
             "16.85% Max HP"
           ]
         },
-        { "name": "CD", "values": ["15s"] },
-        { "name": "Energy Cost", "values": ["60"] },
-        { "name": "Additional Skill Healing When Hitting a Single Target", "values": ["100%"] }
+        {
+          "name": "CD",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "Additional Skill Healing When Hitting a Single Target",
+          "values": [
+            "100%"
+          ]
+        }
       ]
     ]
   },
@@ -2111,7 +2321,7 @@
       },
       {
         "name": "Enlightenment: Oathflame",
-        "description": "Liyue Passive Contract: Charged Attacks deal 240% of their original DMG.\nAdditionally, Yanfei gains the Sealed Verdict effect when she reaches the maximum number of Scarlet Seals: Her next Charged Attack gains a 20% Pyro DMG Bonus.\nGrand Accord: Gain a 30% Pyro DMG Bonus."
+        "description": "Yanfei will be considered an Enlightened: Radiant Yang character after completing \"Annals of Enlightenment: Parting the Mist.\"\n\nAccord: Charged Attacks deal 240% of their original DMG. Additionally, Yanfei gains the Sealed Verdict effect when she reaches the maximum number of Scarlet Seals: Her next Charged Attack gains a 20% Pyro DMG Bonus.\nGrand Accord: Gain a 30% Pyro DMG Bonus."
       }
     ],
     "constellation": [
@@ -2222,9 +2432,24 @@
             "198.22%/233.2%/268.18%/303.17%/338.15%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["50"] },
-        { "name": "Scarlet Seal Stamina Consumption Decrease", "values": ["15% Per Seal"] },
-        { "name": "Scarlet Seal Duration", "values": ["10s"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "50"
+          ]
+        },
+        {
+          "name": "Scarlet Seal Stamina Consumption Decrease",
+          "values": [
+            "15% Per Seal"
+          ]
+        },
+        {
+          "name": "Scarlet Seal Duration",
+          "values": [
+            "10s"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -2287,7 +2512,12 @@
             "402.8%"
           ]
         },
-        { "name": "CD", "values": ["9s"] }
+        {
+          "name": "CD",
+          "values": [
+            "9s"
+          ]
+        }
       ],
       [
         {
@@ -2310,7 +2540,12 @@
             "433.2%"
           ]
         },
-        { "name": "Scarlet Seal Grant Interval", "values": ["1s"] },
+        {
+          "name": "Scarlet Seal Grant Interval",
+          "values": [
+            "1s"
+          ]
+        },
         {
           "name": "Charged Attack DMG Bonus",
           "values": [
@@ -2331,9 +2566,24 @@
             "67.4%"
           ]
         },
-        { "name": "Duration", "values": ["15s"] },
-        { "name": "CD", "values": ["20s"] },
-        { "name": "Energy Cost", "values": ["80"] }
+        {
+          "name": "Duration",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "20s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "80"
+          ]
+        }
       ]
     ]
   },
@@ -2367,7 +2617,7 @@
       },
       {
         "name": "Enlightenment: Jadecaster",
-        "description": "Accord: An Exquisite Breakthrough Barb is fired at an opponent and Yelan's Breakthrough is consumed when Exquisite Throw performs a coordinated attack while Yelan has Breakthrough. This barb deals AoE Hydro DMG equal to 8% of Yelan's Max HP and is considered Elemental Burst DMG.\nGrand Accord: DMG dealt by Breakthrough Barb and Exquisite Breakthrough Barb increases by 60%."
+        "description": "Yelan will be considered an Enlightened: Profound Yin character after completing \"Annals of Enlightenment: Threading the Needle.\"\n\nAccord: An Exquisite Breakthrough Barb is fired at an opponent and Yelan's Breakthrough is consumed when Exquisite Throw performs a coordinated attack while Yelan has Breakthrough. This barb deals AoE Hydro DMG equal to 8% of Yelan's Max HP and is considered Elemental Burst DMG.\nGrand Accord: DMG dealt by Breakthrough Barb and Exquisite Breakthrough Barb increases by 60%."
       }
     ],
     "constellation": [
@@ -2600,8 +2850,18 @@
             "53.71% Max HP"
           ]
         },
-        { "name": "Max Duration (Hold)", "values": ["3s"] },
-        { "name": "CD", "values": ["10s"] }
+        {
+          "name": "Max Duration (Hold)",
+          "values": [
+            "3s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "10s"
+          ]
+        }
       ],
       [
         {
@@ -2644,9 +2904,24 @@
             "11.57% Max HP x3"
           ]
         },
-        { "name": "Duration", "values": ["15s"] },
-        { "name": "CD", "values": ["18s"] },
-        { "name": "Energy Cost", "values": ["70"] }
+        {
+          "name": "Duration",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "18s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "70"
+          ]
+        }
       ]
     ]
   },
@@ -2680,7 +2955,7 @@
       },
       {
         "name": "Enlightenment: Sigilspeaker",
-        "description": "Accord: Enlightened characters also trigger Icy Quills when their Normal Attack, Charged Attack, Elemental Skill, or Elemental Burst deals Hydro DMG to an opponent, increases the DMG dealt and counting towards the trigger quota.\nGrand Accord: Shenhe's ATK is increased by 30%."
+        "description": "Shenhe will be considered an Enlightened: Profound Yin character after completing \"Annals of Enlightenment: Twisting the Cord.\"\n\nAccord: Enlightened characters also trigger Icy Quills when their Normal Attack, Charged Attack, Elemental Skill, or Elemental Burst deals Hydro DMG to an opponent, increases the DMG dealt and counting towards the trigger quota.\nGrand Accord: Shenhe's ATK is increased by 30%."
       }
     ],
     "constellation": [
@@ -2706,7 +2981,7 @@
       },
       {
         "name": "Mystical Abandon",
-        "description": "When characters trigger Icy Quill's effects using Normal and Charged Attack DMG, it does not count toward the Trigger Quota."
+        "description": "After using Spring Spirit Summoning, nearby party members can trigger Icy Quill with Normal and Charged Attacks even without remaining stacks. These hits do not consume stacks. This lasts 10s after a Tap or 15s after a Hold.\nAccord: Attacks that trigger Icy Quill gain 70% CRIT DMG."
       }
     ],
     "attributes": [
@@ -2831,7 +3106,12 @@
             "295.99%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "25"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -2934,10 +3214,30 @@
             "108.43% ATK"
           ]
         },
-        { "name": "Press/Hold Duration", "values": ["10s/15s"] },
-        { "name": "Press/Hold Trigger Quota", "values": ["5/7"] },
-        { "name": "Press CD", "values": ["10s"] },
-        { "name": "Hold CD", "values": ["15s"] }
+        {
+          "name": "Press/Hold Duration",
+          "values": [
+            "10s/15s"
+          ]
+        },
+        {
+          "name": "Press/Hold Trigger Quota",
+          "values": [
+            "5/7"
+          ]
+        },
+        {
+          "name": "Press CD",
+          "values": [
+            "10s"
+          ]
+        },
+        {
+          "name": "Hold CD",
+          "values": [
+            "15s"
+          ]
+        }
       ],
       [
         {
@@ -3000,9 +3300,24 @@
             "78.66%"
           ]
         },
-        { "name": "Duration", "values": ["12s"] },
-        { "name": "CD", "values": ["20s"] },
-        { "name": "Energy Cost", "values": ["80"] }
+        {
+          "name": "Duration",
+          "values": [
+            "12s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "20s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "80"
+          ]
+        }
       ]
     ]
   },
@@ -3028,7 +3343,7 @@
       },
       {
         "name": "Consider, the Adeptus in Her Realm",
-        "description": "When the Starwicker created by Stars Gather at Dusk has Adeptal Assistance stacks, nearby active characters' Plunging Attack shockwave DMG will be increased by 200% of Xianyun's ATK. The maximum DMG increase that can be achieved this way is 9,000.\nEach Plunging Attack shockwave DMG instance can only apply this increased DMG effect to a single opponent. Each character can trigger this effect once every 0.4s.\nIn addition, if the above effect was triggered twice when the current active character finishes performing a Plunging Attack, Starwicker will consume an extra stack of Adeptal Assistance to deal an additional instance of Anemo DMG."
+        "description": "When the Starwicker created by Stars Gather at Dusk has Adeptal Assistance stacks, nearby active characters' Plunging Attack shockwave DMG will be increased by 200% of Xianyun's ATK. The maximum DMG increase that can be achieved this way is 9,000.\nEach Plunging Attack shockwave DMG instance can only apply this increased DMG effect to a single opponent. Each character can trigger this effect twice every 0.4s.\nIn addition, if the above effect was triggered twice when the current active character finishes performing a Plunging Attack, Starwicker will consume an extra stack of Adeptal Assistance to deal an additional instance of Anemo DMG."
       },
       {
         "name": "Crane Form",
@@ -3036,7 +3351,7 @@
       },
       {
         "name": "Enlightenment: Nimbusrest",
-        "description": "Accord: Extends the duration of Stars Gather at Dusk by 4s.Grand Accord: For 30s after the effect is gained, Starwicker attacks decrease the Elemental RES of opponents by 40% for 4.5s when they hit. The type of RES decreased matches the current active party member's Elemental Type."
+        "description": "Xianyun will be considered an Enlightened: Profound Yin character after completing \"Annals of Enlightenment: Beckoning the Clouds.\"\n\nAccord: Extends the duration of Stars Gather at Dusk by 4s.Grand Accord: For 30s after the effect is gained, Starwicker attacks decrease the Elemental RES of opponents by 40% for 4.5s when they hit. The type of RES decreased matches the current active party member's Elemental Type."
       }
     ],
     "constellation": [
@@ -3046,7 +3361,7 @@
       },
       {
         "name": "Aloof From the World",
-        "description": "After using a Skyladder from White Clouds at Dawn, Xianyun's ATK will be increased by 20% for 15s. Accord: The ATK of other Enlightened party members increases by 50% for the duration.\nAdditionally, the effects of the Ascension Talent \"Consider, the Adeptus in Her Realm\" will be enhanced: When the Starwicker created by Stars Gather at Dusk has Adeptal Assistance stacks, nearby active characters' Plunging Attack shockwave DMG will be increased by 400% of Xianyun's ATK. The maximum DMG increase that can be achieved this way is 18,000.\nEach Plunging Attack shockwave DMG instance can only apply this increased DMG effect to a single opponent. Each character can trigger this effect once every 0.4s.\nIf the above effect was triggered twice when the current active character finishes performing a Plunging Attack, Starwicker will consume an extra stack of Adeptal Assistance to deal an additional instance of Anemo DMG.\nYou must first unlock the Ascension Talent \"Consider, the Adeptus in Her Realm.\""
+        "description": "After using a Skyladder from White Clouds at Dawn, Xianyun's ATK will be increased by 20% for 15s. Accord: The ATK of other Enlightened party members increases by 50% for the duration.\nAdditionally, the effects of the Ascension Talent \"Consider, the Adeptus in Her Realm\" will be enhanced: When the Starwicker created by Stars Gather at Dusk has Adeptal Assistance stacks, nearby active characters' Plunging Attack shockwave DMG will be increased by 400% of Xianyun's ATK. The maximum DMG increase that can be achieved this way is 18,000.\nEach Plunging Attack shockwave DMG instance can only apply this increased DMG effect to a single opponent. Each character can trigger this effect twice every 0.4s.\nIf the above effect was triggered twice when the current active character finishes performing a Plunging Attack, Starwicker will consume an extra stack of Adeptal Assistance to deal an additional instance of Anemo DMG.\nYou must first unlock the Ascension Talent \"Consider, the Adeptus in Her Realm.\""
       },
       {
         "name": "Creations of Star and Moon",
@@ -3167,7 +3482,12 @@
             "292.41%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["50"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "50"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -3250,7 +3570,12 @@
             "275.5%/351.5%/801.8%"
           ]
         },
-        { "name": "CD", "values": ["12s"] }
+        {
+          "name": "CD",
+          "values": [
+            "12s"
+          ]
+        }
       ],
       [
         {
@@ -3333,9 +3658,24 @@
             "102.14% ATK+852"
           ]
         },
-        { "name": "Duration", "values": ["16s"] },
-        { "name": "CD", "values": ["18s"] },
-        { "name": "Energy Cost", "values": ["70"] }
+        {
+          "name": "Duration",
+          "values": [
+            "16s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "18s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "70"
+          ]
+        }
       ]
     ]
   },
@@ -3375,7 +3715,7 @@
     "constellation": [
       {
         "name": "Walking the Earth to Map the Heavens",
-        "description": "The max DMG increase granted by Cleansing is increased to 3,000.\nAdditionally, Enigma manifestation will also increase Pingmo's ATK by 10% for 6s. Max 3 stacks. Each manifested scenery can grant Pingmo 1 stack at most.\nAfter unlocking the Ascension Talent The Grand View Shines Upon All, Preserved Panorama will also grant Pingmo an additional 20% ATK."
+        "description": "The maximum ATK used to calculate Cleansing is increased to 3,000.\nAdditionally, Enigma manifestation will also increase Pingmo's ATK by 10% for 6s. Max 3 stacks. Each manifested scenery can grant Pingmo 1 stack at most.\nAfter unlocking the Ascension Talent The Grand View Shines Upon All, Preserved Panorama will also grant Pingmo an additional 20% ATK."
       },
       {
         "name": "In Deep Contemplation to Cross the Stars",
@@ -3520,7 +3860,12 @@
             "277.84%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["25"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "25"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -3583,7 +3928,12 @@
             "233.7%"
           ]
         },
-        { "name": "Fashioned Field Duration", "values": ["20s"] },
+        {
+          "name": "Fashioned Field Duration",
+          "values": [
+            "20s"
+          ]
+        },
         {
           "name": "Normal/Charged/Plunging Attack DMG Bonus",
           "values": [
@@ -3605,7 +3955,7 @@
           ]
         },
         {
-          "name": "Off-Field Elemental Skill & Burst DMG Increase",
+          "name": "Off-Field Elemental Skill or Elemental Burst DMG Increase",
           "values": [
             "32.4% ATK",
             "34.83% ATK",
@@ -3624,9 +3974,24 @@
             "76.95% ATK"
           ]
         },
-        { "name": "ATK Used in Cleansing", "values": ["2500"] },
-        { "name": "Transfixing Truth Creation Interval", "values": ["3.2s"] },
-        { "name": "CD", "values": ["15s"] }
+        {
+          "name": "ATK Used in Cleansing",
+          "values": [
+            "2500"
+          ]
+        },
+        {
+          "name": "Enigma Creation Interval",
+          "values": [
+            "3.2s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "15s"
+          ]
+        }
       ],
       [
         {
@@ -3650,7 +4015,7 @@
           ]
         },
         {
-          "name": "Type 1 On-Field Vista Trigger DMG",
+          "name": "Lake Lotus DMG",
           "values": [
             "126%",
             "135.45%",
@@ -3670,7 +4035,7 @@
           ]
         },
         {
-          "name": "Type 2 Off-Field Vista Trigger DMG",
+          "name": "Mountain Pavilion DMG",
           "values": [
             "126%",
             "135.45%",
@@ -3690,7 +4055,7 @@
           ]
         },
         {
-          "name": "Type 3 Pingmo Vista Trigger DMG",
+          "name": "Arbored Zithersong DMG",
           "values": [
             "154%",
             "165.55%",
@@ -3709,9 +4074,24 @@
             "365.75%"
           ]
         },
-        { "name": "Arbored Zithersong", "values": ["3.4s"] },
-        { "name": "CD", "values": ["18s"] },
-        { "name": "Energy Cost", "values": ["55"] }
+        {
+          "name": "Arbored Zithersong Creation Interval",
+          "values": [
+            "3.4s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "18s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "55"
+          ]
+        }
       ]
     ]
   },
@@ -3723,17 +4103,17 @@
       },
       "ES": {
         "name": "Battle for the Throne",
-        "description": "Carves a pattern of nineteen rows and columns along the ground, dealing AoE Cryo DMG, designating the nearby area as a Game Board.\n\n\n\"Caution is the way of weiqi. The highly placed take the center, those lower dominate edges, and the middling occupy the edges. This is the Zhulu School's path.\""
+        "description": "Carves a pattern of nineteen rows and columns along the ground, dealing AoE Cryo DMG, designating the nearby area as a Game Board.\n\n\"Caution is the way of weiqi. The highly placed take the center, those lower dominate edges, and the middling occupy the edges. This is the Zhulu School's path.\""
       },
       "EB": {
         "name": "Phoenix-Wing Formation",
-        "description": "Makes a play akin to a phoenix spreading its wings, culling the black stones and dealing AoE Cryo DMG. If there is a Game Board nearby, it will also let fall a number of White Stones upon said board.\n\n\n\"Start orthodox, then win in an unconventional way. A textbook example of a sacrificial play!\""
+        "description": "Makes a play akin to a phoenix spreading its wings, culling the black stones and dealing AoE Cryo DMG. If there is a Game Board nearby, it will also let fall a number of White Stones upon said board.\n\n\"Start orthodox, then win in an unconventional way. A textbook example of a sacrificial play!\""
       }
     },
     "passiveTalents": [
       {
         "name": "Subtle Foresight",
-        "description": "When Qingping drops White Stones, she will randomly gain 1 of the following 3 buff types until the Game Board expires:\n· DMG dealt increased by 4%.\n· CRIT Rate increased by 4%.\n· Energy Recharge increased by 4%.\nEach of the 3 types have a maximum of 4 stacks. A buff that has already reached 4 stacks cannot be gained on White Stone drop."
+        "description": "When Qingping drops White Stones, she will randomly gain 1 of the following 3 buff types until the Game Board expires:\n· DMG dealt increased by 4%.\n· CRIT Rate increased by 4%.\n· Energy Recharge increased by 4%.\nEach of the 3 types have a maximum of 4 stacks. A buff that has already reached the maximum stacks cannot be gained on White Stone drop."
       },
       {
         "name": "Wake-Up Call",
@@ -3856,7 +4236,12 @@
             "314.07%"
           ]
         },
-        { "name": "Charged Attack Stamina Cost", "values": ["50"] },
+        {
+          "name": "Charged Attack Stamina Cost",
+          "values": [
+            "50"
+          ]
+        },
         {
           "name": "Plunge DMG",
           "values": [
@@ -3920,7 +4305,7 @@
           ]
         },
         {
-          "name": "Invigorate DMG",
+          "name": "Capture DMG",
           "values": [
             "120%",
             "129%",
@@ -3959,10 +4344,30 @@
             "532%"
           ]
         },
-        { "name": "Active Character Whitestone Drop Interval", "values": ["1.5s"] },
-        { "name": "Off-Field Character Whitestone Drop Interval", "values": ["1s"] },
-        { "name": "Duration", "values": ["15s"] },
-        { "name": "CD", "values": ["15s"] }
+        {
+          "name": "White Stone Drop Interval (On-Field)",
+          "values": [
+            "1.5s"
+          ]
+        },
+        {
+          "name": "White Stone Drop Interval (Off-Field)",
+          "values": [
+            "1s"
+          ]
+        },
+        {
+          "name": "Duration",
+          "values": [
+            "15s"
+          ]
+        },
+        {
+          "name": "CD",
+          "values": [
+            "15s"
+          ]
+        }
       ],
       [
         {
@@ -3987,10 +4392,36 @@
         },
         {
           "name": "White Stones Dropped",
-          "values": ["1", "1", "1", "2", "2", "2", "3", "3", "3", "4", "4", "4", "4", "4", "4"]
+          "values": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "2",
+            "3",
+            "3",
+            "3",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4"
+          ]
         },
-        { "name": "CD", "values": ["18s"] },
-        { "name": "Energy Cost", "values": ["60"] }
+        {
+          "name": "CD",
+          "values": [
+            "18s"
+          ]
+        },
+        {
+          "name": "Energy Cost",
+          "values": [
+            "60"
+          ]
+        }
       ]
     ]
   }

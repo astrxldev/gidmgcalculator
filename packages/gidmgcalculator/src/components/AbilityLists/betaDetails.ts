@@ -9,13 +9,13 @@ type Details = Pick<AppCharacter, "activeTalents" | "passiveTalents" | "constell
 const entries: Record<string, Details> = snapshot;
 
 export function betaDetails(character: AppCharacter, enabled = false) {
-  if (!enabled && character.betaVersion !== "7.4 V0") return character;
+  if (!enabled && character.betaVersion !== "7.4 V2") return character;
   const details = entries[character.name];
   if (!details) return character;
   const { activeTalents, passiveTalents, constellation } = character;
   return {
     ...character,
-    betaVersion: "7.4 V0",
+    betaVersion: "7.4 V2",
     activeTalents: {
       NAs: { ...activeTalents.NAs, ...details.activeTalents.NAs },
       ES: { ...activeTalents.ES, ...details.activeTalents.ES },
@@ -30,5 +30,5 @@ const releasedAttributes: Record<string, Details["attributes"]> = released;
 
 export function talentAttributes(character: AppCharacter) {
   if (Object.hasOwn(releasedAttributes, character.name)) return releasedAttributes[character.name];
-  return character.betaVersion === "7.4 V0" ? entries[character.name]?.attributes : undefined;
+  return character.betaVersion === "7.4 V2" ? entries[character.name]?.attributes : undefined;
 }

@@ -38026,7 +38026,7 @@
     "code": 132,
     "name": "Pingmo",
     "beta": true,
-    "betaVersion": "7.4 V0",
+    "betaVersion": "7.4 V2",
     "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Pingmo.webp",
     "sideIcon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Pingmo.webp",
     "rarity": 5,
@@ -38504,7 +38504,7 @@
     "code": 133,
     "name": "Qingping",
     "beta": true,
-    "betaVersion": "7.4 V0",
+    "betaVersion": "7.4 V2",
     "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qingping.webp",
     "sideIcon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qingping.webp",
     "rarity": 4,
@@ -38736,7 +38736,7 @@
           }
         },
         {
-          "name": "Capture (Invigorate)",
+          "name": "Capture",
           "factor": {
             "root": 120,
             "levels": [

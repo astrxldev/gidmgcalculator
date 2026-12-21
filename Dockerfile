@@ -21,6 +21,9 @@ COPY --from=build /app/packages/gidmgcalculator/public/ ./public/
 COPY --from=build /app/packages/gidmgcalculator/.next/static/ ./.next/static/
 # Next.js standalone tracing omits Enka's downloaded game data.
 COPY --from=build --chown=node:node /app/node_modules/enka-network-api/cache/ ./.cache/enka/
+# Release archives can contain owner-only directories under public.
+RUN chmod -R a+rX public
 USER node
+RUN node -e "require('node:fs').readdirSync('public', { recursive: true })"
 EXPOSE 4201
 CMD ["node", "server.js"]

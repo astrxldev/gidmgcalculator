@@ -122,7 +122,7 @@ export function beta74(setup: CalcSetup) {
   const signature = party.some((m) => [257, 258].includes(m.weapon.code));
   const available = !!classified.length || signature || hasSet;
   const required = signature || party.some((m) => [132, 133].includes(m.data.code));
-  const enabled = required || (available && check("enabled", "Use unofficial 7.4 V0 rules"));
+  const enabled = required || (available && check("enabled", "Use unofficial 7.4 V2 rules"));
   if (enabled) {
     section = "element";
     const off = check("off", "Calculated character is off-field");
@@ -147,7 +147,7 @@ export function beta74(setup: CalcSetup) {
           (eligible.map((m) => m.data.name).join(", ") || "none") +
           ". " +
           (pair
-            ? "Grand Accord requires both sides to use Skill or Burst. V0 omits the time window."
+            ? "Yin and Yang must use a Skill or Burst within 8s of each other."
             : "Select two distinct quest-unlocked members covering Yin and Yang. Solo dual activation is unverified."),
       );
     section = "artifact";
@@ -421,7 +421,7 @@ export function beta74(setup: CalcSetup) {
         case "Xiao": {
           if (!self) break;
           if (asc >= 4) original(["ES"], 1.5);
-          if (cons >= 2) attr("cDmg_", 25 * field("ticks", "Damage ticks taken · 15s", 3));
+          if (cons >= 2 && !off) attr("cDmg_", 25 * field("ticks", "HP losses · 15s", 3));
           if (active(0)) {
             infusion = "anemo";
             if (asc >= 1)
@@ -535,7 +535,7 @@ export function beta74(setup: CalcSetup) {
             if (cons >= 6) attr("cDmg_", 6 * Math.min(4, stacks(3)));
             if (cons >= 2)
               note(
-                "C2 · Normal/Charged hit on Electro target generates a particle (5s CD). First Burst strike can also apply or consume Storm Scar.",
+                "C2 · Normal/Charged hit on Electro target generates a particle (5s CD). First Burst strike can also apply or consume Thunderbrand.",
               );
             if (g) {
               original(["NA", "CA"], 1.15);
@@ -544,12 +544,12 @@ export function beta74(setup: CalcSetup) {
             if (a) {
               const scar = check(
                 "scar",
-                "Storm Scar applied · Skill or unmarked Burst strike, 10s",
+                "Thunderbrand applied · Skill or unmarked Burst strike, 10s",
               );
               if (scar && cons >= 1) attr("electro", 15);
               if (
                 scar &&
-                field("slash", "Consume Storm Scar", cons >= 2 ? 3 : 2, 0, 0, [
+                field("slash", "Consume Thunderbrand", cons >= 2 ? 3 : 2, 0, 0, [
                   "No",
                   "Charged Attack",
                   "Burst finisher",
@@ -590,10 +590,10 @@ export function beta74(setup: CalcSetup) {
               "pyro",
               hp < 50 || check("linger", "Healed above 50% within 8s") ? 44 : hp < 75 ? 33 : 0,
             );
-          const single = check("single", "Burst hits one enemy");
+          const single = a && check("single", "Burst hits one enemy");
           if (single) change("EB", (i) => (i.type === "other" ? { ...i, id: "id.74" } : i));
           if (single) bonus("id.74", 100, "baseMult_");
-          if (cons >= 4) add("EB", { name: "Spirit Soother · C4", factor: fixed(450) });
+          if (cons >= 4) bonus("EB", () => 4.5 * total("atk"), "flat");
           if (g) attr("cDmg_", 40);
           if (!a) break;
           if (cons >= 6) {
@@ -615,13 +615,8 @@ export function beta74(setup: CalcSetup) {
               if (umbra) bonus("CA", () => total("atk") * [0, 0.3, 0.6, 0.9, 5][umbra], "flat");
             }
             if (cons >= 2 && check("blossom", "Blood Blossom applied · Normals also mark")) {
-              const snapshot = field(
-                "markHp",
-                "Max HP on application (0 uses current)",
-                Number.MAX_SAFE_INTEGER,
-              );
-              bonus("NA", () => 0.0333 * (snapshot || total("hp")), "flat");
-              bonus("CA", () => 0.03 * (snapshot || total("hp")), "flat");
+              bonus("NA", () => 0.03 * total("hp"), "flat");
+              bonus("CA", () => 0.0333 * total("hp"), "flat");
             }
           }
           break;
@@ -636,14 +631,15 @@ export function beta74(setup: CalcSetup) {
           if (cons >= 4 && check("ganyuC4", "C4 target inside Burst or left within 3s"))
             bonus("all", 5 + 15 * field("showerTicks", "C4 intervals · 3s", 3));
           if (!self) break;
+          if (g) attr("cDmg_", 40);
           if (cryo === 1)
             change("EB", (i) => ({
               ...i,
               name: "Solo Cryo shard",
               factor: { root: tables.solo[0], levels: tables.solo },
             }));
-          else bonus("EB", 10 * field("shardTicks", "Multiple Cryo · elapsed 3s intervals", 5));
-          const first = cons >= 6 && check("frost", "First Frostflake after Skill · 30s");
+          else bonus("EB", main.finalTalentLv("EB") * field("shardTicks", "Multiple Cryo · elapsed 3s intervals", 5));
+          const first = a && cons >= 6 && check("frost", "First Frostflake after Skill · 30s");
           const triple = a && cryo === 1 && check("lotus", "Consume Ice Lotus on Frostflake Arrow");
           const codex =
             a && cryo > 1
@@ -675,6 +671,11 @@ export function beta74(setup: CalcSetup) {
           replace(2);
           if (asc >= 4 && check("seal", "Spirit Communion · Tap 10s / Hold 15s"))
             bonus(all, a && cons >= 2 ? 60 : 15);
+          if (a && cons >= 6 && active(0)) {
+            bonus(["NA.cryo", "CA.cryo", "PA.cryo", "ES.cryo", "EB.cryo"], 70, "cDmg_");
+            if (enlightened)
+              bonus(["NA.hydro", "CA.hydro", "PA.hydro", "ES.hydro", "EB.hydro"], 70, "cDmg_");
+          }
           if (a && enlightened && active(0)) {
             late.push(() => {
               const value =
@@ -682,7 +683,7 @@ export function beta74(setup: CalcSetup) {
                   .get("ES.cryo")
                   ?.find((b) => b.label.includes(self ? "Self / Elemental Skill" : "Shenhe"))
                   ?.value ?? 0;
-              for (const toType of ["NA.hydro", "CA.hydro", "ES.hydro", "EB.hydro"] as const)
+              for (const toType of ["NA.hydro", "CA.hydro", "PA.hydro", "ES.hydro", "EB.hydro"] as const)
                 main.attkBonusCtrl.add({
                   toType,
                   toKey: "flat",

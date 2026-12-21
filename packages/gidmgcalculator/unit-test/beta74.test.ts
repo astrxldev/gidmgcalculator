@@ -38,7 +38,7 @@ function hit(s: CalcSetup, group: "NAs" | "ES" | "EB", name: string) {
   return h;
 }
 
-test("V0 level tables and ascensions", () => {
+test("V2 level tables and ascensions", () => {
   for (const [name, hp, atk, def] of [
     ["Pingmo", 12368, 359, 811],
     ["Qingping", 9081, 268, 570],
@@ -86,7 +86,7 @@ test("Foresight caps, independent stats and 75% sharing", () => {
 });
 test("Black Stone and Wake-Up Call both affect Capture", () => {
   const q = build("Qingping", [], 0, { board: 1, qingBurst: 1, black: 1 });
-  const h = hit(q, "ES", "Capture (Invigorate)");
+  const h = hit(q, "ES", "Capture");
   expect(h.flat).toBeCloseTo(q.main.getAttr("atk") * 4.44);
   expect(h.factors[0].multiplier).toBeCloseTo(619.2);
   expect(beta74(q).notes.join()).toContain("4 White Stones");
@@ -102,6 +102,35 @@ test.each([
   expect(h.baseMult).toBe(1.75);
   expect(h.bonusMult).toBeCloseTo(1 + (33 + bonus) / 100);
   expect(hit(s, "NAs", "Charged Attack").baseMult).toBe(1.1);
+});
+test("Ganyu gains 40% CRIT DMG only during Grand Accord", () => {
+  const crit = (grand: number, accord = 1) =>
+    build("Ganyu", ["Yelan"], 0, { grand, accord }).main.getAttr("cDmg_");
+  expect(crit(1) - crit(0)).toBeCloseTo(40);
+  expect(crit(1, 0)).toBeCloseTo(crit(0));
+});
+test("V2 Shenhe C6 adds CRIT DMG to eligible Quill hits only with Accord", () => {
+  for (const accord of [0, 1]) {
+    const s = build("Shenhe", ["Yanfei"], 6, { accord }, [0]);
+    for (const type of ["PA.hydro", "ES.cryo"] as const)
+      expect(s.main.attkBonusCtrl.get("cDmg_", type)).toBe(70 * accord);
+  }
+});
+test("V2 Xiao C2 counts on-field HP losses only", () => {
+  const crit = (off: number, ticks: number) => build("Xiao", [], 2, { off, ticks }).main.getAttr("cDmg_");
+  expect(crit(0, 3) - crit(0, 0)).toBeCloseTo(75);
+  expect(crit(1, 3)).toBeCloseTo(crit(1, 0));
+});
+test("V2 Ganyu C5 uses level 13 for each interval", () => {
+  const s = build("Ganyu", ["Shenhe"], 5, { shardTicks: 3 });
+  expect(hit(s, "EB", "Ice shard DMG").bonusMult).toBeCloseTo(1.39);
+});
+test("V2 Hu Tao C4 increases both Burst hits without a separate attack", () => {
+  for (const cons of [3, 4]) {
+    const s = build("Hu Tao", [], cons);
+    for (const name of ["Skill DMG", "Low HP Skill DMG"])
+      expect(hit(s, "EB", name).flat).toBeCloseTo(cons === 4 ? 4.5 * s.main.getAttr("atk") : 0);
+  }
 });
 test("Ganyu solo shard, multiple Cryo Codex", () => {
   const s = build("Ganyu", ["Yelan"], 0, { lotus: 1 });
@@ -156,7 +185,7 @@ test("Keqing Grand Accord and Yelan off-field", () => {
   expect(hit(s, "NAs", "1-Hit").baseMult).toBe(1.15);
   expect(s.main.attkBonusCtrl.get("pct_", "all")).toBe(30);
 });
-test("V0 additional contracts", () => {
+test("V2 additional contracts", () => {
   expect(hit(build("Yanfei", ["Shenhe"]), "NAs", "Charged Attack").baseMult).toBe(2.4);
   expect(
     hit(build("Chongyun", ["Shenhe"], 0, { condensed: 1 }), "ES", "Spirit Blade · NA/CA hit (3s)")
@@ -234,10 +263,10 @@ test("database save restores quest, active effects, spent stacks and legacy defa
   const saved = calculateSetup(restoreCalcSetup(db, old.main.weapon, old.main.atfGear));
   expect(hit(saved, "NAs", "1-Hit").baseMult).toBe(1);
 });
-test("Hu Tao C6 overflow and C2 Blood Blossom snapshot", () => {
+test("Hu Tao C6 overflow and C2 Blood Blossom uses current HP despite old saved values", () => {
   const s = build("Hu Tao", ["Yelan"], 6, { taoHP: 49, blossom: 1, markHp: 30000 }, [0]);
-  expect(hit(s, "NAs", "1-Hit").flat).toBeCloseTo(999);
-  expect(hit(s, "NAs", "Charged Attack").flat).toBeCloseTo(900);
+  expect(hit(s, "NAs", "1-Hit").flat).toBeCloseTo(s.main.getAttr("hp") * 0.03);
+  expect(hit(s, "NAs", "Charged Attack").flat).toBeCloseTo(s.main.getAttr("hp") * 0.0333);
   expect(s.main.getAttr("cDmg_")).toBeCloseTo(50 + 38.4 + 17 * 1.5);
 });
 test("Yelan's C2 Barb counts for C6 and Grand Accord", () => {
@@ -248,7 +277,7 @@ test("Yelan's C2 Barb counts for C6 and Grand Accord", () => {
   expect(hit(s, "EB", "Exquisite Breakthrough Barb").factors[0].multiplier).toBe(8);
 });
 
-test("V0 conditions use existing modifier categories and switch independently", () => {
+test("V2 conditions use existing modifier categories and switch independently", () => {
   const s = build("Keqing", ["Yelan"], 1, { accord: 0, dice: 1 });
   const section = (key: string) => beta74(s).fields.find((f) => f.key === key)?.section;
   expect(section("enabled")).toBe("team");

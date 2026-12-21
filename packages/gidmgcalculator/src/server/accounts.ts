@@ -12,7 +12,7 @@ function developmentDefaults() {
   if (process.env.NODE_ENV !== "development" || process.env.DATABASE_URL) return {};
   const file = resolve(process.cwd(), "../../.env");
   if (!existsSync(file)) return {};
-  const { DATABASE_URL, BETTER_AUTH_SECRET } = parseEnv(readFileSync(file, "utf8"));
+  const { DATABASE_URL, BETTER_AUTH_SECRET } = parseEnv(readFileSync(file, "utf8")) as NodeJS.ProcessEnv;
   return { DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL: "http://localhost:4201" };
 }
 

@@ -1,4 +1,14 @@
-# Liyue 7.4 V0
+# Liyue 7.4 V2
+
+Retrieved 2026-12-21. Baseline 459d6964 (7.3.50). V2 uses [Lunaris 7.3.51](https://api.lunaris.moe/data/version.json), comparing /data/7.3.51/{chs,en}/char/{gameId}.json for the twelve characters below. The two English polearm records, base stats and existing skill parameters are unchanged. Older notes below refer only to V0.
+
+- Grand Accord requires opposite characters to cast within 8s. The manual switch still represents the 30s window with an 18s cooldown.
+- Ganyu gains 40% CRIT DMG under Grand Accord. C6 requires Accord. With multiple Cryo characters each 3s interval now adds 1–15 percentage points by final Burst level instead of a fixed 10.
+- Hu Tao C2 uses current Max HP, changing Normal/Charged scaling from 3.33/3% to 3/3.33%. Saved markHp is ignored. C4 adds 450% ATK directly to Burst instead of a separate hit. Single-target healing requires Accord.
+- Chinese text clarifies Xiao C2 counts on-field HP loss, Shenhe C6 grants 70% CRIT DMG on Quill triggers with Accord, and Pingmo C1 caps the ATK input at 3,000. Quill availability remains manual. Xianyun can trigger twice per 0.4s. The extra hit has no verified multiplier.
+- Pingmo and Qingping have revised talent labels. Capture, White Stone counts and Cleansing values are unchanged.
+
+## Historical 7.4 V0
 
 Unofficial snapshot retrieved 2026-12-13 against gaming-tools 85b0c09826936f08c20c180004b54190d24dd2a3. Subject to change.
 

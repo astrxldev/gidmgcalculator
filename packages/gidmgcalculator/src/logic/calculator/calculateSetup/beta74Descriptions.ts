@@ -5,12 +5,12 @@ const foresight = (stat: string) =>
 
 const descriptions = {
   enabled:
-    "Preview unofficial 7.4 V0 talents and equipment. Select each completed quest below to unlock that character’s Enlightenment effects.",
+    "Preview unofficial 7.4 V2 talents and equipment. Select each completed quest below to unlock that character’s Enlightenment effects.",
   off: "Treat the calculated character as off-field. This changes which attacks use Cleansing and whether active-character buffs apply.",
   accord:
     "Two different Enlightened party members must cover Profound Yin and Radiant Yang. Enable their Accord talent effects together.",
   grand:
-    "After both sides use a Skill or Burst, enable Grand Accord for 30s. It can trigger every 18s. V0 does not specify how close together the two casts must be.",
+    "After Yin and Yang use a Skill or Burst within 8s of each other, enable Grand Accord for 30s. It can trigger every 18s.",
   sojourn:
     "When the wearer’s Skill or Burst hits, nearby Enlightened allies gain 30% All Elemental DMG for 10s. Works off-field. Multiple copies do not stack.",
   melody: "Using a Skill or Burst grants 20–40% ATK for 20s, depending on refinement.",
@@ -81,7 +81,7 @@ const descriptions = {
     "At C2 with Accord, each landed Barb adds 4 percentage points to both the bonus and its cap, up to 40 points.",
   exquisite:
     "Spend Breakthrough on a coordinated hit to add an Exquisite Breakthrough Barb dealing 8% of Yelan’s Max HP.",
-  ticks: "At C2, each instance of damage taken grants 25% CRIT DMG for 15s, up to 3 stacks.",
+  ticks: "At C2, each time Xiao loses HP on-field he gains 25% CRIT DMG for 15s, up to 3 stacks.",
   xiaoHits:
     "Count Plunging and Skill hits during Burst, at most once every 0.1s. Each adds 5% DMG toward the shared 25% cap.",
   xiaoHP: "At C4, damage reduction rises from 50% to 70% below half HP, and Xiao gains 100% DEF.",
@@ -96,7 +96,7 @@ const descriptions = {
   refund:
     "Record up to two C4 Quill refunds during this Burst. Refunds affect the usage count only.",
   craneAtk:
-    "The plunge shockwave gains 200% of Xianyun’s current ATK, capped at 9,000 damage. C2 doubles this bonus.",
+    "The plunge shockwave gains 200% of Xianyun’s current ATK, capped at 9,000 damage. C2 doubles this bonus. Each character can trigger it twice every 0.4s.",
   cloud:
     "With Accord and Xianyun C2, an Enlightened teammate gains 50% ATK for 15s after Xianyun uses her Skill.",
   craneDef: "Enable the C6 effect while the target’s DEF is reduced by 30% for 16s.",
@@ -104,9 +104,9 @@ const descriptions = {
     "With Grand Accord, a Starwicker hit reduces resistance to the active character’s element by 40% for 4.5s.",
   activeVision:
     "Choose the on-field character’s element to determine which enemy resistance Starwicker reduces.",
-  scar: "A Skill hit or Burst strike on an unmarked target applies Storm Scar for 10s. At C1, Keqing gains 15% Electro DMG while the mark is present.",
+  scar: "A Skill hit or Burst strike on an unmarked target applies Thunderbrand for 10s. At C1, Keqing gains 15% Electro DMG while the mark is present.",
   slash:
-    "Choose the attack that spends Storm Scar to add Sublime Starslash for 280% ATK. C2 also allows the first Burst hit to consume the mark.",
+    "Choose the attack that spends Thunderbrand to add Sublime Starslash for 280% ATK. C2 also allows the first Burst hit to consume the mark.",
   scarHit:
     "At C4, an off-field hit on a marked target grants Keqing 20% Normal and Charged Attack DMG for 10s. Accord also grants Enlightened allies 20% Skill and Burst DMG.",
   papilio:
@@ -123,14 +123,13 @@ const descriptions = {
   umbra:
     "The next Charged Attack consumes all Umbra stacks. At 1, 2, 3 or 4 stacks, add 30%, 60%, 90% or 500% of ATK respectively.",
   blossom:
-    "At C2, marking an enemy adds 3.33% of Hu Tao’s Max HP to Normal hits and 3% to Charged hits.",
-  markHp: "Use Hu Tao’s Max HP when she marked the enemy. Enter 0 to use her current Max HP.",
+    "At C2, marked targets take an extra 3% of Hu Tao’s current Max HP on Normal hits and 3.33% on Charged hits.",
   shower:
     "Inside Celestial Shower, gain 20% Cryo DMG. Enlightened characters also gain 20% All Elemental DMG. At C1, Frostflake Blooms gain 60% DMG.",
   ganyuC4:
     "Targets inside Celestial Shower take 5% more damage initially, rising to 50%. The effect lasts 3s after they leave.",
   showerTicks: "Each full 3s interval adds 15 percentage points to C4, up to 3 intervals.",
-  shardTicks: "With another Cryo teammate, each 3s interval adds 10% Burst DMG, up to 50%.",
+  shardTicks: "With another Cryo teammate, each 3s interval adds 1% Burst DMG per Burst level, up to five intervals.",
   frost: "At C6, the first Frostflake Arrow and Bloom within 30s after Skill gain 60% CRIT DMG.",
   lotus:
     "When Ganyu is the only Cryo member, spend the Ice Lotus to triple the Frostflake Bloom’s original damage.",

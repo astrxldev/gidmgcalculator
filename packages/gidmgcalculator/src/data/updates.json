@@ -1,5 +1,14 @@
 [
   {
+    "patch": "3.71.4",
+    "date": "December 21st, 2026",
+    "content": [
+      "{7.4 Beta V2}#[e] updates 12 character previews. Trigger Grand Accord by using a Skill or Burst with two opposite Enlightenment types within 8s of each other.",
+      "{Ganyu}#[e] gains 40% CRIT DMG during Grand Accord. With another Cryo character, her ice shard bonus now scales with Burst level.",
+      "{Hu Tao}#[e] C2 now uses current Max HP for Normal and Charged hits. C4 adds 450% ATK to Burst damage."
+    ]
+  },
+  {
     "patch": "3.71.3",
     "date": "December 14th, 2026",
     "content": [

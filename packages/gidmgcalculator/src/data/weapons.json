@@ -10241,7 +10241,7 @@
   {
     "code": 257,
     "beta": true,
-    "name": "Pingmo Polearm (7.4 V0)",
+    "name": "Pingmo Polearm (7.4 V2)",
     "type": "polearm",
     "icon": "/game/weapon-13518.png",
     "rarity": 5,
@@ -10258,7 +10258,7 @@
   {
     "code": 258,
     "beta": true,
-    "name": "Zhongli Polearm (7.4 V0)",
+    "name": "Zhongli Polearm (7.4 V2)",
     "type": "polearm",
     "icon": "/game/weapon-13519.png",
     "rarity": 5,
