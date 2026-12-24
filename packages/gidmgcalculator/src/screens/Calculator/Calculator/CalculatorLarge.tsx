@@ -1,3 +1,4 @@
+import { CharacterOverview } from "../CharacterOverview";
 import { Divider, PanelGrid, useLayout } from "./Layout";
 import { CalculatorDialog } from "../../components/CalculatorDialog";
 import { CalculatorIcon, ChevronDownIcon, CopyIcon, PencilIcon, Trash2Icon } from "lucide-react";
@@ -115,21 +116,22 @@ const CalculatorRow = memo(function CalculatorRow({
             </CalculatorDialog>
           )}
         </header>
-        {!collapsed && (
-          <>
-            <PanelGrid layout={layout} mobile={!!panel}>
-              {visible && (
-                <>
-                  {(all || !touched || panel === "OVERVIEW") && <OverviewCard touched={touched} />}
-                  {(all || (touched && panel === "MODIFIERS")) && (
-                    <ModifiersCard touched={touched} />
-                  )}
-                  {(all || (touched && panel === "SETUP")) && <SetupCard touched={touched} />}
-                  {(all || (touched && panel === "RESULTS")) && <ResultsCard touched={touched} />}
-                </>
-              )}
-            </PanelGrid>
-          </>
+        {!collapsed && !touched && (
+          <div className="flex min-h-80 rounded-xl border bg-card">
+            <CharacterOverview touched={false} />
+          </div>
+        )}
+        {!collapsed && touched && (
+          <PanelGrid layout={layout} mobile={!!panel}>
+            {visible && (
+              <>
+                {(all || panel === "OVERVIEW") && <OverviewCard />}
+                {(all || panel === "MODIFIERS") && <ModifiersCard />}
+                {(all || panel === "SETUP") && <SetupCard />}
+                {(all || panel === "RESULTS") && <ResultsCard />}
+              </>
+            )}
+          </PanelGrid>
         )}
       </section>
     </CalculatorId.Provider>
@@ -191,7 +193,7 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
             )}
           </div>
         </div>
-        {!panel && (
+        {!panel && touched && (
           <Divider
             label="Resize spreadsheet"
             move={(delta) => {
@@ -206,22 +208,24 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
             }}
           />
         )}
-        <div
-          style={
-            panel
-              ? undefined
-              : { width: layout.sizes.sheet + "%", minWidth: 300, maxWidth: "calc(100% - 292px)" }
-          }
-          className={
-            panel
-              ? panel === "SPREADSHEET" || panel === "SWIPE"
-                ? "w-full shrink-0 snap-center"
-                : "invisible absolute -left-[200vw] h-full w-full"
-              : "shrink-0"
-          }
-        >
-          <SpreadsheetCard touched={touched} className="h-full" />
-        </div>
+        {touched && (
+          <div
+            style={
+              panel
+                ? undefined
+                : { width: layout.sizes.sheet + "%", minWidth: 300, maxWidth: "calc(100% - 292px)" }
+            }
+            className={
+              panel
+                ? panel === "SPREADSHEET" || panel === "SWIPE"
+                  ? "w-full shrink-0 snap-center"
+                  : "invisible absolute -left-[200vw] h-full w-full"
+                : "shrink-0"
+            }
+          >
+            <SpreadsheetCard className="h-full" />
+          </div>
+        )}
       </div>
       <TargetConfig />
       <SetupURLImporter />

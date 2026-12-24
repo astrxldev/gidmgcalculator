@@ -1,3 +1,7 @@
+import { Copy, Pin, PinOff } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/hooks";
 import { clsx, Table } from "@/components/domain";
 
 import type { LevelableTalentType } from "@/types";
@@ -12,7 +16,9 @@ export type SectionTableProps = {
   label?: string;
   headerConfigs: HeaderConfig[];
   getRowConfig: GetRowConfig;
-  getRowTitle: (key: string) => string;
+  pinnedRow?: string;
+  pinnedOnly?: boolean;
+  onPin: (key?: string) => void;
 };
 
 export function SectionTable({
@@ -21,8 +27,31 @@ export function SectionTable({
   headerConfigs,
   tableKey,
   getRowConfig,
-  getRowTitle,
+  pinnedRow,
+  pinnedOnly,
+  onPin,
 }: SectionTableProps) {
+  const { t } = useTranslation();
+  async function copyResults(table: HTMLTableElement | null) {
+    if (!table) return;
+    const text = Array.from(table.rows, (row) =>
+      Array.from(row.cells, (cell) => {
+        const value = ((cell.querySelector("[data-result-value]") ?? cell).textContent ?? "")
+          .trim()
+          .replace(/\s+/g, " ");
+        return /^[=+@-]/.test(value) && value !== "-" && !Number.isFinite(Number(value))
+          ? "'" + value
+          : value;
+      }).join("\t"),
+    ).join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(t("result.copied"));
+    } catch {
+      toast.error(t("result.copyError"));
+    }
+  }
+
   return (
     <Table
       className="w-full table-fixed text-xs [&_th]:px-1 [&_td]:px-1 [&_td]:whitespace-normal [&_th]:whitespace-normal"
@@ -35,7 +64,18 @@ export function SectionTable({
       aria-label={label}
     >
       <Table.Tr>
-        <Table.Th className="sticky left-0 z-10" style={{ background: "inherit" }} />
+        <Table.Th className="sticky left-0 z-10" style={{ background: "inherit" }}>
+          <Button
+            type="button"
+            size="icon-xs"
+            variant="ghost"
+            aria-label={t("result.copy") + " " + label}
+            title={t("result.copy")}
+            onClick={(event) => void copyResults(event.currentTarget.closest("table"))}
+          >
+            <Copy />
+          </Button>
+        </Table.Th>
 
         {headerConfigs.map(({ content, ...attrs }, i) => {
           return (
@@ -47,8 +87,11 @@ export function SectionTable({
       </Table.Tr>
 
       {tableKey.subs.map((subKey) => {
+        const pinned = subKey === pinnedRow;
+        if (pinnedOnly && !pinned) return null;
         const config = getRowConfig(tableKey.main, subKey);
-        const label = getRowTitle(subKey);
+        const label = tableKey.main === "RXN" ? t(subKey) : subKey;
+        const action = t(pinned ? "result.unpin" : "result.pin");
 
         return (
           <Table.Tr key={subKey} aria-label={label}>
@@ -57,13 +100,32 @@ export function SectionTable({
               className={clsx("sticky left-0 z-10 bg-inherit", config.className)}
               onDoubleClick={config.onDoubleClick}
             >
-              {label}
+              <Button
+                variant="ghost"
+                type="button"
+                size="xs"
+                title={action}
+                aria-label={action + " " + label}
+                aria-pressed={pinned}
+                onClick={() => onPin(pinned ? undefined : subKey)}
+                className={clsx(
+                  "h-auto min-h-7 w-full justify-start gap-1 whitespace-normal px-0 text-left text-inherit",
+                  pinned && "text-primary",
+                )}
+              >
+                {pinned ? (
+                  <PinOff className="size-3" />
+                ) : (
+                  <Pin className="size-3 text-muted-foreground" />
+                )}
+                {label}
+              </Button>
             </Table.Td>
 
             {config.cells.map(({ value, extra, ...rest }, cellIndex) => {
               return (
                 <Table.Td key={cellIndex} {...rest}>
-                  {value || EMPTY_VALUE}
+                  <span data-result-value>{value ?? EMPTY_VALUE}</span>
                   {extra}
                 </Table.Td>
               );

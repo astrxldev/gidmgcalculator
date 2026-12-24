@@ -33,7 +33,11 @@ export default function Application({ children }: { children?: ReactNode }) {
           </QueryClientProvider>
         </ConfigProvider>
       </ScreenSizeWatcher>
-      <Toaster richColors closeButton />
+      <Toaster
+        richColors
+        closeButton
+        mobileOffset={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+      />
     </TooltipProvider>
   );
 }

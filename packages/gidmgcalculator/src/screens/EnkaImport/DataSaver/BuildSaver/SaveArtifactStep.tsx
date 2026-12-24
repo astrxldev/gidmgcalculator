@@ -1,6 +1,5 @@
 import { RefCallback, useState } from "react";
-import { ChevronsRightIcon, PencilIcon, PlusIcon } from "lucide-react";
-import { RadioList, ButtonProps, Checkbox, notification } from "@/components/domain";
+import { RadioList, notification } from "@/components/domain";
 
 import type { Artifact } from "@/models";
 import type { RawArtifact } from "@/types";
@@ -10,11 +9,10 @@ import { useStoreCheck } from "@/hooks/useStoreCheck";
 import { genCaseConfigs } from "../config";
 import { isExactArtifact, isSameArtifact } from "../logic";
 
-import { EquipmentIcon } from "@/assets/icons";
 import { CaseNewArtifact } from "../components/CaseNewArtifact";
 import { CaseSameArtifacts } from "../components/CaseSameArtifact";
 import { SavingCase } from "../components/SavingCase";
-import { SavingStepLayout } from "../components/SavingStepLayout";
+import { EquipmentStep } from "./EquipmentStep";
 import { ArtifactSummary } from "../components/ArtifactSummary";
 
 export type SaveArtifactStepProps = {
@@ -76,97 +74,55 @@ export function SaveArtifactStep({
     });
   };
 
-  let actions: ButtonProps[] = [];
-  let showUpdateCheckbox = selectedArtifact && !isExactArtifact(selectedArtifact, artifact);
-
-  if (currentArtifact || sameArtifacts.length) {
-    const currentIsSelected = currentArtifact && currentArtifact.ID === selectedArtifact?.ID;
-
-    actions.push(
-      currentIsSelected
-        ? {
-            children: "Update",
-            icon: <PencilIcon />,
-            hidden: !selectedArtifact,
-            onClick: handleUpdate,
-          }
-        : {
-            children: "Equip",
-            icon: <EquipmentIcon className="text-xl" />,
-            hidden: !selectedArtifact,
-            onClick: handleUpdate,
-          },
-    );
-
-    // We already Update button, do not need checkbox for this case
-    showUpdateCheckbox = showUpdateCheckbox && !currentIsSelected;
-  }
-
-  const hasNoSameWeapons =
+  const hasNoMatches =
     (!currentArtifact || !isSameArtifact(currentArtifact, artifact)) && !sameArtifacts.length;
 
   const caseConfigs = genCaseConfigs("Artifact", {
-    hasNoSameEntities: hasNoSameWeapons,
+    hasNoSameEntities: hasNoMatches,
     withoutOwner: false,
   });
 
   return (
-    <SavingStepLayout
+    <EquipmentStep
       className={className}
-      actions={actions.concat(
-        {
-          children: "Add new",
-          icon: <PlusIcon />,
-          refProp: hasNoSameWeapons ? ctaRef : undefined,
-          onClick: handleCreate,
-        },
-        {
-          children: "Skip",
-          icon: <ChevronsRightIcon />,
-          onClick: handleSkip,
-        },
-      )}
+      item="artifact"
+      ctaRef={hasNoMatches ? ctaRef : undefined}
+      currentSelected={!!currentArtifact && currentArtifact.ID === selectedArtifact?.ID}
+      showUpdate={!!selectedArtifact && !isExactArtifact(selectedArtifact, artifact)}
+      shouldUpdate={shouldUpdate}
+      onToggleUpdate={() => setShouldUpdate(!shouldUpdate)}
+      onCreate={handleCreate}
+      onUpdate={selectedArtifact ? handleUpdate : undefined}
+      onSkip={handleSkip}
     >
-      <div className="h-full flex flex-col">
-        <div className="grow custom-scrollbar">
-          <CaseNewArtifact {...caseConfigs.toSaveCase} artifact={artifact} />
+      <CaseNewArtifact {...caseConfigs.toSaveCase} artifact={artifact} />
 
-          <RadioList
-            label="Saved artifacts"
-            options={currentArtifact ? [currentArtifact, ...sameArtifacts] : sameArtifacts}
-            selected={selectedArtifact}
-            onSelect={handleSelectArtifact}
-          >
-            {currentArtifact && (
-              <CaseCurrentArtifact
-                currentArtifact={currentArtifact}
-                isOldVersion={
-                  isSameArtifact(currentArtifact, artifact) &&
-                  !isExactArtifact(currentArtifact, artifact)
-                }
-              />
-            )}
-
-            {sameArtifacts.length > 0 && (
-              <CaseSameArtifacts
-                {...caseConfigs.sameCase}
-                data={artifact.data}
-                withDivider
-                sameArtifacts={sameArtifacts}
-              />
-            )}
-          </RadioList>
-        </div>
-
-        {showUpdateCheckbox && (
-          <div className="mt-4">
-            <Checkbox checked={shouldUpdate} onChange={() => setShouldUpdate(!shouldUpdate)}>
-              <span>Also update the selected artifact</span>
-            </Checkbox>
-          </div>
+      <RadioList
+        label="Saved artifacts"
+        options={currentArtifact ? [currentArtifact, ...sameArtifacts] : sameArtifacts}
+        selected={selectedArtifact}
+        onSelect={handleSelectArtifact}
+      >
+        {currentArtifact && (
+          <CaseCurrentArtifact
+            currentArtifact={currentArtifact}
+            isOldVersion={
+              isSameArtifact(currentArtifact, artifact) &&
+              !isExactArtifact(currentArtifact, artifact)
+            }
+          />
         )}
-      </div>
-    </SavingStepLayout>
+
+        {sameArtifacts.length > 0 && (
+          <CaseSameArtifacts
+            {...caseConfigs.sameCase}
+            data={artifact.data}
+            withDivider
+            sameArtifacts={sameArtifacts}
+          />
+        )}
+      </RadioList>
+    </EquipmentStep>
   );
 }
 
@@ -175,10 +131,7 @@ type CaseCurrentArtifactProps = {
   isOldVersion: boolean;
 };
 
-function CaseCurrentArtifact({
-  currentArtifact,
-  isOldVersion,
-}: CaseCurrentArtifactProps) {
+function CaseCurrentArtifact({ currentArtifact, isOldVersion }: CaseCurrentArtifactProps) {
   return (
     <SavingCase
       message={`${currentArtifact.owner} is currently equipped with this Artifact.`}

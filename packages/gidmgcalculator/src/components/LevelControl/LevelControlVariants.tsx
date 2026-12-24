@@ -32,6 +32,7 @@ export function WeaponLevelControl(props: WeaponLevelControlProps) {
         capColumn: "min-w-9",
       }}
       {...props}
+      label="Weapon level"
       className={["min-w-18.5", props.className]}
       allLevelCaps={allLevelCaps}
     />

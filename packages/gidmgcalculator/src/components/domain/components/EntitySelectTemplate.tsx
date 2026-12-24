@@ -60,7 +60,15 @@ export function EntitySelectTemplate({
 
   useEffect(() => {
     const focus = (e: KeyboardEvent) => {
-      if (hasSearch && e.key.length === 1 && document.activeElement?.tagName !== "INPUT") {
+      if (
+        hasSearch &&
+        e.key.length === 1 &&
+        e.key !== " " &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !document.activeElement?.matches("input,textarea,[contenteditable]")
+      ) {
         inputRef.current?.focus();
       }
     };
@@ -69,7 +77,7 @@ export function EntitySelectTemplate({
     return () => {
       document.body.removeEventListener("keydown", focus);
     };
-  }, []);
+  }, [hasSearch]);
 
   useLayoutEffect(() => {
     clearTimeout(timeoutId.current);
@@ -77,6 +85,7 @@ export function EntitySelectTemplate({
     timeoutId.current = setTimeout(() => {
       setDebouncedKeyword(keyword);
     }, 100);
+    return () => clearTimeout(timeoutId.current);
   }, [keyword]);
 
   useLayoutEffect(() => {
@@ -92,10 +101,11 @@ export function EntitySelectTemplate({
     <Input
       ref={inputRef}
       className="w-28 leading-5"
+      aria-label="Search by name"
       placeholder="Search..."
       disabled={filterOn}
       value={keyword}
-      onChange={setKeyword} // TODO debounce
+      onChange={setKeyword}
     />
   );
 
@@ -107,6 +117,7 @@ export function EntitySelectTemplate({
         <Popover open={searchOn} onOpenChange={setSearchOn}>
           <PopoverTrigger asChild>
             <Button
+              aria-label="Search"
               variant={searchOn ? "active" : "default"}
               shape="square"
               size="small"
@@ -144,6 +155,8 @@ export function EntitySelectTemplate({
 
               {hasFilter ? (
                 <Button
+                  aria-label="Filters"
+                  aria-expanded={filterOn}
                   variant={filterOn ? "active" : "default"}
                   shape="square"
                   size="small"

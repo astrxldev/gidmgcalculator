@@ -10,7 +10,7 @@ import { SectionHeader } from "./SectionHeader";
 import { SectionTable } from "./SectionTable";
 import { TalentSection } from "./TalentSection";
 import { GetRowConfig, HeaderConfig } from "./types";
-import { getTableKeys } from "./utils";
+import { getTableKeys, type TableKey } from "./utils";
 
 export type FinalResultLayoutProps = {
   character: Character;
@@ -37,6 +37,11 @@ export function FinalResultLayout({
 }: FinalResultLayoutProps) {
   const { t } = useTranslation();
 
+  const [pin, setPin] = useState<{
+    code: typeof character.code;
+    main: TableKey["main"];
+    row: string;
+  }>();
   const [closedSections, setClosedSections] = useState<boolean[]>([]);
   const [lvlingSectionI, setLvlingSectionI] = useState(-1);
 
@@ -65,14 +70,39 @@ export function FinalResultLayout({
     }
   };
 
+  const pinnedTable =
+    pin && pin.code === character.code
+      ? tableKeys.find((key) => key.main === pin.main && key.subs.some((row) => row === pin.row))
+      : undefined;
+  const tableProps = (key: TableKey) => ({
+    ...sectionProps,
+    pinnedRow: pinnedTable === key ? pin?.row : undefined,
+    onPin: (row?: string) =>
+      setPin(row ? { code: character.code, main: key.main, row } : undefined),
+  });
+
   return (
     <div className="flex flex-col gap-4">
+      {pinnedTable && (
+        <div className="sticky top-0 z-20 max-h-[35dvh] overflow-auto border-b-2 border-primary bg-card shadow-sm">
+          <SectionTable
+            {...tableProps(pinnedTable)}
+            tableKey={pinnedTable}
+            pinnedOnly
+            label={t("result.pinned") + " " + t(pinnedTable.main)}
+            talentType={
+              pinnedTable.main === "NAs" || pinnedTable.main === "ES" || pinnedTable.main === "EB"
+                ? pinnedTable.main
+                : undefined
+            }
+          />
+        </div>
+      )}
       {tableKeys.map((tableKey, sectionIndex) => {
         switch (tableKey.main) {
           case "WP":
           case "RXN":
           case "EXTRA": {
-            const isReactionDmg = tableKey.main === "RXN";
             const sectionLabel = t(tableKey.main);
 
             if (tableKey.subs.length === 0) {
@@ -92,8 +122,7 @@ export function FinalResultLayout({
                     <SectionTable
                       tableKey={tableKey}
                       label={sectionLabel}
-                      getRowTitle={(subKey) => (isReactionDmg ? t(subKey) : subKey)}
-                      {...sectionProps}
+                      {...tableProps(tableKey)}
                     />
                   </div>
                 </CollapseSpace>
@@ -118,7 +147,7 @@ export function FinalResultLayout({
                   onTalentLevelChange?.(talent, level);
                   setLvlingSectionI(-1);
                 }}
-                {...sectionProps}
+                {...tableProps(tableKey)}
               />
             );
           }

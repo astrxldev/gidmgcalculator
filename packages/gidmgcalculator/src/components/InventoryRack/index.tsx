@@ -100,6 +100,7 @@ export function InventoryRack<
       <>
         {selectedIds?.has(item.ID) && (
           <UiButton
+            aria-label="Deselect item"
             variant="ghost"
             className="absolute z-10 top-1 left-1 w-8 h-8 flex-center"
             onClick={() => onUnselectItem?.(option)}
@@ -117,26 +118,23 @@ export function InventoryRack<
   };
 
   return (
-    <div className="w-full min-w-84 flex flex-col overflow-hidden">
+    <div className="w-full min-w-0 flex flex-col overflow-hidden">
       <div ref={scrollRef} className="grow custom-scrollbar overflow-x-hidden xm:pr-2">
-        <div className="flex flex-wrap peer">
-          {data.map((dataItem, index) => {
-            const isOnPage = index >= firstItemIndex && index < nextFirstItemIndex;
-
+        <div className="flex flex-wrap">
+          {data.slice(firstItemIndex, nextFirstItemIndex).map((dataItem, index) => {
             return (
               <div
                 key={dataItem.ID}
                 className={cn("p-2 relative", itemCls)}
-                hidden={!isOnPage}
-                data-index={index}
+                data-index={firstItemIndex + index}
               >
-                {isOnPage && renderItem(dataItem)}
+                {renderItem(dataItem)}
               </div>
             );
           })}
         </div>
 
-        <p className="py-4 text-muted-foreground text-lg text-center peer-has-[>:not([hidden])]:hidden">
+        <p hidden={data.length > 0} className="py-4 text-muted-foreground text-lg text-center">
           {emptyText}
         </p>
       </div>

@@ -1,9 +1,6 @@
-import { useEffect, useState } from "react";
-import { ButtonGroup, type ClassValue, clsx, RaritySelect, useValues } from "@/components/domain";
-
+import type { ClassValue } from "@/components/domain";
 import type { WeaponType } from "@/types";
-import { FilterTemplate } from "@/components/FilterTemplate";
-import { WeaponTypeSelect } from "../WeaponTypeSelect";
+import { TypeRarityFilter } from "../TypeRarityFilter";
 
 export type WeaponFilterState = {
   types: WeaponType[];
@@ -27,84 +24,16 @@ export function WeaponFilter({
   onCancel,
   onConfirm,
 }: WeaponFilterProps) {
-  // This filter is put on a drawer, the auto-focused button somehow makes the UI weirdly shift
-  // when the drawer is coming out, so we render the button group later
-  const [showActions, setShowActions] = useState(false);
-
-  const {
-    values: weaponTypes,
-    toggle: toggleWeaponType,
-    update: updateWeaponTypes,
-  } = useValues({
-    initial: initialFilter?.types,
-    multiple: true,
-  });
-
-  const {
-    values: rarities,
-    toggle: toggleRarity,
-    update: updateRarities,
-  } = useValues({
-    initial: initialFilter?.rarities,
-    multiple: true,
-  });
-
-  useEffect(() => {
-    setTimeout(() => {
-      setShowActions(true);
-    }, 250);
-  }, []);
-
-  const handleConfirm = () => {
-    onConfirm({
-      types: weaponTypes,
-      rarities,
-    });
-  };
-
   return (
-    <div className={clsx("p-4 bg-card flex flex-col", className)}>
-      <div className="grow flex flex-col gap-4 hide-scrollbar">
-        {withTypeSelect ? (
-          <>
-            <FilterTemplate
-              title="Filter by Type"
-              clearAllDisabled={!weaponTypes.length}
-              onClearAll={() => updateWeaponTypes([])}
-            >
-              <WeaponTypeSelect className="px-1" values={weaponTypes} onSelect={toggleWeaponType} />
-            </FilterTemplate>
-
-            <div className="w-full h-px bg-border" />
-          </>
-        ) : null}
-
-        <FilterTemplate
-          title="Filter by Rarity"
-          clearAllDisabled={!rarities.length}
-          onClearAll={() => updateRarities([])}
-        >
-          <RaritySelect
-            style={{ maxWidth: "14rem" }}
-            options={[5, 4, 3, 2, 1]}
-            values={rarities}
-            onSelect={toggleRarity}
-          />
-        </FilterTemplate>
-      </div>
-
-      {showActions && (
-        <ButtonGroup.Confirm
-          className="mt-4"
-          justify="end"
-          focusConfirm
-          cancelButtonProps={{
-            disabled: disabledCancel,
-          }}
-          onCancel={onCancel}
-          onConfirm={handleConfirm}
-        />
-      )}
-    </div>
+    <TypeRarityFilter
+      className={["p-4", className]}
+      typeTitle={withTypeSelect ? "Filter by Type" : undefined}
+      initialTypes={initialFilter?.types}
+      initialRarities={initialFilter?.rarities}
+      rarityOptions={[5, 4, 3, 2, 1]}
+      disabledCancel={disabledCancel}
+      onCancel={onCancel}
+      onConfirm={(types, rarities) => onConfirm({ types, rarities })}
+    />
   );
 }

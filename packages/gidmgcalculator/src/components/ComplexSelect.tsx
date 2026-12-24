@@ -32,7 +32,7 @@ export function ComplexSelect<TValue extends string | number>({
     onToggleDropdown?.(next);
   };
   return (
-    <Popover open={open} onOpenChange={changeOpen}>
+    <Popover modal open={open} onOpenChange={changeOpen}>
       <PopoverTrigger asChild>
         <Button
           id={selectId}

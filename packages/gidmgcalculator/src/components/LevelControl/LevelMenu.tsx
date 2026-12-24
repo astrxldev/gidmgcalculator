@@ -1,5 +1,5 @@
 import { validCapsOfLevel } from "@/utils/level.utils";
-import { ClassValue, clsx, cn } from "@/components/domain";
+import { ClassValue, cn } from "@/components/domain";
 import { Button } from "@/components/ui/button";
 
 export type LevelMenuProps = {
@@ -22,67 +22,62 @@ export function LevelMenu({
   onSelectLevel,
   onSelectLevelCap,
 }: LevelMenuProps) {
-  const lvOptions = allLevelCaps.concat(1);
-  const selectedLv = lvOptions.includes(level) ? level : undefined;
-  const lvCapOptions = validCapsOfLevel(level, allLevelCaps);
-
-  const handleSelectLv = (newLevel: number) => {
-    if (newLevel !== level) {
-      onSelectLevel?.(newLevel);
-    }
-  };
-
   return (
     <div
       className={cn(
-        "h-fit flex bg-secondary text-foreground text-base rounded-sm overflow-clip",
+        "flex h-fit overflow-clip rounded-sm bg-secondary text-foreground",
         classNames.root,
       )}
     >
-      <div className="grow custom-scrollbar border-r border-black/40 cursor-default">
-        {lvOptions.map((lvOption, index) => (
-          <Button
-            variant={lvOption === selectedLv ? "secondary" : "ghost"}
-            aria-label={`Level ${lvOption}`}
-            key={index}
-            className={clsx(
-              "min-h-7 pr-2 flex items-center justify-end",
-              lvOption === selectedLv ? "" : "",
-            )}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSelectLv(lvOption);
-            }}
-          >
-            <span>{lvOption}</span>
-          </Button>
-        ))}
-      </div>
+      <LevelOptions
+        label="Level"
+        className="grow custom-scrollbar border-r"
+        options={allLevelCaps.concat(1)}
+        selected={level}
+        onSelect={onSelectLevel}
+      />
+      <LevelOptions
+        label="Level cap"
+        className={cn("shrink-0 custom-scrollbar", classNames.capColumn)}
+        options={validCapsOfLevel(level, allLevelCaps)}
+        selected={levelCap}
+        onSelect={onSelectLevelCap}
+      />
+    </div>
+  );
+}
 
-      <div className={cn("shrink-0 custom-scrollbar cursor-default", classNames.capColumn)}>
-        {lvCapOptions.map((lvCapOption, index) => {
-          const selected = lvCapOption === levelCap;
-
-          return (
-            <Button
-              variant={selected ? "secondary" : "ghost"}
-              aria-label={`Level cap ${lvCapOption}`}
-              key={index}
-              className={clsx(
-                "min-h-7 pr-2 flex items-center justify-end",
-                selected ? "" : "",
-              )}
-              onClick={() => {
-                if (!selected) {
-                  onSelectLevelCap?.(lvCapOption);
-                }
-              }}
-            >
-              <span>{lvCapOption}</span>
-            </Button>
-          );
-        })}
-      </div>
+function LevelOptions({
+  label,
+  className,
+  options,
+  selected,
+  onSelect,
+}: {
+  label: string;
+  className: string;
+  options: number[];
+  selected?: number;
+  onSelect?: (value: number) => void;
+}) {
+  return (
+    <div className={className}>
+      {options.map((value) => (
+        <Button
+          key={value}
+          type="button"
+          variant={value === selected ? "default" : "ghost"}
+          aria-label={label + " " + value}
+          aria-pressed={value === selected}
+          className="flex w-full min-h-7 justify-end pr-2 tabular-nums"
+          onClick={(event) => {
+            event.stopPropagation();
+            if (value !== selected) onSelect?.(value);
+          }}
+        >
+          {value}
+        </Button>
+      ))}
     </div>
   );
 }

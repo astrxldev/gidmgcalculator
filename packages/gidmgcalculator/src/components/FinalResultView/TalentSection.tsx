@@ -8,7 +8,10 @@ import { useTranslation } from "@/hooks";
 import { Pencil } from "lucide-react";
 import { LevelableTalentType } from "@/types";
 
-type TalentSectionProps = Pick<SectionTableProps, "headerConfigs" | "getRowConfig"> & {
+type TalentSectionProps = Pick<
+  SectionTableProps,
+  "headerConfigs" | "getRowConfig" | "pinnedRow" | "onPin"
+> & {
   tableKey: TableCalcItemKey;
   open: boolean;
   level?: number;
@@ -88,7 +91,6 @@ export function TalentSection({
             <SectionTable
               tableKey={tableKey}
               talentType={talentType}
-              getRowTitle={(subKey) => subKey}
               {...sectionProps}
               label={title}
             />

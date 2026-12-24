@@ -184,6 +184,7 @@ export function AppEntityOptions<T extends AppEntityOptionModel = AppEntityOptio
                 {...container.itemAttributes(option.key)}
               >
                 <ItemCase
+                  aria-label={option.data.name}
                   selected={option.key === activeCode}
                   onClick={() => void selectOption(option.data)}
                 >
@@ -203,6 +204,9 @@ export function AppEntityOptions<T extends AppEntityOptionModel = AppEntityOptio
 
         <p className="py-4 text-muted-foreground text-lg text-center peer-has-[>:not([hidden])]:hidden">
           {emptyText}
+          {keyword || hiddenCodes?.size ? (
+            <span className="mt-1 block text-sm">Try another name or clear filters.</span>
+          ) : null}
         </p>
       </div>
 

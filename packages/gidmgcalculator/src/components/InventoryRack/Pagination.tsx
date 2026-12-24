@@ -16,9 +16,15 @@ function JumpButton({ disabled, backward, Icon = ChevronRightIcon, onClick }: Ju
       variant="ghost"
       size="icon-sm"
       type="button"
-      aria-label={Icon === ChevronLastIcon
-        ? backward ? "First page" : "Last page"
-        : backward ? "Previous page" : "Next page"}
+      aria-label={
+        Icon === ChevronLastIcon
+          ? backward
+            ? "First page"
+            : "Last page"
+          : backward
+            ? "Previous page"
+            : "Next page"
+      }
       disabled={disabled}
       onClick={onClick}
     >
@@ -46,11 +52,16 @@ export function Pagination({ className, total, pageIndex, pageSize, onChange }: 
   }, [pageIndex, lastPageIndex, onChange]);
 
   return (
-    <div className={cn("h-7 flex items-center justify-between shrink-0", className)}>
+    <div
+      className={cn(
+        "min-h-9 flex flex-wrap gap-1 items-center justify-between shrink-0 tabular-nums",
+        className,
+      )}
+    >
       <div className="text-sm leading-none text-muted-foreground">{total} items</div>
 
       {lastPageIndex !== 0 && (
-        <div className="flex-center gap-2">
+        <div className="flex-center gap-1">
           {showFirstLast && (
             <JumpButton
               Icon={ChevronLastIcon}

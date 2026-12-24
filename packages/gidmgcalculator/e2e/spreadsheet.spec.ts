@@ -1,3 +1,4 @@
+import type { IWorkbookData } from "@univerjs/presets";
 import { test, expect } from "@playwright/test";
 import openCalculator from "./utils/go-to-page-and-skip-intro";
 import selectCharacter from "./utils/select-character";
@@ -24,15 +25,15 @@ test("link calculator results in Univer formulas and recalculate when character 
   await expect(sheet.locator("table")).toHaveCount(0);
   const number = page.getByTitle("Link to selected spreadsheet cell").first();
   await expect(number).toBeVisible({ timeout: 45000 });
-  await expect(sheet.locator("canvas").first()).toBeAttached();
+  await expect(sheet.locator("canvas").first()).toBeAttached({ timeout: 30000 });
   const value = Number(await number.textContent());
   await number.click();
   await expect(sheet.getByRole("status")).toHaveText("Linked result to A1");
   const cells = () =>
     page.evaluate(() => {
       window.dispatchEvent(new Event("pagehide"));
-      const book = JSON.parse(localStorage.getItem("calculator-spreadsheet")!);
-      return book.sheets[book.sheetOrder[0]].cellData[0];
+      const book = JSON.parse(localStorage.getItem("calculator-spreadsheet")!) as IWorkbookData;
+      return book.sheets[book.sheetOrder[0]].cellData![0];
     });
 
   await expect.poll(async () => (await cells())[0].v).toBe(value);
@@ -91,18 +92,18 @@ test("link calculator results in Univer formulas and recalculate when character 
     .poll(async () =>
       page.evaluate(() => {
         window.dispatchEvent(new Event("pagehide"));
-        const book = JSON.parse(localStorage.getItem("calculator-spreadsheet")!);
-        return book.sheets[book.sheetOrder[1]]?.cellData[1][3].v;
+        const book = JSON.parse(localStorage.getItem("calculator-spreadsheet")!) as IWorkbookData;
+        return book.sheets[book.sheetOrder[1]]?.cellData![1][3].v;
       }),
     )
     .toBe(value);
   await page.reload();
-  const snapshot = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("calculator-spreadsheet")!),
+  const snapshot = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("calculator-spreadsheet")!) as IWorkbookData,
   );
   const [original, imported] = snapshot.sheetOrder;
-  expect(snapshot.sheets[original].cellData[0][0].v).toBe(value);
-  expect(snapshot.sheets[imported].cellData[1][3].v).toBe(value);
+  expect(snapshot.sheets[original].cellData![0][0].v).toBe(value);
+  expect(snapshot.sheets[imported].cellData![1][3].v).toBe(value);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(sheet.getByText("Results 1", { exact: true }).first()).toBeVisible({
     timeout: 30000,
@@ -121,9 +122,8 @@ test("narrow formula bar keeps typing after a charged attack link", async ({ pag
   const grid = page.locator('canvas[id^="univer-sheet-main"]');
   const bar = page.locator('canvas[id="univer-doc-main-canvas"]').first();
   const charged = page
-    .getByText("Charged Attack", { exact: true })
+    .getByRole("row", { name: "Charged Attack", exact: true })
     .first()
-    .locator("..")
     .getByTitle("Link to selected spreadsheet cell")
     .nth(4);
   await expect(bar).toBeVisible({ timeout: 30000 });
@@ -139,8 +139,10 @@ test("narrow formula bar keeps typing after a charged attack link", async ({ pag
   await expect
     .poll(() =>
       page.evaluate(() => {
-        const book = JSON.parse(localStorage.getItem("calculator-spreadsheet") ?? "null");
-        return book?.sheets[book.sheetOrder[0]].cellData[2]?.[1];
+        const book = JSON.parse(
+          localStorage.getItem("calculator-spreadsheet") ?? "null",
+        ) as IWorkbookData | null;
+        return book?.sheets[book.sheetOrder[0]].cellData![2]?.[1];
       }),
     )
     .toMatchObject({ f: '=GIRESULT("NAs","Charged Attack","average",1)+2', v: damage + 2 });

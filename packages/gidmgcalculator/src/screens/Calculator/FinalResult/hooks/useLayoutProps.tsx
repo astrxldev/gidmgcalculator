@@ -4,6 +4,7 @@ import type { FinalResultLayoutProps } from "@/components/FinalResultView";
 import type { LevelableTalentType } from "@/types";
 import type { CalculatorState } from "@Store/calculator/types";
 
+import { useTranslation } from "@/hooks";
 import { TALENT_TYPES } from "@/constants/global";
 import { useShallowCalcStore } from "@Store/calculator";
 
@@ -16,6 +17,7 @@ type UseLayoutPropsReturn = Pick<
   };
 
 export function useLayoutProps(comparedIds: number[]): UseLayoutPropsReturn {
+  const { t } = useTranslation();
   const { setupManagers, setupsById, standardId } = useShallowCalcStore((state) =>
     Object_.extract(state, ["setupManagers", "setupsById", "standardId"]),
   );
@@ -40,7 +42,16 @@ export function useLayoutProps(comparedIds: number[]): UseLayoutPropsReturn {
   }
 
   const headerConfigs: UseLayoutPropsReturn["headerConfigs"] = setupIds.map((id, setupIndex) => {
-    const text = Array_.findById(setupManagers, id)?.name || "";
+    const name = Array_.findById(setupManagers, id)?.name || "";
+    const text =
+      setupIndex === 0 ? (
+        <>
+          {name}
+          <span className="block text-xs text-primary"> {t("result.baseline")}</span>
+        </>
+      ) : (
+        name
+      );
 
     return {
       content: (talentType) => {

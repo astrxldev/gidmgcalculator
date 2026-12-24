@@ -2,13 +2,12 @@ import type { CSSProperties, ReactNode } from "react";
 import { ClassValue, cn } from "@/components/domain";
 import { Card } from "../components/Card";
 import { CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Empty, EmptyHeader, EmptyDescription } from "@/components/ui/empty";
 import { CharacterOverview } from "../CharacterOverview";
 import { FinalResult } from "../FinalResult";
 import dynamic from "next/dynamic";
 import { Modifiers } from "../Modifiers";
 import { SetupManager } from "../SetupManager";
-type CardProps = { touched: boolean; className?: ClassValue; style?: CSSProperties };
+type CardProps = { className?: ClassValue; style?: CSSProperties };
 function Panel({
   title,
   description,
@@ -34,28 +33,19 @@ function Panel({
     </CardComponent>
   );
 }
-function StartHint() {
-  return (
-    <Empty>
-      <EmptyHeader>
-        <EmptyDescription>Select a character to start building your setup.</EmptyDescription>
-      </EmptyHeader>
-    </Empty>
-  );
-}
 export const OverviewCard = (props: CardProps) => (
   <Panel title="Character" description="Attributes, equipment, and talents" {...props}>
-    <CharacterOverview touched={props.touched} />
+    <CharacterOverview touched />
   </Panel>
 );
 export const ModifiersCard = (props: CardProps) => (
   <Panel title="Modifiers" description="Reactions, buffs, and team effects" {...props}>
-    {props.touched ? <Modifiers /> : <StartHint />}
+    <Modifiers />
   </Panel>
 );
 export const SetupCard = (props: CardProps) => (
   <Panel title="Setup" description="Your team, equipment, and target" {...props}>
-    {props.touched ? <SetupManager /> : <StartHint />}
+    <SetupManager />
   </Panel>
 );
 export const ResultsCard = ({
@@ -64,11 +54,11 @@ export const ResultsCard = ({
 }: CardProps & { CardComponent?: typeof Card }) => (
   <Panel
     title="Results"
-    description="Click a number to link it to Spreadsheet."
+    description="Pin a row or click a value to link it to the sheet."
     CardComponent={CardComponent}
     {...props}
   >
-    {props.touched ? <FinalResult /> : <StartHint />}
+    <FinalResult />
   </Panel>
 );
 
@@ -83,6 +73,6 @@ export const SpreadsheetCard = (props: CardProps) => (
     description="Select a cell or type =, then click a number in Results."
     {...props}
   >
-    {props.touched ? <ResultSpreadsheet /> : <StartHint />}
+    <ResultSpreadsheet />
   </Panel>
 );

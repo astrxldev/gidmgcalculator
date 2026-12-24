@@ -9,6 +9,7 @@ import { LevelMenu, LevelMenuProps } from "./LevelMenu";
 
 export type LevelControlProps = Pick<LevelMenuProps, "allLevelCaps"> & {
   className?: ClassValue;
+  label?: string;
   menuCls?: LevelMenuProps["classNames"];
   value?: Level;
   defaultValue?: Level;
@@ -17,6 +18,7 @@ export type LevelControlProps = Pick<LevelMenuProps, "allLevelCaps"> & {
 
 export function LevelControl({
   className,
+  label = "Character level",
   menuCls,
   value,
   defaultValue = "1/20",
@@ -59,11 +61,7 @@ export function LevelControl({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          className={cn("justify-between", className)}
-          aria-label="Character level"
-        >
+        <Button variant="outline" className={cn("justify-between", className)} aria-label={label}>
           {level}
           <ChevronDownSvg />
         </Button>

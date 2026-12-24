@@ -1,6 +1,4 @@
-import { MouseEvent } from "react";
-import { clsx, Radio } from "@/components/domain";
-
+import { EquipmentSummary, type SummaryProps } from "./EquipmentSummary";
 import type { Artifact } from "@/models";
 
 import { useTranslation } from "@/hooks/useTranslation";
@@ -9,41 +7,13 @@ import { suffixOf } from "@/utils/ui.utils";
 const SLOT_NAME = "artifact-summary";
 const STAT_CLS = "text-foreground font-medium";
 
-type ArtifactSummaryProps = {
-  className?: string;
-  /** Default "default" */
-  variant?: "primary" | "default";
-  label: React.ReactNode;
-  artifact: Artifact;
-  selectable?: boolean;
-  optionLabel?: string;
-};
-
-export function ArtifactSummary(props: ArtifactSummaryProps) {
+export function ArtifactSummary({ artifact, ...props }: SummaryProps & { artifact: Artifact }) {
   const { t } = useTranslation();
-  const { variant = "default", artifact } = props;
-
-  const handleClick = (e: MouseEvent<HTMLElement>) => {
-    e.currentTarget
-      .closest(`div[data-slot='${SLOT_NAME}']`)
-      ?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const divider = <span className="text-dark-line">|</span>;
 
   return (
-    <div
-      data-slot={SLOT_NAME}
-      className={clsx("px-3 py-2 rounded-md bg-card relative", props.className)}
-    >
-      <p
-        className={
-          variant === "primary" ? "text-primary font-semibold" : "text-foreground font-medium"
-        }
-      >
-        {props.label}
-      </p>
-
+    <EquipmentSummary {...props} slot={SLOT_NAME} value={String(artifact.ID)}>
+      {" "}
       <div>
         <p className="text-sm text-muted-foreground">
           Lv. <span className={STAT_CLS}>{artifact.level}</span> {divider}{" "}
@@ -66,20 +36,9 @@ export function ArtifactSummary(props: ArtifactSummaryProps) {
           ))}
         </div>
       </div>
-
-      {props.selectable && (
-        <div className="absolute top-4 right-4">
-          <Radio
-            value={String(artifact.ID)}
-            aria-label={props.optionLabel}
-            onClick={handleClick}
-          />
-        </div>
-      )}
-    </div>
+    </EquipmentSummary>
   );
 }
-
 function SubStat({ type, value }: { type: string; value: number }) {
   return (
     <span className="px-2 pt-2 pb-1 leading-none bg-popover rounded whitespace-nowrap">

@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-import { ButtonGroup, clsx, RaritySelect, useValues, type ClassValue } from "@/components/domain";
-
+import { Separator } from "@/components/ui/separator";
+import { useValues, type ClassValue } from "@/components/domain";
 import type { ElementType, WeaponType } from "@/types";
 
 import { FilterTemplate } from "@/components/FilterTemplate";
-import { WeaponTypeSelect } from "../WeaponTypeSelect";
+import { TypeRarityFilter } from "../TypeRarityFilter";
 import { ElementSelect } from "./ElementSelect";
 
 export type CharacterFilterState = {
@@ -26,99 +25,30 @@ export function CharacterFilter({
   onCancel,
   onConfirm,
 }: CharacterFilterProps) {
-  // This filter is put on a drawer, the auto-focused button somehow makes the UI weirdly shift
-  // when the drawer is coming out, so we render the button group later
-  const [showActions, setShowActions] = useState(false);
-
-  const {
-    values: elementTypes,
-    toggle: toggleElementType,
-    update: updateElementTypes,
-  } = useValues({
-    initial: initialFilter?.elementTypes,
-    multiple: true,
-  });
-
-  const {
-    values: weaponTypes,
-    toggle: toggleWeaponType,
-    update: updateWeaponTypes,
-  } = useValues({
-    initial: initialFilter?.weaponTypes,
-    multiple: true,
-  });
-
-  const {
-    values: rarities,
-    toggle: toggleRarity,
-    update: updateRarities,
-  } = useValues({
-    initial: initialFilter?.rarities,
-    multiple: true,
-  });
-
-  useEffect(() => {
-    setTimeout(() => {
-      setShowActions(true);
-    }, 250);
-  }, []);
-
-  const handleConfirm = () => {
-    onConfirm({
-      weaponTypes,
-      elementTypes,
-      rarities,
-    });
-  };
+  const elements = useValues({ initial: initialFilter?.elementTypes, multiple: true });
 
   return (
-    <div className={clsx("px-3 py-4 bg-card flex flex-col", className)}>
-      <div className="grow flex flex-col gap-4 hide-scrollbar">
-        <FilterTemplate
-          title="Filter by Element"
-          clearAllDisabled={!elementTypes.length}
-          onClearAll={() => updateElementTypes([])}
-        >
-          <div className="hide-scrollbar">
-            <ElementSelect values={elementTypes} onSelect={toggleElementType} />
-          </div>
-        </FilterTemplate>
-
-        <div className="w-full h-px bg-border" />
-
-        <FilterTemplate
-          title="Filter by Weapon"
-          clearAllDisabled={!weaponTypes.length}
-          onClearAll={() => updateWeaponTypes([])}
-        >
-          <WeaponTypeSelect className="px-1" values={weaponTypes} onSelect={toggleWeaponType} />
-        </FilterTemplate>
-
-        <div className="w-full h-px bg-border" />
-
-        <FilterTemplate
-          title="Filter by Rarity"
-          clearAllDisabled={!rarities.length}
-          onClearAll={() => updateRarities([])}
-        >
-          <RaritySelect
-            style={{ maxWidth: "14rem" }}
-            values={rarities}
-            options={[5, 4]}
-            onSelect={toggleRarity}
-          />
-        </FilterTemplate>
-      </div>
-
-      {showActions && (
-        <ButtonGroup.Confirm
-          className="mt-4"
-          justify="end"
-          focusConfirm
-          onCancel={onCancel}
-          onConfirm={handleConfirm}
-        />
-      )}
-    </div>
+    <TypeRarityFilter
+      className={["px-3 py-4", className]}
+      typeTitle="Filter by Weapon"
+      initialTypes={initialFilter?.weaponTypes}
+      initialRarities={initialFilter?.rarities}
+      rarityOptions={[5, 4]}
+      onCancel={onCancel}
+      onConfirm={(weaponTypes, rarities) =>
+        onConfirm({ weaponTypes, rarities, elementTypes: elements.values })
+      }
+    >
+      <FilterTemplate
+        title="Filter by Element"
+        clearAllDisabled={!elements.values.length}
+        onClearAll={() => elements.update([])}
+      >
+        <div className="hide-scrollbar">
+          <ElementSelect values={elements.values} onSelect={elements.toggle} />
+        </div>
+      </FilterTemplate>
+      <Separator />
+    </TypeRarityFilter>
   );
 }

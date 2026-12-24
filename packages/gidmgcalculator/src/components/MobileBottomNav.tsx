@@ -17,7 +17,7 @@ export function MobileBottomNav<T extends string>({
   onSelect,
 }: MobileBottomNavProps<T>) {
   return (
-    <div className="flex items-center border-t bg-background p-2">
+    <div className="flex shrink-0 items-center border-t bg-background px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
       <Tabs
         className="min-w-0 flex-1"
         value={value}
@@ -26,9 +26,14 @@ export function MobileBottomNav<T extends string>({
           if (index >= 0) onSelect(options[index], index);
         }}
       >
-        <TabsList className="w-full">
+        <TabsList className="w-full group-data-horizontal/tabs:h-12">
           {options.map((option) => (
-            <TabsTrigger key={option.value} value={option.value} id={option.id}>
+            <TabsTrigger
+              className="min-w-0 px-1 text-xs max-[360px]:text-[11px] data-active:text-primary dark:data-active:text-primary"
+              key={option.value}
+              value={option.value}
+              id={option.id}
+            >
               {option.label}
             </TabsTrigger>
           ))}

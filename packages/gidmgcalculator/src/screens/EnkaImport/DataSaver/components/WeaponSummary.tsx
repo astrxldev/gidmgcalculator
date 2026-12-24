@@ -1,6 +1,4 @@
-import type { MouseEvent } from "react";
-import { clsx, Radio } from "@/components/domain";
-
+import { EquipmentSummary, type SummaryProps } from "./EquipmentSummary";
 import type { RawWeapon } from "@/types";
 
 const SLOT_NAME = "weapon-summary";
@@ -15,53 +13,10 @@ export function WeaponSubtitle({ item }: { item: RawWeapon }) {
   );
 }
 
-type WeaponSummaryProps = {
-  className?: string;
-  /** Default "default" */
-  variant?: "primary" | "default";
-  label: React.ReactNode;
-  weapon: RawWeapon;
-  selectable?: boolean;
-  optionLabel?: string;
-};
-
-export function WeaponSummary(props: WeaponSummaryProps) {
-  const { variant = "default", weapon } = props;
-
-  const handleClick = (e: MouseEvent<HTMLElement>) => {
-    e.currentTarget
-      .closest(`div[data-slot='${SLOT_NAME}']`)
-      ?.scrollIntoView({ behavior: "smooth" });
-  };
-
+export function WeaponSummary({ weapon, ...props }: SummaryProps & { weapon: RawWeapon }) {
   return (
-    <div
-      data-slot={SLOT_NAME}
-      className={clsx("px-3 py-2 rounded-md bg-card relative", props.className)}
-    >
-      <p
-        className={
-          variant === "primary" ? "text-primary font-semibold" : "text-foreground font-medium"
-        }
-      >
-        {props.label}
-      </p>
-
-      <div className="text-sm text-muted-foreground flex items-center gap-2">
-        <span>Level: {weapon.level}</span>
-        <span className="text-dark-line">|</span>
-        <span>Refinement: {weapon.refi}</span>
-      </div>
-
-      {props.selectable && (
-        <div className="absolute top-4 right-4">
-          <Radio
-            value={String(weapon.ID)}
-            aria-label={props.optionLabel}
-            onClick={handleClick}
-          />
-        </div>
-      )}
-    </div>
+    <EquipmentSummary {...props} slot={SLOT_NAME} value={String(weapon.ID)}>
+      <WeaponSubtitle item={weapon} />
+    </EquipmentSummary>
   );
 }

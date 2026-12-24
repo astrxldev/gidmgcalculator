@@ -18,8 +18,8 @@ export function ItemCase({ className, selected, muted, children, ...rest }: Item
         <Toggle
           variant="outline"
           pressed={!!selected}
-          className="h-auto w-full p-0"
-          aria-label={rest.title || "Select item"}
+          className="h-auto w-full p-0 aria-pressed:ring-2 aria-pressed:ring-primary"
+          aria-label={rest["aria-label"] || rest.title || "Select item"}
         >
           {children("w-full", "")}
         </Toggle>

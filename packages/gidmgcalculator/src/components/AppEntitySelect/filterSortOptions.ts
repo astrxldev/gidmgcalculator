@@ -12,38 +12,19 @@ export function filterSortOptions<T extends AppEntityOptionModel>(
   keyword = "",
   minKeywordLen = 1,
 ): Option<T>[] {
-  //
-  const options = data.map<Option<T>>((item) => {
-    return {
-      key: item.code,
-      hidden: hiddenCodeSets.some((set) => set && set.has(item.code)),
-      data: item,
-    };
-  });
+  const query = keyword.trim().toLowerCase();
+  const searching = query.length >= minKeywordLen;
+  const options = data.map<Option<T>>((item) => ({
+    key: item.code,
+    hidden:
+      hiddenCodeSets.some((set) => set?.has(item.code)) ||
+      (searching && !item.name.toLowerCase().includes(query)),
+    data: item,
+  }));
 
-  if (keyword.length < minKeywordLen) {
-    return options;
-  }
+  if (!searching) return options;
 
-  const lowerKeyword = keyword.toLowerCase();
-
-  return options.sort((a, b) => {
-    const aName = a.data.name.toLowerCase();
-    const bName = b.data.name.toLowerCase();
-
-    a.hidden = a.hidden || !aName.includes(lowerKeyword);
-    b.hidden = b.hidden || !bName.includes(lowerKeyword);
-
-    if (a.hidden) {
-      return b.hidden ? 0 : 1;
-    }
-    if (b.hidden) {
-      return -1;
-    }
-
-    const aPoint = aName.startsWith(lowerKeyword) ? 1 : 0;
-    const bPoint = bName.startsWith(lowerKeyword) ? 1 : 0;
-
-    return bPoint - aPoint;
-  });
+  const rank = (option: Option<T>) =>
+    option.hidden ? 2 : option.data.name.toLowerCase().startsWith(query) ? 0 : 1;
+  return options.sort((a, b) => rank(a) - rank(b));
 }

@@ -1,5 +1,15 @@
 import { useId, useState } from "react";
-import { Button, Match, type MatchCase } from "@/components/domain";
+import { Button } from "@/components/ui/button";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { ImportIcon, SwordsIcon, UserPlusIcon } from "lucide-react";
+import { Match, type MatchCase } from "@/components/domain";
 
 import { ENHANCE_TOUR_SITE_ID } from "@/constants/ui";
 import { useCalcStore } from "@Store/calculator";
@@ -85,17 +95,32 @@ export function CharacterOverview({ touched }: CharacterOverviewProps) {
       {touched ? (
         <CharacterOverviewCore onSwitchCharacter={handleSwitchCharacter} />
       ) : (
-        <div className="w-full flex flex-col items-center flex flex-col gap-2">
-          <Button variant="primary" disabled={!appReady} onClick={handleSwitchCharacter}>
-            Select a character
-          </Button>
-
-          <p>or</p>
-
-          <SetupImportAction>
-            <Button disabled={!appReady}>Import a setup</Button>
-          </SetupImportAction>
-        </div>
+        <Empty className="my-auto">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <SwordsIcon />
+            </EmptyMedia>
+            <EmptyTitle>Start a build</EmptyTitle>
+            <EmptyDescription>
+              Compare weapons, artifacts and team buffs for one character.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button
+              className="w-full"
+              size="lg"
+              disabled={!appReady}
+              onClick={handleSwitchCharacter}
+            >
+              <UserPlusIcon data-icon="inline-start" /> Select a character
+            </Button>
+            <SetupImportAction>
+              <Button className="w-full" size="lg" variant="outline" disabled={!appReady}>
+                <ImportIcon data-icon="inline-start" /> Import a setup
+              </Button>
+            </SetupImportAction>
+          </EmptyContent>
+        </Empty>
       )}
 
       <Tavern
