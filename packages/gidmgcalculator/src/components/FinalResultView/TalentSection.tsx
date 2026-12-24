@@ -10,7 +10,7 @@ import { LevelableTalentType } from "@/types";
 
 type TalentSectionProps = Pick<
   SectionTableProps,
-  "headerConfigs" | "getRowConfig" | "pinnedRow" | "onPin"
+  "headerConfigs" | "getRowConfig" | "pinnedRows" | "onTogglePin"
 > & {
   tableKey: TableCalcItemKey;
   open: boolean;

@@ -16,9 +16,9 @@ export type SectionTableProps = {
   label?: string;
   headerConfigs: HeaderConfig[];
   getRowConfig: GetRowConfig;
-  pinnedRow?: string;
+  pinnedRows?: ReadonlySet<string>;
   pinnedOnly?: boolean;
-  onPin: (key?: string) => void;
+  onTogglePin: (key: string) => void;
 };
 
 export function SectionTable({
@@ -27,9 +27,9 @@ export function SectionTable({
   headerConfigs,
   tableKey,
   getRowConfig,
-  pinnedRow,
+  pinnedRows,
   pinnedOnly,
-  onPin,
+  onTogglePin,
 }: SectionTableProps) {
   const { t } = useTranslation();
   async function copyResults(table: HTMLTableElement | null) {
@@ -75,6 +75,7 @@ export function SectionTable({
           >
             <Copy />
           </Button>
+          {pinnedOnly && <span className="text-xs">{t(tableKey.main)}</span>}
         </Table.Th>
 
         {headerConfigs.map(({ content, ...attrs }, i) => {
@@ -87,7 +88,7 @@ export function SectionTable({
       </Table.Tr>
 
       {tableKey.subs.map((subKey) => {
-        const pinned = subKey === pinnedRow;
+        const pinned = pinnedRows?.has(subKey) ?? false;
         if (pinnedOnly && !pinned) return null;
         const config = getRowConfig(tableKey.main, subKey);
         const label = tableKey.main === "RXN" ? t(subKey) : subKey;
@@ -107,7 +108,7 @@ export function SectionTable({
                 title={action}
                 aria-label={action + " " + label}
                 aria-pressed={pinned}
-                onClick={() => onPin(pinned ? undefined : subKey)}
+                onClick={() => onTogglePin(subKey)}
                 className={clsx(
                   "h-auto min-h-7 w-full justify-start gap-1 whitespace-normal px-0 text-left text-inherit",
                   pinned && "text-primary",

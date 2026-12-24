@@ -37,11 +37,7 @@ export function FinalResultLayout({
 }: FinalResultLayoutProps) {
   const { t } = useTranslation();
 
-  const [pin, setPin] = useState<{
-    code: typeof character.code;
-    main: TableKey["main"];
-    row: string;
-  }>();
+  const [pins, setPins] = useState<Record<string, Set<string>>>({});
   const [closedSections, setClosedSections] = useState<boolean[]>([]);
   const [lvlingSectionI, setLvlingSectionI] = useState(-1);
 
@@ -70,32 +66,42 @@ export function FinalResultLayout({
     }
   };
 
-  const pinnedTable =
-    pin && pin.code === character.code
-      ? tableKeys.find((key) => key.main === pin.main && key.subs.some((row) => row === pin.row))
-      : undefined;
-  const tableProps = (key: TableKey) => ({
-    ...sectionProps,
-    pinnedRow: pinnedTable === key ? pin?.row : undefined,
-    onPin: (row?: string) =>
-      setPin(row ? { code: character.code, main: key.main, row } : undefined),
-  });
+  const pinGroup = (key: TableKey) => character.code + ":" + key.main;
+  const pinnedTables = tableKeys.filter((key) =>
+    key.subs.some((row) => pins[pinGroup(key)]?.has(row)),
+  );
+
+  const tableProps = (key: TableKey) => {
+    const group = pinGroup(key);
+    return {
+      ...sectionProps,
+      pinnedRows: pins[group],
+      onTogglePin: (row: string) => {
+        setPins((current) => {
+          const rows = new Set(current[group]);
+          if (!rows.delete(row)) rows.add(row);
+          return { ...current, [group]: rows };
+        });
+      },
+    };
+  };
 
   return (
     <div className="flex flex-col gap-4">
-      {pinnedTable && (
-        <div className="sticky top-0 z-20 max-h-[35dvh] overflow-auto border-b-2 border-primary bg-card shadow-sm">
-          <SectionTable
-            {...tableProps(pinnedTable)}
-            tableKey={pinnedTable}
-            pinnedOnly
-            label={t("result.pinned") + " " + t(pinnedTable.main)}
-            talentType={
-              pinnedTable.main === "NAs" || pinnedTable.main === "ES" || pinnedTable.main === "EB"
-                ? pinnedTable.main
-                : undefined
-            }
-          />
+      {pinnedTables.length > 0 && (
+        <div className="sticky top-0 z-20 max-h-[min(35dvh,12rem)] overflow-auto border-b-2 border-primary bg-card shadow-sm">
+          {pinnedTables.map((key) => (
+            <SectionTable
+              key={key.main}
+              {...tableProps(key)}
+              tableKey={key}
+              pinnedOnly
+              label={t("result.pinned") + " " + t(key.main)}
+              talentType={
+                key.main === "NAs" || key.main === "ES" || key.main === "EB" ? key.main : undefined
+              }
+            />
+          ))}
         </div>
       )}
       {tableKeys.map((tableKey, sectionIndex) => {

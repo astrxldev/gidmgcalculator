@@ -54,7 +54,7 @@ export const ResultsCard = ({
 }: CardProps & { CardComponent?: typeof Card }) => (
   <Panel
     title="Results"
-    description="Pin a row or click a value to link it to the sheet."
+    description="Pin rows or click a value to link it to the sheet."
     CardComponent={CardComponent}
     {...props}
   >
