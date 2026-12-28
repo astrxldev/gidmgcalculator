@@ -54,12 +54,17 @@ export function CharacterIntro({
         </Avatar>
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-base font-semibold">{data.name}</h2>
+          {data.betaProfile && (
+            <p className="text-xs text-muted-foreground">
+              {data.betaProfile.title} · Outfit: {data.betaProfile.outfit}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-1">
             <Badge variant="secondary">{data.rarity}★</Badge>
             <Badge variant="outline">{data.vision}</Badge>
             {data.beta && (
               <Badge variant="secondary">
-                {data.betaVersion ? data.betaVersion.split(" ")[0] + " Beta" : "Beta"}
+                {data.betaVersion ? data.betaVersion + " Beta" : "Beta"}
               </Badge>
             )}
             <EnhanceTag

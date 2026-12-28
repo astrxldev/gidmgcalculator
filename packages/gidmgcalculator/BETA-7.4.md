@@ -1,4 +1,21 @@
-# Liyue 7.4 V2
+# Liyue 7.4 V3
+
+Retrieved 2026-12-28 against V2 commit `7321f204`. [Supplied change list](https://file.gunshiz.top/7rp61e1I) cross-checked with Lunaris 7.3.52 under `/data/7.3.52/{chs,en}/char/{gameId}.json`. Chinese descriptions agree with the supplied values where English text still shows V2, including Shenhe C2 and Qingping's Foresight.
+
+- Accord still uses two distinct quest-unlocked characters covering Yin and Yang. Grand Accord timing stays manual. Xianyun and Yelan have no other changes.
+- [Pingmo](https://api.lunaris.moe/data/7.3.52/en/char/10000142.json) uses Normal Attack initiation for Lotus and hits for Cleansing. The off-field coefficient rises from 32.4% to 48.64% at Lv1. The existing Skill progression gives 87.552% at Lv10 and matches all 15 displayed values after rounding. The 2,500 ATK limit remains 3,000 at C1. C2 changes ×1.5 to ×1.6 and shares both Baneward effects. C6 changes 360% to 500%.
+- Shenhe's seal changes 15/60% to 35/80% (C0/C2 with Accord). Grand Accord ATK rises from 30% to 50% and C6 Quill CRIT DMG from 70% to 80%.
+- Hu Tao includes both HP boundaries and has a separate 1 HP trigger. Normal/Charged original scaling changes from 175/110% to 150/105%. C1 gives 20% instead of 33%, with 3 stacks worth 400% ATK instead of 4 worth 500%.
+- Keqing's Grand Accord Normal/Charged multiplier rises from 115% to 150%, C1 from 15% to 30%, and C6 CRIT DMG from 6% to 12%. The C4 control records a previous off-field hit on Thunderbrand, so the mark can expire while the bonus persists.
+- Ganyu's solo/extra Blooms change from 300/200% to 400/300%. C6 CRIT DMG rises from 60% to 100%. The existing field control gates the elemental bonus.
+- Zhongli adds 49/59/69% Max HP to Burst for 1/2/3 other Liyue members. Resonance reduction doubles to 0.5% per 1,000 HP and caps at 17.5%. Grand Accord replaces 25% Shield Strength with 25% Max HP. C1 changes ×1.3 to ×1.39. Lithic Unity grants C2 DMG once and C6 adds 80% CRIT DMG.
+- Xiao's Skill changes ×1.5 to ×1.8. C1 adds 50% ATK for 10s, C2 changes 25% to 40% per loss, C6 changes 180% to 250% per stack. Energy resets after 5s out of combat.
+- Qingping rolls 5% instead of 4%, sharing 60% instead of 75% with the active Enlightened ally per the supplied scope. Four stones enable a Skill hit. Wake-Up Call rises from 444% to 600%. Yanfei retains the existing hit-specific 20% DMG bonus. Chongyun's field gates only the Spirit Blade.
+- [Goldbound Pact](https://api.lunaris.moe/data/7.3.52/en/weapon/13519.json) uses 0.7/0.9/1.1/1.3/1.5% per 1,000 HP up to 40,000 HP. Both languages restrict ×1.5 and 14–18 Energy (18s CD) to Liyue wielders.
+
+The calculator previews a hit. Enter the selected character's remaining stacks, rolled buffs, previous triggers and teammates' final stats manually. Energy, cooldowns, defensive effects and construct creation are shown as per-event information.
+
+## Historical 7.4 V2
 
 Retrieved 2026-12-21. Baseline 459d6964 (7.3.50). V2 uses [Lunaris 7.3.51](https://api.lunaris.moe/data/version.json), comparing /data/7.3.51/{chs,en}/char/{gameId}.json for the twelve characters below. The two English polearm records, base stats and existing skill parameters are unchanged. Older notes below refer only to V0.
 

@@ -38026,7 +38026,11 @@
     "code": 132,
     "name": "Pingmo",
     "beta": true,
-    "betaVersion": "7.4 V2",
+    "betaVersion": "7.4 V3",
+    "betaProfile": {
+      "title": "Moonlight Reflects the Heart",
+      "outfit": "Duckweed Afloat on Clear Waters"
+    },
     "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Pingmo.webp",
     "sideIcon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Pingmo.webp",
     "rarity": 5,
@@ -38448,7 +38452,7 @@
       },
       "ES": {
         "name": "Sanctifying Strains",
-        "description": "Using adeptal arts, Pingmo designates a set AoE to be a Sub-Space Creation realm that follows the current active character around. During this time, she will create Enigmas near opponents at intervals, with which to create different mind constructs.<br><br>Enigma<br>· When the current active party member hits an opponent with a Normal, Charged, or Plunging Attack, a nearby Enigma will manifest as a Lake Lotus. This effect can trigger once every 3s. <br>· When a party member hits an opponent with their Elemental Skill or Burst, a nearby Enigma will manifest as a Mountain Pavilion. This effect can trigger once every 4s.<br>· When an Enigma manifests, it will apply Hydro to nearby opponents, and grant Pingmo 1 Cleansing stack.\n<br><br>\"The wicked are reduced to dust, the evil shall rejoin the just. Do as I command!\"<br>Special models for the devising of different mind constructs. After using the Elemental Skill Sanctifying Strains or Elemental Burst Threefold Heart-Strings, Pingmo will create the corresponding realms and create Enigmas at intervals.<br><br>Enigmas can manifest the following three different sceneries:<br>· Lake Lotus: When the current active character hits an opponent with Normal, Charged, or Plunging Attacks, a nearby Enigma will manifest as a Lake Lotus. This effect can trigger once every 3s. <br>· Mountain Pavilion: When a party member hits an opponent with their Elemental Skill or Burst, a nearby Enigma will manifest as a Mountain Pavilion. This effect can trigger once every 4s.<br>· Arbored Zithersong: After Pingmo uses her Elemental Burst Threefold Heart-Strings, she will create an Enigma at intervals, which will manifest as an Arbored Zithersong.<br><br>When Enigmasmanifest, they will apply Hydro to nearby opponents while granting Pingmo 1 Cleansing stack, increasing on-field Normal, Charged, and Plunging Attack DMG, or off-field Elemental Skill and Burst DMG.<br>A special realm created after the usage of the Elemental Skill Sanctifying Strains. It will move with the current active character and will create Enigmas near opponents at intervals.<br><br>A higher-level Sub-Space Creation realm will be created after using the Elemental Burst Threefold Heart-Strings, which will create 1 additional Enigma near opponents at intervals, while causing Enigmas to deal AoE Hydro DMG to opponents when manifesting.<br>When an active character possessing Cleansing stacks hits an opponent with Normal, Charged, or Plunging Attacks, or when an off-field character hits an opponent with their Elemental Skill or Elemental Burst, they will consume 1 Cleansing stack and increase their DMG dealt based on Pingmo's current ATK. Cleansing lasts 20s. Max 5 stacks. When 1 DMG instance hits multiple opponents, it will consume stacks based on the number of opponents hit. The number of times the effect is triggered is calculated independently for each party member with Cleansing stacks.<br>20s field, 3.2s creation interval, 15s CD. Cleansing uses up to 2,500 ATK."
+        "description": "Using adeptal arts, Pingmo designates a set AoE to be a Sub-Space Creation realm that follows the current active character around. During this time, she will create Enigmas near opponents at intervals, with which to create different mind constructs.<br><br>Enigma<br>· When the current active party member uses a Normal Attack or hits an opponent with a Charged or Plunging Attack, a nearby Enigma will manifest as a Lake Lotus. This effect can trigger once every 3s.<br>· When a party member hits an opponent with their Elemental Skill or Burst, a nearby Enigma will manifest as a Mountain Pavilion. This effect can trigger once every 4s.<br>· When an Enigma manifests, it will apply Hydro to nearby opponents, and grant Pingmo 1 Cleansing stack.<br><br><br>\"The wicked are reduced to dust, the evil shall rejoin the just. Do as I command!\""
       },
       "EB": {
         "name": "Threefold Heart-Strings",
@@ -38480,7 +38484,7 @@
       },
       {
         "name": "In Deep Contemplation to Cross the Stars",
-        "description": "The DMG increase effect of Cleansing is now 150% of the original.<br>Accord: When Pingmo gains Cleansing, she will also grant all other party members (not just Enlightened characters) the same number of Cleansing stacks."
+        "description": "Cleansing grants 160% of its original DMG increase. All effects of Enlightenment: Baneward granted to Enlightened characters now apply to the whole party."
       },
       {
         "name": "Amidst the Flowers, Returning Clouds Know Me Not",
@@ -38496,7 +38500,7 @@
       },
       {
         "name": "Sun and Moon Keeping Watch Over Past and Present",
-        "description": "Within 3s after a party member gains Cleansing, their CRIT DMG is increased by 100%. Within 8s after using the Elemental Burst Threefold Heart-Strings, Pingmo gains a Hydro infusion while her Normal Attacks deal increased DMG to opponnets equal to 360% of her ATK. This effect will be dispelled after Pingmo's Normal Attacks deal DMG to opponents 7 times."
+        "description": "Within 3s after a party member gains Cleansing, their CRIT DMG is increased by 100%. Within 8s after using the Elemental Burst Threefold Heart-Strings, Pingmo gains a Hydro infusion while her Normal Attacks deal increased DMG to opponents equal to 500% of her ATK. This effect will be dispelled after Pingmo's Normal Attacks deal DMG to opponents 7 times."
       }
     ]
   },
@@ -38504,7 +38508,11 @@
     "code": 133,
     "name": "Qingping",
     "beta": true,
-    "betaVersion": "7.4 V2",
+    "betaVersion": "7.4 V3",
+    "betaProfile": {
+      "title": "Decisive Match",
+      "outfit": "Handwoven Home"
+    },
     "icon": "https://api.lunaris.moe/data/assets/avataricon/UI_AvatarIcon_Qingping.webp",
     "sideIcon": "https://api.lunaris.moe/data/assets/avatarside/UI_AvatarIcon_Side_Qingping.webp",
     "rarity": 4,
@@ -38802,11 +38810,11 @@
     "passiveTalents": [
       {
         "name": "Subtle Foresight",
-        "description": "When Qingping drops White Stones, she will randomly gain 1 of the following 3 buff types until the Game Board expires:<br>· DMG dealt increased by 4%.<br>· CRIT Rate increased by 4%.<br>· Energy Recharge increased by 4%.<br>Each of the 3 types have a maximum of 4 stacks. A buff that has already reached 4 stacks cannot be gained on White Stone drop."
+        "description": "When Qingping drops White Stones, she will randomly gain 1 of the following 3 buff types until the Game Board expires:<br>· DMG dealt increased by 5%.<br>· CRIT Rate increased by 5%.<br>· Energy Recharge increased by 5%.<br>Each of the 3 types have a maximum of 4 stacks. A buff that has already reached the maximum stacks cannot be gained on White Stone drop."
       },
       {
         "name": "Wake-Up Call",
-        "description": "After using the Elemental Burst Phoenix-Wing Formation, the next time the Capture effect of the White Stones is used, this attack will deal increased DMG equal to 444% of Qingping's ATK."
+        "description": "After using the Elemental Burst Phoenix-Wing Formation, the next time the Capture effect of the White Stones is used, this attack will deal increased DMG equal to 600% of Qingping's ATK."
       },
       {
         "name": "The Way of Weiqi",
@@ -38814,7 +38822,7 @@
       },
       {
         "name": "Enlightenment: Counsel",
-        "description": "After completing \"Annals of Enlightenment: Seeking a Match,\" Qingping will be considered an Enlightened: Profound Yin character.<br><br>Accord: The Ascension Talent Subtle Foresight's various buffs now have a maximum of 6 stacks each.<br><br>Grand Accord: While Subtle Foresight buffs are active, all other Enlightened party members will obtain 75% of their effects."
+        "description": "After completing \"Annals of Enlightenment: Seeking a Match,\" Qingping will be considered an Enlightened: Profound Yin character.<br><br>Accord: The Ascension Talent Subtle Foresight's various buffs now have a maximum of 6 stacks each.<br><br>Grand Accord: While Subtle Foresight buffs are active, other on-field Enlightened party members obtain 60% of their effects."
       }
     ],
     "constellation": [

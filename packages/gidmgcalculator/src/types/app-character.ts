@@ -28,6 +28,7 @@ export type AppCharacter = {
   name: string;
   beta?: boolean;
   betaVersion?: string;
+  betaProfile?: { title: string; outfit: string };
   ascensionSteps?: number[];
   GOOD?: string;
   icon: string;

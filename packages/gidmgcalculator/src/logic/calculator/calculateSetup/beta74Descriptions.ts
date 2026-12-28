@@ -1,11 +1,11 @@
 import snapshot from "@/data/beta74-details.json";
 
 const foresight = (stat: string) =>
-  `Each White Stone can grant a random buff. Enter the stacks rolled for ${stat}. Each grants 4% (6% at C6), up to 4 stacks or 6 with Accord. Grand Accord shares 75% of the bonus with other Enlightened allies.`;
+  `Each White Stone can grant a random buff. Enter the stacks rolled for ${stat}. Each grants 5% (7.5% at C6), up to 4 stacks or 6 with Accord. Grand Accord shares 60% of the bonus with another on-field Enlightened ally.`;
 
 const descriptions = {
   enabled:
-    "Preview unofficial 7.4 V2 talents and equipment. Select each completed quest below to unlock that character’s Enlightenment effects.",
+    "Preview unofficial 7.4 V3 talents and equipment. Select each completed quest below to unlock that character’s Enlightenment effects.",
   off: "Treat the calculated character as off-field. This changes which attacks use Cleansing and whether active-character buffs apply.",
   accord:
     "Two different Enlightened party members must cover Profound Yin and Radiant Yang. Enable their Accord talent effects together.",
@@ -16,11 +16,12 @@ const descriptions = {
   melody: "Using a Skill or Burst grants 20–40% ATK for 20s, depending on refinement.",
   cadence:
     "A party member’s Normal, Charged or Plunging hit grants 20–48% All Elemental DMG for 4s. The wielder also restores 2 Energy once every 2s.",
-  geo: "Creating a shield grants DMG for 20s based on the wielder’s Max HP. The bonus caps at 28–56% by refinement and is 50% stronger for a Liyue wielder.",
-  geoHP: "Enter the shield creator’s Max HP including buffs. Geo Contract counts up to 40,000 HP.",
+  geo: "Creating a shield grants Unshakeable Lodestar for 20s to the wielder and the active character. DMG caps at 28–60%. Liyue wielders increase the rate and cap by 50% and restore 14–18 Energy (18s CD).",
+  lodestarCD: "At the time the shield was created, count seconds since the previous Energy restore. Use 18 for the first trigger. DMG is independent of this cooldown.",
+  geoHP: "Enter the shield creator’s Max HP including buffs. Unshakeable Lodestar counts up to 40,000 HP.",
   cons: "Set this teammate’s constellation level to unlock their 7.4 effects and adjust the available controls.",
   realm:
-    "Choose Creation after the Skill or Epiphany after the Burst. Creation applies Hydro. Epiphany adds Hydro damage when Enigmas manifest.",
+    "Choose Creation after the Skill or Epiphany after the Burst. A Normal Attack use or Charged/Plunging hit manifests Lake Lotus (3s base CD). Creation applies Hydro. Epiphany adds Hydro damage when Enigmas manifest.",
   pingBurst:
     "A fresh Burst refreshes the realm, adds 3 Cleansing stacks and activates Preserved Panorama once unlocked.",
   manifest:
@@ -35,7 +36,7 @@ const descriptions = {
     "Subtract one stack for each enemy hit since the recorded gains. A remaining stack boosts the next qualifying hit once per target.",
   pingCrit: "At C6, gaining Cleansing grants 100% CRIT DMG for 3s.",
   pingInfuse:
-    "At C6, the first 7 Normal hits within 8s of Burst gain Hydro infusion and extra damage equal to 360% of Pingmo’s ATK.",
+    "At C6, the first 7 Normal hits within 8s of Burst gain Hydro infusion and extra damage equal to 500% of Pingmo’s ATK.",
   pingHits:
     "Count Normal hits already dealt in the 8s window. The C6 infusion and damage bonus end after the seventh hit.",
   pingAtk:
@@ -61,18 +62,17 @@ const descriptions = {
   captureStacks: "At C2, each Capture grants Qingping 25% DMG, up to 3 stacks for 75%.",
   black:
     "Dispelling a Black Stone increases Capture’s multiplier based on Skill level. Each enemy receives one Black Stone per board.",
-  wake: "The first Capture after Burst deals additional damage equal to 444% of Qingping’s ATK.",
+  wake: "The first Capture after Burst deals additional damage equal to 600% of Qingping’s ATK.",
   meteor: "At C4, Zhongli gains 50% Max HP for 15s after using Planet Befall.",
-  jade: "With Accord and Zhongli C2, characters protected by Jade Shield gain 50% DMG.",
   unity:
-    "Near a pillar, Zhongli’s Empyrean Resonance deals 25.9% of his Max HP every 1.8s. Grand Accord adds 25% Shield Strength.",
-  pillars: "With two pillars at C1, Empyrean Resonance deals 130% of its original damage.",
+    "Near a pillar, Zhongli’s Empyrean Resonance deals 25.9% of his Max HP every 1.8s. C2 grants Zhongli and the affected character 50% DMG. C6 adds 80% CRIT DMG. Grand Accord grants Enlightened members 25% Max HP regardless of proximity.",
+  pillars: "With two pillars at C1, Empyrean Resonance deals 139% of its original damage.",
   spear:
     "At C6, consuming Splendorous Heavens adds a separate hit equal to 59% of Zhongli’s Max HP, once every 3.8s.",
   resonate:
-    "For 6s after a resonance hit, reduce all enemy resistances by 0.25% per 1,000 of Zhongli’s Max HP, up to 10%.",
+    "For 6s after a resonance hit, reduce all enemy resistances by 0.5% per 1,000 of Zhongli’s Max HP, up to 17.5%.",
   zhongHp:
-    "Enter Zhongli’s buffed Max HP. Empyrean Resonance reaches its full resistance reduction at 40,000 HP.",
+    "Enter Zhongli’s buffed Max HP. Empyrean Resonance reaches its full resistance reduction at 35,000 HP.",
   ySkill: "At C1, a Skill hit grants 80 Elemental Mastery for 15s.",
   lifeline: "At C4, each enemy marked by Lifeline grants 15% Max HP for 25s, up to 60%.",
   dice: "While Yelan’s Burst is active, DMG starts at 1% and rises by 3.5 percentage points each second. Accord lets off-field characters receive 60% of the bonus.",
@@ -81,12 +81,15 @@ const descriptions = {
     "At C2 with Accord, each landed Barb adds 4 percentage points to both the bonus and its cap, up to 40 points.",
   exquisite:
     "Spend Breakthrough on a coordinated hit to add an Exquisite Breakthrough Barb dealing 8% of Yelan’s Max HP.",
-  ticks: "At C2, each time Xiao loses HP on-field he gains 25% CRIT DMG for 15s, up to 3 stacks.",
+  ticks: "At C2, each time Xiao loses HP on-field he gains 40% CRIT DMG for 15s, up to 3 stacks.",
   xiaoHits:
     "Count Plunging and Skill hits during Burst, at most once every 0.1s. Each adds 5% DMG toward the shared 25% cap.",
   xiaoHP: "At C4, damage reduction rises from 50% to 70% below half HP, and Xiao gains 100% DEF.",
+  combat: "Gaining Grand Accord in combat restores 50 Energy when ready.",
+  resetTime: "Enter the uninterrupted time spent out of combat before this trigger. Use 5 for the first trigger.",
+  flightAtk: "At C1, gaining Feathered Fight grants 50% ATK for 10s, even if the stack is spent.",
   flight:
-    "Each Skill or Burst gives a stack for 12s. An Anemo plunge impact consumes one for a 450% ATK hit. C6 spends all stacks and adds a 180% ATK hit per stack.",
+    "Each Skill or Burst gives a stack for 12s. An Anemo plunge impact consumes one for a 450% ATK hit. C6 spends all stacks and adds a 250% ATK hit per stack.",
   pinions:
     "Storm Pinions last 20s. With 1–4 stacks, Plunging Attacks gain 4–10% CRIT Rate and 28–40% CRIT DMG.",
   morePins:
@@ -104,7 +107,7 @@ const descriptions = {
     "With Grand Accord, a Starwicker hit reduces resistance to the active character’s element by 40% for 4.5s.",
   activeVision:
     "Choose the on-field character’s element to determine which enemy resistance Starwicker reduces.",
-  scar: "A Skill hit or Burst strike on an unmarked target applies Thunderbrand for 10s. At C1, Keqing gains 15% Electro DMG while the mark is present.",
+  scar: "A Skill hit or Burst strike on an unmarked target applies Thunderbrand for 10s. At C1, Keqing gains 30% Electro DMG for 10s after applying the mark.",
   slash:
     "Choose the attack that spends Thunderbrand to add Sublime Starslash for 280% ATK. C2 also allows the first Burst hit to consume the mark.",
   scarHit:
@@ -113,7 +116,8 @@ const descriptions = {
     "While Hu Tao’s stance is active, Enlightened party members can receive her 12% CRIT Rate bonus.",
   after: "For 8s after Paramita Papilio ends, apply the 12% CRIT Rate bonus.",
   bloodKill: "At C4, defeating a marked enemy grants 12% CRIT Rate for 15s.",
-  taoHP: "Below 75% HP, Hu Tao gains 33% Pyro DMG. Below 50%, this increases to 44%.",
+  oneHP: "At exactly 1 HP, automatically trigger Butterfly’s Embrace.",
+  taoHP: "At or below 75% HP, Hu Tao gains 33% Pyro DMG. At or below 50%, this increases to 44%.",
   linger: "Keep the 44% Pyro DMG bonus for 8s after healing above half HP.",
   single: "When Spirit Soother hits just one enemy, double its healing.",
   taoC6:
@@ -121,7 +125,7 @@ const descriptions = {
   charges:
     "Enter Charged Attacks already used during Paramita Papilio. Only the first three can spend Umbra.",
   umbra:
-    "The next Charged Attack consumes all Umbra stacks. At 1, 2, 3 or 4 stacks, add 30%, 60%, 90% or 500% of ATK respectively.",
+    "The next Charged Attack consumes all Umbra stacks. At 1, 2 or 3 stacks, add 30%, 60% or 400% of ATK respectively.",
   blossom:
     "At C2, marked targets take an extra 3% of Hu Tao’s current Max HP on Normal hits and 3.33% on Charged hits.",
   shower:
@@ -130,20 +134,20 @@ const descriptions = {
     "Targets inside Celestial Shower take 5% more damage initially, rising to 50%. The effect lasts 3s after they leave.",
   showerTicks: "Each full 3s interval adds 15 percentage points to C4, up to 3 intervals.",
   shardTicks: "With another Cryo teammate, each 3s interval adds 1% Burst DMG per Burst level, up to five intervals.",
-  frost: "At C6, the first Frostflake Arrow and Bloom within 30s after Skill gain 60% CRIT DMG.",
+  frost: "At C6, the first Frostflake Arrow and Bloom within 30s after Skill gain 100% CRIT DMG.",
   lotus:
-    "When Ganyu is the only Cryo member, spend the Ice Lotus to triple the Frostflake Bloom’s original damage.",
+    "When Ganyu is the only Cryo member, spend the Ice Lotus to quadruple the Frostflake Bloom’s original damage.",
   codex:
-    "Gain one Codex per Skill. Spending one on hit adds a separate Bloom at twice its original damage.",
+    "Gain one Codex per Skill. Spending one on hit adds a separate Bloom at three times its original damage.",
   discern: "With Accord at C2, Ganyu gains 50% ATK for 10s after using her Skill.",
-  seal: "Shenhe grants 15% Normal, Charged, Plunging, Skill and Burst DMG for 10s on tap or 15s on hold. C2 with Accord raises the bonus to 60%.",
+  seal: "Shenhe grants 35% Normal, Charged, Plunging, Skill and Burst DMG for 10s on tap or 15s on hold. C2 with Accord raises the bonus to 80%.",
   bladeCrit: "At C6, using a Skill or Burst grants Chongyun 60% CRIT DMG for 12s.",
   condensed:
-    "Inside the field, Normal and Charged hits can trigger a Spirit Blade at 40% of Skill damage every 3s. Grand Accord adds 100% Skill DMG.",
+    "Inside the field, Normal and Charged hits can trigger a Spirit Blade at 40% of Skill damage every 3s. Grand Accord adds 100% Skill DMG even outside the field.",
   verdict: "After reaching maximum Scarlet Seals, Yanfei’s next Charged Attack gains 20% DMG.",
 };
 
-type OwnerField = "quest" | "cons" | "melody" | "cadence" | "geo" | "geoHP";
+type OwnerField = "quest" | "cons" | "melody" | "cadence" | "geo" | "geoHP" | "lodestarCD";
 export type BetaFieldKey = keyof typeof descriptions | `${OwnerField}${number}`;
 
 export function describeBetaField(key: BetaFieldKey, title: string) {
