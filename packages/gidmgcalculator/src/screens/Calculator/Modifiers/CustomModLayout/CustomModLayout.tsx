@@ -65,19 +65,25 @@ export function CustomModLayout({
 
       {copySelect}
 
-      <div
-        className="mt-6 flex flex-col-reverse flex flex-col gap-4 space-y-reverse"
-        style={{ marginLeft: "-0.5rem" }}
-      >
+      <div className="mt-6 -ml-2 flex flex-col-reverse gap-4">
         {items.map((item, itemI) => {
+          const inputId = `${id}-value-${itemI}`;
           return (
             <div key={itemI} className="flex items-center">
-              <CloseButton boneOnly onClick={() => onRemoveItem(itemI)} />
+              <CloseButton
+                aria-label={`Remove ${item.label}`}
+                boneOnly
+                onClick={() => onRemoveItem(itemI)}
+              />
 
-              <p className="pl-1 pr-2 text-sm capitalize">{item.label}</p>
+              <label htmlFor={inputId} className="min-w-0 pl-1 pr-2 text-sm capitalize">
+                {item.label}
+              </label>
 
               <InputNumber
-                className="ml-auto w-16"
+                id={inputId}
+                className="ml-auto"
+                stepper
                 size="medium"
                 min={item.min}
                 max={item.max}

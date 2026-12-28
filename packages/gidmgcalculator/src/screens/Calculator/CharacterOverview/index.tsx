@@ -82,6 +82,7 @@ type CharacterOverviewProps = {
 
 export function CharacterOverview({ touched }: CharacterOverviewProps) {
   const appReady = useUIStore(selectAppReady);
+  const characterCode = useCalcStore((state) => state.setupsById[state.activeId]?.main.code);
   const store = useStore();
 
   const [tarvernActive, setTarvernActive] = useState(false);
@@ -125,8 +126,10 @@ export function CharacterOverview({ touched }: CharacterOverviewProps) {
 
       <Tavern
         active={tarvernActive}
+        initialActiveCode={characterCode}
         sourceType="mixed"
         onSelectCharacter={(character) => {
+          if (character.data.code === characterCode) return;
           initSessionWithCharacter({
             character: character.userData,
             data: character.data,

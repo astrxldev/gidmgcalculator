@@ -34,7 +34,7 @@ for (const character of data.characters) {
   if (!character.name || !character.statBases || !character.calcList || !character.activeTalents)
     throw new Error(`Invalid character ${character.code}`);
 }
-// Keep bundled artwork across catalog updates. Weapon artwork IDs can differ from item codes.
+// Keep verified catalog asset keys when older imports still reference bundled files.
 for (const key of ["weapons", "artifacts"]) {
   const existing = JSON.parse(await fs.readFile(path.join(root, key + ".json"), "utf8"));
   const byCode = new Map(existing.map((item) => [item.code, item]));
@@ -42,10 +42,14 @@ for (const key of ["weapons", "artifacts"]) {
     const previous = byCode.get(item.code);
     if (!previous) continue;
     if (key === "weapons") {
-      if (previous.icon?.startsWith("/game/")) item.icon = previous.icon;
+      if (previous.icon?.startsWith("UI_EquipIcon_") && item.icon?.startsWith("/game/")) {
+        item.icon = previous.icon;
+      }
     } else {
       for (const [slot, piece] of Object.entries(previous)) {
-        if (piece?.icon?.startsWith("/game/") && item[slot]) item[slot].icon = piece.icon;
+        if (piece?.icon?.startsWith("UI_RelicIcon_") && item[slot]?.icon?.startsWith("/game/")) {
+          item[slot].icon = piece.icon;
+        }
       }
     }
   }

@@ -11,7 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { updateUI } from "@Store/ui";
 import { MODAL_OPTIONS } from "./config";
-const availableBeforeLoad = new Set(["INTRO", "GUIDES", "VERSIONS", "UPLOAD", "DOWNLOAD"]);
+const availableBeforeLoad = new Set(["GUIDES", "VERSIONS", "UPLOAD", "DOWNLOAD"]);
 
 export function RightSide({ appReady }: { appReady?: boolean }) {
   const router = useRouter();

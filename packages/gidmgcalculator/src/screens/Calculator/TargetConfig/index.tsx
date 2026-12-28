@@ -1,12 +1,12 @@
+import { useRef } from "react";
+import { ExternalLinkIcon } from "lucide-react";
 import { Array_ } from "ron-utils";
-import { clsx, InputNumber, Modal, VersatileSelect } from "@/components/domain";
-
-import type { AppMonster, AttackElement, ElementType } from "@/types";
-
+import { InputNumber, Modal, VersatileSelect } from "@/components/domain";
 import { MAX_TARGET_LEVEL } from "@/constants/config";
 import { ATTACK_ELEMENTS } from "@/constants/global";
 import { useTranslation } from "@/hooks";
-import { createTarget } from "@/logic/entity.logic";
+import { Target } from "@/models";
+import type { AppMonster } from "@/types";
 import { useCalcStore } from "@Store/calculator";
 import { setTarget } from "@Store/calculator/actions";
 import { updateUI, useUIStore } from "@Store/ui";
@@ -17,140 +17,107 @@ import { InputControl } from "./InputControl";
 function TargetConfigCore() {
   const { t } = useTranslation();
   const target = useCalcStore((state) => state.target);
-
+  const custom = useRef<Target | null>(null);
   const monster = target.data;
   const variantTypes = monster.variant?.types;
   const inputConfigs = monster.inputConfigs ? Array_.toArray(monster.inputConfigs) : [];
 
-  const handleChangeTarget = (monster: AppMonster) => {
-    setTarget(createTarget(monster.code, monster));
-  };
-
-  const handleChangeLevel = (level: number) => {
-    setTarget(target.update({ level }));
-  };
-
-  const handleChangeElementVariant = (value: string) => {
-    setTarget(target.update({ variantType: value as ElementType }));
-  };
-
-  const handleChangeResistance = (attElmt: AttackElement, value: number) => {
-    setTarget(target.updateResistances({ [attElmt]: value }));
-  };
-
-  const handleChangeInput = (value: number, index: number) => {
-    const { inputs } = target;
-
-    if (inputs?.length) {
-      inputs[index] = value;
-
-      setTarget(target.update({ inputs: [...inputs] }));
-    }
+  const handleChangeTarget = (next: AppMonster) => {
+    if (target.code === 0) custom.current = target;
+    const level = target.level;
+    setTarget(
+      next.code === 0 && custom.current
+        ? custom.current.update({ level })
+        : Target.create(next, { level }),
+    );
   };
 
   return (
-    <div
-      className="h-full px-2 flex gap-4 hide-scrollbar"
-      onDoubleClick={() => console.info(target)}
-    >
-      <div className="w-76 flex flex-col shrink-0">
-        <div className="grow overflow-auto flex flex-col">
-          <div className="flex">
-            <label className="ml-auto flex items-center">
-              <span className="mr-4 text-lg text-primary">Level</span>
-              <InputNumber
-                className="w-16"
-                size="medium"
-                value={target.level}
-                max={MAX_TARGET_LEVEL}
-                maxDecimalDigits={0}
-                onChange={handleChangeLevel}
-              />
-            </label>
-          </div>
-
-          <ComboBox
-            className="mt-3"
-            targetCode={target.code}
-            targetTitle={monster.title}
-            onSelectMonster={handleChangeTarget}
-          />
-
-          {variantTypes?.length && target.variantType ? (
-            <div className="mt-4 flex justify-end items-center">
-              <p className="mr-4 text-foreground">Variant</p>
-
-              <VersatileSelect
-                title="Select Variant"
-                className="w-24 h-8 capitalize"
-                options={variantTypes.map((variantType) => {
-                  const item = typeof variantType === "string" ? variantType : variantType.value;
-                  return {
-                    label: item,
-                    value: item,
-                    className: "capitalize",
-                  };
-                })}
-                value={target.variantType}
-                onChange={handleChangeElementVariant}
-              />
-            </div>
-          ) : null}
-
-          {inputConfigs.map((config, index) => {
-            return (
-              <div key={index} className="mt-4 flex justify-end items-center">
-                <label className="mr-4">{config.label}</label>
-                <InputControl
-                  config={config}
-                  input={target.inputs?.[index] || 0}
-                  onChange={(value) => handleChangeInput(value, index)}
-                />
-              </div>
-            );
-          })}
+    <div className="flex flex-col gap-4 tabular-nums">
+      <div className="grid grid-cols-[minmax(0,1fr)_5rem] gap-3">
+        <div className="grid min-w-0 gap-1.5">
+          <span className="font-medium">Enemy</span>
+          <ComboBox target={monster} onSelectMonster={handleChangeTarget} />
         </div>
+        <label className="grid gap-1.5 font-medium">
+          Level
+          <InputNumber
+            className="max-sm:h-11"
+            value={target.level}
+            max={MAX_TARGET_LEVEL}
+            onFocus={(event) => event.currentTarget.select()}
+            onChange={(level) => setTarget(target.update({ level }))}
+          />
+        </label>
       </div>
 
-      <div className="w-76 shrink-0 flex flex-col">
-        <div className="flex flex-col gap-3 grow custom-scrollbar">
-          {ATTACK_ELEMENTS.map((attElmt) => {
-            return (
-              <div key={attElmt} className="flex justify-end items-center">
-                <p
-                  className={clsx(
-                    "mr-4 text-base",
-                    attElmt === "phys" ? "text-foreground" : `text-${attElmt}`,
-                  )}
-                >
-                  {t(attElmt, { ns: "resistance" })}
-                </p>
-                <InputNumber
-                  className="w-20"
-                  size="medium"
-                  disabled={target.code !== 0}
-                  value={target.resistances[attElmt]}
-                  maxDecimalDigits={0}
-                  max={200}
-                  min={-200}
-                  onChange={(value) => handleChangeResistance(attElmt, value)}
-                />
-              </div>
-            );
-          })}
-        </div>
+      {variantTypes?.length && target.variantType ? (
+        <label className="flex items-center justify-between gap-3">
+          Variant
+          <VersatileSelect
+            className="max-w-2/3 capitalize max-sm:min-h-11"
+            options={variantTypes.map((type) =>
+              typeof type === "string" ? { label: t(`${type}_attElmt`), value: type } : type,
+            )}
+            value={target.variantType}
+            onChange={(variantType) => setTarget(target.update({ variantType }))}
+          />
+        </label>
+      ) : null}
 
-        <p className="mt-4 pr-1 text-sm text-right text-foreground">
-          You can search for your target's Resistances on{" "}
+      {inputConfigs.map((config, index) => (
+        <InputControl
+          key={config.label}
+          config={config}
+          input={target.inputs?.[index] ?? 0}
+          onChange={(value) => {
+            if (!target.inputs) return;
+            const inputs = [...target.inputs];
+            inputs[index] = value;
+            setTarget(target.update({ inputs }));
+          }}
+        />
+      ))}
+
+      <div className="border-t pt-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="font-medium">Resistances</h3>
           <a
             href="https://genshin-impact.fandom.com/wiki/Resistance#Base_Enemy_Resistances"
             rel="noreferrer"
             target="_blank"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
           >
-            this page of the Genshin Impact Wiki
+            Enemy RES table <ExternalLinkIcon className="size-3" />
           </a>
-          .
-        </p>
+        </div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:gap-x-8 max-[350px]:grid-cols-1">
+          {ATTACK_ELEMENTS.map((element) => (
+            <label key={element} className="flex items-center justify-between gap-1">
+              <span className={element === "phys" ? "text-foreground" : `text-${element}`}>
+                {t(`${element}_attElmt`)}
+              </span>
+              {target.code === 0 ? (
+                <span className="relative w-18 sm:w-20">
+                  <InputNumber
+                    aria-label={t(element, { ns: "resistance" })}
+                    className="pl-1 pr-6 max-sm:h-11"
+                    value={target.resistances[element]}
+                    min={-200}
+                    max={200}
+                    onFocus={(event) => event.currentTarget.select()}
+                    onChange={(value) => setTarget(target.updateResistances({ [element]: value }))}
+                  />
+                  <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-muted-foreground">
+                    %
+                  </span>
+                </span>
+              ) : (
+                <span className="py-1.5">{target.resistances[element]}%</span>
+              )}
+            </label>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -159,34 +126,29 @@ function TargetConfigCore() {
 export function TargetConfig() {
   const targetConfig = useUIStore((state) => state.targetConfig);
 
-  const updateTargetConfig = (active: boolean, overviewed = targetConfig.overviewed) => {
-    updateUI({ targetConfig: { active, overviewed } });
-  };
-
   const closeTargetConfig = () => {
-    updateTargetConfig(false);
+    updateUI({ targetConfig: { ...targetConfig, active: false } });
   };
 
   return (
     <Modal
       active={targetConfig.active}
-      className={[Modal.LARGE_HEIGHT_CLS, "bg-card"]}
-      title="Target Configuration (live)"
-      bodyCls="grow hide-scrollbar"
+      className="bg-card sm:max-w-md"
+      title="Target configuration (live)"
       withActions
       showCancel={false}
       confirmText="Close"
-      confirmButtonProps={{ variant: "default" }}
-      cancelText="Overview mode"
-      moreActions={[
-        {
-          children: "Overview mode",
-          className: targetConfig.overviewed && "invisible",
-          onClick: () => {
-            updateTargetConfig(false, true);
-          },
-        },
-      ]}
+      confirmButtonProps={{ variant: "default", className: "max-sm:min-h-11" }}
+      moreActions={
+        targetConfig.overviewed
+          ? []
+          : [
+              {
+                children: "Overview mode",
+                onClick: () => updateUI({ targetConfig: { active: false, overviewed: true } }),
+              },
+            ]
+      }
       onConfirm={closeTargetConfig}
       onClose={closeTargetConfig}
     >

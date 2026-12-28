@@ -4,11 +4,13 @@ import type { ComponentProps, ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export function SimpleTooltip({
+  asChild,
   text,
   children,
   side,
   ...props
 }: {
+  asChild?: boolean;
   text?: ReactNode;
   side?: "top" | "right" | "bottom" | "left" | undefined;
   children: ReactNode;
@@ -24,7 +26,7 @@ export function SimpleTooltip({
           }
         }}
       >
-        <span className="inline-flex">{children}</span>
+        {asChild ? children : <span className="inline-flex">{children}</span>}
       </TooltipTrigger>
       <TooltipContent side={side} sideOffset={5}>{text}</TooltipContent>
     </Tooltip>

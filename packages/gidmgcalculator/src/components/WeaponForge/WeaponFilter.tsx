@@ -1,4 +1,3 @@
-import type { ClassValue } from "@/components/domain";
 import type { WeaponType } from "@/types";
 import { TypeRarityFilter } from "../TypeRarityFilter";
 
@@ -8,32 +7,19 @@ export type WeaponFilterState = {
 };
 
 export type WeaponFilterProps = {
-  className?: ClassValue;
-  initialFilter?: WeaponFilterState;
+  filter: WeaponFilterState;
   withTypeSelect?: boolean;
-  disabledCancel?: boolean;
-  onCancel: () => void;
-  onConfirm: (filter: WeaponFilterState) => void;
+  onChange: (filter: WeaponFilterState) => void;
 };
 
-export function WeaponFilter({
-  className,
-  initialFilter,
-  withTypeSelect = true,
-  disabledCancel,
-  onCancel,
-  onConfirm,
-}: WeaponFilterProps) {
+export function WeaponFilter({ filter, withTypeSelect = true, onChange }: WeaponFilterProps) {
   return (
     <TypeRarityFilter
-      className={["p-4", className]}
-      typeTitle={withTypeSelect ? "Filter by Type" : undefined}
-      initialTypes={initialFilter?.types}
-      initialRarities={initialFilter?.rarities}
+      typeTitle={withTypeSelect ? "Weapon type" : undefined}
+      weaponTypes={filter.types}
+      rarities={filter.rarities}
       rarityOptions={[5, 4, 3, 2, 1]}
-      disabledCancel={disabledCancel}
-      onCancel={onCancel}
-      onConfirm={(types, rarities) => onConfirm({ types, rarities })}
+      onChange={(types, rarities) => onChange({ types, rarities })}
     />
   );
 }

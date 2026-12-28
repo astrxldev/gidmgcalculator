@@ -1,100 +1,70 @@
-import { Input as UiInput } from "@/components/ui/input";
-import { ChangeEvent, useRef, useState } from "react";
+import { useState } from "react";
 import { ChevronDownIcon } from "lucide-react";
-import { clsx } from "@/components/domain";
-
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { getMonsters } from "@/services/app-data";
 import type { AppMonster } from "@/types";
 
-import { getMonsters } from "@/services/app-data";
-
-const LIST_ID = "monster-list";
-
 type ComboBoxProps = {
-  className: string;
-  targetCode: number;
-  targetTitle: string;
+  target: AppMonster;
   onSelectMonster: (monster: AppMonster) => void;
 };
 
-export function ComboBox({ className, targetCode, targetTitle, onSelectMonster }: ComboBoxProps) {
-  const [keyword, setKeyword] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const onFocusSearchInput = () => {
-    document.querySelector(`#monster-${targetCode}`)?.scrollIntoView();
-  };
-
-  const onChangeSearchInput = (e: ChangeEvent<HTMLInputElement>) => {
-    setKeyword(e.target.value);
-
-    const monsterList = document.querySelector(`#${LIST_ID}`);
-
-    if (monsterList) {
-      monsterList.scrollTop = 0;
-    }
-  };
-
-  const handleSelectMonster = (monster: AppMonster) => {
-    if (monster.code !== targetCode) {
-      setKeyword("");
-      onSelectMonster(monster);
-    }
-
-    inputRef.current?.blur();
-  };
+export function ComboBox({ target, onSelectMonster }: ComboBoxProps) {
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className={"relative " + (className || "")}>
-      <label className="px-2 w-full text-foreground bg-secondary rounded flex items-center peer">
-        <UiInput
-          ref={inputRef}
-          className="grow"
-          placeholder={targetTitle}
-          value={keyword}
-          maxLength={10}
-          onFocus={onFocusSearchInput}
-          onBlur={() => setKeyword("")}
-          onChange={onChangeSearchInput}
-        />
-        <ChevronDownIcon />
-      </label>
-
-      <div
-        id={LIST_ID}
-        className="absolute top-full z-10 mt-1 w-full text-foreground bg-secondary custom-scrollbar cursor-default hidden peer-focus-within:block"
-        style={{ maxHeight: "50vh" }}
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          aria-label={`Enemy: ${target.title}`}
+          className="w-full min-w-0 justify-between max-sm:h-11"
+        >
+          <span className="truncate">{target.title}</span>
+          <ChevronDownIcon className="text-muted-foreground" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        collisionPadding={12}
+        className="w-88 max-w-[calc(100vw-2rem)] p-0"
       >
-        {getMonsters().map((monster) => {
-          if (
-            keyword &&
-            !monster.title.toLowerCase().includes(keyword) &&
-            (!monster.names || monster.names.every((name) => !name.toLowerCase().includes(keyword)))
-          ) {
-            return null;
-          }
-
-          return (
-            <div
-              key={monster.code}
-              id={`monster-${monster.code}`}
-              className={clsx(
-                "px-2 py-1 flex flex-col font-semibold",
-                monster.code === targetCode
-                  ? "bg-secondary"
-                  : "hover:bg-primary text-primary-foreground",
-              )}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => handleSelectMonster(monster)}
-            >
-              <p>{monster.title}</p>
-              {monster.subtitle && <p className="text-sm italic">* {monster.subtitle}</p>}
-              {monster.names?.length && (
-                <p className="text-sm italic">{monster.names.join(", ")}</p>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
+        <Command label="Enemy" className="max-h-(--radix-popover-content-available-height)">
+          <CommandInput placeholder="Search enemies" aria-label="Search enemies" />
+          <CommandList>
+            <CommandEmpty>No enemies found</CommandEmpty>
+            {getMonsters().map((monster) => (
+              <CommandItem
+                key={monster.code}
+                value={monster.title}
+                keywords={monster.names}
+                data-checked={monster.code === target.code}
+                className="max-sm:min-h-11"
+                onSelect={() => {
+                  if (monster.code !== target.code) onSelectMonster(monster);
+                  setOpen(false);
+                }}
+              >
+                <div className="min-w-0">
+                  <p className="font-medium">{monster.title}</p>
+                  {monster.subtitle && <p className="text-xs">{monster.subtitle}</p>}
+                  {monster.names && (
+                    <p className="text-xs text-muted-foreground">{monster.names.join(", ")}</p>
+                  )}
+                </div>
+              </CommandItem>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
 }

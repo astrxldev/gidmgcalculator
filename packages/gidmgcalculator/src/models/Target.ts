@@ -68,14 +68,14 @@ export class Target implements TargetData {
     );
   }
 
-  /** Only preset target can update level, variant type and inputs */
+  /** Only presets derive resistance from their variant and status. */
   update(changes: Partial<Pick<RawTargetState, "level" | "variantType" | "inputs">>) {
     const { level = this.level, variantType = this.variantType, inputs = this.inputs } = changes;
 
     return new Target(
       this.data,
       level,
-      deriveResistances(this.data, variantType, inputs),
+      this.code === 0 ? { ...this.resistances } : deriveResistances(this.data, variantType, inputs),
       variantType,
       inputs,
     );
@@ -86,7 +86,7 @@ export class Target implements TargetData {
     return new Target(
       this.data,
       this.level,
-      Object_.patch(this.resistances, resistances),
+      Object_.patch({ ...this.resistances }, resistances),
       this.variantType,
       this.inputs,
     );

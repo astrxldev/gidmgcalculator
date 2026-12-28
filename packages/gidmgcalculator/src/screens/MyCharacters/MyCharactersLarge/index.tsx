@@ -17,8 +17,8 @@ export function MyCharactersLarge() {
         <TopBar />
 
         <ActiveCharProvider>
-          <div className="grow overflow-auto flex-center">
-            <div className="py-4 flex h-98/100 gap-2 custom-scrollbar" style={{ width: "92%" }}>
+          <div className="grow min-h-0 overflow-auto">
+            <div className="py-4 mx-auto flex flex-wrap justify-center gap-2 [&>*]:h-[max(480px,calc(100dvh-14rem))] [&>*]:max-w-full [&>*]:overflow-auto" style={{ width: "98%" }}>
               <div className={sectionCls}>
                 <PanelAttributes className="w-76" />
               </div>

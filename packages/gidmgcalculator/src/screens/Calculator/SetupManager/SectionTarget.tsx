@@ -1,12 +1,12 @@
 import { MinusIcon, PencilIcon } from "lucide-react";
-import { Button, InputNumber, VersatileSelect } from "@/components/domain";
+import { InputNumber, VersatileSelect } from "@/components/domain";
 
 import { MAX_TARGET_LEVEL } from "@/constants/config";
 import { getTargetInfo } from "@/services/app-data";
 import { useCalcStore } from "@Store/calculator";
 import { setTarget } from "@Store/calculator/actions";
 
-import { Section } from "./components/Section";
+import { Section, SectionAction } from "./components/Section";
 
 type SectionTargetProps = {
   onMinimize: () => void;
@@ -27,13 +27,18 @@ export function SectionTarget({ onMinimize, onEdit }: SectionTargetProps) {
       onDoubleClick={() => console.info(target)}
     >
       <div className="absolute top-2 bottom-0 right-2 flex flex-col text-xl text-muted-foreground">
-        <Button
+        <SectionAction
           icon={<MinusIcon className="text-lg" />}
           boneOnly
-          title="Minimize"
+          label="Minimize target"
           onClick={onMinimize}
         />
-        <Button icon={<PencilIcon className="text-lg" />} boneOnly title="Edit" onClick={onEdit} />
+        <SectionAction
+          icon={<PencilIcon className="text-lg" />}
+          boneOnly
+          label="Edit target"
+          onClick={onEdit}
+        />
       </div>
       <p className="text-sm text-destructive">Target</p>
 
@@ -68,6 +73,7 @@ export function SectionTarget({ onMinimize, onEdit }: SectionTargetProps) {
             className="w-14"
             value={target.level}
             max={MAX_TARGET_LEVEL}
+            onFocus={(event) => event.currentTarget.select()}
             onChange={handleChangeLevel}
           />
         </label>

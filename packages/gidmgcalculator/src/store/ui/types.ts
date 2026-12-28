@@ -4,7 +4,6 @@ import type { Character } from "@/models/Character";
 import type { BasicSetupType, TourKey } from "@/types";
 
 export type AppModalType =
-  | "INTRO"
   | "GUIDES"
   | "VERSIONS"
   | "ACCOUNT"
@@ -14,7 +13,6 @@ export type AppModalType =
   | "DONATE"
   | "DATA_REPAIR"
   | "TRAVEL_AGENCY"
-  | "CHAR_ENHANCE_NOTICE"
   | "";
 
 export type MySetupsModalType = "FIRST_COMBINE" | "COMBINE_MORE" | "";

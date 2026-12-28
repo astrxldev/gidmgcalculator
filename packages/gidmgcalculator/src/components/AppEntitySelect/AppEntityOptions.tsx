@@ -179,12 +179,16 @@ export function AppEntityOptions<T extends AppEntityOptionModel = AppEntityOptio
             return (
               <div
                 key={option.key}
-                className={clsx("grow-0 p-2 relative", itemWidthCls)}
+                className={clsx("grow-0 p-2 relative min-w-0", itemWidthCls)}
                 hidden={option.hidden}
                 {...container.itemAttributes(option.key)}
               >
                 <ItemCase
                   aria-label={option.data.name}
+                  className={
+                    (option.data.vision || option.data.type) &&
+                    "[&>button]:border-transparent [&>button]:hover:ring-2 [&>button]:hover:ring-white/80 [&>button]:aria-pressed:ring-white"
+                  }
                   selected={option.key === activeCode}
                   onClick={() => void selectOption(option.data)}
                 >

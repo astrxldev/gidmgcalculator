@@ -9,7 +9,7 @@ export type TabsProps<V, T extends TabItem<V> = TabItem<V>> = Omit<
 > & {
   className?: ClassValue;
   itemClassName?: ClassValue;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "line";
   size?: "sm" | "md" | "lg";
   prefix?: React.ReactNode;
   items: T[];
@@ -38,7 +38,13 @@ export function Tabs<V extends string | number, T extends TabItem<V> = TabItem<V
       {...rest}
     >
       {prefix}
-      <TabsList className="h-auto max-w-full flex-wrap">
+      <TabsList
+        variant={variant === "line" ? "line" : "default"}
+        className={cn(
+          "max-w-full",
+          variant === "line" ? "group-data-horizontal/tabs:h-10" : "h-auto flex-wrap",
+        )}
+      >
         {items.map((tab) => (
           <TabsTrigger
             key={tab.value}

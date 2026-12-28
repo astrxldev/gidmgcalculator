@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Modal } from "@/components/domain";
 
 import type { AppCharacter, DbCharacter } from "@/types";
@@ -22,7 +22,10 @@ export type TavernSelectedCharacter = {
 
 type CharacterOption = AppEntityOptionModel & TavernSelectedCharacter;
 
-export type TavernProps = Pick<AppEntitySelectProps, "hasMultipleMode" | "hasConfigStep"> & {
+export type TavernProps = Pick<
+  AppEntitySelectProps,
+  "hasMultipleMode" | "hasConfigStep" | "initialActiveCode"
+> & {
   sourceType: "app" | "user" | "mixed";
   filter?: (character: CharacterOption) => boolean;
   onSelectCharacter: (character: TavernSelectedCharacter) => void;
@@ -36,7 +39,7 @@ const TavernHall = ({
   onClose,
   ...templateProps
 }: TavernProps) => {
-  const filterRef = useRef<CharacterFilterState>({
+  const [filter, setFilter] = useState<CharacterFilterState>({
     elementTypes: [],
     weaponTypes: [],
     rarities: [],
@@ -76,6 +79,7 @@ const TavernHall = ({
             vision: data.vision,
             code: data.code,
             cons: userChar.cons,
+            level: userChar.level,
             data,
             userData: userChar,
           };
@@ -94,6 +98,7 @@ const TavernHall = ({
             vision: data.vision,
             code: data.code,
             cons: userChar?.cons,
+            level: userChar?.level,
             data,
             userData: userChar,
           };
@@ -106,9 +111,7 @@ const TavernHall = ({
     return options.sort((a, b) => a.name.localeCompare(b.name, "en"));
   }, []);
 
-  const [hiddenCodes, setHiddenCodes] = useState(new Set<number>());
-
-  const handleConfirmFilter = (filter: CharacterFilterState) => {
+  const hiddenCodes = useMemo(() => {
     const newHiddenCodes = new Set<number>();
     const elementFiltered = filter.elementTypes.length !== 0;
     const weaponFiltered = filter.weaponTypes.length !== 0;
@@ -124,10 +127,8 @@ const TavernHall = ({
       }
     });
 
-    setHiddenCodes(newHiddenCodes);
-
-    filterRef.current = filter;
-  };
+    return newHiddenCodes;
+  }, [filter, characterOptions]);
 
   return (
     <AppEntitySelect
@@ -136,21 +137,8 @@ const TavernHall = ({
       hiddenCodes={hiddenCodes}
       emptyText="No characters found"
       hasSearch
-      hasFilter
       shouldHideSelected={templateProps.hasMultipleMode}
-      renderFilter={(setFilterOn) => {
-        return (
-          <CharacterFilter
-            className="h-full"
-            initialFilter={filterRef.current}
-            onCancel={() => setFilterOn(false)}
-            onConfirm={(filter) => {
-              handleConfirmFilter(filter);
-              setFilterOn(false);
-            }}
-          />
-        );
-      }}
+      renderFilter={() => <CharacterFilter filter={filter} onChange={setFilter} />}
       onChange={(character) => character && onSelectCharacter(character)}
       onClose={onClose}
       {...templateProps}

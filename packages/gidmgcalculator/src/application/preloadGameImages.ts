@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image";
-import { canOptimizeImage } from "@/lib/game-image";
+import { canOptimizeImage, isCatalogArtwork } from "@/lib/game-image";
 import { getAppArtifacts, getAppCharacters, getAppWeapons } from "@/services/app-data";
 import { gameImageSources, getImgSrc } from "@/utils/getImgSrc";
 
@@ -23,6 +23,8 @@ export function preloadGameImages() {
       const next = queue.next();
       if (next.done) return;
       const src = next.value;
+      // Let the picker lazy-load visible full-resolution portraits and weapons.
+      if (isCatalogArtwork(src)) continue;
       // Match the default GenshinImage candidates so the browser reuses its chosen density.
       const { props } = getImageProps({
         src,

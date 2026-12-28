@@ -2,7 +2,7 @@ import { Button as UiButton } from "@/components/ui/button";
 import { rarityBackground } from "@/lib/rarity";
 import { useEffect, useState } from "react";
 import { AnvilIcon, ToolboxIcon } from "lucide-react";
-import { Button, clsx, CollapseSpace, notification, PouchSvg } from "@/components/domain";
+import { clsx, CollapseSpace, notification, PouchSvg } from "@/components/domain";
 
 import type { CalcSetupActions } from "@/logic/calculator";
 import type { ArtifactType } from "@/types";
@@ -21,7 +21,7 @@ import { ArtifactForge, ArtifactForgeProps } from "@/components/ArtifactForge";
 import { ArtifactInventory, ArtifactInventoryProps } from "@/components/ArtifactInventory";
 import { GenshinImage } from "@/components/GenshinImage";
 import { LoadoutStash, type LoadoutStashProps } from "@/components/LoadoutStash";
-import { Section } from "../components/Section";
+import { Section, SectionAction } from "../components/Section";
 import { ArtifactInfo, ArtifactSourceType } from "./ArtifactInfo";
 import { CopySelect } from "./CopySelect";
 
@@ -225,6 +225,7 @@ export function SectionArtifacts() {
               size="icon"
               variant="ghost"
               aria-label={`${piece ? "View" : "Add"} ${type}`}
+              aria-description={piece ? `${piece.data.name} +${piece.level}` : undefined}
               aria-expanded={piece ? type === activeArtifactType : undefined}
               className={clsx(
                 "aspect-square h-auto w-1/5 border-2",
@@ -237,7 +238,6 @@ export function SectionArtifacts() {
                   "h-full cursor-pointer", rarityBackground(piece ? piece.rarity || 5 : 1),
                   !piece && "p-2 opacity-80",
                 )}
-                title={piece?.data?.name}
                 src={icon}
                 fallbackCls={piece ? "p-3" : "p-1"}
                 imgType="artifact"
@@ -259,23 +259,18 @@ export function SectionArtifacts() {
 
       {!activeArtifactType && (
         <div className="mt-4 px-4 flex justify-end gap-4">
-          {/* <Button
-            title="Generate"
-            icon={<IoDice className="text-2xl" />}
-            onClick={() => setModalType("ARTIFACT_GENERATOR")}
-          /> */}
-          <Button
-            title="Loadout"
+          <SectionAction
+            label="Open artifact loadouts"
             icon={<ToolboxIcon className="text-lg" />}
             onClick={handleRequestSelectArtifactLoadout}
           />
-          <Button
-            title="Inventory"
+          <SectionAction
+            label="Open artifact inventory"
             icon={<PouchSvg className="text-xl" />}
             onClick={handleRequestArtifactInventory}
           />
-          <Button
-            title="New"
+          <SectionAction
+            label="Forge artifacts"
             icon={<AnvilIcon className="text-xl" />}
             onClick={handleRequestArtifactForge}
           />

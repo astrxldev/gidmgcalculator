@@ -25,7 +25,7 @@ export function getMonster({ code }: { code: number }) {
 }
 
 export function getTargetInfo(target: TargetData) {
-  const monster = getMonster(target);
+  const monster = target.data;
   let variant: string | undefined;
   const statuses: string[] = [];
 

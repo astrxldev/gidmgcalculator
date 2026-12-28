@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { EntitySelectTemplate, type DrawerProps } from "@/components/domain";
+import { EntitySelectTemplate } from "@/components/domain";
 
 import type { AppEntityOptionModel } from "./types";
 import { AppEntityOptions, type AppEntityOptionsProps } from "./AppEntityOptions";
@@ -9,12 +9,6 @@ export type AppEntitySelectProps<T extends AppEntityOptionModel = AppEntityOptio
     title: ReactNode;
     hasMultipleMode?: boolean;
     hasSearch?: boolean;
-    hasFilter?: boolean;
-    /** Default 360px */
-    filterWrapWidth?: DrawerProps["width"];
-    /** Default true */
-    filterToggleable?: boolean;
-    initialFilterOn?: boolean;
     renderFilter?: (setFilterOn: (on: boolean) => void) => ReactNode;
     onClose: () => void;
   };
@@ -32,7 +26,7 @@ export function AppEntitySelect<T extends AppEntityOptionModel = AppEntityOption
   ...restProps
 }: AppEntitySelectProps<T>) {
   return (
-    <EntitySelectTemplate {...restProps} onClose={onClose}>
+    <EntitySelectTemplate {...restProps} filterActive={!!hiddenCodes?.size} onClose={onClose}>
       {(renderProps) => {
         return (
           <AppEntityOptions

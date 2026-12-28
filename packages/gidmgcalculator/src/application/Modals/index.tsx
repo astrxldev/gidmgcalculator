@@ -7,7 +7,6 @@ import { updateUI, useUIStore } from "@Store/ui";
 import { DataRepair } from "./DataRepair";
 import { Donate } from "./Donate";
 import { Download } from "./Download";
-import { EnhanceNoticeModal } from "./EnhanceNotice";
 import { Guides } from "./Guides";
 import { SettingsModal } from "./Settings";
 import { TravelAgencyModals } from "./TravelAgency";
@@ -89,8 +88,6 @@ export function Modals() {
       </Modal>
 
       <TravelAgencyModals active={appModalType === "TRAVEL_AGENCY"} onClose={closeModal} />
-
-      <EnhanceNoticeModal active={appModalType === "CHAR_ENHANCE_NOTICE"} onClose={closeModal} />
     </>
   );
 }

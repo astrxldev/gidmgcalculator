@@ -1,4 +1,6 @@
 import { Input as UiInput } from "@/components/ui/input";
+import { InputGroup, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import type { ClassValue } from "clsx";
 import { forwardRef, useEffect, useState } from "react";
 import { round } from "ron-utils";
@@ -30,6 +32,7 @@ export type InputNumberProps = Omit<
   min?: number;
   /** Default 0 */
   maxDecimalDigits?: number;
+  stepper?: boolean;
   onChange?: (value: number) => void;
 };
 
@@ -45,6 +48,7 @@ export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>((props
     max = 9999,
     showMaxPlaceholder = false,
     maxDecimalDigits = 0,
+    stepper = false,
     onBlur,
     onKeyDown,
     onChange,
@@ -67,11 +71,26 @@ export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>((props
     }
   };
 
+  const current = Number(localValue) || 0;
+  const step = Number(nativeProps.step) || 1;
+  const adjust = (direction: number, large: boolean) => {
+    if (nativeProps.disabled || nativeProps.readOnly) return;
+    const next = round(current + direction * step * (large ? 10 : 1), maxDecimalDigits);
+    const bounded = Math.min(max, Math.max(min, next));
+    updateValue(String(bounded), bounded);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (stepper && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault();
+      adjust(e.key === "ArrowUp" ? 1 : -1, e.shiftKey);
+      return;
+    }
 
     if (
-      e.ctrlKey ||
       ["ArrowRight", "ArrowLeft", "Backspace", "Delete", "Home", "End", "Tab"].includes(e.key) ||
       !isNaN(+e.key) ||
       (e.key === "." && maxDecimalDigits) ||
@@ -157,13 +176,18 @@ export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>((props
     }
   };
 
-  return (
-    <UiInput
+  const Input = stepper ? InputGroupInput : UiInput;
+  const field = (
+    <Input
       ref={ref}
       {...nativeProps}
       type="text"
       inputMode="decimal"
-      className={cn("text-right", className)}
+      role={stepper ? "spinbutton" : nativeProps.role}
+      aria-valuemin={stepper ? min : undefined}
+      aria-valuemax={stepper ? max : undefined}
+      aria-valuenow={stepper ? current : undefined}
+      className={cn("text-right", stepper ? "h-full px-1.5 tabular-nums" : className)}
       placeholder={showMaxPlaceholder ? String(max) : nativeProps.placeholder}
       value={showMaxPlaceholder && localValue === "0" ? "" : localValue}
       onKeyDown={handleKeyDown}
@@ -171,5 +195,36 @@ export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>((props
       onBlur={handleBlur}
       onChange={handleChange}
     />
+  );
+
+  if (!stepper) return field;
+
+  return (
+    <InputGroup className={cn("w-24 shrink-0 max-sm:h-12", className)}>
+      {field}
+      <div className="grid h-full w-6 shrink-0 grid-rows-2 overflow-hidden rounded-r-lg border-l max-sm:w-8">
+        {[1, -1].map((direction) => {
+          const increase = direction > 0;
+          const Icon = increase ? ChevronUpIcon : ChevronDownIcon;
+          const atLimit = increase ? current >= max : current <= min;
+          return (
+            <InputGroupButton
+              key={direction}
+              size="icon-xs"
+              tabIndex={-1}
+              aria-label={increase ? "Increase value" : "Decrease value"}
+              aria-disabled={atLimit || nativeProps.disabled || nativeProps.readOnly}
+              className="size-full rounded-none text-muted-foreground hover:text-foreground aria-disabled:opacity-30"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={(event) => {
+                if (!atLimit) adjust(direction, event.shiftKey);
+              }}
+            >
+              <Icon className="size-3.5" />
+            </InputGroupButton>
+          );
+        })}
+      </div>
+    </InputGroup>
   );
 });

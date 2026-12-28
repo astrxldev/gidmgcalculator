@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { RefreshCwIcon, SaveIcon, ToolboxIcon } from "lucide-react";
-import { Button, PouchSvg, TrashCanSvg, VersatileSelect } from "@/components/domain";
+import { PouchSvg, TrashCanSvg, VersatileSelect } from "@/components/domain";
 
 import { useTranslation } from "@/hooks";
 import { Artifact } from "@/models";
@@ -10,6 +10,7 @@ import { updateSetup } from "@Store/calculator/actions";
 // Component
 import { ArtifactLevelSelect, ArtifactSubstatsControl } from "@/components/ArtifactCard";
 import { CalcSetupActions } from "@/logic/calculator";
+import { SectionAction } from "../components/Section";
 import { SaveConfirmModal } from "./SaveConfirmModal";
 
 export type ArtifactSourceType = "LOADOUT" | "INVENTORY" | "FORGE";
@@ -102,25 +103,25 @@ export function ArtifactInfo({ artifact, onRemove, onRequestChange }: ArtifactIn
         }}
       />
 
-      <div className="px-2 pt-2 pb-1 flex justify-end items-center gap-4">
-        <Button title="Remove" icon={<TrashCanSvg />} onClick={handleRemove} />
-        <Button
-          title="Save"
+      <div className="pt-2 pb-1 flex justify-between items-center gap-1">
+        <SectionAction label="Remove artifact" icon={<TrashCanSvg />} onClick={handleRemove} />
+        <SectionAction
+          label="Save artifact"
           icon={<SaveIcon className="text-lg" />}
           onClick={() => setIsSaving(true)}
         />
-        <Button
-          title="Loadout"
+        <SectionAction
+          label="Open artifact loadouts"
           icon={<ToolboxIcon className="text-lg" />}
           onClick={() => onRequestChange("LOADOUT")}
         />
-        <Button
-          title="Inventory"
+        <SectionAction
+          label="Open artifact inventory"
           icon={<PouchSvg className="text-xl" />}
           onClick={() => onRequestChange("INVENTORY")}
         />
-        <Button
-          title="Switch"
+        <SectionAction
+          label="Switch artifact"
           icon={<RefreshCwIcon className="text-lg" />}
           onClick={() => onRequestChange("FORGE")}
         />

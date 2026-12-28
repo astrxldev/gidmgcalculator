@@ -110,7 +110,7 @@ export function SectionTable({
                 aria-pressed={pinned}
                 onClick={() => onTogglePin(subKey)}
                 className={clsx(
-                  "h-auto min-h-7 w-full justify-start gap-1 whitespace-normal px-0 text-left text-inherit",
+                  "h-auto min-h-7 max-sm:min-h-11 w-full justify-start gap-1 whitespace-normal px-0 text-left text-inherit",
                   pinned && "text-primary",
                 )}
               >

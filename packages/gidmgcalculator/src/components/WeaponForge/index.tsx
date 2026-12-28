@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { FancyBackSvg, Modal } from "@/components/domain";
 
 import type { AppWeapon, WeaponType } from "@/types";
@@ -41,17 +41,7 @@ export type WeaponForgeProps = Pick<AppEntitySelectProps, "hasMultipleMode" | "h
 };
 
 function WeaponSmith({ forcedType, onForgeWeapon, onClose, ...templateProps }: WeaponForgeProps) {
-  const filterRef = useRef<WeaponFilterState>(
-    forcedType
-      ? {
-          types: [forcedType],
-          rarities: [],
-        }
-      : {
-          types: ["bow"],
-          rarities: [4, 5],
-        },
-  );
+  const [filter, setFilter] = useState<WeaponFilterState>({ types: [], rarities: [] });
 
   const weaponOptions = useMemo(() => {
     return getAppWeapons()
@@ -65,13 +55,8 @@ function WeaponSmith({ forcedType, onForgeWeapon, onClose, ...templateProps }: W
       );
   }, [forcedType]);
 
-  const [selectReady, setSelectReady] = useState(!!forcedType);
   const [weaponConfig, setWeaponConfig] = useState<Weapon>();
-  const [hiddenCodes, setHiddenCodes] = useState(
-    new Set(forcedType ? [] : weaponOptions.map((weapon) => weapon.code)),
-  );
-
-  const handleConfirmFilter = (filter: WeaponFilterState) => {
+  const hiddenCodes = useMemo(() => {
     const newHiddenCodes = new Set<number>();
     const typeFiltered = filter.types.length !== 0;
     const rarityFiltered = filter.rarities.length !== 0;
@@ -84,11 +69,8 @@ function WeaponSmith({ forcedType, onForgeWeapon, onClose, ...templateProps }: W
         newHiddenCodes.add(weapon.code);
       }
     });
-    setHiddenCodes(newHiddenCodes);
-    filterRef.current = filter;
-
-    if (!selectReady) setSelectReady(true);
-  };
+    return newHiddenCodes;
+  }, [filter, weaponOptions]);
 
   const handleSelectChange: AppEntitySelectProps<WeaponOption>["onChange"] = (
     mold,
@@ -116,25 +98,9 @@ function WeaponSmith({ forcedType, onForgeWeapon, onClose, ...templateProps }: W
       hiddenCodes={hiddenCodes}
       emptyText="No weapons found"
       hasSearch
-      hasFilter
-      initialFilterOn={!forcedType}
-      filterToggleable={selectReady}
-      filterWrapWidth={300}
-      renderFilter={(setFilterOn) => {
-        return (
-          <WeaponFilter
-            className="h-full"
-            withTypeSelect={!forcedType}
-            initialFilter={filterRef.current}
-            disabledCancel={!selectReady}
-            onCancel={() => setFilterOn(false)}
-            onConfirm={(newFilter) => {
-              handleConfirmFilter(newFilter);
-              setFilterOn(false);
-            }}
-          />
-        );
-      }}
+      renderFilter={() => (
+        <WeaponFilter withTypeSelect={!forcedType} filter={filter} onChange={setFilter} />
+      )}
       renderOptionConfig={(afterSelect, selectBody) => {
         return (
           <WeaponCard

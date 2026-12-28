@@ -1,12 +1,17 @@
-import { Button as UiButton } from "@/components/ui/button";
+import { Object_ } from "ron-utils";
 import { useRef, useState } from "react";
-import { clsx, InputNumber, VersatileSelect } from "@/components/domain";
+import { InputNumber, Tabs, VersatileSelect } from "@/components/domain";
 
 import type { CustomBuffCtrl, CustomBuffCtrlCategory, CustomBuffCtrlType } from "@/types";
 
 import { CUSTOM_BUFF_CTRL_SPECS } from "@/constants/global";
 import { useTranslation } from "@/hooks";
 import { suffixOf, toCustomBuffLabel } from "@/utils/ui.utils";
+
+const categories = Object_.entries(CUSTOM_BUFF_CTRL_SPECS).map(([value, { label }]) => ({
+  value,
+  label,
+}));
 
 function typesByCategory(category: CustomBuffCtrlCategory) {
   const { types } = CUSTOM_BUFF_CTRL_SPECS[category];
@@ -107,7 +112,8 @@ export function BuffCtrlForm({ id, onSubmit }: BuffCtrlFormProps) {
     <div className="flex items-center">
       <InputNumber
         ref={inputRef}
-        className="w-16"
+        aria-label="Buff value"
+        stepper
         size="medium"
         autoFocus
         min={sign ? -99 : -9999}
@@ -130,35 +136,13 @@ export function BuffCtrlForm({ id, onSubmit }: BuffCtrlFormProps) {
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-col sm:flex-row">
-        {Object.entries(CUSTOM_BUFF_CTRL_SPECS).map(([category, { label }], index) => {
-          const selected = config.category === category;
-
-          return (
-            <UiButton
-              variant="ghost"
-              key={category}
-              className={clsx(
-                "",
-                !index && "",
-                index === 3 && "",
-                selected ? "" : "",
-              )}
-              // This will prevent the current input from being blurred
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                if (!selected) {
-                  handleCategoryChange(category as CustomBuffCtrlCategory);
-                }
-              }}
-            >
-              <p className={clsx("font-semibold text-center", selected && "text-foreground")}>
-                {label}
-              </p>
-            </UiButton>
-          );
-        })}
-      </div>
+      <Tabs
+        variant="line"
+        items={categories}
+        value={config.category}
+        onChange={handleCategoryChange}
+        itemClassName="max-sm:px-1 max-sm:text-xs"
+      />
 
       <form
         id={id}

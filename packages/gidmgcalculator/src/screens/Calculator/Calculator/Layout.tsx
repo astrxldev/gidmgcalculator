@@ -3,7 +3,7 @@ type Sizes = { sheet: number; x: number[]; y: number[] };
 const key = "calculator-panel-sizes-v1";
 function defaults(cols: number): Sizes {
   return {
-    sheet: cols === 4 ? 32 : cols === 2 ? 44 : 42,
+    sheet: cols === 4 ? 32 : cols === 2 ? 36 : 42,
     x: Array(cols).fill(100 / cols),
     y: Array(4 / cols).fill(25 * cols),
   };
@@ -16,7 +16,9 @@ export function useLayout(mobile: boolean) {
     if (mobile || !root.current) return;
     try {
       setSaved(JSON.parse(localStorage.getItem(key) || "{}") ?? {});
-    } catch {}
+    } catch {
+      // Use defaults when browser storage is unavailable.
+    }
     const observer = new ResizeObserver(([entry]) => {
       const width =
         entry.contentRect.width / parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -31,7 +33,9 @@ export function useLayout(mobile: boolean) {
     setSaved(updated);
     try {
       localStorage.setItem(key, JSON.stringify(updated));
-    } catch {}
+    } catch {
+      // Keep resized panels in memory when storage is full.
+    }
   }
   return { root, cols, sizes, change, reset: () => change(defaults(cols)) };
 }

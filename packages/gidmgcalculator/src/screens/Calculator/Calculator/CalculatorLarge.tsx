@@ -41,25 +41,29 @@ export type PanelName = "OVERVIEW" | "MODIFIERS" | "SETUP" | "RESULTS" | "SPREAD
 const CalculatorRow = memo(function CalculatorRow({
   calc,
   layout,
+  first,
   removable,
   panel,
 }: {
   calc: Calculator;
   layout: ReturnType<typeof useLayout>;
+  first: boolean;
   removable: boolean;
   panel?: PanelName | "SWIPE";
 }) {
   const { id, name, collapsed, state } = calc;
   const touched = !!state.setupManagers.length;
   const row = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(first);
+  const observe = !first && panel !== "SPREADSHEET";
   useEffect(() => {
+    if (!observe) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
       rootMargin: "500px",
     });
     observer.observe(row.current!);
     return () => observer.disconnect();
-  }, []);
+  }, [observe]);
   const all = !panel || panel === "SWIPE";
   const focus = () => activate(id);
   return (
@@ -74,7 +78,7 @@ const CalculatorRow = memo(function CalculatorRow({
         onKeyDownCapture={focus}
         className="flex min-w-0 flex-col gap-2"
       >
-        <header className="flex flex-wrap items-center gap-1">
+        <header className="flex items-center gap-1 overflow-x-auto [&>button]:shrink-0 max-sm:[&>button]:min-h-11">
           <Button
             size="sm"
             variant="ghost"
@@ -82,7 +86,7 @@ const CalculatorRow = memo(function CalculatorRow({
             onClick={() => patchCalculator(id, { collapsed: !collapsed })}
           >
             <CalculatorIcon aria-hidden="true" data-icon="inline-start" />
-            {name}
+            <span className="max-w-32 truncate">{name}</span>
             <ChevronDownIcon aria-hidden="true" className={collapsed ? "-rotate-90" : ""} />
           </Button>
           <CalculatorDialog
@@ -92,14 +96,19 @@ const CalculatorRow = memo(function CalculatorRow({
             initialName={name}
             onConfirm={(value) => patchCalculator(id, { name: value })}
           >
-            <Button size="sm" variant="ghost">
+            <Button size="sm" variant="ghost" aria-label="Rename calculator">
               <PencilIcon aria-hidden="true" data-icon="inline-start" />
-              Rename
+              <span className="hidden sm:inline">Rename</span>
             </Button>
           </CalculatorDialog>
-          <Button size="sm" variant="ghost" onClick={() => append(calc)}>
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label="Duplicate calculator"
+            onClick={() => append(calc)}
+          >
             <CopyIcon aria-hidden="true" data-icon="inline-start" />
-            Duplicate
+            <span className="hidden sm:inline">Duplicate</span>
           </Button>
           {removable && (
             <CalculatorDialog
@@ -109,9 +118,9 @@ const CalculatorRow = memo(function CalculatorRow({
               destructive
               onConfirm={() => removeCalculator(calc)}
             >
-              <Button size="sm" variant="ghost">
+              <Button size="sm" variant="ghost" aria-label="Delete calculator">
                 <Trash2Icon aria-hidden="true" data-icon="inline-start" />
-                Delete
+                <span className="hidden sm:inline">Delete</span>
               </Button>
             </CalculatorDialog>
           )}
@@ -123,12 +132,22 @@ const CalculatorRow = memo(function CalculatorRow({
         )}
         {!collapsed && touched && (
           <PanelGrid layout={layout} mobile={!!panel}>
-            {visible && (
+            {(first || visible) && (
               <>
                 {(all || panel === "OVERVIEW") && <OverviewCard />}
                 {(all || panel === "MODIFIERS") && <ModifiersCard />}
                 {(all || panel === "SETUP") && <SetupCard />}
-                {(all || panel === "RESULTS") && <ResultsCard />}
+                <ResultsCard
+                  className={
+                    !all && panel !== "RESULTS"
+                      ? "hidden"
+                      : !panel && layout.cols === 2
+                        ? "col-start-2 row-start-1"
+                        : !panel && layout.cols === 1
+                          ? "row-start-2"
+                          : undefined
+                  }
+                />
               </>
             )}
           </PanelGrid>
@@ -159,9 +178,10 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
                 : "flex-1 min-w-0 overflow-auto space-y-4 pb-3"
           }
         >
-          {calculators.map((calc) => (
+          {calculators.map((calc, index) => (
             <CalculatorRow
               key={calc.id}
+              first={index === 0}
               layout={layout}
               calc={calc}
               removable={calculators.length > 1}
@@ -179,7 +199,7 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
             )}{" "}
             {touched && (
               <CalculatorDialog
-                title="Save all calculator"
+                title="Save all calculators"
                 action="Save"
                 description="Save all calculators, setups, settings and the spreadsheet together in My Setups."
                 initialName={calculators[0].name}
@@ -188,7 +208,7 @@ export function CalculatorWorkspace({ panel }: { panel?: PanelName | "SWIPE" }) 
                 }
                 onConfirm={saveWorkspace}
               >
-                <Button>Save all calculator</Button>
+                <Button>Save all calculators</Button>
               </CalculatorDialog>
             )}
           </div>

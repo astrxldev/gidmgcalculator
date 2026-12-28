@@ -31,7 +31,7 @@ export function ResultNumbers({ values, ...source }: { values: number[] } & Resu
         size="xs"
         type="button"
         title={t("result.link")}
-        className="h-auto px-0.5 text-inherit underline-offset-4 hover:underline focus-visible:underline"
+        className="h-auto px-0.5 tabular-nums max-sm:min-h-11 max-sm:min-w-9 text-inherit underline-offset-4 hover:underline focus-visible:underline"
         onPointerDown={(event) => {
           event.preventDefault();
           event.stopPropagation();

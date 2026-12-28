@@ -4,8 +4,6 @@ import { CollapseSpace, message } from "@/components/domain";
 import { useShallowCalcStore } from "@Store/calculator";
 import { updateSetup } from "@Store/calculator/actions";
 import { selectSetup, selectSetupManager } from "@Store/calculator/selectors";
-import { isTourFinished } from "@Store/tours";
-import { updateUI } from "@Store/ui";
 
 // Component
 import { CharacterPortrait } from "@/components/CharacterPortrait";
@@ -91,10 +89,6 @@ export function SectionTeammates() {
     });
 
     setSelectedIndex(recruitIndex);
-
-    if (!isTourFinished("CHAR_ENHANCE") && data.enhanceType) {
-      updateUI({ appModalType: "CHAR_ENHANCE_NOTICE" });
-    }
   };
 
   return (

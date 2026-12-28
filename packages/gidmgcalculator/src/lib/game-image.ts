@@ -1,8 +1,15 @@
 import { getImageProps } from "next/image";
 import sources from "./game-image-sources.json";
 
+// The catalog supplies compressed WebP icons. Preserve their original detail at high zoom.
+export function isCatalogArtwork(src: string) {
+  return sources.some(
+    (base) => src.startsWith(base + "avataricon/") || src.startsWith(base + "weaponicon/"),
+  );
+}
+
 export function canOptimizeImage(src: string) {
-  if (src.startsWith("/game/")) return true;
+  if (isCatalogArtwork(src)) return false;
   return !src.includes("?") && sources.some((base) => src.startsWith(base));
 }
 

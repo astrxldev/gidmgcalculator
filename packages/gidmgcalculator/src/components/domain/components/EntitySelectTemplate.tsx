@@ -1,13 +1,13 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { FunnelIcon, SearchIcon } from "lucide-react";
 
 import { useScreenWatcher } from "../providers";
-import { Drawer, DrawerProps } from "./Drawer";
 import { Input } from "./Input";
-import { Button, CloseButton } from "./Button";
+import { CloseButton } from "./Button";
+import { Button } from "@/components/ui/button";
 import { Modal } from "./Modal";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Checkbox } from "./Checkbox";
-import { FilterSvg, SearchSvg } from "./svg-icons";
 
 export type EntitySelectRenderArgs = {
   isMultiSelect: boolean;
@@ -20,13 +20,8 @@ export type EntitySelectTemplateProps = {
   title: React.ReactNode;
   hasMultipleMode?: boolean;
   hasSearch?: boolean;
-  hasFilter?: boolean;
-  filterTransitionDuration?: DrawerProps["transitionDuration"];
-  /** Default 360px */
-  filterWrapWidth?: DrawerProps["width"];
-  /** Default true */
-  filterToggleable?: boolean;
-  initialFilterOn?: boolean;
+  inlineFilter?: boolean;
+  filterActive?: boolean;
   extra?: React.ReactNode;
   children: (args: EntitySelectRenderArgs) => React.ReactNode;
   renderFilter?: (setFilterOn: (on: boolean) => void) => React.ReactNode;
@@ -37,11 +32,8 @@ export function EntitySelectTemplate({
   title,
   hasMultipleMode,
   hasSearch,
-  hasFilter,
-  filterTransitionDuration,
-  filterWrapWidth = 360,
-  filterToggleable = true,
-  initialFilterOn = false,
+  inlineFilter,
+  filterActive,
   extra,
   children,
   renderFilter,
@@ -49,10 +41,9 @@ export function EntitySelectTemplate({
 }: EntitySelectTemplateProps) {
   const screenWatcher = useScreenWatcher();
   const inputRef = useRef<HTMLInputElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
   const timeoutId = useRef<NodeJS.Timeout | undefined>(undefined);
 
-  const [filterOn, setFilterOn] = useState(initialFilterOn);
+  const [filterOn, setFilterOn] = useState(false);
   const [searchOn, setSearchOn] = useState(false);
   const [isMultiSelect, setIsMultiSelect] = useState(false);
   const [keyword, setKeyword] = useState("");
@@ -62,6 +53,7 @@ export function EntitySelectTemplate({
     const focus = (e: KeyboardEvent) => {
       if (
         hasSearch &&
+        !filterOn &&
         e.key.length === 1 &&
         e.key !== " " &&
         !e.metaKey &&
@@ -77,7 +69,7 @@ export function EntitySelectTemplate({
     return () => {
       document.body.removeEventListener("keydown", focus);
     };
-  }, [hasSearch]);
+  }, [hasSearch, filterOn]);
 
   useLayoutEffect(() => {
     clearTimeout(timeoutId.current);
@@ -92,18 +84,25 @@ export function EntitySelectTemplate({
     if (searchOn) inputRef.current?.focus();
   }, [searchOn]);
 
-  const toggleFilter = (on?: boolean) => {
-    if (filterToggleable) setFilterOn(on ?? !filterOn);
-  };
+  const filterButton = (
+    <Button
+      aria-label="Filters"
+      aria-expanded={filterOn}
+      variant={filterActive || filterOn ? "default" : "outline"}
+      size="icon"
+      onClick={inlineFilter ? () => setFilterOn(!filterOn) : undefined}
+    >
+      <FunnelIcon />
+    </Button>
+  );
 
   let searchTool: React.JSX.Element | null = null;
   const searchInput = (
     <Input
       ref={inputRef}
-      className="w-28 leading-5"
+      className="w-72 max-w-[calc(100vw-3rem)] leading-5 sm:w-48 md:w-64 lg:w-80"
       aria-label="Search by name"
       placeholder="Search..."
-      disabled={filterOn}
       value={keyword}
       onChange={setKeyword}
     />
@@ -116,22 +115,9 @@ export function EntitySelectTemplate({
       searchTool = (
         <Popover open={searchOn} onOpenChange={setSearchOn}>
           <PopoverTrigger asChild>
-            <Button
-              aria-label="Search"
-              variant={searchOn ? "active" : "default"}
-              shape="square"
-              size="small"
-              disabled={filterOn}
-              icon={<SearchSvg />}
-              onClick={() => {
-                const newSearchOn = !searchOn;
-                setSearchOn(newSearchOn);
-
-                if (!newSearchOn) {
-                  setKeyword("");
-                }
-              }}
-            />
+            <Button aria-label="Search" variant="outline" size="icon">
+              <SearchIcon />
+            </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto">{searchInput}</PopoverContent>
         </Popover>
@@ -140,63 +126,53 @@ export function EntitySelectTemplate({
   }
 
   return (
-    <div className="h-full flex flex-col rounded-lg">
-      <CloseButton className="absolute top-2 right-2 z-20" boneOnly onClick={onClose} />
-
+    <div className="relative flex h-full flex-col">
       <Modal.Header withDivider>
-        <div className="text-center flex items-center justify-between relative">
-          <div>{title}</div>
+        <div className="flex items-center gap-2">
+          <div className="mr-auto min-w-0">{title}</div>
 
-          <div className="mr-6 pr-4 flex items-center">
+          <div className="flex min-w-0 items-center">
             {extra}
 
-            <div className="flex items-center gap-3 peer">
+            <div className="peer flex min-w-0 items-center gap-2">
               {searchTool}
 
-              {hasFilter ? (
-                <Button
-                  aria-label="Filters"
-                  aria-expanded={filterOn}
-                  variant={filterOn ? "active" : "default"}
-                  shape="square"
-                  size="small"
-                  icon={<FilterSvg />}
-                  disabled={!filterToggleable}
-                  onClick={() => toggleFilter()}
-                />
-              ) : null}
+              {renderFilter && (inlineFilter ? filterButton : (
+                <Popover open={filterOn} onOpenChange={setFilterOn}>
+                  <PopoverTrigger asChild>{filterButton}</PopoverTrigger>
+                  <PopoverContent
+                    align="end"
+                    sideOffset={8}
+                    collisionPadding={12}
+                    aria-label="Filters"
+                    className="max-h-(--radix-popover-content-available-height) w-96 max-w-[calc(100vw-2rem)] overflow-y-auto p-4"
+                  >
+                    {renderFilter(setFilterOn)}
+                  </PopoverContent>
+                </Popover>
+              ))}
             </div>
 
             {hasMultipleMode ? (
-              <span className="ml-2 h-6 text-white peer-not-empty:pl-2 border-l border-border">
+              <span className="ml-2 shrink-0 border-l border-border peer-not-empty:pl-2">
                 <Checkbox onChange={setIsMultiSelect}>Multiple</Checkbox>
               </span>
             ) : null}
           </div>
+          <CloseButton boneOnly onClick={onClose} />
         </div>
       </Modal.Header>
 
-      <div ref={bodyRef} className="p-3 pb-4 grow overflow-hidden relative sm:p-4">
-        {children({
-          isMultiSelect,
-          searchOn,
-          keyword: debouncedKeyword,
-          inputRef,
-        })}
-
-        <Drawer
-          title="Filters"
-          active={filterOn}
-          className=""
-          width={screenWatcher.isFromSize("sm") ? filterWrapWidth : "100%"}
-          transitionDuration={filterTransitionDuration}
-          closeOnMaskClick={filterToggleable}
-          destroyOnClose
-          onClose={() => toggleFilter(false)}
-          getContainer={() => bodyRef.current}
-        >
-          {renderFilter?.(setFilterOn)}
-        </Drawer>
+      <div className="relative min-h-0 grow overflow-hidden p-3 pb-4 sm:p-4">
+        <div className="h-full" hidden={inlineFilter && filterOn}>
+          {children({
+            isMultiSelect,
+            searchOn,
+            keyword: debouncedKeyword,
+            inputRef,
+          })}
+        </div>
+        {inlineFilter && filterOn && renderFilter?.(setFilterOn)}
       </div>
     </div>
   );

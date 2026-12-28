@@ -1,4 +1,5 @@
-import { ClassValue, cn } from "@/components/domain";
+import { Button, type ButtonProps, type ClassValue, cn } from "@/components/domain";
+import { SimpleTooltip } from "@/components/tooltip";
 import { Card, CardContent } from "@/components/ui/card";
 
 type SectionProps = React.ComponentProps<"div"> & {
@@ -12,5 +13,17 @@ export function Section({ className, children, ...rest }: SectionProps) {
         {children}
       </CardContent>
     </Card>
+  );
+}
+
+type SectionActionProps = Pick<ButtonProps, "icon" | "onClick" | "boneOnly"> & {
+  label: string;
+};
+
+export function SectionAction({ label, ...props }: SectionActionProps) {
+  return (
+    <SimpleTooltip asChild text={label}>
+      <Button aria-label={label} {...props} />
+    </SimpleTooltip>
   );
 }

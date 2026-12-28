@@ -1,3 +1,5 @@
+import images from "@/data/character-images.json";
+
 // Shared item artwork palette, matching buzz-sheet's catalog rarity backgrounds.
 const backgrounds: Record<number, string> = {
   1: "bg-rarity-art-1",
@@ -12,8 +14,9 @@ export function rarityBackground(rarity?: number | null): string | undefined {
 }
 
 const specialCharacters = new Set([10000062, 10000117, 10000118]);
+const characters: Record<number, { portrait: string; gameId?: string }> = images.characters;
 
 export function characterRarityBackground(code: number, rarity?: number | null) {
-  const gameId = code < 10000000 ? 10000000 + code : code;
+  const gameId = Number(characters[code]?.gameId ?? code);
   return specialCharacters.has(gameId) ? "bg-rarity-art-special" : rarityBackground(rarity);
 }

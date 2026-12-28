@@ -9,7 +9,6 @@ import { useRouter } from "@/lib/router";
 import { CalcSetup } from "@/logic/calculator";
 import { useShallowCalcStore } from "@Store/calculator";
 import { importSetup, initSession } from "@Store/calculator/actions";
-import { isTourFinished } from "@Store/tours";
 import { updateUI, useUIStore } from "@Store/ui";
 
 import { OverwriteOptions, OverwriteOptionsProps } from "./OverwriteOptions";
@@ -127,21 +126,15 @@ function ImportCenter({ meta, params }: SetupImportInfo) {
   const startNewSession = () => {
     const calcSetup = CalcSetup.create(meta.id, params.main, params);
 
-    const { teammates } = calcSetup;
-    const { enhanceType } = calcSetup.main.data;
-
     initSession({
       name: meta.name,
       type: meta.type,
       calcSetup,
     });
 
-    const shouldShowEnhanceNotice =
-      !isTourFinished("CHAR_ENHANCE") && (enhanceType || teammates.some((t) => t.data.enhanceType));
-
     updateUI({
       setupImportInfo: null,
-      appModalType: shouldShowEnhanceNotice ? "CHAR_ENHANCE_NOTICE" : "",
+      appModalType: "",
     });
 
     router.navigate({ to: SCREEN_PATH.CALCULATOR });

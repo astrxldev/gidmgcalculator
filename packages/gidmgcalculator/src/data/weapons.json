@@ -3,7 +3,7 @@
     "code": 256,
     "name": "Silverdawn",
     "type": "bow",
-    "icon": "/game/weapons/255.png",
+    "icon": "UI_EquipIcon_Bow_Ullr",
     "rarity": 5,
     "mainStatScale": "48",
     "subStat": {
@@ -1926,7 +1926,7 @@
     "code": 254,
     "name": "Torrents of Spring",
     "type": "claymore",
-    "icon": "/game/weapons/254.png",
+    "icon": "UI_EquipIcon_Claymore_Anchor",
     "rarity": 5,
     "mainStatScale": "49",
     "subStat": {
@@ -6466,7 +6466,7 @@
     "code": 255,
     "name": "Blazing Lionfang",
     "type": "claymore",
-    "icon": "/game/weapons/256.png",
+    "icon": "UI_EquipIcon_Claymore_NatlanEventVennessa",
     "rarity": 4,
     "mainStatScale": "42",
     "subStat": {
@@ -10243,7 +10243,7 @@
     "beta": true,
     "name": "Pingmo Polearm (7.4 V3)",
     "type": "polearm",
-    "icon": "/game/weapon-13518.png",
+    "icon": "UI_EquipIcon_Pole_Carpio",
     "rarity": 5,
     "mainStatScale": "48",
     "subStat": {
@@ -10260,7 +10260,7 @@
     "beta": true,
     "name": "Goldbound Pact",
     "type": "polearm",
-    "icon": "/game/weapon-13519.png",
+    "icon": "UI_EquipIcon_Pole_Jiegui",
     "rarity": 5,
     "mainStatScale": "43-V0",
     "subStat": {

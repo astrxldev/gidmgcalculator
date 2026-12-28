@@ -145,7 +145,7 @@ function MySetups() {
           )}
           className="flex flex-col items-start flex flex-col gap-3 peer"
           messageCls="text-lg"
-          message="No setups found"
+          message="No individual setups saved"
         >
           {overviewInfos.map((info) => {
             const { setup, complexSetup } = info;

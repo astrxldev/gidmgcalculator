@@ -1,5 +1,3 @@
-import { clsx } from "@/components/domain";
-
 import type { CustomBuffCtrl } from "@/types";
 
 import { useTranslation } from "@/hooks";
@@ -18,13 +16,11 @@ export function BuffCustom() {
 
   const items = customBuffCtrls.map<ModItemRenderConfig>((ctrl) => {
     const sign = suffixOf(ctrl.subType || ctrl.type);
+    const name = toCustomBuffLabel(ctrl.category, ctrl.type, t);
+    const label = ctrl.subType ? `${name} ${t(ctrl.subType)}` : name;
 
     return {
-      label: clsx(
-        toCustomBuffLabel(ctrl.category, ctrl.type, t),
-        ctrl.subType && ` ${t(ctrl.subType)}`,
-        sign && `(${sign})`,
-      ),
+      label: sign && !label.endsWith(sign) ? `${label} (${sign})` : label,
       value: ctrl.value,
       min: sign ? -99 : -9999,
       max: sign ? 999 : 99_999,
@@ -43,7 +39,7 @@ export function BuffCustom() {
       copySelect={items.length === 0 && <CopySelect type="customBuffCtrls" />}
       createModalProps={{
         title: "Add custom buffs",
-        style: { minWidth: 304 },
+        style: { minWidth: "min(26rem, calc(100vw - 2rem))" },
       }}
       renderCreateForm={(props) => (
         <BuffCtrlForm

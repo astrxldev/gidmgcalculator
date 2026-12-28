@@ -59,7 +59,9 @@ export function DebuffCtrlForm({ id, onSubmit }: DebuffCtrlFormProps) {
       />
       <InputNumber
         ref={inputRef}
-        className="ml-4 w-16"
+        className="ml-2"
+        aria-label="Debuff value"
+        stepper
         size="medium"
         autoFocus
         max={200}

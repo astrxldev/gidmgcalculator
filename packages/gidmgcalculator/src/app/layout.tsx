@@ -5,7 +5,7 @@ import "../style.css";
 export const metadata = {
   title: "GI Damage Calculator",
   description: "Build, compare, and manage your Genshin Impact teams.",
-  icons: { icon: "/favicon.png" },
+  icons: { icon: "/favicon.png?v=g" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

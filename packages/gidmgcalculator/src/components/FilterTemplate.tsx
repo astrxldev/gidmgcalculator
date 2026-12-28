@@ -1,5 +1,5 @@
-import { EraserIcon } from "lucide-react";
-import { clsx, Button, type ClassValue } from "@/components/domain";
+import { clsx, type ClassValue } from "@/components/domain";
+import { Button } from "@/components/ui/button";
 
 type MessageType = "hint" | "error";
 
@@ -30,17 +30,19 @@ export function FilterTemplate(props: FilterTemplateProps) {
       : props.message;
 
   return (
-    <div className={clsx("flex flex-col gap-4", props.className)}>
-      <div className="flex justify-between items-center">
-        <div className="whitespace-nowrap">{props.title}</div>
-        <Button
-          size="small"
-          icon={<EraserIcon />}
-          disabled={props.clearAllDisabled}
-          onClick={props.onClearAll}
-        >
-          Clear all
-        </Button>
+    <div className={clsx("flex flex-col gap-2", props.className)}>
+      <div className="flex min-h-7 items-center justify-between gap-2">
+        <div className="font-medium">{props.title}</div>
+        {!props.clearAllDisabled && props.onClearAll && (
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label={typeof props.title === "string" ? `Clear ${props.title}` : undefined}
+            onClick={props.onClearAll}
+          >
+            Clear
+          </Button>
+        )}
       </div>
 
       {message?.value ? (

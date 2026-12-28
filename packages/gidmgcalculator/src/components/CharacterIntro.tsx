@@ -1,4 +1,5 @@
 import { RefreshCwIcon, UserMinusIcon } from "lucide-react";
+import { SimpleTooltip } from "@/components/tooltip";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -45,13 +46,29 @@ export function CharacterIntro({
   onEnhanceToggle,
 }: Props) {
   const { data } = character;
+  const portrait = (
+    <Avatar size="lg" className={characterRarityBackground(data.code, data.rarity)}>
+      <AvatarImage src={avatarSource(getImgSrc(data.icon))} alt={data.name} />
+      <AvatarFallback>{data.name.slice(0, 2)}</AvatarFallback>
+    </Avatar>
+  );
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       <div className="flex items-center gap-3">
-        <Avatar size="lg" className={characterRarityBackground(data.code, data.rarity)}>
-          <AvatarImage src={avatarSource(getImgSrc(data.icon))} alt={data.name} />
-          <AvatarFallback>{data.name.slice(0, 2)}</AvatarFallback>
-        </Avatar>
+        {switchable && onSwitch ? (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-10 cursor-pointer rounded-full border-0 hover:ring-2 hover:ring-foreground/50 max-sm:size-11"
+            aria-label={`Change character from ${data.name}`}
+            aria-haspopup="dialog"
+            onClick={onSwitch}
+          >
+            {portrait}
+          </Button>
+        ) : (
+          portrait
+        )}
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-base font-semibold">{data.name}</h2>
           {data.betaProfile && (
@@ -61,7 +78,6 @@ export function CharacterIntro({
           )}
           <div className="flex flex-wrap items-center gap-1">
             <Badge variant="secondary">{data.rarity}★</Badge>
-            <Badge variant="outline">{data.vision}</Badge>
             {data.beta && (
               <Badge variant="secondary">
                 {data.betaVersion ? data.betaVersion + " Beta" : "Beta"}
@@ -75,10 +91,19 @@ export function CharacterIntro({
             />
           </div>
         </div>
-        {switchable && (
-          <Button variant="ghost" size="icon" aria-label="Switch character" onClick={onSwitch}>
-            <RefreshCwIcon />
-          </Button>
+        {switchable && onSwitch && (
+          <SimpleTooltip asChild text="Switch character">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="max-sm:size-11"
+              aria-label="Switch character"
+              aria-haspopup="dialog"
+              onClick={onSwitch}
+            >
+              <RefreshCwIcon />
+            </Button>
+          </SimpleTooltip>
         )}
         {removable && (
           <Button variant="ghost" size="icon" aria-label="Remove character" onClick={onRemove}>

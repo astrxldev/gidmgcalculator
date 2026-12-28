@@ -5,7 +5,6 @@ import {
   CircleHelpIcon,
   DownloadIcon,
   HistoryIcon,
-  InfoIcon,
   MapIcon,
   SettingsIcon,
   UploadIcon,
@@ -19,11 +18,6 @@ export type ModalOption = {
 };
 
 export const MODAL_OPTIONS: ModalOption[] = [
-  {
-    label: "Introduction",
-    icon: <InfoIcon size="1.125rem" />,
-    modalType: "INTRO",
-  },
   {
     label: "Guides",
     icon: <CircleHelpIcon />,

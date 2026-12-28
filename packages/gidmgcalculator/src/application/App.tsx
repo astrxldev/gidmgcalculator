@@ -3,7 +3,7 @@ import { selectAppReady, updateUI, useUIStore } from "@Store/ui";
 import { preloadGameImages } from "./preloadGameImages";
 import { useEffect, useLayoutEffect } from "react";
 
-import { Greeter } from "./Greeter";
+import { AppDataLoader } from "./AppDataLoader";
 import { Main } from "./Main";
 import { Modals } from "./Modals";
 import { WorkspaceNav, WorkspaceHeader } from "./WorkspaceNav";
@@ -33,12 +33,12 @@ export function App() {
       <WorkspaceNav />
       <SidebarInset className="min-w-0 overflow-hidden">
         <WorkspaceHeader />
+        <AppDataLoader />
         <main className="min-h-0 min-w-0 flex-1">
           <Main />
         </main>
       </SidebarInset>
       <Modals />
-      <Greeter />
       <Tracker />
       <SetupImportCenter />
       <TourOperator />

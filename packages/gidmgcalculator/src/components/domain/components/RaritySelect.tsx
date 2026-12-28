@@ -20,11 +20,12 @@ export function RaritySelect(props: RaritySelectProps) {
         return (
           <Checkbox
             key={option}
-            className=""
+            className="min-h-10 cursor-pointer"
             checked={selected}
             onChange={() => props.onSelect?.(option, selected)}
           >
-            <Rarity className="min-h-[var(--height)]" value={option} />
+            <span className="sr-only">{option} {option === 1 ? "star" : "stars"}</span>
+            <Rarity value={option} />
           </Checkbox>
         );
       })}

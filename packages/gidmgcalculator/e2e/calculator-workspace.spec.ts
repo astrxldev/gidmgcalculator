@@ -101,12 +101,18 @@ test("setup menu opens dialogs and manages comparison", async ({ page }) => {
 
 test("switching characters preserves the selected setup and its siblings", async ({ page }) => {
   await selectCharacter(page, "Albedo");
+  const picker = page.getByRole("dialog", { name: "Select a character" });
+  await page.getByRole("button", { name: "Change character from Albedo" }).click();
+  await expect(picker).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(picker).toHaveCount(0);
   await page.getByTitle("Add setup").click();
   await page.getByLabel("Setup name").fill("Setup 2");
   await page.getByRole("dialog").getByRole("button", { name: "Add", exact: true }).click();
   const chooser = page.getByRole("combobox").filter({ hasText: /Setup/ });
   const copy = await chooser.innerText();
   await page.getByRole("button", { name: "Switch character", exact: true }).click();
+  await expect(picker).toBeVisible();
   await page.getByTitle("Amber", { exact: true }).click();
   await expect(page.getByRole("heading", { name: "Amber", exact: true })).toBeVisible();
   await expect(chooser).toHaveText(copy);

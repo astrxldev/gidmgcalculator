@@ -1,5 +1,5 @@
 import { Separator } from "@/components/ui/separator";
-import { useValues, type ClassValue } from "@/components/domain";
+import { useValues } from "@/components/domain";
 import type { ElementType, WeaponType } from "@/types";
 
 import { FilterTemplate } from "@/components/FilterTemplate";
@@ -13,40 +13,31 @@ export type CharacterFilterState = {
 };
 
 type CharacterFilterProps = {
-  className?: ClassValue;
-  initialFilter?: CharacterFilterState;
-  onConfirm: (filter: CharacterFilterState) => void;
-  onCancel: () => void;
+  filter: CharacterFilterState;
+  onChange: (filter: CharacterFilterState) => void;
 };
 
-export function CharacterFilter({
-  className,
-  initialFilter,
-  onCancel,
-  onConfirm,
-}: CharacterFilterProps) {
-  const elements = useValues({ initial: initialFilter?.elementTypes, multiple: true });
+export function CharacterFilter({ filter, onChange }: CharacterFilterProps) {
+  const elements = useValues({
+    initial: filter.elementTypes,
+    multiple: true,
+    onChange: (elementTypes) => onChange({ ...filter, elementTypes }),
+  });
 
   return (
     <TypeRarityFilter
-      className={["px-3 py-4", className]}
-      typeTitle="Filter by Weapon"
-      initialTypes={initialFilter?.weaponTypes}
-      initialRarities={initialFilter?.rarities}
+      typeTitle="Weapon"
+      weaponTypes={filter.weaponTypes}
+      rarities={filter.rarities}
       rarityOptions={[5, 4]}
-      onCancel={onCancel}
-      onConfirm={(weaponTypes, rarities) =>
-        onConfirm({ weaponTypes, rarities, elementTypes: elements.values })
-      }
+      onChange={(weaponTypes, rarities) => onChange({ ...filter, weaponTypes, rarities })}
     >
       <FilterTemplate
-        title="Filter by Element"
+        title="Element"
         clearAllDisabled={!elements.values.length}
         onClearAll={() => elements.update([])}
       >
-        <div className="hide-scrollbar">
-          <ElementSelect values={elements.values} onSelect={elements.toggle} />
-        </div>
+        <ElementSelect size="large" values={elements.values} onSelect={elements.toggle} />
       </FilterTemplate>
       <Separator />
     </TypeRarityFilter>

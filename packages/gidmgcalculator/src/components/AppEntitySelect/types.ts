@@ -1,4 +1,4 @@
-import type { ElementType } from "@/types";
+import type { ElementType, Level, WeaponType } from "@/types";
 
 export type AppEntityOptionModel = {
   code: number;
@@ -7,5 +7,7 @@ export type AppEntityOptionModel = {
   icon: string;
   rarity?: number;
   vision?: ElementType;
+  type?: WeaponType;
   cons?: number;
+  level?: Level;
 };

@@ -1,5 +1,5 @@
 import { SkullIcon } from "lucide-react";
-import { Button, clsx } from "@/components/domain";
+import { clsx } from "@/components/domain";
 
 import { updateUI, useUIStore } from "@Store/ui";
 
@@ -9,6 +9,7 @@ import { SectionTarget } from "./SectionTarget";
 import { SectionTeammates } from "./SectionTeammates";
 import { SectionWeapon } from "./SectionWeapon";
 import { SetupSelect } from "./SetupSelect";
+import { SectionAction } from "./components/Section";
 
 export function SetupManager() {
   const targetConfig = useUIStore((state) => state.targetConfig);
@@ -52,8 +53,8 @@ export function SetupManager() {
 
       <div className="mt-4 flex justify-end">
         {!targetConfig.overviewed && (
-          <Button
-            title="Target"
+          <SectionAction
+            label="Edit target"
             boneOnly
             icon={<SkullIcon className="text-lg" />}
             onClick={() => {

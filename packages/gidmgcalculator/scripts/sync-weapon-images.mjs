@@ -22,7 +22,10 @@ await Promise.all(Array.from({ length: 8 }, async () => {
       sources[icon] = base + "/assets/icons/" + category[1] + ".webp";
       continue;
     }
-    const asset = icons.get(normalize(name)) ?? icons.get(normalize(icon.split("/Weapon_")[1] ?? ""));
+    // Beta display names can differ from the corresponding catalog entry.
+    const asset = icon.startsWith("UI_EquipIcon_")
+      ? icon
+      : icons.get(normalize(name)) ?? icons.get(normalize(icon.split("/Weapon_")[1] ?? ""));
     if (!asset) {
       console.warn("No Lunaris match:", name);
       continue;

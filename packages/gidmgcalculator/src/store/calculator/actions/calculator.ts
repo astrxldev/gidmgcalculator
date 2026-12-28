@@ -10,8 +10,6 @@ import { createCharacter, createWeapon } from "@/logic/entity.logic";
 import { parseDbArtifacts } from "@/logic/userdb.logic";
 import { IdStore } from "@/utils/IdStore";
 import { updateSettings } from "@Store/settings";
-import { isTourFinished } from "@Store/tours";
-import { updateUI } from "@Store/ui";
 import { initialState, useCalcStore } from "../calculatorStore";
 
 type InitSessionPayload = {
@@ -150,9 +148,5 @@ export function initSessionWithCharacter({
     useCalcStore.setState({ setupsById: { ...setupsById, [activeId]: replacement } });
   } else {
     initSession({ calcSetup: CalcSetup.create(idStore.gen(), main) });
-  }
-
-  if (!isTourFinished("CHAR_ENHANCE") && main.data.enhanceType) {
-    updateUI({ appModalType: "CHAR_ENHANCE_NOTICE" });
   }
 }

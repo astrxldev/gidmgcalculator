@@ -13,6 +13,7 @@ export type IconSelectProps<T> = {
 export function IconSelect<T>({
   className,
   classNames,
+  size,
   options,
   values,
   onSelect,
@@ -21,7 +22,7 @@ export function IconSelect<T>({
     <ToggleGroup
       type="multiple"
       variant="outline"
-      className={cn(className)}
+      className={cn(size === "large" && "w-full flex-wrap gap-1.5", className)}
       value={options.flatMap((item, i) => (values.includes(item.value) ? [String(i)] : []))}
       onValueChange={(next) => {
         options.forEach((option, i) => {
@@ -36,7 +37,10 @@ export function IconSelect<T>({
           value={String(i)}
           aria-label={option.title ?? String(option.value)}
           title={option.title}
-          className={cn(classNames?.item)}
+          className={cn(
+            size === "large" && "size-11 min-w-0 px-1 data-[state=on]:border-foreground",
+            classNames?.item,
+          )}
         >
           {option.icon}
         </ToggleGroupItem>

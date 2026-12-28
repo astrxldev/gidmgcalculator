@@ -8,23 +8,23 @@
     ],
     "flower": {
       "name": "Blossom of Grace",
-      "icon": "/game/artifacts/58-flower.png"
+      "icon": "UI_RelicIcon_15049_4"
     },
     "plume": {
       "name": "Pinion of Ordained Duty",
-      "icon": "/game/artifacts/58-plume.png"
+      "icon": "UI_RelicIcon_15049_2"
     },
     "sands": {
       "name": "Sundial of the Everfaithful",
-      "icon": "/game/artifacts/58-sands.png"
+      "icon": "UI_RelicIcon_15049_5"
     },
     "goblet": {
       "name": "Chalice of Steadfastness",
-      "icon": "/game/artifacts/58-goblet.png"
+      "icon": "UI_RelicIcon_15049_1"
     },
     "circlet": {
       "name": "Crown of Righteousness",
-      "icon": "/game/artifacts/58-circlet.png"
+      "icon": "UI_RelicIcon_15049_3"
     },
     "descriptions": [
       "{ATK}#[k] +{18%}#[v]",
@@ -77,23 +77,23 @@
     ],
     "flower": {
       "name": "Blossom of the Ephemeral Dawn",
-      "icon": "/game/artifacts/57-flower.png"
+      "icon": "UI_RelicIcon_15050_4"
     },
     "plume": {
       "name": "Plume of the Crystal Rill",
-      "icon": "/game/artifacts/57-plume.png"
+      "icon": "UI_RelicIcon_15050_2"
     },
     "sands": {
       "name": "Sundial of the Lingering Hours",
-      "icon": "/game/artifacts/57-sands.png"
+      "icon": "UI_RelicIcon_15050_5"
     },
     "goblet": {
       "name": "Goblet of Vernal Splendor",
-      "icon": "/game/artifacts/57-goblet.png"
+      "icon": "UI_RelicIcon_15050_1"
     },
     "circlet": {
       "name": "Circlet of the Sunlit Firmament",
-      "icon": "/game/artifacts/57-circlet.png"
+      "icon": "UI_RelicIcon_15050_3"
     },
     "descriptions": [
       "{Energy Recharge}#[k] +{20%}#[v]",

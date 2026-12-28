@@ -73,12 +73,11 @@ const ArtifactInventoryCore = ({
   return (
     <EntitySelectTemplate
       title={<p className="text-base sm:text-xl leading-7">Artifact Inventory</p>}
-      hasFilter
+      inlineFilter
       hasMultipleMode={hasMultipleMode}
-      filterWrapWidth="100%"
       renderFilter={(setFilterOn) => {
         return (
-          <div className="h-full p-4 bg-card">
+          <div className="h-full">
             <ArtifactFilter
               forcedType={forcedType}
               artifacts={artifacts}
