@@ -112,39 +112,45 @@ test("link calculator results in Univer formulas and recalculate when character 
   expect(errors).toEqual([]);
 });
 
-test("narrow formula bar keeps typing after a charged attack link", async ({ page }) => {
-  test.setTimeout(60000);
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.setViewportSize({ width: 2180, height: 1000 });
-  await openCalculator(page);
-  await selectCharacter(page, "Albedo");
-  const grid = page.locator('canvas[id^="univer-sheet-main"]');
-  const bar = page.locator('canvas[id="univer-doc-main-canvas"]').first();
-  const charged = page
-    .getByRole("row", { name: "Charged Attack", exact: true })
-    .first()
-    .getByTitle("Link to selected spreadsheet cell")
-    .nth(4);
-  await expect(bar).toBeVisible({ timeout: 30000 });
-  await expect(charged).toBeVisible();
-  const damage = Number(await charged.textContent());
-  await grid.click({ position: { x: 170, y: 83 } });
-  await page.keyboard.press("=");
-  await bar.click({ position: { x: 30, y: 12 } });
-  await charged.click();
-  await expect(page.getByText("Inserted reference in B3", { exact: true }).first()).toBeVisible();
-  await page.keyboard.type("+2", { delay: 100 });
-  await page.keyboard.press("Enter");
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        const book = JSON.parse(
-          localStorage.getItem("calculator-spreadsheet") ?? "null",
-        ) as IWorkbookData | null;
-        return book?.sheets[book.sheetOrder[0]].cellData![2]?.[1];
-      }),
-    )
-    .toMatchObject({ f: '=GIRESULT("NAs","Charged Attack","average",1)+2', v: damage + 2 });
-  expect(errors).toEqual([]);
-});
+for (const [character, skill, column, formula] of [
+  ["Albedo", "Charged Attack", 4, '=GIRESULT("NAs","Charged Attack","average",1)+2'],
+  ["Odette", '"Plume" Move', 0, '=GIRESULT("ES","%22Plume%22 Move","base",1)+2'],
+  ["Odette", '"Wing" Move', 0, '=GIRESULT("ES","%22Wing%22 Move","base",1)+2'],
+] as const) {
+  test(`narrow formula bar keeps typing after linking ${character} ${skill}`, async ({ page }) => {
+    test.setTimeout(60000);
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize({ width: 2180, height: 1000 });
+    await openCalculator(page);
+    await selectCharacter(page, character);
+    const grid = page.locator('canvas[id^="univer-sheet-main"]');
+    const bar = page.locator('canvas[id="univer-doc-main-canvas"]').first();
+    const result = page
+      .getByRole("row", { name: skill, exact: true })
+      .first()
+      .getByTitle("Link to selected spreadsheet cell")
+      .nth(column);
+    await expect(bar).toBeVisible({ timeout: 30000 });
+    await expect(result).toBeVisible();
+    const damage = Number(await result.textContent());
+    await grid.click({ position: { x: 170, y: 83 } });
+    await page.keyboard.press("=");
+    await bar.click({ position: { x: 30, y: 12 } });
+    await result.click();
+    await expect(page.getByText("Inserted reference in B3", { exact: true }).first()).toBeVisible();
+    await page.keyboard.type("+2", { delay: 100 });
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const book = JSON.parse(
+            localStorage.getItem("calculator-spreadsheet") ?? "null",
+          ) as IWorkbookData | null;
+          return book?.sheets[book.sheetOrder[0]].cellData![2]?.[1];
+        }),
+      )
+      .toMatchObject({ f: formula, v: damage + 2 });
+    expect(errors).toEqual([]);
+  });
+}
