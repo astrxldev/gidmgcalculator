@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@/components/ui/button";
 import { rarityBackground } from "@/lib/rarity";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnvilIcon, ToolboxIcon } from "lucide-react";
 import { clsx, CollapseSpace, notification, PouchSvg } from "@/components/domain";
 
@@ -37,9 +37,8 @@ type ForgeState = Pick<ArtifactForgeProps, "hasConfigStep"> & {
   initialType?: ArtifactType;
 };
 
-const SECTION_ID = "calculator-section-artifacts";
-
 export function SectionArtifacts() {
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [modalType, setModalType] = useState<ModalType>("");
   const [activeArtifactType, setActiveArtifactType] = useState<ArtifactType>();
 
@@ -59,11 +58,12 @@ export function SectionArtifacts() {
   const closeModal = () => setModalType("");
 
   useEffect(() => {
-    if (activeArtifactType) {
-      setTimeout(() => {
-        document.querySelector(`#${SECTION_ID}`)?.scrollIntoView();
-      }, 200);
-    }
+    if (!activeArtifactType) return;
+
+    const timer = setTimeout(() => {
+      sectionRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }, 200);
+    return () => clearTimeout(timer);
   }, [activeArtifactType]);
 
   useEffect(() => {
@@ -210,7 +210,7 @@ export function SectionArtifacts() {
   };
 
   return (
-    <Section id={SECTION_ID} className="">
+    <Section ref={sectionRef}>
       {atfGear.list().length === 0 && <CopySelect />}
 
       <div className="flex">
